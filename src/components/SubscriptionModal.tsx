@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   CheckCircle2,
@@ -14,6 +14,13 @@ import {
 } from 'lucide-react';
 import { StorageService } from '../services/storageService';
 import { UserProfile, ExamInfo } from '../types';
+import {
+  FREE_PLAN,
+  INCLUDED_FREE_FEATURES,
+  PAYMENTS_ENABLED,
+  UPCOMING_PAID_PLANS
+} from '../config/plans';
+import { SITE_BASE_URL } from '../config/siteConfig';
 
 interface SubscriptionModalProps {
   isOpen: boolean;
@@ -34,12 +41,20 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   const [referralFeedback, setReferralFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [isSubmittingReferral, setIsSubmittingReferral] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const profile: UserProfile = StorageService.getProfile();
   const referralCode = StorageService.getReferralCode(profile.id);
-  const currentUrl = typeof window !== 'undefined' ? window.location.origin : 'https://typingwallah.in';
-  const referralLink = `${currentUrl}/?ref=${referralCode}`;
+  const referralLink = `${SITE_BASE_URL}/?ref=${referralCode}`;
 
   const examText = selectedExam ? selectedExam.name : 'SSC, RRB, CPCT & High Court';
   const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
@@ -83,6 +98,9 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
     >
       <div
         id="subscription-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="subscription-modal-title"
         className="relative w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800"
         onClick={(e) => e.stopPropagation()}
       >
@@ -90,6 +108,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         <div className="bg-slate-900 px-6 py-6 text-white relative border-b border-slate-800">
           <button
             id="subscription-modal-close-btn"
+            type="button"
             onClick={onClose}
             className="absolute top-4 right-4 p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-colors"
             aria-label="Close modal"
@@ -108,7 +127,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             )}
           </div>
 
-          <h2 className="text-2xl font-bold tracking-tight text-white">
+          <h2 id="subscription-modal-title" className="text-2xl font-bold tracking-tight text-white">
             Typing Wallah Plans & Access
           </h2>
           <p className="mt-1 text-sm text-slate-300">
@@ -150,14 +169,14 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-4 border border-emerald-200 dark:border-emerald-800/60">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                    Current Status: Free Access Active
+                    Current Status: {FREE_PLAN.shortName} Active
                   </span>
                   <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">
-                    ₹0 / Free
+                    {FREE_PLAN.priceDisplay} / Free
                   </span>
                 </div>
                 <p className="text-xs text-emerald-700 dark:text-emerald-300 leading-relaxed">
-                  You have full access to English & Hindi typing tests, SSC/CPCT/RRB exam profiles, and progressive touch-typing lessons at no cost.
+                  {FREE_PLAN.description}
                 </p>
               </div>
 
@@ -167,82 +186,51 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   Included in Free & Upcoming Pro Suite:
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>1, 3, 5, 10 & 15-min exam mocks</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>Exam-specific WPM & KDPH scoring</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>Editorial, legal & official passages</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>English & Hindi (Remington/InScript)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>Detailed error & backspace diagnostics</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>Cloud history & progress analytics</span>
-                  </div>
+                  {INCLUDED_FREE_FEATURES.map((feature) => (
+                    <div key={feature} className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
               {/* Upcoming Pricing Cards (Payment Gateway Postponed) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 flex flex-col justify-between bg-white dark:bg-slate-900">
-                  <div>
-                    <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                      Monthly Pro (Planned)
-                    </div>
-                    <div className="mt-2 flex items-baseline gap-1">
-                      <span className="text-2xl font-black text-slate-900 dark:text-white">₹99</span>
-                      <span className="text-xs text-slate-500">/ 30 days</span>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      Upcoming premium tier for dedicated exam test series & advanced analytics.
-                    </p>
-                  </div>
-                  <button
-                    id="buy-monthly-btn"
-                    type="button"
-                    disabled
-                    className="mt-4 w-full py-2.5 px-4 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-xs font-bold cursor-not-allowed flex items-center justify-center gap-1.5"
+                {UPCOMING_PAID_PLANS.map((plan) => (
+                  <div
+                    key={plan.id}
+                    className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 flex flex-col justify-between bg-white dark:bg-slate-900"
                   >
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>Premium Plans Coming Soon</span>
-                  </button>
-                </div>
-
-                <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 relative flex flex-col justify-between bg-white dark:bg-slate-900">
-                  <div>
-                    <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                      Annual Pro (Planned)
+                    <div>
+                      <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                        {plan.shortName}
+                      </div>
+                      <div className="mt-2 flex items-baseline gap-1">
+                        <span className="text-2xl font-black text-slate-900 dark:text-white">
+                          {plan.priceDisplay}
+                        </span>
+                        <span className="text-xs text-slate-500">{plan.billingCycleLabel}</span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        {plan.description}
+                      </p>
                     </div>
-                    <div className="mt-2 flex items-baseline gap-1">
-                      <span className="text-2xl font-black text-slate-900 dark:text-white">₹499</span>
-                      <span className="text-xs text-slate-500">/ 365 days</span>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      Year-round preparation for SSC, RRB, CPCT, and High Court exams.
-                    </p>
+                    <button
+                      id={`buy-${plan.id}-btn`}
+                      type="button"
+                      disabled={!PAYMENTS_ENABLED}
+                      className="mt-4 w-full py-2.5 px-4 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-xs font-bold cursor-not-allowed flex items-center justify-center gap-1.5"
+                    >
+                      {plan.id === 'annual_pro' ? (
+                        <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                      ) : (
+                        <Clock className="w-3.5 h-3.5" />
+                      )}
+                      <span>{plan.ctaLabel}</span>
+                    </button>
                   </div>
-                  <button
-                    id="buy-annual-btn"
-                    type="button"
-                    disabled
-                    className="mt-4 w-full py-2.5 px-4 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-xs font-bold cursor-not-allowed flex items-center justify-center gap-1.5"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Premium Plans Coming Soon</span>
-                  </button>
-                </div>
+                ))}
               </div>
             </div>
           ) : (

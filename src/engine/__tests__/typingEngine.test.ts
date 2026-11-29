@@ -9,8 +9,11 @@ import {
 } from '../examScoring';
 import {
   translatePhysicalKeyToHindi,
-  transliterateNewInputToHindi
+  transliterateNewInputToHindi,
+  REMINGTON_GAIL_KEYMAP,
+  INSCRIPT_KEYMAP
 } from '../hindiKeyboards';
+import { PASSAGES_DATA } from '../../data/passages';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
 import {
   StorageService,
@@ -20,14 +23,26 @@ import {
 } from '../../services/storageService';
 import {
   verifyLeaderboardSubmissionPayload,
+  verifyAndScoreResultServerSide,
+  resolveServerVerifiedLeaderboardEligibility,
   checkSubmissionRateLimit,
+  checkIpBurstRateLimit,
   resetSubmissionRateLimiterForTesting
 } from '../../services/resultVerification';
 import {
   sanitizeCourseProgressPayload,
-  sanitizeLessonAttemptPayload
+  sanitizeLessonAttemptPayload,
+  mergeGuestAndAccountProgress
 } from '../../services/learningProgressService';
 import { parseRouteFromPath, SITE_BASE_URL } from '../../utils/seo';
+import {
+  isKnownSpaPath,
+  getAllPublicSeoRoutes,
+  PRIVATE_NOINDEX_ROUTES,
+  VALID_STATIC_PATHS
+} from '../../utils/seoRoutes';
+import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS } from '../../data/homeSummary';
+import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
 import { TestResultRecord } from '../../types';
 
 function createValidResultFixture(overrides?: Partial<TestResultRecord>): TestResultRecord {
@@ -159,22 +174,35 @@ async function runTypingEngineTests() {
     console.log('✓ Test 5 passed: Hindi Devanagari Unicode grapheme cluster segmentation & scoring');
   }
 
-  // 6. Hindi Remington GAIL & InScript Keyboard Mapping
+  // 6. Authentic Hindi Remington GAIL vs InScript Keyboard Mapping (distinct layouts)
   {
-    const remK = translatePhysicalKeyToHindi('k', false, 'remington_gail');
-    assert.equal(remK, 'क', 'Remington GAIL key "k" should produce "क"');
-    const remShiftK = translatePhysicalKeyToHindi('K', true, 'remington_gail');
-    assert.equal(remShiftK, 'ख', 'Remington GAIL Shift+"K" should produce "ख"');
-    const remH = translatePhysicalKeyToHindi('u', false, 'remington_gail');
-    assert.equal(remH, 'ह', 'Remington GAIL key "u" should produce "ह"');
-    const remMatraI = translatePhysicalKeyToHindi('r', false, 'remington_gail');
-    assert.equal(remMatraI, 'ी', 'Remington GAIL key "r" should produce "ी"');
+    // Authentic MP CPCT / Hindi Indic Input 3 Mangal Remington GAIL layout
+    assert.equal(translatePhysicalKeyToHindi('d', false, 'remington_gail'), 'क', 'Remington GAIL "d" -> "क"');
+    assert.equal(translatePhysicalKeyToHindi('k', false, 'remington_gail'), 'ा', 'Remington GAIL "k" -> "ा"');
+    assert.equal(translatePhysicalKeyToHindi('e', false, 'remington_gail'), 'म', 'Remington GAIL "e" -> "म"');
+    assert.equal(translatePhysicalKeyToHindi('g', false, 'remington_gail'), 'ह', 'Remington GAIL "g" -> "ह"');
+    assert.equal(translatePhysicalKeyToHindi('h', false, 'remington_gail'), 'ी', 'Remington GAIL "h" -> "ी"');
+    assert.equal(translatePhysicalKeyToHindi('j', false, 'remington_gail'), 'र', 'Remington GAIL "j" -> "र"');
+    assert.equal(translatePhysicalKeyToHindi('r', false, 'remington_gail'), 'त', 'Remington GAIL "r" -> "त"');
+    const remKaam = transliterateNewInputToHindi('', 'dke', 'remington_gail');
+    assert.equal(remKaam, 'काम', 'Remington GAIL "dke" must produce "काम"');
 
+    // Authentic Government-standard InScript layout
+    assert.equal(translatePhysicalKeyToHindi('k', false, 'inscript'), 'क', 'InScript "k" -> "क"');
+    assert.equal(translatePhysicalKeyToHindi('e', false, 'inscript'), 'ा', 'InScript "e" -> "ा"');
+    assert.equal(translatePhysicalKeyToHindi('c', false, 'inscript'), 'म', 'InScript "c" -> "म"');
     const insKa = transliterateNewInputToHindi('', 'ke', 'inscript');
     assert.equal(insKa, 'का', 'InScript keys "ke" should produce "का"');
     const insKi = transliterateNewInputToHindi('', 'kf', 'inscript');
     assert.equal(insKi, 'कि', 'InScript keys "kf" should produce "कि"');
-    console.log('✓ Test 6 passed: Hindi Remington GAIL & InScript keyboard mapping');
+
+    // Regression guard: Remington GAIL and InScript must NEVER collapse to the same keymap
+    assert.notEqual(
+      REMINGTON_GAIL_KEYMAP['d'],
+      INSCRIPT_KEYMAP['d'],
+      'Remington GAIL and InScript layouts must remain genuinely distinct'
+    );
+    console.log('✓ Test 6 passed: Authentic Hindi Remington GAIL vs InScript keyboard mappings');
   }
 
   // 7. Score & Result Payload Validation Bounds + Mathematical WPM Telemetry Consistency
@@ -274,10 +302,16 @@ async function runTypingEngineTests() {
       'robots.txt must reference the absolute Sitemap URL'
     );
     assert.ok(
-      robotsTxt.includes('Disallow: /admin') && robotsTxt.includes('Disallow: /dashboard'),
-      'robots.txt must disallow private admin and dashboard paths'
+      robotsTxt.includes('Disallow: /api/'),
+      'robots.txt must disallow /api/ endpoints'
     );
-    console.log(`✓ Test 8 passed: Sitemap XML (${locMatches.length} verified URLs) & robots.txt validation`);
+    assert.ok(
+      !robotsTxt.includes('Disallow: /admin') &&
+        !robotsTxt.includes('Disallow: /dashboard') &&
+        !robotsTxt.includes('Disallow: /referrals'),
+      'robots.txt must NOT block private HTML routes so crawlers can read their noindex directives'
+    );
+    console.log(`✓ Test 8 passed: Sitemap XML (${locMatches.length} verified URLs) & crawl-compatible robots.txt validation`);
   }
 
   // 9. Firestore Security Rules Invariants Check
@@ -294,19 +328,20 @@ async function runTypingEngineTests() {
         rulesContent.includes('exists(/databases/$(database)/documents/admins/$(request.auth.uid))'),
       'firestore.rules must verify admin via custom claims or server-managed /admins/{uid}'
     );
-    assert.ok(
-      rulesContent.includes('isBackedByVerifiedResult(data)'),
-      'firestore.rules must require leaderboard entries to reference an immutable verified user test result'
+    const leaderboardRuleBlock = rulesContent.slice(
+      rulesContent.indexOf('match /leaderboard/{entryId}'),
+      rulesContent.indexOf('match /referrals/{referralId}')
     );
     assert.ok(
-      rulesContent.includes('request.resource.data.testId != resource.data.testId'),
-      'firestore.rules must prevent arbitrary updates to the same completed testId on the leaderboard'
+      leaderboardRuleBlock.includes('allow read: if true;') &&
+        leaderboardRuleBlock.includes('allow create, update, delete: if isAdmin();'),
+      'firestore.rules must block all direct non-admin client writes to /leaderboard/{entryId} to prevent score forgery'
     );
     assert.ok(
       rulesContent.includes('exists(/databases/$(database)/documents/referral_codes/$(request.resource.data.referrerCode))'),
       'firestore.rules must verify referral codes against registered /referral_codes/{code}'
     );
-    console.log('✓ Test 9 passed: Firestore security rules invariants verified');
+    console.log('✓ Test 9 passed: Firestore security rules invariants verified (direct leaderboard forgery blocked)');
   }
 
   // 10. Touch Typing Curriculum & Exam Scoring Documentation Integrity
@@ -575,24 +610,47 @@ async function runTypingEngineTests() {
       'Net WPM > 220 ceiling must not be eligible for unverified public leaderboard'
     );
 
-    // Rate limiter: First submission allowed, immediate second submission with different testId blocked (<3000ms), retry of same testId allowed
+    // Rate limiter: First submission allowed; rapid duplicate (<1s) rejected; bounded spaced retries allowed up to max then rejected; distinct testId within cooldown rejected
     const baseTime = 1_700_000_000_000;
     const rlFirst = checkSubmissionRateLimit('user_rate_1', 'test_A', baseTime);
     assert.equal(rlFirst.allowed, true, 'First submission must be allowed');
 
-    const rlSameRetry = checkSubmissionRateLimit('user_rate_1', 'test_A', baseTime + 500);
-    assert.equal(rlSameRetry.allowed, true, 'Idempotent retry of the same testId must be allowed');
+    const rlRapidDup = checkSubmissionRateLimit('user_rate_1', 'test_A', baseTime + 200);
+    assert.equal(rlRapidDup.allowed, false, 'Rapid duplicate replay (<1000ms) must be rejected');
+    assert.equal(rlRapidDup.duplicate, true, 'Rapid duplicate must set duplicate=true');
 
-    const rlRapidSecond = checkSubmissionRateLimit('user_rate_1', 'test_B', baseTime + 1000);
+    const rlSpacedRetry1 = checkSubmissionRateLimit('user_rate_1', 'test_A', baseTime + 1500);
+    assert.equal(rlSpacedRetry1.allowed, true, 'First spaced idempotent retry must be allowed');
+
+    const rlSpacedRetry2 = checkSubmissionRateLimit('user_rate_1', 'test_A', baseTime + 3000);
+    assert.equal(rlSpacedRetry2.allowed, true, 'Second spaced idempotent retry must be allowed');
+
+    const rlExcessDup = checkSubmissionRateLimit('user_rate_1', 'test_A', baseTime + 4500);
+    assert.equal(rlExcessDup.allowed, false, 'Replays exceeding max idempotent retries must be rejected');
+    assert.equal(rlExcessDup.duplicate, true, 'Excess replay must set duplicate=true');
+
+    const rlFreshBeforeCooldown = checkSubmissionRateLimit('user_rate_1', 'test_B', baseTime + 5000);
+    assert.equal(rlFreshBeforeCooldown.allowed, true, 'Distinct testId after >=3s since first test_A must be allowed');
+
+    const rlRapidDistinct = checkSubmissionRateLimit('user_rate_1', 'test_C', baseTime + 6000);
     assert.equal(
-      rlRapidSecond.allowed,
+      rlRapidDistinct.allowed,
       false,
       'Distinct testId submitted within 3-second cooldown must be rate-limited'
     );
 
-    const rlAfterCooldown = checkSubmissionRateLimit('user_rate_1', 'test_B', baseTime + 3500);
+    const rlAfterCooldown = checkSubmissionRateLimit('user_rate_1', 'test_C', baseTime + 8500);
     assert.equal(rlAfterCooldown.allowed, true, 'Distinct testId after 3-second cooldown must be allowed');
-    console.log('✓ Test 15 passed: Backend leaderboard plausibility verification & sliding-window rate limiting');
+
+    // Per-IP burst rate limiter (30 requests/minute)
+    for (let i = 0; i < 30; i++) {
+      const ipOk = checkIpBurstRateLimit('203.0.113.42', baseTime + i * 10);
+      assert.equal(ipOk.allowed, true, `IP request #${i + 1} within 30/min must be allowed`);
+    }
+    const ipBlocked = checkIpBurstRateLimit('203.0.113.42', baseTime + 500);
+    assert.equal(ipBlocked.allowed, false, '31st request within 1 minute from same IP must be rate-limited');
+    assert.ok((ipBlocked.retryAfterMs || 0) > 0, 'IP rate limit must return positive retryAfterMs');
+    console.log('✓ Test 15 passed: Backend plausibility verification, duplicate replay guard & IP/user rate limiting');
   }
 
   // 16. Payload-to-Firestore-Rule Key Alignment Verification
@@ -675,7 +733,494 @@ async function runTypingEngineTests() {
     console.log('✓ Test 16 passed: All generated Firestore payloads strictly align with firestore.rules');
   }
 
-  console.log('\nAll 16 automated test suites passed successfully!');
+  // 17. Practice Mode vs Official Exam Mode Scoring Separation & Grapheme Levenshtein
+  {
+    const refText = 'indian railways operates one of the largest rail networks in the world today ';
+    // 3 full mistakes out of 13 words (>5% allowed threshold triggers RRB 10x penalty in Exam Mode)
+    const typedText = 'indian xxxxxx operates yyyyy of the largest rail zzzzzzzz in the world today ';
+    const examScore = calculateExamScore(typedText, refText, 60, 300, 0, 'rrb-ntpc', 'english', 'exam');
+    const practiceScore = calculateExamScore(typedText, refText, 60, 300, 0, 'rrb-ntpc', 'english', 'practice');
+
+    assert.ok(
+      examScore.netWpm < practiceScore.netWpm,
+      'Official RRB NTPC exam mode (10x excess mistake penalty) must yield lower Net WPM than Practice Mode (standard formula)'
+    );
+    assert.ok(
+      (examScore.scoringFormulaName || '').includes('RRB'),
+      'Exam mode scoringFormulaName must describe official RRB formula'
+    );
+    assert.ok(
+      (practiceScore.scoringFormulaName || '').includes('Practice Mode'),
+      'Practice mode scoringFormulaName must explicitly label Practice Mode'
+    );
+
+    // Hindi matra single-grapheme substitution should register as a half mistake (1 grapheme edit)
+    const hindiMistake = analyzeMistakes('भारत सकरार', 'भारत सरकार', true);
+    assert.ok(hindiMistake.totalMistakes > 0, 'Transposed Hindi syllables must register mistakes');
+    const hindiMatraEdit = analyzeMistakes('भारति', 'भारत', true);
+    assert.equal(hindiMatraEdit.halfMistakes, 1, 'Single Devanagari grapheme substitution (ति -> त) should be 1 half mistake');
+    console.log('✓ Test 17 passed: Practice Mode vs Official Exam Mode separation & Devanagari grapheme mistakes');
+  }
+
+  // 18. Server-Side Authoritative Score Recomputation & Keystroke Cadence / Paste Verification
+  {
+    const passage = PASSAGES_DATA[0];
+    assert.ok(passage && passage.content.length >= 200, 'Need a built-in passage for server-side scoring test');
+
+    const typedSample = passage.content.slice(0, 250);
+    const computed = calculateExamScore(typedSample, passage.content, 60, 300, 2, 'ssc-chsl', 'english', 'exam');
+    const honestResult: TestResultRecord = {
+      id: 'srv_verify_honest_01',
+      timestamp: Date.now(),
+      examId: 'ssc-chsl',
+      examName: 'SSC CHSL',
+      language: 'english',
+      keyboardLayout: 'standard',
+      durationSeconds: 300,
+      passageId: passage.id,
+      passageTitle: passage.title,
+      metrics: computed
+    };
+
+    const honestVer = verifyAndScoreResultServerSide(honestResult, 'uid_honest_1', {
+      typedText: typedSample,
+      scoringMode: 'exam',
+      avgKeystrokeIntervalMs: 180,
+      minKeystrokeIntervalMs: 45,
+      pasteEventsDetected: 0
+    });
+    assert.equal(honestVer.valid, true, 'Honest passage submission must pass server-side recomputation');
+    assert.equal(honestVer.serverRecomputed, true, 'Server must flag authoritative recomputation');
+    assert.equal(honestVer.leaderboardEligible, true, 'Honest exam submission must be leaderboard eligible');
+
+    // Tampered client score claiming 120 WPM on the exact same 250-char / 60s typedText (true WPM = 50)
+    const tamperedResult: TestResultRecord = {
+      ...honestResult,
+      id: 'srv_verify_tampered_01',
+      metrics: { ...computed, grossWpm: 120, netWpm: 120 }
+    };
+    const tamperedVer = verifyAndScoreResultServerSide(tamperedResult, 'uid_cheat_1', {
+      typedText: typedSample,
+      scoringMode: 'exam',
+      avgKeystrokeIntervalMs: 180,
+      minKeystrokeIntervalMs: 45,
+      pasteEventsDetected: 0
+    });
+    assert.equal(tamperedVer.valid, false, 'Tampered WPM diverging from server recomputation must be rejected');
+
+    // Paste event disqualifies leaderboard eligibility even if metrics match
+    const pastedVer = verifyAndScoreResultServerSide(honestResult, 'uid_paste_1', {
+      typedText: typedSample,
+      scoringMode: 'exam',
+      avgKeystrokeIntervalMs: 180,
+      minKeystrokeIntervalMs: 45,
+      pasteEventsDetected: 1
+    });
+    assert.equal(pastedVer.valid, true, 'Paste event allows personal history save with warning');
+    assert.equal(pastedVer.leaderboardEligible, false, 'Paste event must disqualify public leaderboard eligibility');
+
+    // Inhuman bot keystroke cadence (< 15ms average over 250 chars) must be rejected
+    const botVer = verifyAndScoreResultServerSide(honestResult, 'uid_bot_1', {
+      typedText: typedSample,
+      scoringMode: 'exam',
+      avgKeystrokeIntervalMs: 6,
+      minKeystrokeIntervalMs: 2,
+      pasteEventsDetected: 0
+    });
+    assert.equal(botVer.valid, false, 'Inhuman sub-15ms average keystroke cadence must be rejected');
+    console.log('✓ Test 18 passed: Server-side score recomputation, tamper rejection & cadence/paste verification');
+  }
+
+  // 19. Guest-to-Account Touch Typing Course Progress Migration (Idempotent Merge)
+  {
+    const guestProgress = {
+      userId: 'guest',
+      currentLessonNumber: 5,
+      highestUnlockedLessonNumber: 6,
+      completedLessonIds: ['lesson-1', 'lesson-2', 'lesson-3', 'lesson-4', 'lesson-5'],
+      bestWpm: 42,
+      avgWpm: 38,
+      avgAccuracy: 97,
+      totalAttempts: 5,
+      passedAttempts: 5,
+      currentStreak: 3,
+      lastActiveDate: '2026-10-30',
+      todayWordsTyped: 180,
+      todayPracticeTimeSeconds: 300,
+      lastUpdated: Date.now()
+    };
+    const accountProgress = {
+      userId: 'uid_account_1',
+      currentLessonNumber: 2,
+      highestUnlockedLessonNumber: 3,
+      completedLessonIds: ['lesson-1', 'lesson-2'],
+      bestWpm: 35,
+      avgWpm: 32,
+      avgAccuracy: 95,
+      totalAttempts: 2,
+      passedAttempts: 2,
+      currentStreak: 1,
+      lastActiveDate: '2026-10-30',
+      todayWordsTyped: 100,
+      todayPracticeTimeSeconds: 120,
+      lastUpdated: Date.now() - 10000
+    };
+
+    const { merged, didMerge } = mergeGuestAndAccountProgress(guestProgress, accountProgress, 'uid_account_1');
+    assert.equal(didMerge, true, 'Merge flag must be true when guest had progress');
+    assert.equal(merged.userId, 'uid_account_1');
+    assert.equal(merged.completedLessonIds.length, 5, 'Completed lessons must deduplicate and union');
+    assert.equal(merged.highestUnlockedLessonNumber, 6, 'Must retain highest unlocked lesson');
+    assert.equal(merged.bestWpm, 42, 'Must retain highest bestWpm across guest and account');
+    assert.equal(merged.currentStreak, 3, 'Must retain highest streak');
+    console.log('✓ Test 19 passed: Guest-to-account touch typing course progress migration');
+  }
+
+  // 20. Centralized Subscription Plans Consistency & Postponed Payments Guard
+  {
+    assert.equal(PAYMENTS_ENABLED, false, 'PAYMENTS_ENABLED must remain false while payment gateway is postponed');
+    assert.equal(FREE_PLAN.priceInr, 0, 'Free plan price must be ₹0');
+    assert.equal(UPCOMING_PAID_PLANS.length, 2, 'Should define Monthly Pro and Annual Exam Pass');
+    assert.ok(
+      UPCOMING_PAID_PLANS.every((p) => p.status === 'coming_soon' && p.ctaLabel.includes('Coming Soon')),
+      'All upcoming paid plans must clearly state Coming Soon'
+    );
+    console.log('✓ Test 20 passed: Centralized subscription plan config & postponed payment guard');
+  }
+
+  // 21. Public SEO Route Manifest & 404 Detection
+  {
+    const publicRoutes = getAllPublicSeoRoutes();
+    assert.ok(publicRoutes.length >= 25, 'Public SEO route manifest must contain all public routes');
+    assert.equal(isKnownSpaPath('/'), true);
+    assert.equal(isKnownSpaPath('/exam/cpct'), true);
+    assert.equal(isKnownSpaPath('/dashboard'), true);
+    assert.equal(isKnownSpaPath('/this-route-does-not-exist-404'), false, 'Unknown path must return false for 404 handling');
+    console.log('✓ Test 21 passed: SEO route manifest & 404 path detection');
+  }
+
+  // 22. Official Production Domain (https://www.typingwallah.co.in) & Vercel Redirect Integrity
+  {
+    assert.equal(
+      SITE_BASE_URL,
+      'https://www.typingwallah.co.in',
+      'SITE_BASE_URL must resolve to the official production domain https://www.typingwallah.co.in'
+    );
+
+    const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+    const robotsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf-8');
+
+    for (const outdated of ['firebaseapp.com', 'vercel.app', 'https://typingwallah.in', 'http://typingwallah.in']) {
+      assert.ok(!sitemapXml.includes(outdated), `sitemap.xml must not contain outdated domain reference "${outdated}"`);
+      assert.ok(!robotsTxt.includes(outdated), `robots.txt must not contain outdated domain reference "${outdated}"`);
+    }
+
+    const vercelConfigPath = path.resolve(process.cwd(), 'vercel.json');
+    assert.ok(fs.existsSync(vercelConfigPath), 'vercel.json must exist for Vercel domain redirects');
+    const vercelConfig = JSON.parse(fs.readFileSync(vercelConfigPath, 'utf-8')) as {
+      cleanUrls?: boolean;
+      trailingSlash?: boolean;
+      redirects?: Array<{
+        source: string;
+        destination: string;
+        permanent?: boolean;
+        has?: Array<{ type: string; value: string }>;
+      }>;
+    };
+
+    assert.equal(vercelConfig.cleanUrls, true, 'vercel.json must enable cleanUrls for extensionless pre-rendered routes');
+    assert.equal(vercelConfig.trailingSlash, false, 'vercel.json must keep trailingSlash: false');
+
+    const redirects = vercelConfig.redirects || [];
+    const vercelAppRedirect = redirects.find(
+      (r) =>
+        r.permanent === true &&
+        r.source === '/:path*' &&
+        r.destination === 'https://www.typingwallah.co.in/:path*' &&
+        (r.has || []).some((h) => h.type === 'host' && h.value === 'typing-wallah.vercel.app')
+    );
+    assert.ok(
+      vercelAppRedirect,
+      'vercel.json must permanently redirect exact host typing-wallah.vercel.app to https://www.typingwallah.co.in/:path*'
+    );
+
+    const expectedAliasRedirects: Array<[string, string]> = [
+      ['/english-typing', '/english-typing-test'],
+      ['/hindi-typing', '/hindi-typing-test'],
+      ['/touch-typing', '/learn-touch-typing'],
+      ['/cpct', '/mp-cpct-typing-test'],
+      ['/cpct-portal', '/mp-cpct-typing-test'],
+      ['/seo-page', '/exams'],
+      ['/privacy', '/privacy-policy'],
+      ['/terms', '/terms-and-conditions']
+    ];
+    for (const [src, dest] of expectedAliasRedirects) {
+      const found = redirects.find((r) => r.source === src && r.destination === dest && r.permanent === true);
+      assert.ok(found, `vercel.json must define permanent redirect ${src} -> ${dest}`);
+    }
+
+    const wildcardVercelRedirect = redirects.find((r) =>
+      (r.has || []).some((h) => h.type === 'host' && (h.value.includes('.*') || h.value.includes('*')))
+    );
+    assert.equal(
+      wildcardVercelRedirect,
+      undefined,
+      'vercel.json must NOT redirect all *.vercel.app hosts (would break preview deployments)'
+    );
+
+    const conflictingApexRedirect = redirects.find((r) =>
+      (r.has || []).some((h) => h.type === 'host' && h.value === 'typingwallah.co.in')
+    );
+    assert.equal(
+      conflictingApexRedirect,
+      undefined,
+      'vercel.json must NOT define a conflicting non-www (typingwallah.co.in) redirect already managed by Vercel'
+    );
+
+    // If dist/ has been built, verify pre-rendered pages have deduplicated canonical/OG tags & primary domain JSON-LD
+    const distExamHtmlPath = path.resolve(process.cwd(), 'dist/exam/cpct/index.html');
+    if (fs.existsSync(distExamHtmlPath)) {
+      const html = fs.readFileSync(distExamHtmlPath, 'utf-8');
+      const canonicalMatches = html.match(/<link\s+rel="canonical"/gi) || [];
+      const ogUrlMatches = html.match(/<meta\s+property="og:url"/gi) || [];
+      assert.equal(canonicalMatches.length, 1, 'Pre-rendered HTML must have exactly one canonical tag');
+      assert.equal(ogUrlMatches.length, 1, 'Pre-rendered HTML must have exactly one og:url tag');
+      assert.ok(
+        html.includes('<link rel="canonical" href="https://www.typingwallah.co.in/exam/cpct" />'),
+        'Pre-rendered /exam/cpct must emit the primary domain canonical URL'
+      );
+      assert.ok(
+        html.includes('"item":"https://www.typingwallah.co.in/exams"'),
+        'Pre-rendered JSON-LD breadcrumbs must use https://www.typingwallah.co.in'
+      );
+      assert.ok(
+        !html.includes('firebaseapp.com') && !html.includes('vercel.app'),
+        'Pre-rendered HTML must not contain outdated domains'
+      );
+    }
+
+    console.log('✓ Test 22 passed: Official production domain, deduplicated pre-rendered SEO & strict Vercel redirect rules');
+  }
+
+  // 23. Loop 5: Fail-Closed Leaderboard Verification, Vercel API Handler, Home Summary Sync & 34-Page SEO Audit
+  {
+    // A. Fail-closed leaderboard eligibility resolver (requires serverRecomputed: true)
+    assert.equal(
+      resolveServerVerifiedLeaderboardEligibility(null, 'uid_1'),
+      false,
+      'Null server response must fail closed (disable public leaderboard)'
+    );
+    assert.equal(
+      resolveServerVerifiedLeaderboardEligibility(
+        { valid: true, leaderboardEligible: true, serverVerified: false, serverRecomputed: true, verifiedUid: 'uid_1' },
+        'uid_1'
+      ),
+      false,
+      'Unverified response must fail closed'
+    );
+    assert.equal(
+      resolveServerVerifiedLeaderboardEligibility(
+        { valid: true, leaderboardEligible: true, serverVerified: true, serverRecomputed: false, verifiedUid: 'uid_1' },
+        'uid_1'
+      ),
+      false,
+      'Non-recomputed response must fail closed'
+    );
+    assert.equal(
+      resolveServerVerifiedLeaderboardEligibility(
+        { valid: true, leaderboardEligible: true, serverVerified: true, serverRecomputed: true, verifiedUid: 'uid_other' },
+        'uid_1'
+      ),
+      false,
+      'Mismatched UID must fail closed'
+    );
+    assert.equal(
+      resolveServerVerifiedLeaderboardEligibility(
+        { valid: true, leaderboardEligible: true, serverVerified: true, serverRecomputed: true, verifiedUid: 'uid_1' },
+        'uid_1'
+      ),
+      true,
+      'Valid server-verified & server-recomputed matching response must enable leaderboard eligibility'
+    );
+
+    // B. Omitting typedText on server verification must keep personal practice valid but disable leaderboard
+    const noTextFixture = createValidResultFixture({ passageId: PASSAGES_DATA[0].id });
+    const noTextOutcome = verifyAndScoreResultServerSide(noTextFixture, 'uid_1');
+    assert.equal(noTextOutcome.valid, true, 'Personal practice result remains valid without raw typedText');
+    assert.equal(noTextOutcome.serverRecomputed, false, 'serverRecomputed must be false when typedText is absent');
+    assert.equal(
+      noTextOutcome.leaderboardEligible,
+      false,
+      'Public leaderboard must be disabled when server cannot recompute score from typedText'
+    );
+
+    // C. Vercel Serverless Functions (/api/health.ts & /api/results/verify.ts)
+    const healthApiPath = path.resolve(process.cwd(), 'api/health.ts');
+    const verifyApiPath = path.resolve(process.cwd(), 'api/results/verify.ts');
+    assert.ok(fs.existsSync(healthApiPath), 'Vercel serverless function api/health.ts must exist');
+    assert.ok(fs.existsSync(verifyApiPath), 'Vercel serverless function api/results/verify.ts must exist');
+    const { default: vercelHealthHandler } = await import('../../../api/health');
+    const { default: vercelVerifyHandler } = await import('../../../api/results/verify');
+
+    const invokeHandler = async (
+      handler: (req: any, res: any) => Promise<void> | void,
+      method: string,
+      headers: Record<string, string> = {},
+      body?: unknown
+    ) => {
+      let statusCode = 200;
+      const responseHeaders: Record<string, string> = {};
+      let rawBody = '';
+      const mockReq = {
+        method,
+        headers,
+        body
+      } as any;
+      const mockRes = {
+        setHeader(k: string, v: string) {
+          responseHeaders[k.toLowerCase()] = v;
+        },
+        status(code: number) {
+          statusCode = code;
+          return this;
+        },
+        json(payload: unknown) {
+          rawBody = JSON.stringify(payload);
+          return this;
+        },
+        end(chunk?: string) {
+          if (chunk) rawBody += chunk;
+          return this;
+        }
+      } as any;
+      await handler(mockReq, mockRes);
+      return {
+        statusCode,
+        headers: responseHeaders,
+        body: rawBody ? JSON.parse(rawBody) : null
+      };
+    };
+
+    const healthGet = await invokeHandler(vercelHealthHandler, 'GET');
+    assert.equal(healthGet.statusCode, 200, 'GET /api/health must return 200');
+    assert.equal(healthGet.body?.status, 'ok');
+    assert.equal(healthGet.headers['x-robots-tag'], 'noindex, nofollow');
+
+    const healthPost = await invokeHandler(vercelHealthHandler, 'POST');
+    assert.equal(healthPost.statusCode, 405, 'POST /api/health must return 405');
+
+    const getRes = await invokeHandler(vercelVerifyHandler, 'GET');
+    assert.equal(getRes.statusCode, 405, 'GET /api/results/verify must return 405');
+    assert.equal(getRes.body?.serverVerified, false);
+
+    const untrustedOriginPost = await invokeHandler(
+      vercelVerifyHandler,
+      'POST',
+      { origin: 'https://evil-attacker.example' },
+      { result: noTextFixture }
+    );
+    assert.equal(untrustedOriginPost.statusCode, 403, 'POST /api/results/verify from untrusted Origin must return 403');
+
+    const unauthPost = await invokeHandler(vercelVerifyHandler, 'POST', {}, { result: noTextFixture });
+    assert.equal(unauthPost.statusCode, 401, 'POST /api/results/verify without Bearer token must return 401');
+    assert.equal(unauthPost.body?.serverVerified, false);
+    assert.equal(unauthPost.headers['x-robots-tag'], 'noindex, nofollow');
+
+    // D. Lightweight homeSummary.ts counts match canonical datasets
+    assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length, 'TOTAL_BUILTIN_PASSAGES must match PASSAGES_DATA.length');
+    assert.equal(
+      TOTAL_BUILTIN_LESSONS,
+      BUILTIN_COURSE_LESSONS.length,
+      'TOTAL_BUILTIN_LESSONS must match BUILTIN_COURSE_LESSONS.length'
+    );
+
+    // E. Full 34-page pre-rendered SEO audit + private noindex shells + 100% Vercel direct-navigation coverage + lazy Firebase check
+    const distRoot = path.resolve(process.cwd(), 'dist');
+    if (fs.existsSync(path.join(distRoot, 'index.html'))) {
+      const publicRoutes = getAllPublicSeoRoutes();
+      assert.equal(publicRoutes.length, 34, 'Expected 34 public pre-rendered SEO routes');
+
+      const seenTitles = new Set<string>();
+      const seenDescriptions = new Set<string>();
+      const seenCanonicals = new Set<string>();
+
+      for (const route of publicRoutes) {
+        const htmlPath =
+          route.path === '/'
+            ? path.join(distRoot, 'index.html')
+            : path.join(distRoot, route.path.replace(/^\/+/, ''), 'index.html');
+        assert.ok(fs.existsSync(htmlPath), `Missing pre-rendered HTML for ${route.path}`);
+        const html = fs.readFileSync(htmlPath, 'utf-8');
+
+        const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+        const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+        const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+        const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+        const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+
+        assert.ok(titleMatch && titleMatch[1].length >= 15, `${route.path} missing valid <title>`);
+        assert.ok(descMatch && descMatch[1].length >= 50, `${route.path} missing valid meta description`);
+        assert.ok(canonicalMatch && canonicalMatch[1].startsWith(SITE_BASE_URL), `${route.path} missing canonical`);
+        assert.ok(h1Match && h1Match[1].trim().length > 0, `${route.path} missing <h1>`);
+        assert.ok(mainMatch && mainMatch[1].length >= 500, `${route.path} pre-rendered <main> content too thin`);
+        assert.ok(html.includes('"@type":"BreadcrumbList"'), `${route.path} missing BreadcrumbList JSON-LD`);
+
+        assert.ok(!seenTitles.has(titleMatch[1]), `Duplicate <title> detected on ${route.path}: ${titleMatch[1]}`);
+        assert.ok(!seenDescriptions.has(descMatch[1]), `Duplicate description detected on ${route.path}`);
+        assert.ok(!seenCanonicals.has(canonicalMatch[1]), `Duplicate canonical detected on ${route.path}`);
+        seenTitles.add(titleMatch[1]);
+        seenDescriptions.add(descMatch[1]);
+        seenCanonicals.add(canonicalMatch[1]);
+      }
+
+      // Verify all private shells + 404.html emit noindex, nofollow
+      for (const privRoute of PRIVATE_NOINDEX_ROUTES) {
+        const privPath = path.join(distRoot, privRoute.path.replace(/^\/+/, ''), 'index.html');
+        assert.ok(fs.existsSync(privPath), `Missing private noindex shell for ${privRoute.path}`);
+        const privHtml = fs.readFileSync(privPath, 'utf-8');
+        assert.ok(
+          privHtml.includes('<meta name="robots" content="noindex, nofollow" />'),
+          `Private shell ${privRoute.path} must contain noindex, nofollow`
+        );
+      }
+      const notFoundHtml = fs.readFileSync(path.join(distRoot, '404.html'), 'utf-8');
+      assert.ok(
+        notFoundHtml.includes('<meta name="robots" content="noindex, nofollow" />'),
+        'dist/404.html must contain noindex, nofollow'
+      );
+
+      // Verify 100% of VALID_STATIC_PATHS resolve cleanly on Vercel direct navigation / page refresh
+      const vercelCfg = JSON.parse(
+        fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8')
+      ) as { redirects?: Array<{ source: string; permanent?: boolean }> };
+      const redirectSources = new Set((vercelCfg.redirects || []).map((r) => r.source));
+      for (const staticPath of VALID_STATIC_PATHS) {
+        if (staticPath === '/' || staticPath === '/index.html') continue;
+        const cleanRel = staticPath.replace(/^\/+/, '');
+        const hasStaticHtml = fs.existsSync(path.join(distRoot, cleanRel, 'index.html'));
+        const hasRedirect = redirectSources.has(staticPath);
+        assert.ok(
+          hasStaticHtml || hasRedirect,
+          `Route "${staticPath}" must have a pre-rendered dist/${cleanRel}/index.html OR a permanent redirect in vercel.json so direct navigation & refresh never 404 on Vercel`
+        );
+      }
+
+      // Verify initial homepage HTML does NOT eagerly load vendor-firebase-firestore or heavy passage/curriculum data
+      const homeHtml = fs.readFileSync(path.join(distRoot, 'index.html'), 'utf-8');
+      assert.ok(
+        !homeHtml.includes('vendor-firebase-firestore'),
+        'Homepage dist/index.html must not eagerly preload vendor-firebase-firestore'
+      );
+      assert.ok(
+        !homeHtml.includes('data-curriculum') && !homeHtml.includes('data-passages'),
+        'Homepage dist/index.html must not eagerly preload data-curriculum or data-passages'
+      );
+    }
+
+    console.log('✓ Test 23 passed: Fail-closed leaderboard, Vercel API handlers, 100% route refresh & 34-page SEO audit');
+  }
+
+  console.log('\nAll 23 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {

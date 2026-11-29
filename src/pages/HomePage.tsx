@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
-import { PASSAGES_DATA } from '../data/passages';
-import { BUILTIN_COURSE_LESSONS } from '../data/touchTypingCourseCurriculum';
+import {
+  FEATURED_HOME_PASSAGES,
+  TOTAL_BUILTIN_LESSONS,
+  TOTAL_BUILTIN_PASSAGES
+} from '../data/homeSummary';
 import {
   Sparkles,
   Play,
@@ -34,8 +37,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [quickDuration, setQuickDuration] = useState<number>(300);
 
   const totalExamsCount = Object.keys(EXAMS_DATA).length;
-  const totalPassagesCount = PASSAGES_DATA.length;
-  const totalLessonsCount = BUILTIN_COURSE_LESSONS.length;
+  const totalPassagesCount = TOTAL_BUILTIN_PASSAGES;
+  const totalLessonsCount = TOTAL_BUILTIN_LESSONS;
 
   const homeFaqs = [
     {
@@ -543,7 +546,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {PASSAGES_DATA.slice(0, 6).map((pass) => (
+          {FEATURED_HOME_PASSAGES.map((pass) => (
             <div
               key={pass.id}
               className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-xs hover:border-blue-400 dark:hover:border-blue-500 transition-colors"
@@ -559,7 +562,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {pass.title}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
-                  {pass.content}
+                  {pass.preview}
                 </p>
               </div>
 

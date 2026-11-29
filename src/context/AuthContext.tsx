@@ -1,15 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import {
-  User,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signOut,
-  sendPasswordResetEmail,
-  updateProfile
-} from 'firebase/auth';
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { auth, db, withFirestoreTimeout } from '../services/firebase';
+import type { User } from 'firebase/auth';
+import { getFirebaseAuth, getFirebaseDb, withFirestoreTimeout } from '../services/firebase';
 import { StorageService } from '../services/storageService';
 import { ExamId, UserProfile } from '../types';
 
@@ -35,7 +26,7 @@ const LEGACY_LOCAL_USERS_KEY = 'typing_wallah_local_accounts';
 const DEFAULT_GUEST_PROFILE: UserProfile = {
   id: 'guest_aspirant',
   name: 'Guest Aspirant',
-  email: 'guest@typingwallah.in',
+  email: 'guest@typingwallah.co.in',
   avatarSeed: 'GA',
   targetExam: 'cpct',
   joinedDate: 'Guest Session',
@@ -94,6 +85,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     let hasActiveAdminDoc = false;
     try {
+      const [db, { doc, getDoc }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       const adminDocRef = doc(db, 'admins', fbUser.uid);
       const adminSnap = await withFirestoreTimeout(getDoc(adminDocRef), 2500);
       if (adminSnap.exists()) {
@@ -129,9 +124,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return hasActiveAdminDoc;
   };
 
-  // Sync user profile with Firestore users collection
+  // Sync user profile with Firestore users collection (Firestore is loaded lazily only for signed-in users)
   const syncUserProfile = async (fbUser: User) => {
-    const userRef = doc(db, 'users', fbUser.uid);
     let targetExam: ExamId = 'cpct';
     let joinedDate = 'Recent';
     let myReferralCode = StorageService.getReferralCode(fbUser.uid);
@@ -174,6 +168,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       // Register user's unique referral code against their owner UID in /referral_codes/{code}
       myReferralCode = await StorageService.registerUserReferralCode(fbUser.uid);
 
+      const [db, { doc, getDoc, setDoc, serverTimestamp }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
+      const userRef = doc(db, 'users', fbUser.uid);
       const docSnap = await withFirestoreTimeout(getDoc(userRef), 3000);
       if (docSnap.exists()) {
         const data = docSnap.data();
@@ -222,46 +221,80 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  // Listen to Firebase Auth state
+  // Lazily attach Firebase Auth listener after initial mount so Firebase SDK never blocks initial LCP
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-      setAuthLoading(true);
-      if (fbUser) {
-        setCurrentUser(fbUser);
-        await syncUserProfile(fbUser);
-      } else {
-        StorageService.clearSubscriptionCache();
-        setCurrentUser(null);
-        setIsAdmin(false);
-        setIsGuest(true);
-        try {
-          const savedGuest = localStorage.getItem(GUEST_STORAGE_KEY);
-          if (savedGuest) {
-            const parsed: UserProfile = JSON.parse(savedGuest);
-            const safeGuest: UserProfile = {
-              ...parsed,
-              isLoggedIn: false,
-              isPro: false,
-              proExpiryDate: null
-            };
-            setUserProfile(safeGuest);
+    let active = true;
+    let unsubscribe: (() => void) | null = null;
+
+    const initAuthListener = async () => {
+      try {
+        const [authInstance, { onAuthStateChanged }] = await Promise.all([
+          getFirebaseAuth(),
+          import('firebase/auth')
+        ]);
+        if (!active) return;
+
+        unsubscribe = onAuthStateChanged(authInstance, async (fbUser) => {
+          if (!active) return;
+          setAuthLoading(true);
+          if (fbUser) {
+            setCurrentUser(fbUser);
+            await syncUserProfile(fbUser);
           } else {
-            setUserProfile(DEFAULT_GUEST_PROFILE);
+            StorageService.clearSubscriptionCache();
+            setCurrentUser(null);
+            setIsAdmin(false);
+            setIsGuest(true);
+            try {
+              const savedGuest = localStorage.getItem(GUEST_STORAGE_KEY);
+              if (savedGuest) {
+                const parsed: UserProfile = JSON.parse(savedGuest);
+                const safeGuest: UserProfile = {
+                  ...parsed,
+                  isLoggedIn: false,
+                  isPro: false,
+                  proExpiryDate: null
+                };
+                setUserProfile(safeGuest);
+              } else {
+                setUserProfile(DEFAULT_GUEST_PROFILE);
+              }
+            } catch {
+              setUserProfile(DEFAULT_GUEST_PROFILE);
+            }
           }
-        } catch {
-          setUserProfile(DEFAULT_GUEST_PROFILE);
+          if (active) {
+            setAuthLoading(false);
+          }
+        });
+      } catch {
+        if (active) {
+          setAuthLoading(false);
         }
       }
-      setAuthLoading(false);
-    });
+    };
 
-    return () => unsubscribe();
+    const timer = window.setTimeout(() => {
+      void initAuthListener();
+    }, 0);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
   }, []);
 
   // Email / Password Login via Firebase Authentication
   const loginWithEmail = async (email: string, pass: string) => {
     const cleanEmail = email.trim().toLowerCase();
-    const cred = await signInWithEmailAndPassword(auth, cleanEmail, pass);
+    const [authInstance, { signInWithEmailAndPassword }] = await Promise.all([
+      getFirebaseAuth(),
+      import('firebase/auth')
+    ]);
+    const cred = await signInWithEmailAndPassword(authInstance, cleanEmail, pass);
     await syncUserProfile(cred.user);
   };
 
@@ -274,12 +307,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   ) => {
     const cleanEmail = email.trim().toLowerCase();
     const cleanName = displayName.trim() || 'Candidate';
-    const cred = await createUserWithEmailAndPassword(auth, cleanEmail, pass);
+    const [authInstance, { createUserWithEmailAndPassword, updateProfile }] = await Promise.all([
+      getFirebaseAuth(),
+      import('firebase/auth')
+    ]);
+    const cred = await createUserWithEmailAndPassword(authInstance, cleanEmail, pass);
     if (cleanName) {
       await updateProfile(cred.user, { displayName: cleanName });
     }
     const myReferralCode = await StorageService.registerUserReferralCode(cred.user.uid);
     try {
+      const [db, { doc, setDoc, serverTimestamp }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       await withFirestoreTimeout(
         setDoc(
           doc(db, 'users', cred.user.uid),
@@ -308,14 +349,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Password Reset
   const resetPassword = async (email: string) => {
-    await sendPasswordResetEmail(auth, email.trim());
+    const [authInstance, { sendPasswordResetEmail }] = await Promise.all([
+      getFirebaseAuth(),
+      import('firebase/auth')
+    ]);
+    await sendPasswordResetEmail(authInstance, email.trim());
   };
 
   // Logout
   const logout = async () => {
     StorageService.clearSubscriptionCache();
     try {
-      await signOut(auth);
+      const [authInstance, { signOut }] = await Promise.all([
+        getFirebaseAuth(),
+        import('firebase/auth')
+      ]);
+      await signOut(authInstance);
     } catch {
       // ignore
     }
@@ -337,7 +386,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const guest: UserProfile = {
       id: 'guest_' + Date.now(),
       name: guestName,
-      email: 'guest@typingwallah.in',
+      email: 'guest@typingwallah.co.in',
       avatarSeed: generateAvatarSeed(guestName, 'guest'),
       targetExam,
       joinedDate: 'Guest Session',
@@ -359,6 +408,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setUserProfile((prev) => ({ ...prev, targetExam: examId }));
     if (currentUser) {
       try {
+        const [db, { doc, setDoc, serverTimestamp }] = await Promise.all([
+          getFirebaseDb(),
+          import('firebase/firestore/lite')
+        ]);
         await withFirestoreTimeout(
           setDoc(
             doc(db, 'users', currentUser.uid),

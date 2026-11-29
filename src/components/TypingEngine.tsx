@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ExamId, Language, HindiKeyboardLayout, Passage, TestResultRecord, TypingMetrics } from '../types';
-import { calculateTypingMetrics, ExamScoreResult } from '../engine/metrics';
+import { calculateTypingMetrics, ExamScoreResult, splitGraphemes } from '../engine/metrics';
 import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
 import { QWERTY_FINGER_MAP } from '../data/touchTypingData';
+import { playTypingFeedbackSound } from '../utils/soundEffects';
 import {
   RotateCcw,
   Play,
@@ -116,7 +117,7 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     };
   }, [isActive, isPaused, isFinished]);
 
-  // Real-time metrics computed via master exam scoring engine
+  // Real-time metrics computed via master exam scoring engine (separating Practice vs Exam scoring)
   const currentMetrics: ExamScoreResult = calculateTypingMetrics(
     typedText,
     targetText,
@@ -124,7 +125,8 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     durationSeconds,
     backspaceCount,
     examId,
-    passage.language
+    passage.language,
+    mode === 'exam' ? 'exam' : 'practice'
   );
 
   // Scroll active character into view
@@ -139,24 +141,10 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     }
   }, [typedText]);
 
-  // Audio effect (gentle web audio click)
+  // Audio effect (shared singleton AudioContext)
   const playKeyClick = useCallback(() => {
     if (!soundEnabled) return;
-    try {
-      const audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(320, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.04);
-    } catch {
-      // AudioContext unavailable
-    }
+    playTypingFeedbackSound('click');
   }, [soundEnabled]);
 
   // Handle test completion with single-submission guard
@@ -178,7 +166,8 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
       safeDurationSeconds,
       backspaceCount,
       examId,
-      passage.language
+      passage.language,
+      mode === 'exam' ? 'exam' : 'practice'
     );
 
     const resultRecord: TestResultRecord = {
@@ -204,6 +193,7 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     examId,
     passage,
     keyboardLayout,
+    mode,
     onTestComplete
   ]);
 
@@ -352,30 +342,30 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     }, 50);
   };
 
-  // Render passage with character-level accuracy highlights
+  // Render passage with Unicode grapheme-aware highlights (preserves Devanagari matras & conjuncts)
   const renderPassageCharacters = () => {
+    const targetUnits = passage.language === 'hindi' ? splitGraphemes(targetText) : Array.from(targetText.normalize('NFC'));
+    const typedUnits = passage.language === 'hindi' ? splitGraphemes(typedText) : Array.from(typedText.normalize('NFC'));
     const chars: React.ReactNode[] = [];
-    const targetLen = targetText.length;
-    const typedLen = typedText.length;
 
-    for (let i = 0; i < targetLen; i++) {
-      const targetChar = targetText[i];
+    for (let i = 0; i < targetUnits.length; i++) {
+      const targetChar = targetUnits[i];
       let className = 'transition-colors ';
 
-      if (i < typedLen) {
-        const typedChar = typedText[i];
+      if (i < typedUnits.length) {
+        const typedChar = typedUnits[i];
         if (typedChar === targetChar) {
           className += 'text-emerald-700 dark:text-emerald-300 bg-emerald-100/70 dark:bg-emerald-950/60 font-semibold';
         } else {
           className += 'text-rose-700 dark:text-rose-200 bg-rose-200 dark:bg-rose-950/80 font-bold underline decoration-rose-500';
         }
-      } else if (i === typedLen) {
+      } else if (i === typedUnits.length) {
         className += 'bg-blue-600 text-white rounded-xs font-bold typing-cursor px-0.5 shadow-xs';
       } else {
         className += 'text-slate-600 dark:text-slate-400';
       }
 
-      const isCurrent = i === typedLen;
+      const isCurrent = i === typedUnits.length;
 
       chars.push(
         <span

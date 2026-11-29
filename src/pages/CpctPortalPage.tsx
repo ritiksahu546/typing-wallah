@@ -3,6 +3,7 @@ import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { PASSAGES_DATA } from '../data/passages';
 import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Keyboard,
   Clock,
@@ -36,6 +37,14 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
 
   return (
     <div id="cpct-portal-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'All Exams', page: 'exams' },
+          { label: 'MP CPCT Typing Portal' }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Official CPCT Banner Notice */}
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start space-x-3 text-amber-900 text-xs sm:text-sm">
         <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />

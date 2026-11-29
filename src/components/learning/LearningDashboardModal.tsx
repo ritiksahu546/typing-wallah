@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { UserCourseProgress, DailyPracticeGoal } from '../../types/touchTypingCourse';
 import { COURSE_LEVELS } from '../../data/touchTypingCourseCurriculum';
 import {
@@ -33,10 +33,19 @@ export const LearningDashboardModal: React.FC<LearningDashboardModalProps> = ({
   totalLessonsCount,
   onJumpToLesson
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const completedCount = progress.completedLessonIds.length;
-  const completionPercent = Math.min(100, Math.round((completedCount / totalLessonsCount) * 100));
+  const completionPercent = Math.min(100, Math.round((completedCount / Math.max(1, totalLessonsCount)) * 100));
 
   // Determine current level
   const currentLevelObj =
@@ -52,8 +61,17 @@ export const LearningDashboardModal: React.FC<LearningDashboardModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="learning-dashboard-modal-title"
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto"
+      >
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center space-x-3">
@@ -61,7 +79,7 @@ export const LearningDashboardModal: React.FC<LearningDashboardModalProps> = ({
               <Trophy className="w-5 h-5 text-amber-300" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-900 dark:text-white">
+              <h2 id="learning-dashboard-modal-title" className="text-xl font-black text-slate-900 dark:text-white">
                 Touch Typing Student Dashboard
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -73,6 +91,7 @@ export const LearningDashboardModal: React.FC<LearningDashboardModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close dashboard modal"
             className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />

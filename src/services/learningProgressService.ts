@@ -1,17 +1,4 @@
-import { auth, db, withFirestoreTimeout } from './firebase';
-import {
-  doc,
-  getDoc,
-  setDoc,
-  collection,
-  addDoc,
-  getDocs,
-  query,
-  where,
-  orderBy,
-  limit,
-  serverTimestamp
-} from 'firebase/firestore';
+import { getCachedAuth, getFirebaseDb, withFirestoreTimeout } from './firebase';
 import {
   TouchTypingCourseLesson,
   LessonAttemptResult,
@@ -80,7 +67,7 @@ export function sanitizeCourseProgressPayload(
 export function sanitizeLessonAttemptPayload(
   attempt: LessonAttemptResult,
   uid: string,
-  createdAtValue: unknown = serverTimestamp()
+  createdAtValue: unknown = null
 ): Record<string, any> {
   return {
     id: String(attempt.id || `attempt_${Date.now()}`).slice(0, 120),
@@ -107,13 +94,84 @@ export function sanitizeLessonAttemptPayload(
   };
 }
 
+export function mergeGuestAndAccountProgress(
+  guestProgress: UserCourseProgress | null,
+  accountProgress: UserCourseProgress,
+  uid: string
+): { merged: UserCourseProgress; didMerge: boolean } {
+  if (!guestProgress) {
+    return { merged: sanitizeCourseProgressPayload(accountProgress, uid), didMerge: false };
+  }
+
+  const hasGuestWork =
+    guestProgress.completedLessonIds.length > 0 ||
+    guestProgress.highestUnlockedLessonNumber > 1 ||
+    guestProgress.totalAttempts > 0;
+
+  if (!hasGuestWork) {
+    return { merged: sanitizeCourseProgressPayload(accountProgress, uid), didMerge: false };
+  }
+
+  const mergedCompletedIds = Array.from(
+    new Set([...(accountProgress.completedLessonIds || []), ...(guestProgress.completedLessonIds || [])])
+  );
+  const highestUnlocked = Math.max(
+    accountProgress.highestUnlockedLessonNumber || 1,
+    guestProgress.highestUnlockedLessonNumber || 1
+  );
+  const totalAttempts = (accountProgress.totalAttempts || 0) + (guestProgress.totalAttempts || 0);
+  const passedAttempts = (accountProgress.passedAttempts || 0) + (guestProgress.passedAttempts || 0);
+
+  const weightedAvgWpm =
+    totalAttempts > 0
+      ? Math.round(
+          ((accountProgress.avgWpm || 0) * (accountProgress.totalAttempts || 0) +
+            (guestProgress.avgWpm || 0) * (guestProgress.totalAttempts || 0)) /
+            totalAttempts
+        )
+      : accountProgress.avgWpm || 0;
+
+  const weightedAvgAccuracy =
+    totalAttempts > 0
+      ? Math.round(
+          ((accountProgress.avgAccuracy ?? 100) * (accountProgress.totalAttempts || 0) +
+            (guestProgress.avgAccuracy ?? 100) * (guestProgress.totalAttempts || 0)) /
+            totalAttempts
+        )
+      : accountProgress.avgAccuracy ?? 100;
+
+  const merged = sanitizeCourseProgressPayload(
+    {
+      ...accountProgress,
+      userId: uid,
+      currentLessonNumber: Math.max(accountProgress.currentLessonNumber || 1, guestProgress.currentLessonNumber || 1),
+      highestUnlockedLessonNumber: highestUnlocked,
+      completedLessonIds: mergedCompletedIds,
+      bestWpm: Math.max(accountProgress.bestWpm || 0, guestProgress.bestWpm || 0),
+      avgWpm: weightedAvgWpm,
+      avgAccuracy: weightedAvgAccuracy,
+      totalAttempts,
+      passedAttempts,
+      currentStreak: Math.max(accountProgress.currentStreak || 1, guestProgress.currentStreak || 1),
+      todayWordsTyped: (accountProgress.todayWordsTyped || 0) + (guestProgress.todayWordsTyped || 0),
+      todayPracticeTimeSeconds:
+        (accountProgress.todayPracticeTimeSeconds || 0) + (guestProgress.todayPracticeTimeSeconds || 0),
+      lastUpdated: Date.now()
+    },
+    uid
+  );
+
+  return { merged, didMerge: true };
+}
+
 export const LearningProgressService = {
   /**
    * Retrieves course progress for the current user.
    * Checks Firestore first if logged in, with seamless offline LocalStorage cache fallback.
    */
   async getUserCourseProgress(userId?: string): Promise<UserCourseProgress> {
-    const uid = auth.currentUser?.uid || userId || 'guest';
+    const currentUser = getCachedAuth()?.currentUser;
+    const uid = currentUser?.uid || userId || 'guest';
     const localKey = `${STORAGE_KEYS.PROGRESS_PREFIX}${uid}`;
 
     // Read local cache first for instant responsiveness
@@ -127,14 +185,44 @@ export const LearningProgressService = {
       // Ignore JSON parse errors
     }
 
-    // If authenticated, sync with Firestore to support cross-device persistence (Website, Android, Windows)
-    if (auth.currentUser && uid === auth.currentUser.uid) {
+    // If authenticated, merge any offline guest progress into the user's account once and sync with Firestore
+    if (currentUser && uid === currentUser.uid) {
+      let guestProgress: UserCourseProgress | null = null;
+      const guestKey = `${STORAGE_KEYS.PROGRESS_PREFIX}guest`;
       try {
+        const guestRaw = localStorage.getItem(guestKey);
+        if (guestRaw) {
+          guestProgress = sanitizeCourseProgressPayload(JSON.parse(guestRaw), 'guest');
+        }
+      } catch {
+        // ignore
+      }
+
+      const { merged: withGuestProgress, didMerge } = mergeGuestAndAccountProgress(
+        guestProgress,
+        localProgress,
+        uid
+      );
+      if (didMerge) {
+        localProgress = withGuestProgress;
+        try {
+          localStorage.setItem(localKey, JSON.stringify(localProgress));
+          localStorage.removeItem(guestKey);
+        } catch {
+          // ignore
+        }
+      }
+
+      try {
+        const [db, { doc, getDoc, setDoc }] = await Promise.all([
+          getFirebaseDb(),
+          import('firebase/firestore/lite')
+        ]);
         const progressDocRef = doc(db, 'users', uid, 'learning_progress', 'course');
         const snap = await withFirestoreTimeout(getDoc(progressDocRef), 2500);
         if (snap.exists()) {
           const remoteData = snap.data() as Partial<UserCourseProgress>;
-          // Merge remote with highest unlocked guarantee
+          // Merge remote with highest unlocked guarantee and migrated guest progress
           const merged = sanitizeCourseProgressPayload(
             {
               ...localProgress,
@@ -144,6 +232,7 @@ export const LearningProgressService = {
                 localProgress.highestUnlockedLessonNumber || 1,
                 remoteData.highestUnlockedLessonNumber || 1
               ),
+              bestWpm: Math.max(localProgress.bestWpm || 0, remoteData.bestWpm || 0),
               completedLessonIds: Array.from(
                 new Set([
                   ...(localProgress.completedLessonIds || []),
@@ -154,6 +243,9 @@ export const LearningProgressService = {
             uid
           );
           localStorage.setItem(localKey, JSON.stringify(merged));
+          if (didMerge) {
+            await withFirestoreTimeout(setDoc(progressDocRef, merged, { merge: true }), 2500);
+          }
           return merged;
         } else {
           // Initialize remote document with strictly validated schema
@@ -184,14 +276,16 @@ export const LearningProgressService = {
       lessonName?: string;
       attemptNumber?: number;
     },
-    lesson: TouchTypingCourseLesson
+    lesson: TouchTypingCourseLesson,
+    totalLessonsCount?: number
   ): Promise<{
     passed: boolean;
     nextUnlocked: boolean;
     updatedProgress: UserCourseProgress;
     attemptResult: LessonAttemptResult;
   }> {
-    const uid = auth.currentUser?.uid || attempt.userId || 'guest';
+    const currentUser = getCachedAuth()?.currentUser;
+    const uid = currentUser?.uid || attempt.userId || 'guest';
     const currentProgress = await this.getUserCourseProgress(uid);
 
     const safeGrossWpm = Math.max(0, Math.min(300, Math.round(Number(attempt.grossWpm) || 0)));
@@ -258,12 +352,18 @@ export const LearningProgressService = {
       (currentProgress.avgAccuracy * currentProgress.totalAttempts + safeAccuracy) / totalAttempts
     );
 
+    const maxLessonNumber = Math.max(
+      BUILTIN_COURSE_LESSONS.length,
+      lesson.lessonNumber,
+      totalLessonsCount || BUILTIN_COURSE_LESSONS.length
+    );
+
     const updatedProgress = sanitizeCourseProgressPayload(
       {
         ...currentProgress,
         userId: uid,
-        highestUnlockedLessonNumber: newHighestUnlocked,
-        currentLessonNumber: passed ? Math.min(newHighestUnlocked, 92) : lesson.lessonNumber,
+        highestUnlockedLessonNumber: Math.min(newHighestUnlocked, maxLessonNumber),
+        currentLessonNumber: passed ? Math.min(newHighestUnlocked, maxLessonNumber) : lesson.lessonNumber,
         completedLessonIds: Array.from(completedSet),
         bestWpm,
         avgWpm,
@@ -291,8 +391,12 @@ export const LearningProgressService = {
     }
 
     // Save to Firestore if user is authenticated
-    if (auth.currentUser && uid === auth.currentUser.uid) {
+    if (currentUser && uid === currentUser.uid) {
       try {
+        const [db, { doc, setDoc, collection, addDoc, serverTimestamp }] = await Promise.all([
+          getFirebaseDb(),
+          import('firebase/firestore/lite')
+        ]);
         const progressDocRef = doc(db, 'users', uid, 'learning_progress', 'course');
         await withFirestoreTimeout(setDoc(progressDocRef, updatedProgress, { merge: true }), 2500);
 
@@ -316,7 +420,7 @@ export const LearningProgressService = {
    * Retrieves previous attempts for a specific lesson.
    */
   getLessonAttempts(lessonId: string, userId?: string): LessonAttemptResult[] {
-    const uid = userId || auth.currentUser?.uid || 'guest';
+    const uid = userId || getCachedAuth()?.currentUser?.uid || 'guest';
     const attemptsKey = `${STORAGE_KEYS.ATTEMPTS_PREFIX}${uid}_${lessonId}`;
     try {
       const cached = localStorage.getItem(attemptsKey);
@@ -343,6 +447,10 @@ export const LearningProgressService = {
 
     // Try fetching from Firestore collection /learning_lessons with a fast timeout
     try {
+      const [db, { collection, getDocs }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       const colRef = collection(db, 'learning_lessons');
       const snap = await withFirestoreTimeout(getDocs(colRef), 2500);
       if (!snap.empty) {
@@ -388,8 +496,37 @@ export const LearningProgressService = {
 
     // 2. Persist to Firestore
     try {
+      const [db, { doc, setDoc }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       const docRef = doc(db, 'learning_lessons', lesson.id);
       await withFirestoreTimeout(setDoc(docRef, { ...lesson, isCustom: true }, { merge: true }), 2500);
+    } catch {
+      // Offline cache updated seamlessly
+    }
+  },
+
+  /**
+   * Admin: Delete a custom lesson from both local cache and Firestore.
+   */
+  async deleteAdminLesson(lessonId: string): Promise<void> {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_LESSONS);
+      const existing: TouchTypingCourseLesson[] = raw ? JSON.parse(raw) : [];
+      const filtered = existing.filter((l) => l.id !== lessonId);
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_LESSONS, JSON.stringify(filtered));
+    } catch {
+      // ignore
+    }
+
+    try {
+      const [db, { doc, deleteDoc }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
+      const docRef = doc(db, 'learning_lessons', lessonId);
+      await withFirestoreTimeout(deleteDoc(docRef), 2500);
     } catch {
       // Offline cache updated seamlessly
     }

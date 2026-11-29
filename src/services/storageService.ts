@@ -1,17 +1,11 @@
 import { TestResultRecord, UserProfile, UserStatsSummary, LeaderboardItem, UserSubscription, Passage } from '../types';
-import { auth, db, withFirestoreTimeout } from './firebase';
+import { getCachedAuth, getFirebaseDb, withFirestoreTimeout } from './firebase';
 import {
-  collection,
-  doc,
-  getDoc,
-  setDoc,
-  getDocs,
-  query,
-  where,
-  orderBy,
-  limit,
-  serverTimestamp
-} from 'firebase/firestore';
+  verifyLeaderboardSubmissionPayload,
+  resolveServerVerifiedLeaderboardEligibility,
+  checkSubmissionRateLimit,
+  KeystrokeTelemetry
+} from './resultValidationCore';
 
 const STORAGE_KEYS = {
   PROFILE: 'typing_wallah_profile',
@@ -24,7 +18,7 @@ const STORAGE_KEYS = {
 const DEFAULT_PROFILE: UserProfile = {
   id: 'guest_aspirant',
   name: 'Candidate (Guest)',
-  email: 'guest@typingwallah.in',
+  email: 'guest@typingwallah.co.in',
   avatarSeed: 'TW',
   targetExam: 'cpct',
   joinedDate: 'Guest Session',
@@ -42,11 +36,6 @@ const MIN_SUBMISSION_INTERVAL_MS = 3000;
 
 // Server-verified subscription cache (never persisted to or trusted from localStorage)
 let verifiedCloudSubscription: UserSubscription | null = null;
-
-import {
-  verifyLeaderboardSubmissionPayload,
-  checkSubmissionRateLimit
-} from './resultVerification';
 
 /**
  * Pure validation helper for typing test result records before cloud/leaderboard submission.
@@ -76,7 +65,7 @@ export interface NormalizedResultPayloads {
 export function buildNormalizedResultPayloads(
   result: TestResultRecord,
   user: { uid: string; email?: string | null; displayName?: string | null; photoURL?: string | null },
-  serverTimeValue: unknown = serverTimestamp()
+  serverTimeValue: unknown = null
 ): NormalizedResultPayloads {
   const safeResultId = result.id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   const netWpm = Math.round(Number(result.metrics.netWpm) * 100) / 100;
@@ -304,7 +293,7 @@ export const StorageService = {
     return [];
   },
 
-  saveTestResult(result: TestResultRecord): void {
+  saveTestResult(result: TestResultRecord, verificationContext?: KeystrokeTelemetry): void {
     const validation = validateTestResultPayload(result);
     if (!validation.valid) {
       console.warn('Rejected invalid typing test result:', validation.reason);
@@ -324,9 +313,9 @@ export const StorageService = {
     }
 
     // 2. If user is authenticated, sync to Firestore
-    const currentUser = auth.currentUser;
+    const currentUser = getCachedAuth()?.currentUser;
     if (currentUser) {
-      this.syncResultToFirestore(result).catch((err) => {
+      this.syncResultToFirestore(result, { verificationContext }).catch((err) => {
         console.warn('Firestore sync background notice, queueing for offline retry:', err);
         this.enqueueOfflineResult(result);
       });
@@ -348,7 +337,7 @@ export const StorageService = {
   },
 
   async drainOfflineQueue(): Promise<void> {
-    const currentUser = auth.currentUser;
+    const currentUser = getCachedAuth()?.currentUser;
     if (!currentUser) return;
 
     try {
@@ -373,9 +362,9 @@ export const StorageService = {
 
   async syncResultToFirestore(
     result: TestResultRecord,
-    options?: { isRetry?: boolean }
+    options?: { isRetry?: boolean; verificationContext?: KeystrokeTelemetry }
   ): Promise<void> {
-    const currentUser = auth.currentUser;
+    const currentUser = getCachedAuth()?.currentUser;
     if (!currentUser) {
       return;
     }
@@ -407,34 +396,72 @@ export const StorageService = {
       lastCloudSubmissionAt = now;
     }
 
-    // 3. Trusted backend verification endpoint (/api/results/verify) when available
-    let backendLeaderboardEligible = verification.leaderboardEligible;
+    // 3. Trusted production backend verification endpoint (/api/results/verify) with Firebase ID token.
+    // FAIL-CLOSED: public leaderboard publication is locked on Firestore (direct client writes denied)
+    // so forged browser scores can never enter /leaderboard. POST /api/results/verify validates auth,
+    // rejects tampered/duplicate/rate-limited requests, and recomputes canonical passage scores.
+    // If verification returns 422 (e.g. custom passage or offline retry without raw typedText) or is
+    // temporarily unreachable, personal typing history sync still proceeds cleanly.
+    let serverPublishedLeaderboard = false;
     if (typeof window !== 'undefined' && typeof fetch === 'function') {
       try {
+        const idToken = await currentUser.getIdToken();
         const resp = await fetch('/api/results/verify', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ uid: currentUser.uid, result })
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`
+          },
+          body: JSON.stringify({
+            result,
+            context: options?.verificationContext
+          })
         });
-        if (resp.status === 400 || resp.status === 429) {
+        if (
+          resp.status === 400 ||
+          resp.status === 401 ||
+          resp.status === 403 ||
+          resp.status === 409 ||
+          resp.status === 429
+        ) {
           const errBody = await resp.json().catch(() => ({}));
           throw new Error(errBody.reason || 'Result rejected by server verification');
         }
-        if (resp.ok) {
-          const verifiedBody = await resp.json();
-          backendLeaderboardEligible = Boolean(verifiedBody.leaderboardEligible);
+        if (resp.status === 422) {
+          // Unverifiable for public leaderboard (e.g. non-canonical passage or retry without typedText).
+          // Keep public leaderboard disabled while allowing personal practice history sync.
+          serverPublishedLeaderboard = false;
+        } else if (resp.ok) {
+          const verifiedBody = await resp.json().catch(() => null);
+          const verifiedEligible = resolveServerVerifiedLeaderboardEligibility(
+            verifiedBody,
+            currentUser.uid
+          );
+          serverPublishedLeaderboard =
+            verifiedEligible && verifiedBody?.leaderboardPublished === true;
         }
       } catch (e: any) {
         if (
           e?.message?.includes('rejected by server') ||
           e?.message?.includes('Rate limit') ||
-          e?.message?.includes('cooldown')
+          e?.message?.includes('cooldown') ||
+          e?.message?.includes('Duplicate submission') ||
+          e?.message?.includes('does not match server recomputation') ||
+          e?.message?.includes('Keystroke cadence') ||
+          e?.message?.includes('Unauthorized')
         ) {
           throw e;
         }
-        // If running on static hosting without /api/results/verify, proceed with Firestore rules enforcement
+        // Fail-closed: if verification service is unreachable (5xx/network/offline),
+        // keep public leaderboard disabled while allowing personal practice history sync.
+        serverPublishedLeaderboard = false;
       }
     }
+
+    const [db, { doc, getDoc, setDoc, serverTimestamp }] = await Promise.all([
+      getFirebaseDb(),
+      import('firebase/firestore/lite')
+    ]);
 
     const payloads = buildNormalizedResultPayloads(
       result,
@@ -449,12 +476,14 @@ export const StorageService = {
 
     const userResultDocRef = doc(db, 'users', currentUser.uid, 'results', payloads.safeResultId);
     const rootResultDocRef = doc(db, 'user_results', `${currentUser.uid}_${payloads.safeResultId}`);
-    const leaderboardDocId = `${currentUser.uid}_${payloads.userResultPayload.examId}_${payloads.userResultPayload.language}`;
-    const leaderboardDocRef = doc(db, 'leaderboard', leaderboardDocId);
 
+    // Direct client writes to /leaderboard/{entryId} are intentionally denied by firestore.rules
+    // to prevent browser score forgery. Personal history (/users/{uid}/results and /user_results)
+    // continues to sync cleanly regardless of whether server-side leaderboard publishing is active.
+    void serverPublishedLeaderboard;
     await executeResultSyncSteps({
       safeResultId: payloads.safeResultId,
-      leaderboardEligible: payloads.leaderboardEligible && backendLeaderboardEligible,
+      leaderboardEligible: false,
       netWpm: payloads.userResultPayload.metrics.netWpm,
       accuracy: payloads.userResultPayload.metrics.accuracy,
       userResultExists: async () => {
@@ -471,21 +500,22 @@ export const StorageService = {
       writeRootResult: async () => {
         await withFirestoreTimeout(setDoc(rootResultDocRef, payloads.rootResultPayload), 3000);
       },
-      getExistingLeaderboardEntry: async () => {
-        const snap = await withFirestoreTimeout(getDoc(leaderboardDocRef), 2500);
-        return snap.exists() ? snap.data() : null;
-      },
+      getExistingLeaderboardEntry: async () => null,
       writeLeaderboardEntry: async () => {
-        await withFirestoreTimeout(setDoc(leaderboardDocRef, payloads.leaderboardPayload), 3000);
+        // No-op: public /leaderboard writes are server-authoritative / admin-only.
       }
     });
 
-    // Only mark as fully synced once Steps A, B, and C have all succeeded
+    // Only mark as fully synced once Steps A and B have succeeded
     syncedResultIds.add(payloads.safeResultId);
   },
 
   async fetchCloudUserHistory(uid: string): Promise<TestResultRecord[]> {
     try {
+      const [db, { collection, query, orderBy, limit, getDocs }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       const userSubcol = collection(db, 'users', uid, 'results');
       const q = query(userSubcol, orderBy('timestamp', 'desc'), limit(30));
       const snap = await withFirestoreTimeout(getDocs(q), 2500);
@@ -534,6 +564,10 @@ export const StorageService = {
 
   async fetchLeaderboardFromFirestore(examId?: string, language?: string): Promise<LeaderboardItem[]> {
     try {
+      const [db, { collection, query, where, orderBy, limit, getDocs }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       const leaderCol = collection(db, 'leaderboard');
       let q = query(leaderCol, orderBy('netWpm', 'desc'), limit(50));
 
@@ -551,7 +585,7 @@ export const StorageService = {
           return;
         }
 
-        const currentUid = auth.currentUser?.uid;
+        const currentUid = getCachedAuth()?.currentUser?.uid;
         items.push({
           id: docSnap.id,
           rank: rank++,
@@ -653,7 +687,7 @@ export const StorageService = {
     }
     if (!verifiedCloudSubscription) return null;
 
-    const activeUid = expectedUid !== undefined ? expectedUid : auth.currentUser?.uid;
+    const activeUid = expectedUid !== undefined ? expectedUid : getCachedAuth()?.currentUser?.uid;
     if (!activeUid || !verifiedCloudSubscription.uid || verifiedCloudSubscription.uid !== activeUid) {
       // Clear immediately if signed out or if the active UID does not match the cached subscription's owner
       verifiedCloudSubscription = null;
@@ -690,7 +724,8 @@ export const StorageService = {
       this.clearSubscriptionCache();
       return null;
     }
-    if (auth.currentUser && auth.currentUser.uid !== uid) {
+    const cachedUser = getCachedAuth()?.currentUser;
+    if (cachedUser && cachedUser.uid !== uid) {
       this.clearSubscriptionCache();
       return null;
     }
@@ -700,6 +735,10 @@ export const StorageService = {
 
     try {
       localStorage.removeItem(STORAGE_KEYS.LEGACY_SUBSCRIPTION);
+      const [db, { doc, getDoc }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       const subDocRef = doc(db, 'subscriptions', uid);
       const snap = await withFirestoreTimeout(getDoc(subDocRef), 2500);
       if (snap.exists()) {
@@ -779,6 +818,11 @@ export const StorageService = {
       }
     }
 
+    const [db, { doc, getDoc, setDoc, serverTimestamp }] = await Promise.all([
+      getFirebaseDb(),
+      import('firebase/firestore/lite')
+    ]);
+
     for (const candidate of candidates) {
       try {
         const refDoc = doc(db, 'referral_codes', candidate);
@@ -821,7 +865,7 @@ export const StorageService = {
 
   getReferralState(): { myReferralCode: string; referredByCode: string | null } {
     const profile = this.getProfile();
-    const uid = auth.currentUser?.uid || profile.id || 'GUEST';
+    const uid = getCachedAuth()?.currentUser?.uid || profile.id || 'GUEST';
     const myReferralCode = this.getReferralCode(uid);
     const appliedRefKey = `tw_verified_ref_${uid}`;
     const referredByCode = localStorage.getItem(appliedRefKey) || null;
@@ -842,7 +886,8 @@ export const StorageService = {
       return { success: false, message: 'Invite code must be in the format TW-XXXXXX.' };
     }
     const profile = this.getProfile();
-    const uid = auth.currentUser?.uid || profile.id || 'GUEST';
+    const currentUser = getCachedAuth()?.currentUser;
+    const uid = currentUser?.uid || profile.id || 'GUEST';
     const myCandidates = this.getReferralCodeCandidates(uid);
     if (cleanCode === this.getReferralCode(uid) || myCandidates.includes(cleanCode)) {
       return { success: false, message: 'You cannot apply your own invite code.' };
@@ -854,7 +899,7 @@ export const StorageService = {
     }
     return {
       success: true,
-      message: auth.currentUser
+      message: currentUser
         ? `Verifying invite code ${cleanCode} with server...`
         : `Invite code ${cleanCode} saved. Sign in to verify and link it to your account.`
     };
@@ -881,7 +926,7 @@ export const StorageService = {
         return { success: false, message: 'Invite code must be in the format TW-XXXXXX.' };
       }
 
-      const currentUser = auth.currentUser;
+      const currentUser = getCachedAuth()?.currentUser;
       if (!currentUser) {
         return {
           success: false,
@@ -893,6 +938,11 @@ export const StorageService = {
       if (cleanCode === this.getReferralCode(currentUser.uid) || myCandidates.includes(cleanCode)) {
         return { success: false, message: 'You cannot apply your own invite code.' };
       }
+
+      const [db, { doc, getDoc, setDoc, serverTimestamp }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
 
       // 1. Check if this user has already redeemed a referral in Firestore (/referrals/{currentUser.uid})
       const userReferralDocRef = doc(db, 'referrals', currentUser.uid);
@@ -985,11 +1035,19 @@ export const StorageService = {
       existing.unshift(passage);
       localStorage.setItem('tw_custom_passages', JSON.stringify(existing));
 
-      if (auth.currentUser) {
-        setDoc(doc(db, 'passages', passage.id), {
-          ...passage,
-          updatedAt: serverTimestamp()
-        }, { merge: true }).catch(() => {});
+      if (getCachedAuth()?.currentUser) {
+        Promise.all([getFirebaseDb(), import('firebase/firestore/lite')])
+          .then(([db, { doc, setDoc, serverTimestamp }]) =>
+            setDoc(
+              doc(db, 'passages', passage.id),
+              {
+                ...passage,
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            )
+          )
+          .catch(() => {});
       }
     } catch (e) {
       console.warn('Error saving custom passage:', e);

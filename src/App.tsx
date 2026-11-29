@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { ActivePage, BlogPost, ExamId, HindiKeyboardLayout } from './types';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BLOG_POSTS } from './data/blogs';
@@ -8,32 +8,83 @@ import { getPathForRoute, parseRouteFromPath, updatePageSeo } from './utils/seo'
 // Layout Components
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { AuthModal } from './components/AuthModal';
 
-// Pages
+// Eager HomePage for instant initial paint; lazy-load secondary routes and modals to minimize main bundle
 import { HomePage } from './pages/HomePage';
-import { TypingTestPage } from './pages/TypingTestPage';
-import { LearnTouchTypingPage } from './pages/LearnTouchTypingPage';
-import { CpctPortalPage } from './pages/CpctPortalPage';
-import { ExamDetailPage } from './pages/ExamDetailPage';
-import { ExamsListPage } from './pages/ExamsListPage';
-import { HindiTypingPage } from './pages/HindiTypingPage';
-import { EnglishTypingPage } from './pages/EnglishTypingPage';
-import { UserDashboardPage } from './pages/UserDashboardPage';
-import { LeaderboardPage } from './pages/LeaderboardPage';
-import { BlogPage } from './pages/BlogPage';
-import { BlogPostPage } from './pages/BlogPostPage';
-import { AdminPage } from './pages/AdminPage';
-import {
-  AboutPage,
-  ContactPage,
-  DisclaimerPage,
-  PrivacyPolicyPage,
-  TermsPage,
-  PricingPage,
-  ReferralPage,
-  NotFoundPage
-} from './pages/StaticPages';
+
+const AuthModal = lazy(() =>
+  import('./components/AuthModal').then((m) => ({ default: m.AuthModal }))
+);
+
+const TypingTestPage = lazy(() =>
+  import('./pages/TypingTestPage').then((m) => ({ default: m.TypingTestPage }))
+);
+const LearnTouchTypingPage = lazy(() =>
+  import('./pages/LearnTouchTypingPage').then((m) => ({ default: m.LearnTouchTypingPage }))
+);
+const CpctPortalPage = lazy(() =>
+  import('./pages/CpctPortalPage').then((m) => ({ default: m.CpctPortalPage }))
+);
+const ExamDetailPage = lazy(() =>
+  import('./pages/ExamDetailPage').then((m) => ({ default: m.ExamDetailPage }))
+);
+const ExamsListPage = lazy(() =>
+  import('./pages/ExamsListPage').then((m) => ({ default: m.ExamsListPage }))
+);
+const HindiTypingPage = lazy(() =>
+  import('./pages/HindiTypingPage').then((m) => ({ default: m.HindiTypingPage }))
+);
+const EnglishTypingPage = lazy(() =>
+  import('./pages/EnglishTypingPage').then((m) => ({ default: m.EnglishTypingPage }))
+);
+const UserDashboardPage = lazy(() =>
+  import('./pages/UserDashboardPage').then((m) => ({ default: m.UserDashboardPage }))
+);
+const LeaderboardPage = lazy(() =>
+  import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage }))
+);
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+);
+const BlogPostPage = lazy(() =>
+  import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.ContactPage }))
+);
+const DisclaimerPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.DisclaimerPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.TermsPage }))
+);
+const PricingPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.PricingPage }))
+);
+const ReferralPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.ReferralPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/StaticPages').then((m) => ({ default: m.NotFoundPage }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div className="max-w-5xl mx-auto px-4 py-16 flex flex-col items-center justify-center gap-3 text-slate-500">
+      <div className="w-8 h-8 rounded-full border-2 border-slate-300 border-t-blue-600 animate-spin" />
+      <span className="text-xs font-semibold">Loading Typing Wallah...</span>
+    </div>
+  );
+}
 
 function AppContent() {
   const { profile, logout } = useAuth();
@@ -125,6 +176,13 @@ function AppContent() {
 
   return (
     <div className={`min-h-screen ${isTypingSession ? 'bg-[#121316]' : 'bg-slate-50 dark:bg-slate-950'} flex flex-col text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-900 dark:selection:text-blue-100 overflow-x-hidden w-full max-w-full`}>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       {/* Universal Navbar with Firebase Auth (hidden during authentic typing tests) */}
       {!isTypingSession && (
         <Navbar
@@ -138,143 +196,149 @@ function AppContent() {
       )}
 
       {/* Main Content Router */}
-      <main className="flex-1">
-        {activePage === 'home' && (
-          <HomePage
-            onStartTest={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+      <main id="main-content" className="flex-1">
+        <Suspense fallback={<RouteLoadingFallback />}>
+          {activePage === 'home' && (
+            <HomePage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'typing-test' && (
-          <TypingTestPage
-            initialExamId={selectedExamId}
-            initialLanguage={testLanguage}
-            initialDuration={testDuration}
-            initialLayout={hindiLayout}
-            initialMode="practice"
-            user={profile}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'typing-test' && (
+            <TypingTestPage
+              initialExamId={selectedExamId}
+              initialLanguage={testLanguage}
+              initialDuration={testDuration}
+              initialLayout={hindiLayout}
+              initialMode="practice"
+              user={profile}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'touch-typing' && (
-          <LearnTouchTypingPage
-            onStartExam={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'touch-typing' && (
+            <LearnTouchTypingPage
+              onStartExam={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {(activePage === 'cpct' || activePage === 'cpct-portal') && (
-          <CpctPortalPage
-            onStartTest={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {(activePage === 'cpct' || activePage === 'cpct-portal') && (
+            <CpctPortalPage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {(activePage === 'practice' || activePage === 'mock-tests') && (
-          <TypingTestPage
-            initialExamId={selectedExamId}
-            initialLanguage={testLanguage}
-            initialDuration={testDuration}
-            initialLayout={hindiLayout}
-            initialMode={activePage === 'mock-tests' ? 'exam' : 'practice'}
-            user={profile}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {(activePage === 'practice' || activePage === 'mock-tests') && (
+            <TypingTestPage
+              initialExamId={selectedExamId}
+              initialLanguage={testLanguage}
+              initialDuration={testDuration}
+              initialLayout={hindiLayout}
+              initialMode={activePage === 'mock-tests' ? 'exam' : 'practice'}
+              user={profile}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {(activePage === 'exams' || activePage === 'seo-page') && (
-          <ExamsListPage
-            onStartTest={(eId, lang, dur) => handleStartTest(eId, lang, dur)}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {(activePage === 'exams' || activePage === 'seo-page') && (
+            <ExamsListPage
+              onStartTest={(eId, lang, dur) => handleStartTest(eId, lang, dur)}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'exam-detail' && (
-          <ExamDetailPage
-            examId={selectedExamId}
-            onStartTest={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'exam-detail' && (
+            <ExamDetailPage
+              examId={selectedExamId}
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'hindi-typing' && (
-          <HindiTypingPage
-            onStartTest={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'hindi-typing' && (
+            <HindiTypingPage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'english-typing' && (
-          <EnglishTypingPage
-            onStartTest={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'english-typing' && (
+            <EnglishTypingPage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'dashboard' && (
-          <UserDashboardPage
-            user={profile}
-            onOpenAuth={() => setIsAuthModalOpen(true)}
-            onUserLogout={logout}
-            onStartTest={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'dashboard' && (
+            <UserDashboardPage
+              user={profile}
+              onOpenAuth={() => setIsAuthModalOpen(true)}
+              onUserLogout={logout}
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'leaderboard' && (
-          <LeaderboardPage
-            user={profile}
-            onStartTest={handleStartTest}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'leaderboard' && (
+            <LeaderboardPage
+              user={profile}
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'pricing' && (
-          <PricingPage onNavigate={handleNavigate} />
-        )}
+          {activePage === 'pricing' && (
+            <PricingPage onNavigate={handleNavigate} />
+          )}
 
-        {activePage === 'referrals' && (
-          <ReferralPage onNavigate={handleNavigate} />
-        )}
+          {activePage === 'referrals' && (
+            <ReferralPage onNavigate={handleNavigate} />
+          )}
 
-        {activePage === 'blog' && (
-          <BlogPage
-            onSelectPost={handleSelectBlogPost}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'blog' && (
+            <BlogPage
+              onSelectPost={handleSelectBlogPost}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'blog-post' && selectedBlogPost && (
-          <BlogPostPage
-            post={selectedBlogPost}
-            onBack={() => setActivePage('blog')}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {activePage === 'blog-post' && selectedBlogPost && (
+            <BlogPostPage
+              post={selectedBlogPost}
+              onBack={() => setActivePage('blog')}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {activePage === 'admin' && (
-          <AdminPage onNavigate={handleNavigate} />
-        )}
+          {activePage === 'admin' && (
+            <AdminPage onNavigate={handleNavigate} />
+          )}
 
-        {/* Static & Legal Pages */}
-        {activePage === 'about' && <AboutPage onNavigate={handleNavigate} />}
-        {activePage === 'contact' && <ContactPage onNavigate={handleNavigate} />}
-        {activePage === 'disclaimer' && <DisclaimerPage onNavigate={handleNavigate} />}
-        {activePage === 'privacy' && <PrivacyPolicyPage onNavigate={handleNavigate} />}
-        {activePage === 'terms' && <TermsPage onNavigate={handleNavigate} />}
-        {activePage === '404' && <NotFoundPage onNavigate={handleNavigate} />}
+          {/* Static & Legal Pages */}
+          {activePage === 'about' && <AboutPage onNavigate={handleNavigate} />}
+          {activePage === 'contact' && <ContactPage onNavigate={handleNavigate} />}
+          {activePage === 'disclaimer' && <DisclaimerPage onNavigate={handleNavigate} />}
+          {activePage === 'privacy' && <PrivacyPolicyPage onNavigate={handleNavigate} />}
+          {activePage === 'terms' && <TermsPage onNavigate={handleNavigate} />}
+          {activePage === '404' && <NotFoundPage onNavigate={handleNavigate} />}
+        </Suspense>
       </main>
 
       {/* Universal Footer with Trust Disclaimer (hidden during typing test sessions) */}
       {!isTypingSession && <Footer onNavigate={handleNavigate} />}
 
-      {/* Auth Modal */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-      />
+      {/* Lazy-loaded Auth Modal */}
+      {isAuthModalOpen && (
+        <Suspense fallback={null}>
+          <AuthModal
+            isOpen={isAuthModalOpen}
+            onClose={() => setIsAuthModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

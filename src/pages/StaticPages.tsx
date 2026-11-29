@@ -2,6 +2,9 @@ import React, { useState, useMemo } from 'react';
 import { ActivePage } from '../types';
 import { StorageService } from '../services/storageService';
 import { useAuth } from '../context/AuthContext';
+import { FREE_PLAN, PAYMENTS_ENABLED, UPCOMING_PAID_PLANS } from '../config/plans';
+import { SITE_BASE_URL } from '../config/siteConfig';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   CheckCircle2,
   AlertTriangle,
@@ -24,6 +27,13 @@ interface StaticPageProps {
 export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'About Us' }
+        ]}
+        onNavigate={onNavigate}
+      />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">About Typing Wallah</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -232,6 +242,13 @@ export const TermsPage: React.FC<StaticPageProps> = () => {
 export const PricingPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Pricing & Plans' }
+        ]}
+        onNavigate={onNavigate}
+      />
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-bold border border-blue-200 dark:border-blue-800">
           <Sparkles className="w-3.5 h-3.5" />
@@ -249,39 +266,26 @@ export const PricingPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
         {/* Free Plan */}
         <div className="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-500 p-7 shadow-md flex flex-col justify-between space-y-6 relative">
           <span className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
-            Active Now
+            {FREE_PLAN.badgeText}
           </span>
           <div className="space-y-4">
             <div>
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">Free Aspirant Tier</h3>
+              <h2 className="text-xl font-black text-slate-900 dark:text-white">{FREE_PLAN.name}</h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Complete access to daily typing practice
+                {FREE_PLAN.tagline}
               </p>
             </div>
             <div className="text-3xl font-black text-slate-900 dark:text-white">
-              ₹0 <span className="text-xs font-semibold text-slate-400">/ Forever</span>
+              {FREE_PLAN.priceDisplay}{' '}
+              <span className="text-xs font-semibold text-slate-400">{FREE_PLAN.billingCycleLabel}</span>
             </div>
             <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>English & Hindi (InScript + Remington GAIL) Tests</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>1, 3, 5, 10, and 15-Minute Timed Practice</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>All 8 Government Exam Simulators</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>100-Lesson Touch Typing Course</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>WPM & Accuracy History Tracking</span>
-              </li>
+              {FREE_PLAN.features.map((feat) => (
+                <li key={feat} className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>{feat}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -290,86 +294,48 @@ export const PricingPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('typing-test')}
             className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm"
           >
-            <span>Start Free Practice</span>
+            <span>{FREE_PLAN.ctaLabel}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Monthly Pro (Coming Soon) */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 shadow-xs flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">Monthly Pro</h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
-                Coming Soon
-              </span>
+        {/* Upcoming Paid Plans (Payment Gateway Postponed) */}
+        {UPCOMING_PAID_PLANS.map((plan) => (
+          <div
+            key={plan.id}
+            className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 shadow-xs flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-black text-slate-900 dark:text-white">{plan.name}</h2>
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
+                  {plan.badgeText}
+                </span>
+              </div>
+              <div className="text-3xl font-black text-slate-900 dark:text-white">
+                {plan.priceDisplay}{' '}
+                <span className="text-xs font-semibold text-slate-400">{plan.billingCycleLabel}</span>
+              </div>
+              <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+                {plan.features.map((feat) => (
+                  <li key={feat} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="text-3xl font-black text-slate-900 dark:text-white">
-              ₹149 <span className="text-xs font-semibold text-slate-400">/ Month</span>
-            </div>
-            <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>Everything in Free Aspirant Tier</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>Detailed Keystroke Error Heatmaps</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>Downloadable PDF Exam Scorecards</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>Priority New Exam Passage Sets</span>
-              </li>
-            </ul>
-          </div>
 
-          <div className="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-xs flex items-center justify-center gap-1.5">
-            <Clock className="w-4 h-4" />
-            <span>Premium Plans Coming Soon</span>
+            <button
+              type="button"
+              disabled={!PAYMENTS_ENABLED}
+              className="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-xs flex items-center justify-center gap-1.5 cursor-not-allowed"
+            >
+              <Clock className="w-4 h-4" />
+              <span>{plan.ctaLabel}</span>
+            </button>
           </div>
-        </div>
-
-        {/* Annual Pro (Coming Soon) */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 shadow-xs flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">Annual Exam Pass</h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
-                Coming Soon
-              </span>
-            </div>
-            <div className="text-3xl font-black text-slate-900 dark:text-white">
-              ₹499 <span className="text-xs font-semibold text-slate-400">/ Year</span>
-            </div>
-            <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>Full 12-Month Exam Cycle Coverage</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>SSC, RRB, CPCT & High Court Test Series</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>Unlimited Cloud Analytics Backup</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>weak-key & Finger Latency Diagnostics</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-xs flex items-center justify-center gap-1.5">
-            <Clock className="w-4 h-4" />
-            <span>Premium Plans Coming Soon</span>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -383,7 +349,7 @@ export const ReferralPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const shareUrl = useMemo(
-    () => `${window.location.origin}/?ref=${referralState.myReferralCode}`,
+    () => `${SITE_BASE_URL}/?ref=${referralState.myReferralCode}`,
     [referralState.myReferralCode]
   );
 

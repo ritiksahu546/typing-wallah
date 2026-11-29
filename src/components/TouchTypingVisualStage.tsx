@@ -196,44 +196,45 @@ export const TouchTypingVisualStage: React.FC<TouchTypingVisualStageProps> = ({
       </div>
 
       {/* 2. KEYBOARD CHASSIS WITH TRANSLUCENT HANDS OVERLAY */}
-      <div className="relative mx-auto max-w-4xl bg-[#16181f] rounded-2xl p-2.5 sm:p-4 border border-[#262a36] shadow-inner overflow-hidden">
-        {/* The Keyboard Matrix */}
-        <div className="space-y-1 sm:space-y-1.5 relative z-10">
-          {KEYBOARD_ROWS.map((row, rIdx) => (
-            <div key={rIdx} className="flex justify-center gap-1 sm:gap-1.5">
-              {row.map((k) => {
-                const isKeyActive =
-                  k.char.toLowerCase() === activeCharLower ||
-                  (k.isSpace && activeChar === ' ') ||
-                  (k.char === 'ShiftLeft' && activeChar.length === 1 && activeChar === activeChar.toUpperCase() && activeChar !== activeChar.toLowerCase() && 'yuiophjklnm'.includes(activeCharLower)) ||
-                  (k.char === 'ShiftRight' && activeChar.length === 1 && activeChar === activeChar.toUpperCase() && activeChar !== activeChar.toLowerCase() && 'qwertasdfgzxcvb'.includes(activeCharLower));
+      <div className="mx-auto max-w-4xl bg-[#16181f] rounded-2xl p-2.5 sm:p-4 border border-[#262a36] shadow-inner overflow-x-auto">
+        <div className="relative min-w-[540px] overflow-hidden">
+          {/* The Keyboard Matrix */}
+          <div className="space-y-1 sm:space-y-1.5 relative z-10">
+            {KEYBOARD_ROWS.map((row, rIdx) => (
+              <div key={rIdx} className="flex justify-center gap-1 sm:gap-1.5">
+                {row.map((k) => {
+                  const isKeyActive =
+                    k.char.toLowerCase() === activeCharLower ||
+                    (k.isSpace && activeChar === ' ') ||
+                    (k.char === 'ShiftLeft' && activeChar.length === 1 && activeChar === activeChar.toUpperCase() && activeChar !== activeChar.toLowerCase() && 'yuiophjklnm'.includes(activeCharLower)) ||
+                    (k.char === 'ShiftRight' && activeChar.length === 1 && activeChar === activeChar.toUpperCase() && activeChar !== activeChar.toLowerCase() && 'qwertasdfgzxcvb'.includes(activeCharLower));
 
-                return (
-                  <div
-                    key={k.code}
-                    className={`h-8 sm:h-10 ${k.width} rounded-lg flex flex-col items-center justify-center font-mono font-bold text-xs sm:text-sm transition-all duration-150 relative ${
-                      isKeyActive
-                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/60 ring-2 ring-blue-300 scale-105 z-20'
-                        : k.isSpecial
-                        ? 'bg-[#21242d] text-slate-400 border border-[#2c303c]'
-                        : 'bg-[#f8fafc] text-slate-900 border border-slate-300 shadow-xs'
-                    }`}
-                  >
-                    <span>{k.label}</span>
+                  return (
+                    <div
+                      key={k.code}
+                      className={`h-8 sm:h-10 ${k.width} rounded-lg flex flex-col items-center justify-center font-mono font-bold text-xs sm:text-sm transition-all duration-150 relative ${
+                        isKeyActive
+                          ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/60 ring-2 ring-blue-300 scale-105 z-20'
+                          : k.isSpecial
+                          ? 'bg-[#21242d] text-slate-400 border border-[#2c303c]'
+                          : 'bg-[#f8fafc] text-slate-900 border border-slate-300 shadow-xs'
+                      }`}
+                    >
+                      <span>{k.label}</span>
 
-                    {/* Raised tactile bump for F and J keys */}
-                    {k.hasBump && (
-                      <div className="absolute bottom-1 w-3 sm:w-4 h-0.5 bg-slate-400/90 rounded-full" />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+                      {/* Raised tactile bump for F and J keys */}
+                      {k.hasBump && (
+                        <div className="absolute bottom-1 w-3 sm:w-4 h-0.5 bg-slate-400/90 rounded-full" />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
 
-        {/* 3. TRANSLUCENT HANDS OVERLAY (Ergonomic Home-Row Resting Position) */}
-        <div className="pointer-events-none absolute inset-0 z-30 flex items-end justify-between px-8 sm:px-20 pb-1 opacity-80">
+          {/* 3. TRANSLUCENT HANDS OVERLAY (Ergonomic Home-Row Resting Position) */}
+          <div className="pointer-events-none absolute inset-0 z-30 flex items-end justify-between px-8 sm:px-20 pb-1 opacity-80">
           {/* Left Hand SVG Silhouette */}
           <svg
             className="w-44 sm:w-64 h-36 sm:h-48 transition-all duration-200"
@@ -436,6 +437,7 @@ export const TouchTypingVisualStage: React.FC<TouchTypingVisualStageProps> = ({
               </g>
             )}
           </svg>
+        </div>
         </div>
       </div>
 

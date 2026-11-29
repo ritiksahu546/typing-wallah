@@ -61,6 +61,7 @@ export interface ExamScoreResult extends TypingMetrics {
   isQualified: boolean;
   qualificationReason: string;
   scoringFormulaName: string;
+  scoringMode: 'exam' | 'practice';
   grade: 'A+' | 'A' | 'B' | 'C' | 'Unqualified';
 }
 
@@ -158,9 +159,11 @@ export function analyzeMistakes(typedText: string, targetText: string, includeIn
       continue;
     }
 
-    // 6. Check edit distance for minor spelling error (1 char typo or <= 2 on 4+ char word is half mistake)
-    const dist = levenshteinDistance(tgt, typ);
-    if (dist === 1 || (dist <= 2 && tgt.length >= 4)) {
+    // 6. Check edit distance on Unicode graphemes (so Devanagari matras/conjuncts count as 1 unit)
+    const tgtGraphemes = splitGraphemes(tgt);
+    const typGraphemes = splitGraphemes(typ);
+    const dist = levenshteinDistance(tgtGraphemes, typGraphemes);
+    if (dist === 1 || (dist <= 2 && tgtGraphemes.length >= 4)) {
       halfMistakes += 1;
       spellingErrors += 1;
     } else {
@@ -184,7 +187,7 @@ export function analyzeMistakes(typedText: string, targetText: string, includeIn
   };
 }
 
-function levenshteinDistance(a: string, b: string): number {
+function levenshteinDistance(a: string[], b: string[]): number {
   const m = a.length;
   const n = b.length;
   const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
@@ -215,7 +218,8 @@ export function calculateExamScore(
   totalDurationSeconds: number,
   backspaceCount: number,
   examId?: ExamId | 'general',
-  language: 'english' | 'hindi' = 'english'
+  language: 'english' | 'hindi' = 'english',
+  scoringMode: 'exam' | 'practice' = 'exam'
 ): ExamScoreResult {
   const normTyped = typedText.normalize('NFC');
   const normTarget = targetText.normalize('NFC');
@@ -321,6 +325,8 @@ export function calculateExamScore(
   let targetSpeed = 30;
   let speedUnit: 'WPM' | 'KDPH' = 'WPM';
 
+  const effectiveScoringMode: 'exam' | 'practice' =
+    scoringMode === 'practice' || !examId || examId === 'general' ? 'practice' : 'exam';
   const examConfig = examId && examId !== 'general' ? EXAMS_DATA[examId] : null;
 
   if (examConfig) {
@@ -329,7 +335,9 @@ export function calculateExamScore(
       : (examConfig.qualifyingEnglishWpm || 30);
   }
 
-  switch (examId) {
+  const effectiveExamSwitch = effectiveScoringMode === 'practice' ? 'practice' : examId;
+
+  switch (effectiveExamSwitch) {
     case 'patna-hc': {
       // Official High Court of Judicature at Patna:
       // Minimum Qualifying: 40 WPM (English) / 30 WPM (Hindi) with 90% accuracy
@@ -578,14 +586,19 @@ export function calculateExamScore(
     }
 
     default: {
-      // Standard Practice Mode / General
-      scoringFormulaName = 'Standard Net WPM Evaluation';
+      // Practice Mode / General Standard Scoring (separate from official exam penalties)
+      scoringFormulaName =
+        effectiveScoringMode === 'practice' && examConfig
+          ? `Practice Mode (${examConfig.name} Passage — Standard Net WPM)`
+          : 'Standard Net WPM Evaluation (Practice Mode)';
+      const practiceTarget = language === 'hindi' ? Math.min(targetSpeed, 25) : Math.max(targetSpeed, 30);
+      targetSpeed = examConfig ? targetSpeed : practiceTarget;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
-      isQualified = netWpm >= 30 && accuracy >= 90;
+      isQualified = netWpm >= targetSpeed && accuracy >= 90;
       qualificationReason = isQualified
-        ? `Qualified: Good performance! Net speed: ${netWpm} WPM with ${accuracy}% accuracy.`
-        : `Keep practicing: Aim for >= 30 WPM and >= 90% accuracy.`;
+        ? `Practice Goal Met! Net speed: ${netWpm} WPM with ${accuracy}% accuracy (Standard Practice Formula).`
+        : `Practice Mode: Aim for >= ${targetSpeed} WPM and >= 90% accuracy. Switch to Official Exam Mode for exam-specific penalty rules.`;
       break;
     }
   }
@@ -627,6 +640,7 @@ export function calculateExamScore(
     speedUnit,
     qualificationReason,
     scoringFormulaName,
+    scoringMode: effectiveScoringMode,
     grade
   };
 }

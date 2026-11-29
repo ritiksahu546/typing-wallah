@@ -1,17 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { LessonAttemptResult, TouchTypingCourseLesson } from '../../types/touchTypingCourse';
 import {
-  CheckCircle2,
-  XCircle,
   Trophy,
   ArrowRight,
   RotateCcw,
-  BookOpen,
   Lock,
   Unlock,
-  Zap,
-  Target,
-  Clock,
   AlertTriangle
 } from 'lucide-react';
 
@@ -20,6 +14,7 @@ interface LessonResultModalProps {
   result: LessonAttemptResult | null;
   lesson: TouchTypingCourseLesson | null;
   nextUnlocked: boolean;
+  isFinalLesson?: boolean;
   onContinueNext: () => void;
   onRetry: () => void;
   onClose: () => void;
@@ -29,11 +24,20 @@ export const LessonResultModal: React.FC<LessonResultModalProps> = ({
   isOpen,
   result,
   lesson,
-  nextUnlocked,
+  isFinalLesson = false,
   onContinueNext,
   onRetry,
   onClose
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !result || !lesson) return null;
 
   const passed = result.passed;
@@ -41,7 +45,12 @@ export const LessonResultModal: React.FC<LessonResultModalProps> = ({
   const minAccuracy = lesson.minAccuracy;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lesson-result-modal-title"
+    >
       <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 overflow-hidden">
         {/* Top Decorative Banner */}
         <div
@@ -54,20 +63,22 @@ export const LessonResultModal: React.FC<LessonResultModalProps> = ({
           <div className="relative z-10 flex flex-col items-center space-y-2">
             <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-lg">
               {passed ? (
-                <Trophy className="w-8 h-8 text-amber-300 animate-bounce" />
+                <Trophy className="w-8 h-8 text-amber-300 animate-bounce" aria-hidden="true" />
               ) : (
-                <AlertTriangle className="w-8 h-8 text-white" />
+                <AlertTriangle className="w-8 h-8 text-white" aria-hidden="true" />
               )}
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              {passed ? '🎉 Lesson Passed!' : '✕ Try Again!'}
+            <h2 id="lesson-result-modal-title" className="text-2xl sm:text-3xl font-black tracking-tight">
+              {passed ? (isFinalLesson ? 'Course Completed!' : 'Lesson Passed!') : 'Try Again!'}
             </h2>
 
             <p className="text-xs sm:text-sm text-white/90 font-medium max-w-xs">
               {passed
-                ? 'Great job! Lesson completed and the next lesson has been unlocked.'
-                : `You need ${targetWpm} WPM with ${minAccuracy}% accuracy to unlock the next lesson.`}
+                ? isFinalLesson
+                  ? 'Congratulations! You have passed the final touch typing benchmark and completed the entire course.'
+                  : 'Great job! Lesson completed and the next lesson has been unlocked.'
+                : `You need ${targetWpm} WPM with ${minAccuracy}% accuracy to pass this lesson.`}
             </p>
           </div>
         </div>
@@ -136,20 +147,24 @@ export const LessonResultModal: React.FC<LessonResultModalProps> = ({
           }`}
         >
           {passed ? (
-            <Unlock className="w-5 h-5 text-emerald-600 shrink-0" />
+            <Unlock className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
           ) : (
-            <Lock className="w-5 h-5 text-amber-600 shrink-0" />
+            <Lock className="w-5 h-5 text-amber-600 shrink-0" aria-hidden="true" />
           )}
 
           <div>
             <p className="font-bold">
               {passed
-                ? 'Sequential Progression Verified: Next Lesson Unlocked'
+                ? isFinalLesson
+                  ? 'Full Touch Typing Curriculum Mastered'
+                  : 'Sequential Progression Verified: Next Lesson Unlocked'
                 : 'Next Lesson Is Locked'}
             </p>
             <p className="text-xs opacity-80 mt-0.5">
               {passed
-                ? `You have qualified Lesson ${lesson.lessonNumber} (${lesson.name}). You can now continue.`
+                ? isFinalLesson
+                  ? `You qualified the final benchmark Lesson ${lesson.lessonNumber} (${lesson.name}). Ready for full government exam mocks!`
+                  : `You have qualified Lesson ${lesson.lessonNumber} (${lesson.name}). You can now continue.`
                 : 'Complete this lesson with the required benchmark speed and accuracy to unlock the next lesson.'}
             </p>
           </div>
@@ -158,22 +173,33 @@ export const LessonResultModal: React.FC<LessonResultModalProps> = ({
         {/* Action Buttons */}
         <div className="space-y-2 pt-2">
           {passed ? (
-            <button
-              type="button"
-              onClick={onContinueNext}
-              className="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg shadow-emerald-600/30 flex items-center justify-center space-x-2 transition-all"
-            >
-              <span>Continue to Next Lesson ({lesson.lessonNumber + 1})</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            isFinalLesson ? (
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg shadow-emerald-600/30 flex items-center justify-center space-x-2 transition-all"
+              >
+                <Trophy className="w-4 h-4" aria-hidden="true" />
+                <span>Finish & Return to Course</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onContinueNext}
+                className="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg shadow-emerald-600/30 flex items-center justify-center space-x-2 transition-all"
+              >
+                <span>Continue to Next Lesson ({lesson.lessonNumber + 1})</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )
           ) : (
             <button
               type="button"
               onClick={onRetry}
               className="w-full py-3.5 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-lg shadow-blue-600/30 flex items-center justify-center space-x-2 transition-all"
             >
-              <RotateCcw className="w-4 h-4" />
-              <span>Retry Test (Unlock Next Lesson)</span>
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <span>Retry Test</span>
             </button>
           )}
 

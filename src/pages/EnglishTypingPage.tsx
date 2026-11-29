@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Keyboard,
   Clock,
@@ -26,6 +27,13 @@ export const EnglishTypingPage: React.FC<EnglishTypingPageProps> = ({
 
   return (
     <div id="english-typing-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'English Typing Test' }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Hero */}
       <div className="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">

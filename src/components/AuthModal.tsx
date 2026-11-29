@@ -126,12 +126,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     >
       <div
         id="auth-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
         className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden my-auto"
       >
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
           <div className="min-w-0 pr-2">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white truncate">
+            <h3 id="auth-modal-title" className="text-lg font-bold text-slate-900 dark:text-white truncate">
               {mode === 'signin' && 'Sign In to Your Account'}
               {mode === 'register' && 'Create Aspirant Account'}
               {mode === 'forgot' && 'Reset Your Password'}

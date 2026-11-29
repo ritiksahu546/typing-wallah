@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { PASSAGES_DATA } from '../data/passages';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Clock,
   Play,
@@ -37,6 +38,14 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
 
   return (
     <div id="exam-detail-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'All Exams', page: 'exams' },
+          { label: `${exam.name} Typing Test` }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Hero Header */}
       <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
         <div className="flex flex-wrap items-center gap-2">

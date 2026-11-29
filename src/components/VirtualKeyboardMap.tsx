@@ -1,56 +1,53 @@
 import React, { useState } from 'react';
 import { HindiKeyboardLayout } from '../types';
 import { Keyboard, HelpCircle, X } from 'lucide-react';
+import { REMINGTON_GAIL_KEYMAP, INSCRIPT_KEYMAP } from '../engine/hindiKeyboards';
 
 interface Props {
   layout: 'standard' | HindiKeyboardLayout;
   onClose?: () => void;
 }
 
+const PHYSICAL_ROWS: string[][] = [
+  ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='],
+  ['Tab', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\\'],
+  ['Caps', 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', "'", 'Enter'],
+  ['Shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', 'Shift'],
+  ['Ctrl', 'Alt', 'Spacebar', 'Alt', 'Ctrl']
+];
+
+const ENGLISH_SHIFT_SYMBOLS: Record<string, string> = {
+  '`': '~', '1': '!', '2': '@', '3': '#', '4': '$', '5': '%',
+  '6': '^', '7': '&', '8': '*', '9': '(', '0': ')', '-': '_', '=': '+',
+  '[': '{', ']': '}', '\\': '|', ';': ':', "'": '"', ',': '<', '.': '>', '/': '?'
+};
+
 export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
   const [showShift, setShowShift] = useState(false);
 
-  // Character mappings for Remington GAIL and InScript on Mangal font
-  const remingtonRowsNormal = [
-    ['~', '१', '२', '३', '४', '५', '६', '७', '८', '९', '०', '-', 'ृ'],
-    ['Tab', 'ौ', 'ै', 'ा', 'ी', 'ू', 'ब', 'ह', 'ग', 'द', 'ज', 'ड', '़'],
-    ['Caps', 'ो', 'े', '्', 'ि', 'ु', 'प', 'र', 'क', 'त', 'च', 'ट', 'Enter'],
-    ['Shift', 'ं', 'ँ', 'म', 'न', 'व', 'ल', 'स', 'य', 'श', 'ष', 'Shift'],
-    ['Ctrl', 'Alt', 'Spacebar', 'Alt', 'Ctrl']
-  ];
-
-  const remingtonRowsShift = [
-    ['`', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_', '+'],
-    ['Tab', 'औ', 'ऐ', 'आ', 'ई', 'ऊ', 'भ', 'ङ', 'घ', 'ध', 'झ', 'ढ', '|'],
-    ['Caps', 'ओ', 'ए', 'अ', 'इ', 'उ', 'फ', 'र्', 'ख', 'थ', 'छ', 'ठ', 'Enter'],
-    ['Shift', 'ः', 'ऋ', 'ण', 'ञ', 'ऑ', 'ळ', 'श्र', 'ज्ञ', 'त्र', 'क्ष', 'Shift'],
-    ['Ctrl', 'Alt', 'Spacebar', 'Alt', 'Ctrl']
-  ];
-
-  const inscriptRowsNormal = [
-    ['`', '१', '२', '३', '४', '५', '६', '७', '८', '९', '०', '-', '='],
-    ['Tab', 'ौ', 'ै', 'ा', 'ी', 'ू', 'ब', 'ह', 'ग', 'द', 'ज', 'ड', '़'],
-    ['Caps', 'ो', 'े', '्', 'ि', 'ु', 'प', 'र', 'क', 'त', 'च', 'ट', 'Enter'],
-    ['Shift', 'ं', 'म', 'न', 'व', 'ल', 'स', 'य', 'श', 'ष', 'Shift'],
-    ['Ctrl', 'Alt', 'Spacebar', 'Alt', 'Ctrl']
-  ];
-
-  const inscriptRowsShift = [
-    ['~', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_', '+'],
-    ['Tab', 'औ', 'ऐ', 'आ', 'ई', 'ऊ', 'भ', 'ङ', 'घ', 'ध', 'झ', 'ढ', 'ञ'],
-    ['Caps', 'ओ', 'ए', 'अ', 'इ', 'उ', 'फ', 'ऋ', 'ख', 'थ', 'छ', 'ठ', 'Enter'],
-    ['Shift', 'ँ', 'ण', 'ळ', '।', '?', 'श्र', 'ज्ञ', 'त्र', 'क्ष', 'Shift'],
-    ['Ctrl', 'Alt', 'Spacebar', 'Alt', 'Ctrl']
-  ];
-
-  const rows =
+  const keyMap =
     layout === 'remington_gail'
-      ? showShift
-        ? remingtonRowsShift
-        : remingtonRowsNormal
-      : showShift
-      ? inscriptRowsShift
-      : inscriptRowsNormal;
+      ? REMINGTON_GAIL_KEYMAP
+      : layout === 'inscript'
+      ? INSCRIPT_KEYMAP
+      : null;
+
+  const rows = PHYSICAL_ROWS.map((row) =>
+    row.map((physicalKey) => {
+      if (['Tab', 'Caps', 'Enter', 'Shift', 'Ctrl', 'Alt', 'Spacebar'].includes(physicalKey)) {
+        return { label: physicalKey, legend: '' };
+      }
+      if (!keyMap) {
+        const label = showShift
+          ? ENGLISH_SHIFT_SYMBOLS[physicalKey] || physicalKey.toUpperCase()
+          : physicalKey;
+        return { label, legend: '' };
+      }
+      const entry = keyMap[physicalKey];
+      const label = entry ? (showShift ? entry.shift : entry.normal) : physicalKey;
+      return { label, legend: physicalKey.toUpperCase() };
+    })
+  );
 
   const layoutLabel =
     layout === 'remington_gail'
@@ -96,24 +93,29 @@ export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
       </div>
 
       <div className="w-full overflow-x-auto pb-2 scrollbar-thin">
-        <div className="space-y-1.5 min-w-[500px]">
+        <div className="space-y-1.5 min-w-[540px]">
           {rows.map((row, rIdx) => (
             <div key={rIdx} className="flex justify-center space-x-1 sm:space-x-1.5">
-              {row.map((key, kIdx) => {
-                const isSpecial = ['Tab', 'Caps', 'Enter', 'Shift', 'Ctrl', 'Alt'].includes(key);
-                const isSpace = key === 'Spacebar';
+              {row.map((keyObj, kIdx) => {
+                const isSpecial = ['Tab', 'Caps', 'Enter', 'Shift', 'Ctrl', 'Alt'].includes(keyObj.label);
+                const isSpace = keyObj.label === 'Spacebar';
                 return (
                   <div
                     key={kIdx}
-                    className={`flex items-center justify-center rounded border text-xs sm:text-sm font-medium transition-colors select-none ${
+                    className={`relative flex flex-col items-center justify-center rounded border text-xs sm:text-sm font-medium transition-colors select-none ${
                       isSpace
-                        ? 'w-48 sm:w-64 h-9 sm:h-10 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                        ? 'w-48 sm:w-64 h-10 sm:h-11 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
                         : isSpecial
-                        ? 'px-2 sm:px-3 h-9 sm:h-10 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
-                        : 'w-8 sm:w-11 h-9 sm:h-10 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-hindi shadow-xs'
+                        ? 'px-2 sm:px-3 h-10 sm:h-11 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                        : 'w-9 sm:w-12 h-10 sm:h-11 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-hindi shadow-xs'
                     }`}
                   >
-                    {key}
+                    {keyObj.legend && (
+                      <span className="absolute top-0.5 left-1 text-[9px] font-sans font-semibold text-slate-400 dark:text-slate-500 leading-none">
+                        {keyObj.legend}
+                      </span>
+                    )}
+                    <span className={keyObj.legend ? 'mt-2 leading-none' : ''}>{keyObj.label}</span>
                   </div>
                 );
               })}

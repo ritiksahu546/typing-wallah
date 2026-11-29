@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TouchTypingCourseLesson, UserCourseProgress } from '../../types/touchTypingCourse';
 import { COURSE_LEVELS } from '../../data/touchTypingCourseCurriculum';
 import {
@@ -34,6 +34,15 @@ export const CourseCurriculumDrawer: React.FC<CourseCurriculumDrawerProps> = ({
   const [expandedLevels, setExpandedLevels] = useState<Record<number, boolean>>({ 1: true });
   const [searchQuery, setSearchQuery] = useState('');
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const toggleLevel = (levelNum: number) => {
@@ -53,8 +62,17 @@ export const CourseCurriculumDrawer: React.FC<CourseCurriculumDrawerProps> = ({
     : lessons;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col border-l border-slate-200 dark:border-slate-800 animate-in slide-in-from-right duration-300">
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="curriculum-drawer-title"
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col border-l border-slate-200 dark:border-slate-800 animate-in slide-in-from-right duration-300"
+      >
         {/* Header */}
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
@@ -62,7 +80,7 @@ export const CourseCurriculumDrawer: React.FC<CourseCurriculumDrawerProps> = ({
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-black text-slate-900 dark:text-white text-base">
+              <h3 id="curriculum-drawer-title" className="font-black text-slate-900 dark:text-white text-base">
                 Course Curriculum
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -74,6 +92,7 @@ export const CourseCurriculumDrawer: React.FC<CourseCurriculumDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close curriculum drawer"
             className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />

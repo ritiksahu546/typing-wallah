@@ -12,6 +12,7 @@ import { PASSAGES_DATA } from '../data/passages';
 import { calculateTypingMetrics } from '../engine/metrics';
 import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
 import { StorageService } from '../services/storageService';
+import { playTypingFeedbackSound } from '../utils/soundEffects';
 import { ResultModal } from './ResultModal';
 import { SubscriptionModal } from './SubscriptionModal';
 import { VirtualKeyboardMap } from './VirtualKeyboardMap';
@@ -65,6 +66,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [language, setLanguage] = useState<'english' | 'hindi'>(initialLanguage);
   const [durationSeconds, setDurationSeconds] = useState<number>(initialDuration);
   const [keyboardLayout, setKeyboardLayout] = useState<HindiKeyboardLayout>(initialLayout);
+  const [scoringMode, setScoringMode] = useState<'exam' | 'practice'>(initialMode);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [wordLimit, setWordLimit] = useState<'all' | '100' | '200' | '300' | '420'>('420');
 
@@ -75,9 +77,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [isPassageDropdownOpen, setIsPassageDropdownOpen] = useState<boolean>(false);
   const [passageSearchQuery, setPassageSearchQuery] = useState<string>('');
 
-  // Modals and Drawers
+  // Modals and Drawers (collapse sidebar by default on mobile/tablet so typing workspace stays full width)
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [showKeyboardMap, setShowKeyboardMap] = useState<boolean>(false);
   const [showEarlySubmitModal, setShowEarlySubmitModal] = useState<boolean>(false);
   const [activeResult, setActiveResult] = useState<TestResultRecord | null>(null);
@@ -107,6 +111,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const activeWordRef = useRef<HTMLSpanElement | null>(null);
   const referenceContainerRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const keystrokeIntervalsRef = useRef<number[]>([]);
+  const lastKeystrokeAtRef = useRef<number | null>(null);
+  const pasteEventsRef = useRef<number>(0);
 
   // Sync props when navigating with new initial language/exam/layout
   useEffect(() => {
@@ -114,13 +121,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     setLanguage(initialLanguage);
     setDurationSeconds(initialDuration);
     setKeyboardLayout(initialLayout);
+    setScoringMode(initialMode);
     setSelectedCategory('All');
     const customList = StorageService.getCustomPassages().filter((p) => p.language === initialLanguage);
     const firstForLang = customList[0] || PASSAGES_DATA.find((p) => p.language === initialLanguage);
     if (firstForLang) {
       setSelectedPassageId(firstForLang.id);
     }
-  }, [initialExamId, initialLanguage, initialDuration, initialLayout]);
+  }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode]);
 
   // Candidate Name (never hardcode a personal name for guests)
   const candidateName =
@@ -230,7 +238,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     return Math.max(elapsedSeconds, accumulatedElapsedRef.current, 1.5);
   }, [typedText.length, elapsedSeconds, durationSeconds, isPaused]);
 
-  // Real-time metrics computed via master exam scoring engine
+  // Real-time metrics computed via master exam scoring engine (separating Practice vs Official Exam scoring)
   const liveMetrics = useMemo(() => {
     return calculateTypingMetrics(
       typedText,
@@ -239,9 +247,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       durationSeconds,
       backspaceCount,
       selectedExamId,
-      language
+      language,
+      scoringMode
     );
-  }, [typedText, targetText, effectiveElapsed, durationSeconds, backspaceCount, selectedExamId, language]);
+  }, [typedText, targetText, effectiveElapsed, durationSeconds, backspaceCount, selectedExamId, language, scoringMode]);
 
   // Speed Metrics & Error Counts
   const errorCount = liveMetrics.mistakesDetail.totalMistakes;
@@ -258,22 +267,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
-  // Sound generator
+  // Sound generator (shared singleton AudioContext)
   const playKeyClick = useCallback(() => {
     if (!soundEnabled) return;
-    try {
-      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(340, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.03);
-    } catch {}
+    playTypingFeedbackSound('click');
   }, [soundEnabled]);
 
   // Finish test callback with strict single-submission lock
@@ -299,7 +296,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       safeDurationSeconds,
       backspaceCount,
       selectedExamId,
-      language
+      language,
+      scoringMode
     );
 
     const resultRecord: TestResultRecord = {
@@ -315,7 +313,22 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       metrics
     };
 
-    StorageService.saveTestResult(resultRecord);
+    const intervals = keystrokeIntervalsRef.current;
+    const avgKeystrokeIntervalMs =
+      intervals.length > 0
+        ? Math.round(intervals.reduce((sum, n) => sum + n, 0) / intervals.length)
+        : undefined;
+    const minKeystrokeIntervalMs = intervals.length > 0 ? Math.min(...intervals) : undefined;
+
+    StorageService.saveTestResult(resultRecord, {
+      typedText,
+      targetWordLimit: wordLimit,
+      scoringMode,
+      keystrokeCount: effectiveKeystrokes,
+      avgKeystrokeIntervalMs,
+      minKeystrokeIntervalMs,
+      pasteEventsDetected: pasteEventsRef.current
+    });
     setActiveResult(resultRecord);
   }, [
     typedText,
@@ -328,7 +341,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     language,
     keyboardLayout,
     activePassage.title,
-    activePassage.id
+    activePassage.id,
+    scoringMode,
+    wordLimit,
+    effectiveKeystrokes
   ]);
 
   // High-precision wall-clock timer tick
@@ -390,6 +406,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     startTimeRef.current = null;
     accumulatedElapsedRef.current = 0;
     hasSubmittedRef.current = false;
+    keystrokeIntervalsRef.current = [];
+    lastKeystrokeAtRef.current = null;
+    pasteEventsRef.current = 0;
     setTypedText('');
     setElapsedSeconds(0);
     setIsActive(false);
@@ -467,6 +486,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
     if (e.key === 'Backspace' || e.key === 'Enter' || e.key === ' ' || e.key.length === 1) {
       setKeystrokesCount((prev) => prev + 1);
+      const now = Date.now();
+      if (lastKeystrokeAtRef.current !== null && keystrokeIntervalsRef.current.length < 2000) {
+        keystrokeIntervalsRef.current.push(now - lastKeystrokeAtRef.current);
+      }
+      lastKeystrokeAtRef.current = now;
     }
 
     // Backspace handling
@@ -818,6 +842,40 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               </button>
             </div>
           )}
+
+          {/* Practice Mode vs Official Exam Scoring Mode Switch */}
+          <div className="flex rounded-md bg-[#242730] p-0.5 text-[11px] font-bold border border-[#374151]">
+            <button
+              type="button"
+              onClick={() => {
+                setScoringMode('practice');
+                handleReset();
+              }}
+              className={`px-2.5 py-0.5 rounded transition-colors ${
+                scoringMode === 'practice'
+                  ? 'bg-emerald-600 text-white'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+              title="Practice Mode: Standard Net WPM scoring without harsh exam penalties"
+            >
+              Practice Mode
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setScoringMode('exam');
+                handleReset();
+              }}
+              className={`px-2.5 py-0.5 rounded transition-colors ${
+                scoringMode === 'exam'
+                  ? 'bg-rose-600 text-white'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+              title="Official Exam Mode: Applies official exam penalty rules (RRB 10x, SSC KDPH, CPCT MAP_IT)"
+            >
+              Official Exam
+            </button>
+          </div>
         </div>
 
         {/* Duration & Timer Display */}
@@ -939,6 +997,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               value={typedText}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
+              onPaste={(e) => {
+                pasteEventsRef.current += 1;
+                if (scoringMode === 'exam') {
+                  e.preventDefault();
+                }
+              }}
               disabled={isFinished}
               placeholder="Click here or start typing to begin the test... Kindly type the highlighted word to proceed further."
               spellCheck={false}
@@ -946,6 +1010,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               autoCorrect="off"
               autoComplete="off"
               autoFocus
+              aria-label="Exam typing input area"
               className={`w-full flex-1 bg-transparent text-white resize-none focus:outline-hidden leading-relaxed custom-scrollbar ${fontClass} ${
                 language === 'hindi' ? 'font-hindi' : 'font-sans'
               }`}
@@ -953,22 +1018,33 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           </div>
         </div>
 
+        {/* Mobile/Tablet Backdrop when Sidebar Drawer is open */}
+        {isSidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/60 z-30 lg:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
         {/* Toggle Button for Right Sidebar (< / >) */}
         <button
           type="button"
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className={`absolute top-1/2 -translate-y-1/2 z-30 transition-all duration-200 p-1 rounded-l-md bg-blue-600 text-white hover:bg-blue-700 shadow-md ${
+          className={`fixed lg:absolute top-1/2 -translate-y-1/2 z-40 transition-all duration-200 p-1.5 rounded-l-md bg-blue-600 text-white hover:bg-blue-700 shadow-md ${
             isSidebarOpen ? 'right-[280px] sm:right-[300px]' : 'right-0 rounded-l-md'
           }`}
           title={isSidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+          aria-expanded={isSidebarOpen}
+          aria-label={isSidebarOpen ? 'Collapse exam info sidebar' : 'Expand exam info sidebar'}
         >
           {isSidebarOpen ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
         </button>
 
         {/* 5. RIGHT SIDEBAR: CANDIDATE PROFILE, OFFICIAL COUNT TABLE, INSTRUCTIONS, SUBMIT BUTTON */}
         <div
-          className={`bg-[#18191d] border-l border-[#2c2e35] transition-all duration-200 flex flex-col z-10 ${
-            isSidebarOpen ? 'w-[280px] sm:w-[300px] p-4' : 'w-0 overflow-hidden p-0 border-l-0'
+          className={`bg-[#18191d] border-l border-[#2c2e35] transition-all duration-200 flex flex-col fixed lg:static inset-y-0 right-0 z-40 lg:z-10 ${
+            isSidebarOpen ? 'w-[280px] sm:w-[300px] p-4 shadow-2xl lg:shadow-none' : 'w-0 overflow-hidden p-0 border-l-0'
           }`}
         >
           {isSidebarOpen && (

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ActivePage, BlogPost } from '../types';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ArrowLeft, Clock, Calendar, User, Tag, Share2, CheckCircle2 } from 'lucide-react';
 
 interface BlogPostPageProps {
@@ -15,6 +16,14 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 }) => {
   return (
     <div id="blog-post-root" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Blog & Guides', page: 'blog' },
+          { label: post.title }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Back button */}
       <button
         type="button"

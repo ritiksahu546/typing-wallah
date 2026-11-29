@@ -8,6 +8,7 @@ import { TouchTypingVisualStage, getFingerForKey } from '../TouchTypingVisualSta
 import { LessonResultModal } from './LessonResultModal';
 import { LockedLessonNotice } from './LockedLessonNotice';
 import { LearningProgressService } from '../../services/learningProgressService';
+import { playTypingFeedbackSound } from '../../utils/soundEffects';
 import {
   BookOpen,
   Target,
@@ -36,54 +37,9 @@ interface CourseLessonPlayerProps {
   onProgressUpdated: (updated: UserCourseProgress) => void;
 }
 
-// Low-latency Web Audio sound synthesizer for realistic tactile feedback
 const playTone = (type: 'key' | 'error' | 'success', soundEnabled: boolean) => {
   if (!soundEnabled) return;
-  try {
-    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
-    const ctx = new AudioContextClass();
-
-    if (type === 'key') {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(600, ctx.currentTime);
-      gain.gain.setValueAtTime(0.04, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.05);
-    } else if (type === 'error') {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(150, ctx.currentTime);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.12);
-    } else if (type === 'success') {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.06);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.06 + 0.2);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.06);
-        osc.stop(ctx.currentTime + i * 0.06 + 0.2);
-      });
-    }
-  } catch {
-    // AudioContext failure ignore
-  }
+  playTypingFeedbackSound(type === 'key' ? 'click' : type === 'success' ? 'complete' : 'error');
 };
 
 export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
@@ -107,11 +63,11 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
 
   // Sequences setup
   const practiceSequence = useMemo(() => {
-    return (lesson.practiceText || lesson.introductionText || 'fj fj jf jf fff jjj').split('');
+    return (lesson.practiceText || lesson.introductionText || 'fj fj jf jf fff jjj').normalize('NFC').split('');
   }, [lesson]);
 
   const testText = useMemo(() => {
-    return lesson.testText || lesson.practiceText || 'fff jjj fff jjj';
+    return (lesson.testText || lesson.practiceText || 'fff jjj fff jjj').normalize('NFC');
   }, [lesson]);
 
   // Stage state for practice
@@ -260,7 +216,7 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
   // Handle Test Mode typing & real-time analytics
   const handleTestChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     if (!isLessonUnlocked) return;
-    const val = e.target.value;
+    const val = e.target.value.normalize('NFC');
 
     if (!testIsActive && val.length > 0) {
       setTestIsActive(true);
@@ -326,7 +282,8 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
         backspaces: testBackspaces,
         durationSeconds: Math.round(durationSeconds)
       },
-      lesson
+      lesson,
+      allLessons.length
     );
 
     setLatestResult(record.attemptResult);
@@ -637,8 +594,17 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
             </button>
 
             <span className="text-xs text-slate-400">
-              Must pass <span className="font-bold text-slate-700 dark:text-slate-300">{lesson.targetWpm} WPM</span> &{' '}
-              <span className="font-bold text-slate-700 dark:text-slate-300">{lesson.minAccuracy}% Acc</span> to unlock Lesson {lesson.lessonNumber + 1}
+              {nextLessonExists ? (
+                <>
+                  Must pass <span className="font-bold text-slate-700 dark:text-slate-300">{lesson.targetWpm} WPM</span> &{' '}
+                  <span className="font-bold text-slate-700 dark:text-slate-300">{lesson.minAccuracy}% Acc</span> to unlock Lesson {lesson.lessonNumber + 1}
+                </>
+              ) : (
+                <>
+                  Final Course Benchmark: Pass <span className="font-bold text-slate-700 dark:text-slate-300">{lesson.targetWpm} WPM</span> &{' '}
+                  <span className="font-bold text-slate-700 dark:text-slate-300">{lesson.minAccuracy}% Acc</span> to complete the course
+                </>
+              )}
             </span>
           </div>
         </div>
@@ -650,6 +616,7 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
         result={latestResult}
         lesson={lesson}
         nextUnlocked={latestNextUnlocked}
+        isFinalLesson={!nextLessonExists}
         onContinueNext={handleContinueNext}
         onRetry={handleRestartTest}
         onClose={() => setShowResultModal(false)}

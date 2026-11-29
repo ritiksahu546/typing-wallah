@@ -12,8 +12,7 @@ import {
 } from 'lucide-react';
 import { EXAMS_DATA } from '../data/exams';
 import { useTheme } from '../context/ThemeContext';
-import { auth } from '../services/firebase';
-import { signOut } from 'firebase/auth';
+import { getPathForRoute } from '../utils/seo';
 
 interface NavbarProps {
   activePage: ActivePage;
@@ -41,7 +40,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const langRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdowns on outside click
+  const totalExamsCount = Object.keys(EXAMS_DATA).length;
+
+  // Close dropdowns on outside click or Escape key
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (examsRef.current && !examsRef.current.contains(event.target as Node)) {
@@ -54,8 +55,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         setUserDropdownOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setExamsDropdownOpen(false);
+        setLangDropdownOpen(false);
+        setUserDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleNav = (page: ActivePage, examId?: ExamId) => {
@@ -66,13 +79,18 @@ export const Navbar: React.FC<NavbarProps> = ({
     setUserDropdownOpen(false);
   };
 
-  // Logout
-  const handleSignOut = async () => {
-    try {
-      await signOut(auth);
-    } catch {
-      // ignore
+  const makeLinkProps = (page: ActivePage, examId?: ExamId) => ({
+    href: getPathForRoute(page, examId),
+    onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+        e.preventDefault();
+        handleNav(page, examId);
+      }
     }
+  });
+
+  // Logout (delegated to AuthContext.logout which handles Firebase signOut lazily)
+  const handleSignOut = () => {
     if (onUserLogout) {
       onUserLogout();
     }
@@ -88,26 +106,25 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-8 h-16">
           {/* Zone 1: Brand Wordmark */}
-          <button
+          <a
             id="brand-logo-container"
-            type="button"
-            onClick={() => handleNav('home')}
+            {...makeLinkProps('home')}
             className="flex items-center gap-2.5 cursor-pointer group shrink-0 whitespace-nowrap text-left"
           >
             <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
-              <Keyboard className="w-5 h-5" />
+              <Keyboard className="w-5 h-5" aria-hidden="true" />
             </div>
             <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
               TYPING <span className="text-blue-600 dark:text-blue-400">WALLAH</span>
             </span>
-          </button>
+          </a>
 
-          {/* Zone 2: Primary Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold">
-            <button
+          {/* Zone 2: Primary Navigation Links (Crawlable <a href> links) */}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6 text-sm font-semibold">
+            <a
               id="nav-home"
-              type="button"
-              onClick={() => handleNav('home')}
+              {...makeLinkProps('home')}
+              aria-current={activePage === 'home' ? 'page' : undefined}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === 'home'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
@@ -115,12 +132,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Home
-            </button>
+            </a>
 
-            <button
+            <a
               id="nav-tests"
-              type="button"
-              onClick={() => handleNav('typing-test')}
+              {...makeLinkProps('typing-test')}
+              aria-current={activePage === 'typing-test' ? 'page' : undefined}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === 'typing-test'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
@@ -128,12 +145,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Typing Tests
-            </button>
+            </a>
 
-            <button
+            <a
               id="nav-touch-typing"
-              type="button"
-              onClick={() => handleNav('touch-typing')}
+              {...makeLinkProps('touch-typing')}
+              aria-current={activePage === 'touch-typing' ? 'page' : undefined}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === 'touch-typing'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
@@ -141,13 +158,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Touch Typing
-            </button>
+            </a>
 
             {/* Exams Dropdown */}
             <div className="relative" ref={examsRef}>
               <button
                 id="nav-exams-dropdown"
                 type="button"
+                aria-expanded={examsDropdownOpen}
+                aria-haspopup="true"
+                aria-controls="exams-menu-dropdown"
                 onClick={() => {
                   setExamsDropdownOpen(!examsDropdownOpen);
                   setLangDropdownOpen(false);
@@ -159,47 +179,48 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 <span>Exams</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${examsDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${examsDropdownOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
 
               {examsDropdownOpen && (
                 <div
                   id="exams-menu-dropdown"
+                  role="menu"
                   className="absolute left-0 mt-2 w-72 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
                 >
                   <div className="px-3 py-1.5 text-xs font-semibold text-slate-400 dark:text-slate-500">
                     Official Exam Simulators
                   </div>
-                  <button
+                  <a
                     id="dropdown-cpct"
-                    type="button"
-                    onClick={() => handleNav('cpct')}
+                    role="menuitem"
+                    {...makeLinkProps('cpct')}
                     className="w-full text-left px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-700 dark:hover:text-blue-300 font-bold flex items-center justify-between"
                   >
                     <span>MP CPCT Portal</span>
                     <span className="text-xs text-blue-600 dark:text-blue-400 font-semibold">Featured</span>
-                  </button>
+                  </a>
                   {Object.values(EXAMS_DATA).slice(0, 5).map((exam) => (
-                    <button
+                    <a
                       key={exam.id}
                       id={`dropdown-exam-${exam.id}`}
-                      type="button"
-                      onClick={() => handleNav('exam-detail', exam.id)}
+                      role="menuitem"
+                      {...makeLinkProps('exam-detail', exam.id)}
                       className="w-full text-left px-3 py-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 font-medium flex items-center justify-between"
                     >
                       <span>{exam.name}</span>
                       <span className="text-xs text-slate-400 dark:text-slate-500 tabular-nums">{exam.qualifyingEnglishWpm || exam.qualifyingHindiWpm} WPM</span>
-                    </button>
+                    </a>
                   ))}
                   <div className="border-t border-slate-100 dark:border-slate-700 my-1"></div>
-                  <button
+                  <a
                     id="dropdown-all-exams"
-                    type="button"
-                    onClick={() => handleNav('exams')}
-                    className="w-full text-left px-3 py-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                    role="menuitem"
+                    {...makeLinkProps('exams')}
+                    className="block w-full text-left px-3 py-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30"
                   >
-                    View All 8 Target Exams
-                  </button>
+                    View All {totalExamsCount} Target Exams
+                  </a>
                 </div>
               )}
             </div>
@@ -209,6 +230,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 id="nav-lang-dropdown"
                 type="button"
+                aria-expanded={langDropdownOpen}
+                aria-haspopup="true"
+                aria-controls="lang-menu-dropdown"
                 onClick={() => {
                   setLangDropdownOpen(!langDropdownOpen);
                   setExamsDropdownOpen(false);
@@ -220,41 +244,42 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 <span>Languages</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${langDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${langDropdownOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
 
               {langDropdownOpen && (
                 <div
                   id="lang-menu-dropdown"
+                  role="menu"
                   className="absolute left-0 mt-2 w-64 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
                 >
-                  <button
+                  <a
                     id="dropdown-hindi-typing"
-                    type="button"
-                    onClick={() => handleNav('hindi-typing')}
+                    role="menuitem"
+                    {...makeLinkProps('hindi-typing')}
                     className="w-full text-left px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/50 flex flex-col"
                   >
                     <span className="font-bold">Hindi Typing (Mangal)</span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">InScript & Remington GAIL</span>
-                  </button>
+                  </a>
 
-                  <button
+                  <a
                     id="dropdown-english-typing"
-                    type="button"
-                    onClick={() => handleNav('english-typing')}
+                    role="menuitem"
+                    {...makeLinkProps('english-typing')}
                     className="w-full text-left px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/50 flex flex-col"
                   >
                     <span className="font-bold">English Typing (DEST)</span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">1750 & 2000 Key Depressions</span>
-                  </button>
+                  </a>
                 </div>
               )}
             </div>
 
-            <button
+            <a
               id="nav-leaderboard"
-              type="button"
-              onClick={() => handleNav('leaderboard')}
+              {...makeLinkProps('leaderboard')}
+              aria-current={activePage === 'leaderboard' ? 'page' : undefined}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === 'leaderboard'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
@@ -262,12 +287,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Leaderboard
-            </button>
+            </a>
 
-            <button
+            <a
               id="nav-pricing"
-              type="button"
-              onClick={() => handleNav('pricing')}
+              {...makeLinkProps('pricing')}
+              aria-current={activePage === 'pricing' ? 'page' : undefined}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === 'pricing'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
@@ -275,12 +300,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Pricing
-            </button>
+            </a>
 
-            <button
+            <a
               id="nav-blog"
-              type="button"
-              onClick={() => handleNav('blog')}
+              {...makeLinkProps('blog')}
+              aria-current={activePage === 'blog' || activePage === 'blog-post' ? 'page' : undefined}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === 'blog' || activePage === 'blog-post'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
@@ -288,7 +313,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Guides
-            </button>
+            </a>
           </nav>
 
           {/* Zone 3: Actions & Account */}
@@ -302,9 +327,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
+                <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" aria-hidden="true" />
               ) : (
-                <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" />
+                <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" aria-hidden="true" />
               )}
             </button>
 
@@ -313,6 +338,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   id="nav-user-profile-btn"
                   type="button"
+                  aria-expanded={userDropdownOpen}
+                  aria-haspopup="true"
+                  aria-controls="nav-user-dropdown"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                   className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
@@ -322,47 +350,49 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="hidden sm:inline font-bold text-xs text-slate-800 dark:text-slate-100 max-w-[100px] truncate">
                     {(user.name || 'Candidate').split(' ')[0]}
                   </span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${userDropdownOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${userDropdownOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
 
                 {userDropdownOpen && (
                   <div
                     id="nav-user-dropdown"
+                    role="menu"
                     className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
                   >
                     <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-700">
                       <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{user.name}</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{user.email}</p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleNav('dashboard')}
-                      className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600"
+                    <a
+                      role="menuitem"
+                      {...makeLinkProps('dashboard')}
+                      className="block w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600"
                     >
                       My Dashboard & Analytics
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNav('leaderboard')}
-                      className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600"
+                    </a>
+                    <a
+                      role="menuitem"
+                      {...makeLinkProps('leaderboard')}
+                      className="block w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600"
                     >
                       Leaderboard Standing
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNav('referrals')}
-                      className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600"
+                    </a>
+                    <a
+                      role="menuitem"
+                      {...makeLinkProps('referrals')}
+                      className="block w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600"
                     >
                       Invite & Referrals
-                    </button>
+                    </a>
                     <div className="border-t border-slate-100 dark:border-slate-700 my-1"></div>
                     <button
                       type="button"
+                      role="menuitem"
                       id="nav-logout-btn"
                       onClick={handleSignOut}
                       className="w-full text-left px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2"
                     >
-                      <LogOut className="w-3.5 h-3.5" />
+                      <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Logout</span>
                     </button>
                   </div>
@@ -375,28 +405,29 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={onOpenAuth}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                <User className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                <User className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
                 <span>Login / Sign Up</span>
               </button>
             )}
 
-            <button
+            <a
               id="header-start-test-cta"
-              type="button"
-              onClick={() => handleNav('typing-test')}
+              {...makeLinkProps('typing-test')}
               className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
             >
               <span>Start Test</span>
-            </button>
+            </a>
 
             <button
               id="mobile-menu-toggle"
               type="button"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu-drawer"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -404,8 +435,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div
+        <nav
           id="mobile-menu-drawer"
+          aria-label="Mobile Navigation"
           className="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
           {user.isLoggedIn && (
@@ -429,102 +461,90 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           )}
 
-          <button
+          <a
             id="mobile-nav-home"
-            type="button"
-            onClick={() => handleNav('home')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('home')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Home
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-test"
-            type="button"
-            onClick={() => handleNav('typing-test')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('typing-test')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Typing Tests
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-touch-typing"
-            type="button"
-            onClick={() => handleNav('touch-typing')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('touch-typing')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Touch Typing Course
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-cpct"
-            type="button"
-            onClick={() => handleNav('cpct')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('cpct')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             MP CPCT Special Portal
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-exams"
-            type="button"
-            onClick={() => handleNav('exams')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('exams')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             All Government Exams
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-hindi"
-            type="button"
-            onClick={() => handleNav('hindi-typing')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('hindi-typing')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Hindi Typing (InScript & Remington GAIL)
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-english"
-            type="button"
-            onClick={() => handleNav('english-typing')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('english-typing')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             English Typing (DEST & TCS Pattern)
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-leaderboard"
-            type="button"
-            onClick={() => handleNav('leaderboard')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('leaderboard')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Leaderboard
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-pricing"
-            type="button"
-            onClick={() => handleNav('pricing')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('pricing')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Pricing & Plans
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-blog"
-            type="button"
-            onClick={() => handleNav('blog')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('blog')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Typing Guides & Blog
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-referrals"
-            type="button"
-            onClick={() => handleNav('referrals')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('referrals')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Invite & Referrals
-          </button>
-          <button
+          </a>
+          <a
             id="mobile-nav-dashboard"
-            type="button"
-            onClick={() => handleNav('dashboard')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            {...makeLinkProps('dashboard')}
+            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             User Dashboard & Progress
-          </button>
+          </a>
 
           {/* Mobile Auth actions */}
           <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
@@ -537,29 +557,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2"
               >
-                <User className="w-4 h-4" />
+                <User className="w-4 h-4" aria-hidden="true" />
                 <span>Login / Create Account</span>
               </button>
             )}
-            <div className="flex items-center justify-between px-1">
-              <button
-                id="mobile-auth-btn"
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (user.isLoggedIn) {
-                    handleNav('dashboard');
-                  } else {
-                    onOpenAuth();
-                  }
-                }}
-                className="text-xs font-bold text-slate-600 dark:text-slate-300"
-              >
-                {user.isLoggedIn ? 'Account Dashboard' : 'Email Login / Sign Up'}
-              </button>
-            </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

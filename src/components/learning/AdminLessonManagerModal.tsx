@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TouchTypingCourseLesson } from '../../types/touchTypingCourse';
 import { LearningProgressService } from '../../services/learningProgressService';
 import {
@@ -30,6 +30,15 @@ export const AdminLessonManagerModal: React.FC<AdminLessonManagerModalProps> = (
   const [searchQuery, setSearchQuery] = useState('');
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -79,11 +88,12 @@ export const AdminLessonManagerModal: React.FC<AdminLessonManagerModalProps> = (
     }, 800);
   };
 
-  const handleDelete = (lessonId: string) => {
+  const handleDelete = async (lessonId: string) => {
     if (confirmDeleteId !== lessonId) {
       setConfirmDeleteId(lessonId);
       return;
     }
+    await LearningProgressService.deleteAdminLesson(lessonId);
     const updated = lessons.filter((l) => l.id !== lessonId);
     onLessonsUpdated(updated);
     setConfirmDeleteId(null);
@@ -98,16 +108,21 @@ export const AdminLessonManagerModal: React.FC<AdminLessonManagerModalProps> = (
     : lessons;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-lesson-cms-title"
+    >
       <div className="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-md">
-              <BookOpen className="w-5 h-5" />
+              <BookOpen className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-900 dark:text-white">
+              <h2 id="admin-lesson-cms-title" className="text-xl font-black text-slate-900 dark:text-white">
                 Touch Typing Lesson CMS (Admin)
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -119,9 +134,10 @@ export const AdminLessonManagerModal: React.FC<AdminLessonManagerModalProps> = (
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close Lesson CMS"
             className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

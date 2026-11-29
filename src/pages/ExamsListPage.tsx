@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Search,
   Clock,
@@ -43,6 +44,13 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
 
   return (
     <div id="exams-list-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Government Typing Exams' }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Header */}
       <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
 import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Globe,
   Keyboard,
@@ -30,6 +31,13 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
 
   return (
     <div id="hindi-typing-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Hindi Typing Test' }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Hero Header */}
       <div className="bg-gradient-to-r from-amber-700 via-orange-800 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold uppercase tracking-wider">

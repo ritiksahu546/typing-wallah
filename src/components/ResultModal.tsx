@@ -2,6 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { ExamId, TestResultRecord } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { StorageService } from '../services/storageService';
+import { SITE_BASE_URL } from '../config/siteConfig';
+import { getPathForRoute } from '../utils/seo';
 import {
   Trophy,
   CheckCircle2,
@@ -67,7 +69,9 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   const handleMore = onPracticeMore || onNextTest || (() => {});
 
   const handleShare = () => {
-    const text = `I achieved ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah! #TypingWallah #GovtExams`;
+    const sharePath = exam ? getPathForRoute('exam-detail', exam.id) : '/typing-test';
+    const shareUrl = `${SITE_BASE_URL}${sharePath}`;
+    const text = `I achieved ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah! Practice free here: ${shareUrl} #TypingWallah #GovtExams`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopied(true);

@@ -3,6 +3,7 @@ import { ActivePage, ExamId, UserProfile, UserStatsSummary } from '../types';
 import { StorageService } from '../services/storageService';
 import { EXAMS_DATA } from '../data/exams';
 import { useAuth } from '../context/AuthContext';
+import { SITE_BASE_URL } from '../config/siteConfig';
 import {
   Trophy,
   Zap,
@@ -92,7 +93,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   const referralState = useMemo(() => StorageService.getReferralState(), [user.id]);
 
   const handleCopyReferral = () => {
-    const url = `${window.location.origin}/?ref=${referralState.myReferralCode}`;
+    const url = `${SITE_BASE_URL}/?ref=${referralState.myReferralCode}`;
     navigator.clipboard.writeText(url).catch(() => {});
     setCopiedReferral(true);
     setTimeout(() => setCopiedReferral(false), 2500);

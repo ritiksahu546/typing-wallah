@@ -1,4 +1,4 @@
-import { ExamId, TypingMetrics } from '../types';
+import { ExamId } from '../types';
 import { calculateExamScore, ExamScoreResult } from './examScoring';
 
 export function calculateTypingMetrics(
@@ -8,7 +8,8 @@ export function calculateTypingMetrics(
   totalDurationSeconds: number,
   backspaceCount: number,
   examId?: ExamId | 'general',
-  language: 'english' | 'hindi' = 'english'
+  language: 'english' | 'hindi' = 'english',
+  scoringMode: 'exam' | 'practice' = 'exam'
 ): ExamScoreResult {
   return calculateExamScore(
     typedText,
@@ -17,7 +18,8 @@ export function calculateTypingMetrics(
     totalDurationSeconds,
     backspaceCount,
     examId,
-    language
+    language,
+    scoringMode
   );
 }
 

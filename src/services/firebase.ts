@@ -1,19 +1,7 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import {
-  initializeFirestore,
-  getFirestore,
-  setLogLevel,
-  Firestore
-} from 'firebase/firestore';
+import type { FirebaseApp } from 'firebase/app';
+import type { Auth } from 'firebase/auth';
+import type { Firestore } from 'firebase/firestore/lite';
 import firebaseAppletConfig from '../../firebase-applet-config.json';
-
-// Suppress internal @firebase/firestore console.error spam when client operates in offline fallback mode
-try {
-  setLogLevel('silent');
-} catch {
-  // ignore
-}
 
 // Configuration from generated applet config with optional Vite env override
 const env = (import.meta as { env?: Record<string, string | undefined> }).env || {};
@@ -27,27 +15,72 @@ const firebaseConfig = {
   appId: env.VITE_FIREBASE_APP_ID || firebaseAppletConfig.appId,
 };
 
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-
-export const auth = getAuth(app);
-
-// Initialize Firestore: use custom database ID from config/env with long-polling auto-detection for iframe/proxy resilience
 const databaseId =
   env.VITE_FIREBASE_FIRESTORE_DATABASE_ID ||
   firebaseAppletConfig.firestoreDatabaseId;
 
-let firestoreInstance: Firestore;
-try {
-  firestoreInstance = initializeFirestore(
-    app,
-    { experimentalAutoDetectLongPolling: true },
-    databaseId
-  );
-} catch {
-  firestoreInstance = getFirestore(app, databaseId);
+let appPromise: Promise<FirebaseApp> | null = null;
+let authPromise: Promise<Auth> | null = null;
+let dbPromise: Promise<Firestore> | null = null;
+let cachedAuthInstance: Auth | null = null;
+
+/**
+ * Lazily initializes and returns the singleton FirebaseApp instance.
+ * Defers loading the Firebase SDK until actually needed so initial homepage paint stays lightweight.
+ */
+export function getFirebaseApp(): Promise<FirebaseApp> {
+  if (!appPromise) {
+    appPromise = import('firebase/app').then(({ initializeApp, getApps, getApp }) => {
+      return !getApps().length ? initializeApp(firebaseConfig) : getApp();
+    });
+  }
+  return appPromise;
 }
 
-export const db = firestoreInstance;
+/**
+ * Lazily loads `firebase/auth` and returns the singleton Auth instance.
+ */
+export function getFirebaseAuth(): Promise<Auth> {
+  if (!authPromise) {
+    authPromise = Promise.all([getFirebaseApp(), import('firebase/auth')]).then(
+      ([app, { getAuth }]) => {
+        const instance = getAuth(app);
+        cachedAuthInstance = instance;
+        return instance;
+      }
+    );
+  }
+  return authPromise;
+}
+
+/**
+ * Returns the Auth instance synchronously if already initialized, or `null` without triggering SDK loading.
+ */
+export function getCachedAuth(): Auth | null {
+  return cachedAuthInstance;
+}
+
+/**
+ * Lazily loads `firebase/firestore/lite` (lightweight REST-only SDK) and returns the singleton
+ * Firestore instance bound to the configured database ID.
+ */
+export function getFirebaseDb(): Promise<Firestore> {
+  if (!dbPromise) {
+    dbPromise = Promise.all([getFirebaseApp(), import('firebase/firestore/lite')]).then(
+      ([app, { getFirestore, setLogLevel }]) => {
+        // Suppress internal @firebase/firestore console.error spam when client operates in offline fallback mode
+        try {
+          setLogLevel('silent');
+        } catch {
+          // ignore
+        }
+
+        return getFirestore(app, databaseId);
+      }
+    );
+  }
+  return dbPromise;
+}
 
 /**
  * Wraps a Firestore operation with a fast timeout so offline/slow connections
@@ -70,6 +103,3 @@ export function withFirestoreTimeout<T>(promise: Promise<T>, timeoutMs: number =
       });
   });
 }
-
-export default app;
-

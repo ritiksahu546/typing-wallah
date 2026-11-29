@@ -134,58 +134,10 @@ service cloud.firestore {
       data.createdAt == request.time;
     }
 
-    // Security note: Firestore rules validate schema, user ownership, server timestamps,
-    // rate-limit cooldowns, human WPM/accuracy plausibility ceilings, and cross-document
-    // consistency with the user's immutable result document. They do not by themselves
-    // prove that a browser did not synthesize keystrokes; backend verification (/api/results/verify)
-    // provides additional validation and rate limiting.
-    function isBackedByVerifiedResult(data) {
-      return exists(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)) &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.userId == request.auth.uid &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.examId == data.examId &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.language == data.language &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.metrics.netWpm == data.netWpm &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.metrics.netWpm == data.wpm &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.metrics.grossWpm == data.grossWpm &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.metrics.accuracy == data.accuracy &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.metrics.errors == data.mistakes &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.durationSeconds == data.durationSeconds &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.metrics.elapsedSeconds >= 10 &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/results/$(data.testId)).data.metrics.totalChars >= 25;
-    }
-
-    function isValidLeaderboardEntry(data) {
-      return data.keys().hasOnly([
-        'userId', 'username', 'name', 'photoURL', 'avatar',
-        'wpm', 'netWpm', 'grossWpm', 'accuracy', 'mistakes',
-        'exam', 'examId', 'language', 'durationSeconds', 'isQualified',
-        'testId', 'date', 'timestamp', 'updatedAt'
-      ]) &&
-      data.userId == request.auth.uid &&
-      isValidString(data.username, 1, 100) &&
-      (!('name' in data) || isValidString(data.name, 1, 100)) &&
-      (!('photoURL' in data) || data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 2048)) &&
-      (!('avatar' in data) || data.avatar == null || (data.avatar is string && data.avatar.size() <= 2048)) &&
-      // Plausible human typing ceilings for public leaderboard rankings
-      isNumberInRange(data.netWpm, 0, 220) &&
-      isNumberInRange(data.wpm, 0, 220) &&
-      data.wpm == data.netWpm &&
-      isNumberInRange(data.grossWpm, 0, 240) &&
-      data.netWpm <= data.grossWpm &&
-      isNumberInRange(data.accuracy, 50, 100) &&
-      isNumberInRange(data.mistakes, 0, 50000) &&
-      isValidString(data.exam, 1, 120) &&
-      isValidString(data.examId, 1, 60) &&
-      data.language in ['english', 'hindi'] &&
-      isNumberInRange(data.durationSeconds, 10, 7200) &&
-      data.isQualified is bool &&
-      isValidString(data.testId, 1, 120) &&
-      (!('date' in data) || (data.date is string && data.date.size() <= 40)) &&
-      (!('timestamp' in data) || data.timestamp == request.time || isNumberInRange(data.timestamp, 1000000000000, 9999999999999)) &&
-      'updatedAt' in data &&
-      data.updatedAt == request.time &&
-      isBackedByVerifiedResult(data);
-    }
+    // Security note: Direct browser writes to /leaderboard are denied below so
+    // no authenticated client can forge public rankings via direct Firestore calls.
+    // Verified test results are stored in /users/{uid}/results and /user_results,
+    // and authoritative verification runs on POST /api/results/verify.
 
     function isValidCourseProgress(data, uid) {
       return data.keys().hasOnly([
@@ -323,39 +275,13 @@ service cloud.firestore {
     }
 
     // ===============================================================
-    // Public Leaderboard (One best-score document per user+exam+language)
+    // Public Leaderboard (Read-only for clients; no direct client writes)
     // ===============================================================
+    // Blocking ordinary client create/update prevents direct Firestore SDK or REST
+    // forgery of public rankings. Only trusted server/admin processes may write.
     match /leaderboard/{entryId} {
       allow read: if true;
-
-      allow create: if isAuthenticated() &&
-                    entryId == (request.auth.uid + '_' + request.resource.data.examId + '_' + request.resource.data.language) &&
-                    isValidLeaderboardEntry(request.resource.data);
-
-      // Only allow updating own entry when a genuinely new testId improves WPM
-      // (or improves/matches accuracy at equal WPM), and enforce a 5-second server-clock cooldown
-      allow update: if isAuthenticated() &&
-                    entryId == (request.auth.uid + '_' + request.resource.data.examId + '_' + request.resource.data.language) &&
-                    resource.data.userId == request.auth.uid &&
-                    request.resource.data.userId == request.auth.uid &&
-                    request.resource.data.examId == resource.data.examId &&
-                    request.resource.data.language == resource.data.language &&
-                    isValidLeaderboardEntry(request.resource.data) &&
-                    request.resource.data.testId != resource.data.testId &&
-                    (
-                      !('updatedAt' in resource.data) ||
-                      !(resource.data.updatedAt is timestamp) ||
-                      request.time >= resource.data.updatedAt + duration.value(5, 's')
-                    ) &&
-                    (
-                      request.resource.data.netWpm > resource.data.get('netWpm', resource.data.get('wpm', -1)) ||
-                      (
-                        request.resource.data.netWpm == resource.data.get('netWpm', resource.data.get('wpm', -1)) &&
-                        request.resource.data.accuracy >= resource.data.get('accuracy', 0)
-                      )
-                    );
-
-      allow delete: if isAdmin();
+      allow create, update, delete: if isAdmin();
     }
 
     // ===============================================================

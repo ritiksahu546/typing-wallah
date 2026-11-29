@@ -8,6 +8,9 @@ import {
   FingerKey
 } from '../data/touchTypingData';
 import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
+import { splitGraphemes } from '../engine/examScoring';
+import { playTypingFeedbackSound } from '../utils/soundEffects';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InteractiveHandGuide } from '../components/InteractiveHandGuide';
 import { TouchTypingKeyboard } from '../components/TouchTypingKeyboard';
 import {
@@ -159,22 +162,7 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
 
   const playClick = () => {
     if (!soundEnabled) return;
-    try {
-      const audioCtx = new (window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.05);
-    } catch {
-      // AudioContext unavailable
-    }
+    playTypingFeedbackSound('click');
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -271,6 +259,13 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
 
   return (
     <div id="learn-touch-typing-page" className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Learn Touch Typing' }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Compact Single-Row Top Bar so the entire Touch Typing Stage fits in 1 screen */}
       <div className="bg-slate-900 text-white rounded-xl px-3.5 py-2 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
@@ -563,28 +558,32 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
                     }`}
                     onClick={() => inputRef.current?.focus()}
                   >
-                    {targetText.split('').map((char, idx) => {
-                      let cls = 'transition-colors ';
-                      if (idx < typedInput.length) {
-                        if (typedInput[idx] === char) {
-                          cls +=
-                            'text-emerald-600 dark:text-emerald-400 bg-emerald-100/70 dark:bg-emerald-950/60 font-bold';
+                    {(() => {
+                      const targetUnits = splitGraphemes(targetText.normalize('NFC'));
+                      const typedUnits = splitGraphemes(typedInput.normalize('NFC'));
+                      return targetUnits.map((unit, idx) => {
+                        let cls = 'transition-colors ';
+                        if (idx < typedUnits.length) {
+                          if (typedUnits[idx] === unit) {
+                            cls +=
+                              'text-emerald-600 dark:text-emerald-400 bg-emerald-100/70 dark:bg-emerald-950/60 font-bold';
+                          } else {
+                            cls +=
+                              'text-rose-600 dark:text-rose-400 bg-rose-200 dark:bg-rose-950/80 font-bold underline';
+                          }
+                        } else if (idx === typedUnits.length) {
+                          cls += 'bg-blue-600 text-white rounded font-black animate-pulse px-0.5';
                         } else {
-                          cls +=
-                            'text-rose-600 dark:text-rose-400 bg-rose-200 dark:bg-rose-950/80 font-bold underline';
+                          cls += 'text-slate-400 dark:text-slate-500';
                         }
-                      } else if (idx === typedInput.length) {
-                        cls += 'bg-blue-600 text-white rounded font-black animate-pulse px-0.5';
-                      } else {
-                        cls += 'text-slate-400 dark:text-slate-500';
-                      }
 
-                      return (
-                        <span key={idx} className={cls}>
-                          {char}
-                        </span>
-                      );
-                    })}
+                        return (
+                          <span key={idx} className={cls}>
+                            {unit}
+                          </span>
+                        );
+                      });
+                    })()}
                   </div>
 
                   <div className="relative">

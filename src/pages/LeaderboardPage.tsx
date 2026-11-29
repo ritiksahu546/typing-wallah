@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { ActivePage, ExamId, LeaderboardItem, UserProfile } from '../types';
 import { StorageService } from '../services/storageService';
-import { db, withFirestoreTimeout } from '../services/firebase';
-import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
+import { getFirebaseDb, withFirestoreTimeout } from '../services/firebase';
 import {
   Trophy,
   Info,
@@ -29,6 +28,10 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   const fetchOnlineScores = async () => {
     try {
       setIsLoadingFirestore(true);
+      const [db, { collection, query, orderBy, limit, getDocs }] = await Promise.all([
+        getFirebaseDb(),
+        import('firebase/firestore/lite')
+      ]);
       const q = query(collection(db, 'leaderboard'), orderBy('netWpm', 'desc'), limit(50));
       const querySnapshot = await withFirestoreTimeout(getDocs(q), 2500);
 
@@ -148,7 +151,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         <div className="bg-white/5 border border-white/15 rounded-2xl p-3.5 text-xs text-white/90 flex items-start space-x-2.5 max-w-2xl">
           <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
           <p>
-            <strong>Validation Policy:</strong> Only real completed typing tests with verified Net WPM and accuracy bounds appear on this board. Sign in before taking a test to publish your best score to the cloud leaderboard.
+            <strong>Validation Policy:</strong> Public leaderboard rankings are server-verified and protected against direct browser edits. Your completed test scores are always saved locally and synced to your personal Candidate Dashboard when signed in.
           </p>
         </div>
       </div>

@@ -1,5 +1,5 @@
-import React from 'react';
-import { AlertCircle, ArrowRight, RotateCcw } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { AlertCircle, ArrowRight } from 'lucide-react';
 
 interface EarlySubmitModalProps {
   isOpen: boolean;
@@ -18,6 +18,15 @@ export const EarlySubmitModal: React.FC<EarlySubmitModalProps> = ({
   typedWords,
   totalWords
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCancel();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onCancel]);
+
   if (!isOpen) return null;
 
   const minutes = Math.floor(remainingSeconds / 60);
@@ -32,6 +41,9 @@ export const EarlySubmitModal: React.FC<EarlySubmitModalProps> = ({
     >
       <div
         id="early-submit-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="early-submit-modal-title"
         className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
@@ -40,7 +52,7 @@ export const EarlySubmitModal: React.FC<EarlySubmitModalProps> = ({
             <AlertCircle className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 id="early-submit-modal-title" className="text-lg font-bold text-slate-900 dark:text-white">
               Submit Test Early?
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
