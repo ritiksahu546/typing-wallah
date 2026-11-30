@@ -8,6 +8,7 @@ import { TouchTypingVisualStage, getFingerForKey } from '../TouchTypingVisualSta
 import { LessonResultModal } from './LessonResultModal';
 import { LockedLessonNotice } from './LockedLessonNotice';
 import { LearningProgressService } from '../../services/learningProgressService';
+import { trackEvent } from '../../services/analytics';
 import { playTypingFeedbackSound } from '../../utils/soundEffects';
 import {
   BookOpen,
@@ -290,6 +291,17 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
     setLatestNextUnlocked(record.nextUnlocked);
     setShowResultModal(true);
     onProgressUpdated(record.updatedProgress);
+
+    trackEvent('lesson_complete', {
+      exam_type: 'touch-typing',
+      typing_language: 'english',
+      keyboard_layout: 'standard',
+      test_duration: Math.max(1, Math.round(durationSeconds)),
+      wpm: netWpm,
+      accuracy,
+      lesson_number: lesson.lessonNumber,
+      passed: record.passed
+    });
 
     if (record.passed) {
       playTone('success', soundEnabled);

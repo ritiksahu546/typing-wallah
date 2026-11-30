@@ -12,6 +12,7 @@ import { PASSAGES_DATA } from '../data/passages';
 import { calculateTypingMetrics } from '../engine/metrics';
 import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
 import { StorageService } from '../services/storageService';
+import { trackEvent } from '../services/analytics';
 import { playTypingFeedbackSound } from '../utils/soundEffects';
 import { ResultModal } from './ResultModal';
 import { SubscriptionModal } from './SubscriptionModal';
@@ -108,6 +109,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const startTimeRef = useRef<number | null>(null);
   const accumulatedElapsedRef = useRef<number>(0);
   const hasSubmittedRef = useRef<boolean>(false);
+  const hasTrackedStartRef = useRef<boolean>(false);
   const activeWordRef = useRef<HTMLSpanElement | null>(null);
   const referenceContainerRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -329,6 +331,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       minKeystrokeIntervalMs,
       pasteEventsDetected: pasteEventsRef.current
     });
+    trackEvent(scoringMode === 'exam' ? 'mock_test_complete' : 'typing_test_complete', {
+      exam_type: selectedExamId,
+      typing_language: language,
+      keyboard_layout: language === 'hindi' ? keyboardLayout : 'standard',
+      test_duration: safeDurationSeconds,
+      wpm: metrics.netWpm,
+      accuracy: metrics.accuracy
+    });
     setActiveResult(resultRecord);
   }, [
     typedText,
@@ -406,6 +416,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     startTimeRef.current = null;
     accumulatedElapsedRef.current = 0;
     hasSubmittedRef.current = false;
+    hasTrackedStartRef.current = false;
     keystrokeIntervalsRef.current = [];
     lastKeystrokeAtRef.current = null;
     pasteEventsRef.current = 0;
@@ -451,13 +462,26 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     };
   }, [isPassageDropdownOpen]);
 
+  const markTestStarted = () => {
+    if (!startTimeRef.current) startTimeRef.current = Date.now();
+    if (!hasTrackedStartRef.current) {
+      hasTrackedStartRef.current = true;
+      trackEvent(scoringMode === 'exam' ? 'mock_test_start' : 'typing_test_start', {
+        exam_type: selectedExamId,
+        typing_language: language,
+        keyboard_layout: language === 'hindi' ? keyboardLayout : 'standard',
+        test_duration: Math.max(10, Math.round(durationSeconds || 600))
+      });
+    }
+    setIsActive(true);
+  };
+
   // Handle Input Changes
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     if (isFinished) return;
     let val = e.target.value;
     if (!isActive && val.length > 0) {
-      if (!startTimeRef.current) startTimeRef.current = Date.now();
-      setIsActive(true);
+      markTestStarted();
     }
     if (language === 'hindi' && useVirtualRemington && val.length > typedText.length) {
       val = transliterateNewInputToHindi(typedText, val, keyboardLayout);
@@ -480,8 +504,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
     // Start on first key
     if (!isActive && e.key.length === 1) {
-      if (!startTimeRef.current) startTimeRef.current = Date.now();
-      setIsActive(true);
+      markTestStarted();
     }
 
     if (e.key === 'Backspace' || e.key === 'Enter' || e.key === ' ' || e.key.length === 1) {
@@ -573,6 +596,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             onChange={(e) => {
               const newExam = e.target.value as ExamId;
               setSelectedExamId(newExam);
+              trackEvent('exam_selected', {
+                exam_type: newExam,
+                typing_language: language,
+                keyboard_layout: language === 'hindi' ? keyboardLayout : 'standard',
+                selection_source: 'exam_selector'
+              });
               handleReset();
             }}
             className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer"

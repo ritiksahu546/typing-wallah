@@ -4,10 +4,12 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { BLOG_POSTS } from './data/blogs';
 import { StorageService } from './services/storageService';
 import { getPathForRoute, parseRouteFromPath, updatePageSeo } from './utils/seo';
+import { trackEvent, trackPageView } from './services/analytics';
 
 // Layout Components
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { AnalyticsConsentBanner } from './components/AnalyticsConsentBanner';
 
 // Eager HomePage for instant initial paint; lazy-load secondary routes and modals to minimize main bundle
 import { HomePage } from './pages/HomePage';
@@ -129,7 +131,7 @@ function AppContent() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Sync URL and SEO tags on route changes
+  // Sync URL, SEO tags, and GA4 SPA page_view on route changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updatePageSeo(activePage, selectedExamId, selectedBlogPost);
@@ -138,11 +140,18 @@ function AppContent() {
     if (window.location.pathname !== targetPath && activePage !== '404') {
       window.history.pushState({}, '', targetPath);
     }
+
+    const trackedPath = activePage === '404' ? window.location.pathname : targetPath;
+    trackPageView(trackedPath, document.title);
   }, [activePage, selectedExamId, selectedBlogPost]);
 
   const handleNavigate = (page: ActivePage, examId?: ExamId) => {
     if (examId) {
       setSelectedExamId(examId);
+      trackEvent('exam_selected', {
+        exam_type: examId,
+        selection_source: 'navigation'
+      });
     }
     if (page === 'seo-page') {
       setActivePage('exams');
@@ -157,7 +166,16 @@ function AppContent() {
     duration?: number,
     layout?: HindiKeyboardLayout
   ) => {
-    if (examId) setSelectedExamId(examId);
+    if (examId) {
+      setSelectedExamId(examId);
+      trackEvent('exam_selected', {
+        exam_type: examId,
+        typing_language: lang,
+        keyboard_layout: lang === 'hindi' ? layout : lang ? 'standard' : undefined,
+        test_duration: duration,
+        selection_source: 'start_test'
+      });
+    }
     if (lang) setTestLanguage(lang);
     if (duration) setTestDuration(duration);
     if (layout) setHindiLayout(layout);
@@ -329,6 +347,9 @@ function AppContent() {
 
       {/* Universal Footer with Trust Disclaimer (hidden during typing test sessions) */}
       {!isTypingSession && <Footer onNavigate={handleNavigate} />}
+
+      {/* Opt-in GA4 Consent Banner (production domain only, hidden during active typing sessions) */}
+      <AnalyticsConsentBanner onNavigate={handleNavigate} hidden={isTypingSession} />
 
       {/* Lazy-loaded Auth Modal */}
       {isAuthModalOpen && (

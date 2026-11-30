@@ -17,8 +17,8 @@ Loop 6 Final Launch Validation completed all security, serverless API, anti-forg
 | Check | Command / Target | Result |
 | :--- | :--- | :--- |
 | TypeScript Type Check | `npm run lint` (`tsc --noEmit`) | **PASS** (exit code `0`, 0 errors) |
-| Production Build + Prerender | `npm run build` (`vite build && tsx scripts/prerender.ts`) | **PASS** (exit code `0`, `8.24s`, **0 >500 kB warnings**, 34 public SEO HTML routes + 5 noindex shells + `404.html` + `sitemap.xml` + `robots.txt` + `server-lib.mjs`) |
-| Automated Test Suite | `npm test` (`tsx src/engine/__tests__/typingEngine.test.ts`) | **PASS** (exit code `0`, **23 / 23** test suites passed) |
+| Production Build + Prerender | `npm run build` (`vite build && tsx scripts/prerender.ts`) | **PASS** (exit code `0`, `8.04s`, **0 >500 kB warnings**, 34 public SEO HTML routes + 5 noindex shells + `404.html` + `sitemap.xml` + `robots.txt` + `server-lib.mjs`) |
+| Automated Test Suite | `npm test` (`tsx src/engine/__tests__/typingEngine.test.ts`) | **PASS** (exit code `0`, **24 / 24** test suites passed — includes GA4 Test 24) |
 | Dependency Security Audit | `bun audit` | **PASS — 0 vulnerabilities** (`No vulnerabilities found (checked 406 packages)`) |
 | Vercel Serverless Bundle Check | `esbuild api/health.ts api/results/verify.ts --bundle --platform=node --format=esm --packages=external` | **PASS** (`health.js` `1.2 kB`, `results/verify.js` `126.0 kB`, bundled in `18ms`) |
 | Firestore Rules Deployment | `DeployRules` -> `typingwallah-9e75b` | **PASS** (hardened `firestore.rules` deployed; direct non-admin `/leaderboard/{entryId}` writes blocked) |
@@ -92,14 +92,29 @@ Loop 6 Final Launch Validation completed all security, serverless API, anti-forg
 ### 5. Bundle & Performance Optimization (Lazy Firebase + `firestore/lite`)
 - **Affected Files**: `src/services/firebase.ts`, `src/context/AuthContext.tsx`, `src/services/storageService.ts`, `src/services/learningProgressService.ts`, `src/pages/LeaderboardPage.tsx`, `src/pages/HomePage.tsx`, `src/data/homeSummary.ts`, `src/App.tsx`, `vite.config.ts`, `index.html`
 - **Fresh Build Output (`npm run build`, 2026-11-29)**:
-  - Entry JS `dist/assets/index-*.js`: **179.48 kB** (`39.99 kB` gzip)
-  - CSS `dist/assets/index-*.css`: **118.21 kB** (`16.91 kB` gzip)
+  - Entry JS `dist/assets/index-*.js`: **188.04 kB** (`42.33 kB` gzip)
+  - CSS `dist/assets/index-*.css`: **118.96 kB** (`17.00 kB` gzip)
   - `vendor-firebase-firestore`: **152.45 kB** (`34.74 kB` gzip — down from `518.44 kB`, NOT preloaded on homepage)
   - `vendor-firebase-auth`: **197.73 kB** (`39.39 kB` gzip)
   - `vendor-firebase-core`: **42.32 kB** (`9.38 kB` gzip)
   - `vendor-react`: **425.73 kB** (`127.69 kB` gzip)
   - `vendor-misc`: **7.31 kB** (`2.97 kB` gzip)
   - **Zero** Vite >500 kB chunk warnings.
+
+### 6. Google Analytics 4 Integration (`G-WRWX7VVTMR`)
+- **Existing Codebase Audit**: Confirmed zero pre-existing GA4, `gtag.js`, or `firebase/analytics` integrations (`firebase-applet-config.json` had `"measurementId": ""`), avoiding duplicate tags or Firebase Analytics SDK overhead.
+- **Affected Files**: `src/services/analytics.ts` (new), `src/components/AnalyticsConsentBanner.tsx` (new), `src/App.tsx`, `src/components/AuthenticExamTyping.tsx`, `src/components/learning/CourseLessonPlayer.tsx`, `src/context/AuthContext.tsx`, `src/pages/StaticPages.tsx`, `scripts/prerender.ts`, `.env.example`, `src/engine/__tests__/typingEngine.test.ts`
+- **Implementation Highlights**:
+  - **Production-Only Hostname Gate**: Active strictly when `window.location.hostname === 'www.typingwallah.co.in'`. Disabled on `localhost`, `127.0.0.1`, `*.vercel.app`, `*.run.app`, and non-www/preview hosts.
+  - **Opt-In Consent & Privacy Policy**: No `gtag.js` script is fetched and no cookies/events are sent until the user opts in via `AnalyticsConsentBanner` (hidden during active typing sessions) or the Privacy Policy controls. Revoking consent immediately sets `window['ga-disable-G-WRWX7VVTMR'] = true`, updates Consent Mode v2 (`analytics_storage: 'denied'`), and expires `_ga*` cookies. Updated `PrivacyPolicyPage` and pre-rendered `/privacy-policy` HTML with clear GA4 disclosures and an interactive preference toggle.
+  - **Zero Duplicate Tracking & SPA Page Views**: No static `<script>` in `index.html`; dynamic `async` script loader enforces singleton injection; `gtag('config', 'G-WRWX7VVTMR', { send_page_view: false, anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false })` prevents automatic initial duplicate hits; `trackPageView()` strips query strings/hashes and suppresses consecutive duplicate `page_view` calls on SPA route changes.
+  - **All 8 Custom Events & Strict PII Stripping**:
+    - `typing_test_start`, `typing_test_complete`, `mock_test_start`, `mock_test_complete` (`AuthenticExamTyping.tsx`, guarded per session)
+    - `lesson_complete` (`CourseLessonPlayer.tsx`)
+    - `sign_up`, `login` (`AuthContext.tsx`)
+    - `exam_selected` (`App.tsx`, `AuthenticExamTyping.tsx`)
+    - `sanitizeAnalyticsParams()` allowlists only non-personal fields (`exam_type`, `typing_language`, `keyboard_layout`, `test_duration`, `wpm`, `accuracy`, `lesson_number`, `passed`, `method`, `selection_source`, `page_path`, `page_title`) and strips names, emails, passwords, Firebase UIDs, and typed text. All analytics calls are wrapped in `try/catch` so script or ad-blocker failures never disrupt typing tests.
+- **Test Evidence**: `npm test` **Test 24** passed, verifying `G-WRWX7VVTMR`, exact hostname gating, opt-in consent & revocation, singleton script load, `send_page_view: false`, consecutive SPA `page_view` deduplication, PII parameter stripping, all 8 custom events, and error isolation. *(Live GA4 Realtime / DebugView receipt on `https://www.typingwallah.co.in` has NOT yet been verified externally and should be confirmed after deploying to Vercel.)*
 
 ---
 
@@ -122,6 +137,7 @@ All code-level critical issues are resolved and verified. The following items st
 2. **Distributed Cross-Instance Serverless Rate Limiting (Requires External Store)**:
    - Current IP burst, user sliding-window, and duplicate-replay limiters operate cleanly in bounded memory per warm Vercel container (`MAX_TRACKED_KEYS = 10,000`).
    - **For multi-region/cold-start strictness**: Connect Upstash Redis or Vercel KV via environment variables to persist rate-limit and replay keys across serverless instances.
-3. **Live Vercel Production Smoke Check & Firebase Authorized Domain Confirmation**:
+3. **Live Vercel Production Smoke Check, GA4 Realtime Verification & Firebase Authorized Domain Confirmation**:
    - After deploying this commit to Vercel, verify live responses on `https://www.typingwallah.co.in/api/health`, `https://www.typingwallah.co.in/api/results/verify`, `https://typing-wallah.vercel.app/` (308/301 -> `www`), direct refresh on `/exam/cpct`, `/cpct`, `/admin`, and `/does-not-exist` (404).
+   - After opting in on `https://www.typingwallah.co.in`, verify live `page_view` and custom events (`typing_test_start`, `typing_test_complete`, `mock_test_start`, `mock_test_complete`, `lesson_complete`, `sign_up`, `login`, `exam_selected`) appear in **GA4 Realtime / DebugView** for property `G-WRWX7VVTMR` with zero PII parameters, and confirm zero GA4 requests occur on `localhost` or preview deployments.
    - Confirm `www.typingwallah.co.in` is listed in **Firebase Console -> Authentication -> Settings -> Authorized domains**.

@@ -274,6 +274,15 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       </section>`;
   }
 
+  if (route.page === 'privacy') {
+    return `
+      <section>
+        <h2>Privacy, Keystroke Protection &amp; Opt-In Google Analytics 4</h2>
+        <p>Typing Wallah evaluates keystrokes inside browser memory and never transmits names, emails, passwords, Firebase User IDs, or typed passage text to external analytics providers.</p>
+        <p>On www.typingwallah.co.in, optional Google Analytics 4 (G-WRWX7VVTMR) is disabled by default until you explicitly opt in, and collects only non-personal usage metrics (exam type, typing language, keyboard layout, test duration, WPM, and accuracy).</p>
+      </section>`;
+  }
+
   return `
     <section>
       <h2>Explore Typing Wallah</h2>

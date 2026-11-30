@@ -43,6 +43,20 @@ import {
 } from '../../utils/seoRoutes';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS } from '../../data/homeSummary';
 import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
+import {
+  GA4_MEASUREMENT_ID,
+  GA4_PRODUCTION_HOSTNAME,
+  isAnalyticsAllowedHost,
+  sanitizeAnalyticsParams,
+  initAnalytics,
+  setAnalyticsConsent,
+  trackPageView,
+  trackEvent,
+  __setAnalyticsRuntimeForTesting,
+  __resetAnalyticsForTesting,
+  type AnalyticsConsentState,
+  type AnalyticsEventName
+} from '../../services/analytics';
 import { TestResultRecord } from '../../types';
 
 function createValidResultFixture(overrides?: Partial<TestResultRecord>): TestResultRecord {
@@ -1220,7 +1234,173 @@ async function runTypingEngineTests() {
     console.log('✓ Test 23 passed: Fail-closed leaderboard, Vercel API handlers, 100% route refresh & 34-page SEO audit');
   }
 
-  console.log('\nAll 23 automated test suites passed successfully!');
+  // 24. Google Analytics 4 Integration: Hostname Gating, Consent, Deduplication, PII Stripping & Custom Events
+  {
+    assert.equal(GA4_MEASUREMENT_ID, 'G-WRWX7VVTMR', 'GA4 Measurement ID must be G-WRWX7VVTMR');
+    assert.equal(GA4_PRODUCTION_HOSTNAME, 'www.typingwallah.co.in', 'GA4 production hostname must be www.typingwallah.co.in');
+
+    // A. Hostname restriction: enabled ONLY on www.typingwallah.co.in
+    assert.equal(isAnalyticsAllowedHost('www.typingwallah.co.in'), true, 'Production hostname must be allowed');
+    for (const blockedHost of [
+      'localhost',
+      '127.0.0.1',
+      'typing-wallah.vercel.app',
+      'typing-wallah-git-preview-123.vercel.app',
+      'typingwallah.co.in',
+      'ais-dev-preview.run.app'
+    ]) {
+      assert.equal(
+        isAnalyticsAllowedHost(blockedHost),
+        false,
+        `Analytics must be disabled on non-production host "${blockedHost}"`
+      );
+    }
+
+    // B. No static duplicate gtag.js script in index.html
+    const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+    assert.ok(
+      !indexHtml.includes('googletagmanager.com/gtag/js'),
+      'index.html must not statically load gtag.js (prevents tracking on localhost/previews and before consent)'
+    );
+
+    // C. Strict PII stripping & parameter allowlisting
+    const sanitized = sanitizeAnalyticsParams({
+      exam_type: 'cpct',
+      typing_language: 'hindi',
+      keyboard_layout: 'remington_gail',
+      test_duration: 900,
+      wpm: 34.67,
+      accuracy: 96.42,
+      name: 'Ritik Kumar',
+      email: 'user@example.com',
+      password: 'secret-password',
+      uid: 'firebase_uid_123',
+      user_id: 'firebase_uid_123',
+      typedText: 'Actual user typed passage text',
+      selection_source: 'bad@email.com'
+    });
+    assert.deepEqual(sanitized, {
+      exam_type: 'cpct',
+      typing_language: 'hindi',
+      keyboard_layout: 'remington_gail',
+      test_duration: 900,
+      wpm: 34.7,
+      accuracy: 96.4
+    });
+
+    // D. Consent gating, single script load, SPA page_view dedupe, and all 8 custom events
+    let storedConsent: AnalyticsConsentState = 'unset';
+    let scriptLoads = 0;
+    let disableFlag = false;
+    let clearedCookies = false;
+    const gtagCalls: Array<{ cmd: string; target: unknown; params?: Record<string, unknown> }> = [];
+
+    __setAnalyticsRuntimeForTesting({
+      getHostname: () => 'www.typingwallah.co.in',
+      getPathname: () => '/exam/cpct?ref=TW-SECRET',
+      getTitle: () => 'MP CPCT Typing Test',
+      getConsent: () => storedConsent,
+      setStoredConsent: (c) => {
+        storedConsent = c;
+      },
+      ensureScriptLoaded: () => {
+        scriptLoads++;
+      },
+      dispatchGtag: (cmd, target, params) => {
+        gtagCalls.push({ cmd, target, params });
+      },
+      setDisableFlag: (_id, disabled) => {
+        disableFlag = disabled;
+      },
+      clearAnalyticsCookies: () => {
+        clearedCookies = true;
+      }
+    });
+
+    // Before consent: zero loads and zero events
+    assert.equal(initAnalytics(), false, 'Analytics must stay inactive while consent is unset');
+    assert.equal(trackPageView('/exam/cpct'), false, 'page_view must not fire before consent');
+    assert.equal(scriptLoads, 0, 'gtag.js script must not load before consent');
+    assert.equal(gtagCalls.length, 0, 'No gtag calls allowed before consent');
+
+    // Grant consent: loads once, configures send_page_view: false, and sends initial normalized page_view
+    setAnalyticsConsent('granted');
+    assert.equal(scriptLoads, 1, 'gtag.js script must load exactly once on consent grant');
+    assert.equal(disableFlag, false);
+
+    const configCall = gtagCalls.find((c) => c.cmd === 'config');
+    assert.ok(configCall, 'gtag config must be called');
+    assert.equal(configCall.target, 'G-WRWX7VVTMR');
+    assert.equal(configCall.params?.send_page_view, false, 'Automatic GA4 page_view must be disabled to prevent duplicates');
+
+    const firstPageViews = gtagCalls.filter((c) => c.cmd === 'event' && c.target === 'page_view');
+    assert.equal(firstPageViews.length, 1, 'Initial page_view must fire once upon consent grant');
+    assert.equal(firstPageViews[0].params?.page_path, '/exam/cpct', 'Query strings must be stripped from page_path');
+
+    // Consecutive duplicate page_view on same path is suppressed
+    assert.equal(trackPageView('/exam/cpct?foo=bar', 'MP CPCT Typing Test'), false, 'Duplicate page_view on same path must be suppressed');
+    // Navigating to a new route fires a fresh page_view
+    assert.equal(trackPageView('/typing-test', 'Typing Test'), true, 'New route must dispatch page_view');
+    assert.equal(trackPageView('/typing-test', 'Typing Test'), false, 'Duplicate on new route must be suppressed');
+    // Navigating back to previous route dispatches again
+    assert.equal(trackPageView('/exam/cpct', 'MP CPCT Typing Test'), true, 'Returning to previous route must dispatch page_view');
+
+    // Verify all 8 required custom events dispatch cleanly with sanitized params
+    const requiredEvents: AnalyticsEventName[] = [
+      'typing_test_start',
+      'typing_test_complete',
+      'mock_test_start',
+      'mock_test_complete',
+      'lesson_complete',
+      'sign_up',
+      'login',
+      'exam_selected'
+    ];
+    for (const evt of requiredEvents) {
+      const ok = trackEvent(evt, {
+        exam_type: 'ssc-chsl',
+        typing_language: 'english',
+        keyboard_layout: 'standard',
+        test_duration: 600,
+        wpm: 42,
+        accuracy: 97.5,
+        email: 'never-send@example.com',
+        uid: 'never-send-uid'
+      });
+      assert.equal(ok, true, `Custom event "${evt}" must dispatch when consent is granted on production`);
+      const lastCall = gtagCalls[gtagCalls.length - 1];
+      assert.equal(lastCall.cmd, 'event');
+      assert.equal(lastCall.target, evt);
+      assert.equal(lastCall.params?.email, undefined, `Event "${evt}" must never include email`);
+      assert.equal(lastCall.params?.uid, undefined, `Event "${evt}" must never include uid`);
+      assert.equal(lastCall.params?.exam_type, 'ssc-chsl');
+    }
+
+    // Revoking consent disables analytics immediately and clears cookies
+    setAnalyticsConsent('denied');
+    assert.equal(disableFlag, true, 'Revoking consent must set ga-disable flag');
+    assert.equal(clearedCookies, true, 'Revoking consent must clear analytics cookies');
+    assert.equal(trackEvent('typing_test_start', { exam_type: 'cpct' }), false, 'Events must not fire after opt-out');
+
+    // Failure isolation: throwing gtag implementation must NEVER crash typing tests
+    storedConsent = 'granted';
+    __setAnalyticsRuntimeForTesting({
+      getHostname: () => 'www.typingwallah.co.in',
+      getConsent: () => 'granted',
+      ensureScriptLoaded: () => {
+        throw new Error('Blocked by ad blocker');
+      },
+      dispatchGtag: () => {
+        throw new Error('gtag crashed');
+      }
+    });
+    assert.equal(trackEvent('typing_test_complete', { exam_type: 'cpct', wpm: 40, accuracy: 95 }), false);
+    __resetAnalyticsForTesting();
+
+    console.log('✓ Test 24 passed: GA4 (G-WRWX7VVTMR) hostname gating, consent, SPA page_view dedupe, PII guard & 8 custom events');
+  }
+
+  console.log('\nAll 24 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {

@@ -1,10 +1,18 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { ActivePage } from '../types';
 import { StorageService } from '../services/storageService';
 import { useAuth } from '../context/AuthContext';
 import { FREE_PLAN, PAYMENTS_ENABLED, UPCOMING_PAID_PLANS } from '../config/plans';
 import { SITE_BASE_URL } from '../config/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import {
+  AnalyticsConsentState,
+  GA4_MEASUREMENT_ID,
+  GA4_PRODUCTION_HOSTNAME,
+  getAnalyticsConsent,
+  onAnalyticsConsentChange,
+  setAnalyticsConsent
+} from '../services/analytics';
 import {
   CheckCircle2,
   AlertTriangle,
@@ -185,26 +193,84 @@ export const DisclaimerPage: React.FC<StaticPageProps> = () => {
 };
 
 export const PrivacyPolicyPage: React.FC<StaticPageProps> = () => {
+  const [analyticsConsent, setConsentState] = useState<AnalyticsConsentState>(() =>
+    getAnalyticsConsent()
+  );
+
+  useEffect(() => {
+    return onAnalyticsConsentChange((next) => setConsentState(next));
+  }, []);
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">Privacy Policy</h1>
-        <p className="text-xs text-slate-400">Last Updated: October 2026</p>
+        <p className="text-xs text-slate-400">Last Updated: November 2026</p>
 
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           <h3 className="text-base font-bold text-slate-900 dark:text-white">1. Information Collection</h3>
           <p>
-            Typing Wallah is engineered with privacy as a foundational principle. For guest users, typing attempts, keystroke counts, WPM figures, and history are saved within your device's browser <strong>LocalStorage</strong>. When you sign in with an account, your test history and progress are synchronized securely with your account profile.
+            Typing Wallah is engineered with privacy as a foundational principle. For guest users, typing attempts, keystroke counts, WPM figures, and history are saved within your device&apos;s browser <strong>LocalStorage</strong>. When you sign in with an account, your test history and progress are synchronized securely with your account profile.
           </p>
 
           <h3 className="text-base font-bold text-slate-900 dark:text-white">2. Keystroke Logging Protection</h3>
           <p>
-            We do not transmit your individual raw keystroke timing data or typed texts to external ad networks or third parties. Keystrokes are evaluated inside your browser's memory for real-time accuracy scoring.
+            We do not transmit your individual raw keystroke timing data or typed texts to external ad networks or analytics providers. Keystrokes are evaluated inside your browser&apos;s memory for real-time accuracy scoring.
           </p>
 
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">3. Local Data Clearing</h3>
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">3. Google Analytics 4 &amp; Privacy Controls</h3>
           <p>
-            You may clear your local typing records and test history at any time using your browser settings.
+            On our official production website (<strong>{GA4_PRODUCTION_HOSTNAME}</strong>), Typing Wallah uses <strong>Google Analytics 4</strong> (Measurement ID: <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]">{GA4_MEASUREMENT_ID}</code>) strictly when you opt in. Analytics is disabled by default until you grant consent, and is never enabled on local development or preview environments.
+          </p>
+          <p>
+            When enabled, we send only aggregated, non-personal product usage signals—such as page paths (without query strings), exam category (<code>exam_type</code>), typing language (<code>typing_language</code>), keyboard layout (<code>keyboard_layout</code>), test duration (<code>test_duration</code>), and aggregate score metrics (<code>wpm</code> and <code>accuracy</code>). We <strong>never</strong> send your name, email address, password, Firebase User ID, or actual typed passage text to Google Analytics, and we disable Google Signals and advertising personalization.
+          </p>
+
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="space-y-0.5">
+              <p className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
+                Your Analytics Preference
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Current status:{' '}
+                <strong className="text-slate-900 dark:text-white capitalize">
+                  {analyticsConsent === 'granted'
+                    ? 'Enabled (Opted In)'
+                    : analyticsConsent === 'denied'
+                    ? 'Disabled (Opted Out)'
+                    : 'Disabled (Not Yet Chosen)'}
+                </strong>
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setAnalyticsConsent('denied')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                  analyticsConsent === 'denied'
+                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                    : 'border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                Disable Analytics
+              </button>
+              <button
+                type="button"
+                onClick={() => setAnalyticsConsent('granted')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  analyticsConsent === 'granted'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white'
+                }`}
+              >
+                Enable Analytics
+              </button>
+            </div>
+          </div>
+
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">4. Local Data Clearing</h3>
+          <p>
+            You may clear your local typing records, analytics consent choice, and test history at any time using your browser settings.
           </p>
         </div>
       </div>

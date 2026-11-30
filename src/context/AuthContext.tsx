@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import type { User } from 'firebase/auth';
 import { getFirebaseAuth, getFirebaseDb, withFirestoreTimeout } from '../services/firebase';
 import { StorageService } from '../services/storageService';
+import { trackEvent } from '../services/analytics';
 import { ExamId, UserProfile } from '../types';
 
 interface AuthContextType {
@@ -296,6 +297,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     ]);
     const cred = await signInWithEmailAndPassword(authInstance, cleanEmail, pass);
     await syncUserProfile(cred.user);
+    trackEvent('login', { method: 'email' });
   };
 
   // Email / Password Sign Up via Firebase Authentication
@@ -345,6 +347,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
 
     await syncUserProfile(cred.user);
+    trackEvent('sign_up', {
+      method: 'email',
+      exam_type: targetExam
+    });
   };
 
   // Password Reset
