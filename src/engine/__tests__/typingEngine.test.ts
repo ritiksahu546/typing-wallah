@@ -57,6 +57,19 @@ import {
   splitPassageWords
 } from '../../utils/passageLength';
 import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
+import { EXAM_SCORING_RULES, getExamScoringRule } from '../../data/examScoringRules';
+import {
+  EFFICIENCY_WORD_PAPERS,
+  EFFICIENCY_EXCEL_PAPERS
+} from '../../data/efficiencyPapers';
+import {
+  createInitialWordState,
+  createInitialExcelState,
+  evaluateWordPaper,
+  evaluateExcelPaper
+} from '../efficiencyEvaluator';
+import { getUpNextPassage, formatDifficultyLabel } from '../../utils/passageRecommendations';
+import { ExamId } from '../../types';
 import {
   GA4_MEASUREMENT_ID,
   GA4_PRODUCTION_HOSTNAME,
@@ -1164,11 +1177,11 @@ async function runTypingEngineTests() {
       'TOTAL_BUILTIN_LESSONS must match BUILTIN_COURSE_LESSONS.length'
     );
 
-    // E. Full 34-page pre-rendered SEO audit + private noindex shells + 100% Vercel direct-navigation coverage + lazy Firebase check
+    // E. Full 35-page pre-rendered SEO audit + private noindex shells + 100% Vercel direct-navigation coverage + lazy Firebase check
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 34, 'Expected 34 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 35, 'Expected 35 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1461,9 +1474,10 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 33, 'public/sitemap.xml must contain all 33 canonical public URLs (excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 34, 'public/sitemap.xml must contain all 34 canonical public URLs (excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/efficiency-test`), 'Efficiency Test /efficiency-test must appear in sitemap.xml');
 
     const fiveTargetPaths = [
       '/typing-test',
@@ -1838,7 +1852,169 @@ async function runTypingEngineTests() {
     console.log('✓ Test 27 passed: OG image, favicons, 15-exam FAQPage JSON-LD, CPCT canonicalization, expanded pages & Homepage H1 verified');
   }
 
-  console.log('\nAll 27 automated test suites passed successfully!');
+  // 28. Per-Exam Scoring Fidelity (All 15 Exams), Efficiency Test (MS Word & MS Excel), Syllabus Passages & "Up Next"
+  {
+    // A. Per-Exam Scoring Fidelity across all 15 exams
+    const allExamIds = Object.keys(EXAMS_DATA) as ExamId[];
+    assert.equal(allExamIds.length, 15, 'Expected exactly 15 government exam simulators');
+
+    const sampleRef = 'The Union Parliament enacts statutory legislation for administrative governance and public welfare across all Indian states with transparent accounting.';
+    const sampleTyped = 'The Union Parliament enacts statutory legislation for administrative governance and public welfare across all indian states with transparent accounting.';
+
+    for (const examId of allExamIds) {
+      const rule = EXAM_SCORING_RULES[examId];
+      assert.ok(rule, `Missing EXAM_SCORING_RULES spec for ${examId}`);
+      assert.ok(
+        rule.overallRuleSource === 'official' || rule.overallRuleSource === 'site_standard',
+        `${examId} must explicitly label rule source as official or site_standard`
+      );
+      assert.ok(EXAM_SCORING_DOCUMENTATION[examId], `Missing EXAM_SCORING_DOCUMENTATION for ${examId}`);
+      assert.equal(getExamScoringRule(examId)?.examId, examId);
+
+      const scored = calculateExamScore(sampleTyped, sampleRef, 60, 60, 2, examId, 'english', 'exam');
+      assert.equal(typeof scored.fullMistakes, 'number', `${examId} must expose top-level fullMistakes`);
+      assert.equal(typeof scored.halfMistakes, 'number', `${examId} must expose top-level halfMistakes`);
+      assert.equal(scored.halfMistakes, 1, `${examId} must detect 1 capitalization half mistake ("indian" vs "Indian")`);
+      assert.equal(scored.backspaceCount, 2, `${examId} must preserve backspaceCount`);
+      assert.equal(scored.backspaceAllowed, rule.backspaceAllowed, `${examId} backspaceAllowed must match rule`);
+      assert.equal(scored.usesKdph, rule.usesKdph, `${examId} usesKdph must match rule`);
+      assert.ok(
+        scored.ruleVerification === 'official' || scored.ruleVerification === 'site_standard',
+        `${examId} must report ruleVerification`
+      );
+    }
+
+    // Verify SSC CGL DEST reports KDPH target 8000 and SSC CHSL reports 10500 (English) / 9000 (Hindi)
+    const destScore = calculateExamScore(sampleRef, sampleRef, 60, 60, 0, 'ssc-cgl-dest', 'english', 'exam');
+    assert.equal(destScore.usesKdph, true);
+    assert.equal(destScore.kdphTarget, 8000);
+    const chslEng = calculateExamScore(sampleRef, sampleRef, 60, 60, 0, 'ssc-chsl', 'english', 'exam');
+    assert.equal(chslEng.kdphTarget, 10500);
+    const chslHin = calculateExamScore(sampleRef, sampleRef, 60, 60, 0, 'ssc-chsl', 'hindi', 'exam');
+    assert.equal(chslHin.kdphTarget, 9000);
+
+    // Verify Delhi Police HCM 25-mark speed bracket calculation
+    const dpWords52 = Array.from({ length: 55 }, () => 'police').join(' ');
+    const dpScore = calculateExamScore(dpWords52, dpWords52, 60, 60, 0, 'delhi-police-hcm', 'english', 'exam');
+    assert.equal(dpScore.maxMeritMarks, 25);
+    assert.equal(dpScore.meritMarks, 25, '50+ Net WPM on Delhi Police HCM must award 25/25 merit marks');
+
+    // Verify RRB NTPC disables backspace in Exam Mode per rule
+    assert.equal(EXAM_SCORING_RULES['rrb-ntpc'].backspaceAllowed, false);
+
+    // B. Efficiency Test (5 Word + 5 Excel; #1 of each Free, #2-#5 Pro Coming Soon; Pricing unchanged)
+    assert.equal(PAYMENTS_ENABLED, false, 'PAYMENTS_ENABLED must stay false (Pro stays Coming Soon)');
+    assert.equal(EFFICIENCY_WORD_PAPERS.length, 5, 'Expected 5 MS Word efficiency papers');
+    assert.equal(EFFICIENCY_EXCEL_PAPERS.length, 5, 'Expected 5 MS Excel efficiency papers');
+    assert.equal(EFFICIENCY_WORD_PAPERS[0].tier, 'free', 'Word Paper #1 must be Free');
+    assert.equal(EFFICIENCY_EXCEL_PAPERS[0].tier, 'free', 'Excel Paper #1 must be Free');
+    for (let i = 1; i < 5; i++) {
+      assert.equal(EFFICIENCY_WORD_PAPERS[i].tier, 'pro', `Word Paper #${i + 1} must be Pro`);
+      assert.equal(EFFICIENCY_EXCEL_PAPERS[i].tier, 'pro', `Excel Paper #${i + 1} must be Pro`);
+    }
+
+    // End-to-end grading test for MS Word Paper #1
+    const wordPaper1 = EFFICIENCY_WORD_PAPERS[0];
+    const wordState = createInitialWordState(wordPaper1.initialParagraphs);
+    const initialWordResult = evaluateWordPaper(wordPaper1, wordState);
+    assert.equal(initialWordResult.totalMarks, 0, 'Unedited Word Paper #1 must score 0');
+
+    // Apply all 6 required edits/formatting tasks
+    wordState[0] = { ...wordState[0], bold: true, align: 'center', fontSize: 16 };
+    wordState[1] = { ...wordState[1], italic: true, underline: true, align: 'center' };
+    wordState[2] = {
+      ...wordState[2],
+      align: 'justify',
+      lineSpacing: 1.5,
+      indent: true,
+      text: wordState[2].text.replace(/regional office/gi, 'district headquarters')
+    };
+    wordState[3] = {
+      ...wordState[3],
+      text: 'Strict compliance is mandatory before 30 April 2026.',
+      highlight: true
+    };
+    wordState[4] = { ...wordState[4], listStyle: 'bullet', textTransform: 'uppercase' };
+    wordState[5] = { ...wordState[5], listStyle: 'bullet', textTransform: 'uppercase' };
+
+    const solvedWordResult = evaluateWordPaper(wordPaper1, wordState);
+    assert.equal(solvedWordResult.totalMarks, 50, 'Completed Word Paper #1 must score full 50/50 marks');
+    assert.equal(solvedWordResult.passed, true);
+
+    // End-to-end grading test for MS Excel Paper #1 (formulas + formatting)
+    const excelPaper1 = EFFICIENCY_EXCEL_PAPERS[0];
+    const excelState = createInitialExcelState(excelPaper1);
+    excelState.C5.raw = '50';
+    excelState.D5.raw = '40';
+    // Hardcoded number in E7 must NOT pass SUM formula check
+    excelState.E2.raw = '=C2*D2';
+    excelState.E3.raw = '=C3*D3';
+    excelState.E4.raw = '=C4*D4';
+    excelState.E5.raw = '=C5*D5';
+    excelState.E6.raw = '=C6*D6';
+    excelState.E7.raw = '22000';
+    const hardcodedEval = evaluateExcelPaper(excelPaper1, excelState);
+    assert.equal(hardcodedEval.taskResults[2].status, 'failed', 'Hardcoded 22000 in E7 must fail formula requirement');
+
+    excelState.E7.raw = '=SUM(E2:E6)';
+    excelState.E8.raw = '=AVERAGE(E2:E6)';
+    excelState.E9.raw = '=MAX(E2:E6)';
+    for (const col of ['A', 'B', 'C', 'D', 'E']) {
+      excelState[`${col}1`].bold = true;
+      excelState[`${col}1`].headerFill = true;
+    }
+    excelState.E7.bold = true;
+    excelState.E7.format = 'currency';
+
+    const solvedExcelResult = evaluateExcelPaper(excelPaper1, excelState);
+    assert.equal(solvedExcelResult.totalMarks, 50, 'Completed Excel Paper #1 must score full 50/50 marks');
+    assert.equal(solvedExcelResult.passed, true);
+
+    // Verify Excel IF() formula evaluation on Paper #3
+    const excelPaper3 = EFFICIENCY_EXCEL_PAPERS[2];
+    const excelState3 = createInitialExcelState(excelPaper3);
+    excelState3.D2.raw = '=SUM(B2:C2)';
+    excelState3.D3.raw = '=SUM(B3:C3)';
+    excelState3.D4.raw = '=SUM(B4:C4)';
+    excelState3.E2.raw = '=AVERAGE(B2:C2)';
+    excelState3.E3.raw = '=AVERAGE(B3:C3)';
+    excelState3.E4.raw = '=AVERAGE(B4:C4)';
+    excelState3.F2.raw = '=IF(E2>=50,"PASS","FAIL")';
+    excelState3.F3.raw = '=IF(E3>=50,"PASS","FAIL")';
+    excelState3.F4.raw = '=IF(E4>=50,"PASS","FAIL")';
+    excelState3.D5.raw = '=MAX(D2:D4)';
+    const solvedExcel3 = evaluateExcelPaper(excelPaper3, excelState3);
+    assert.equal(solvedExcel3.totalMarks, 50, 'IF() / SUM() / AVERAGE() / MAX() on Excel Paper #3 must score 50/50');
+
+    // C. Syllabus-Based Passages & "Up Next" Progression
+    const syllabusPassages = PASSAGES_DATA.filter((p) => p.isSyllabusPassage);
+    assert.ok(syllabusPassages.length >= 12, 'Must include at least 12 original syllabus-based passages');
+    const syllabusDifficulties = new Set(syllabusPassages.map((p) => p.difficulty));
+    assert.ok(syllabusDifficulties.has('easy') && syllabusDifficulties.has('medium') && syllabusDifficulties.has('hard'), 'Syllabus passages must span Easy, Medium, and Hard difficulties');
+    assert.equal(formatDifficultyLabel('easy'), 'Easy');
+    assert.equal(formatDifficultyLabel('medium'), 'Medium');
+    assert.equal(formatDifficultyLabel('hard'), 'Hard');
+
+    const upNextAfterEasy = getUpNextPassage({
+      currentPassageId: 'syl-cpct-eng-01',
+      language: 'english',
+      examId: 'cpct',
+      accuracy: 96,
+      isQualified: true
+    });
+    assert.ok(upNextAfterEasy, 'getUpNextPassage must return a recommendation');
+    assert.notEqual(upNextAfterEasy.passage.id, 'syl-cpct-eng-01', 'Up Next must not recommend the same passage');
+    assert.equal(upNextAfterEasy.passage.examId, 'cpct', 'Up Next should stay on CPCT syllabus track');
+    assert.equal(upNextAfterEasy.passage.difficulty, 'medium', 'Qualifying on Easy should step up to Medium');
+
+    // Verify /efficiency-test route parsing
+    assert.equal(parseRouteFromPath('/efficiency-test').page, 'efficiency-test');
+    assert.equal(isKnownSpaPath('/efficiency-test'), true);
+
+    console.log('✓ Test 28 passed: 15-exam scoring fidelity, MS Word & Excel efficiency simulators, syllabus passages & Up Next');
+  }
+
+  console.log('\nAll 28 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {

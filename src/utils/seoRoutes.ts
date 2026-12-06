@@ -121,6 +121,22 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     ]
   },
   {
+    path: '/efficiency-test',
+    page: 'efficiency-test',
+    title: `MS Word & MS Excel Efficiency Test Simulator | ${SITE_NAME}`,
+    description:
+      'Practice government exam MS Word formatting and MS Excel formula efficiency papers in Practice and Exam modes with task-wise automated marking.',
+    h1: 'MS Word & MS Excel Efficiency Test Simulator',
+    summary:
+      'Practice document formatting, Find & Replace, spreadsheet data entry, and Excel formulas (SUM, AVERAGE, MAX, IF) with instant task-wise marking for Rajasthan High Court, RSSB LDC, CPCT, and state clerical skill tests.',
+    changefreq: 'weekly',
+    priority: '0.85',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Efficiency Test', path: '/efficiency-test' }
+    ]
+  },
+  {
     path: '/exams',
     page: 'exams',
     title: `Government Exam Typing Tests (15 Exam Simulators) | ${SITE_NAME}`,
@@ -380,6 +396,7 @@ export const VALID_STATIC_PATHS = new Set<string>([
   '/hindi-typing',
   '/learn-touch-typing',
   '/touch-typing',
+  '/efficiency-test',
   '/mp-cpct-typing-test',
   '/cpct',
   '/cpct-portal',

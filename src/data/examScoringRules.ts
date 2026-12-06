@@ -1,0 +1,342 @@
+import { ExamId } from '../types';
+
+export type RuleSourceType = 'official' | 'site_standard';
+
+export interface ExamScoringRuleSpec {
+  examId: ExamId;
+  /** Overall badge for the exam's primary scoring rules */
+  overallRuleSource: RuleSourceType;
+  overallSourceLabel: string;
+  sourceReference: string;
+  /** Backspace behavior enforced in Official Exam Mode */
+  backspaceAllowed: boolean;
+  backspaceSummary: string;
+  backspaceSource: RuleSourceType;
+  /** Whether the exam evaluates / publishes Key Depressions Per Hour (KDPH) */
+  usesKdph: boolean;
+  kdphTargetEnglish?: number;
+  kdphTargetHindi?: number;
+  kdphSummary?: string;
+  kdphSource?: RuleSourceType;
+  /** Full vs Half mistake evaluation rules */
+  fullMistakeRule: string;
+  halfMistakeRule: string;
+  mistakeRuleSource: RuleSourceType;
+  /** Net WPM and error penalty calculation */
+  netWpmFormula: string;
+  netWpmSource: RuleSourceType;
+  /** Qualifying speed & error cutoff summary */
+  qualifyingSummary: string;
+  qualifyingSource: RuleSourceType;
+  /** Optional merit-marks note (e.g., Delhi Police HCM 25 marks) */
+  meritMarksNote?: string;
+}
+
+/**
+ * Per-Exam Scoring Fidelity Matrix for all 15 Government Exam Simulators.
+ *
+ * Honesty Principle:
+ * - Rules explicitly published in official recruitment notifications / rulebooks
+ *   (e.g., SSC Full & Half mistake guidelines, RRB NTPC 5% free + 10x penalty,
+ *   MP CPCT 30/20 WPM cutoffs, SSC DEST 2,000 KD / 8,000 KDPH, SCI JCA 3% error)
+ *   are marked `official`.
+ * - Rules that vary across recruitment cycles/high courts or represent Typing Wallah's
+ *   evaluation model where an official notification does not publish an exact equation
+ *   are explicitly marked `site_standard` ("Site Standard Rule").
+ */
+export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
+  cpct: {
+    examId: 'cpct',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Official MP CPCT Norms (with Site Standard mistake breakdown)',
+    sourceReference: 'MAP_IT MP CPCT Rulebook (cpct.mp.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Backspace works in official MP CPCT typing software to edit typed text.',
+    backspaceSource: 'official',
+    usesKdph: false,
+    fullMistakeRule: 'Word omissions, extra inserted words, and full word substitutions count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, and single-character spelling mismatches count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Effective Mistake Words) / Test Minutes (5 characters = 1 word).',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Minimum 30 Net WPM (English) / 20 Net WPM (Hindi Mangal) in 15 minutes with ≥ 80% accuracy.',
+    qualifyingSource: 'official'
+  },
+
+  'ssc-chsl': {
+    examId: 'ssc-chsl',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Verified per SSC Official Evaluation Guidelines',
+    sourceReference: 'SSC Tier-II Skill Test Notice & Mistake Evaluation Guidelines (ssc.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Backspace and editing within typed text are permitted during the 10-minute session.',
+    backspaceSource: 'official',
+    usesKdph: true,
+    kdphTargetEnglish: 10500,
+    kdphTargetHindi: 9000,
+    kdphSummary: '10,500 KDPH (1,750 key depressions in 10 min) for English; 9,000 KDPH (1,500 depressions) for Hindi.',
+    kdphSource: 'official',
+    fullMistakeRule: 'Every omission of a word/figure, substitution of a wrong word/figure, or addition of an extra word counts as 1 Full Mistake.',
+    halfMistakeRule: 'Spacing errors, wrong capitalization, punctuation errors, and transposition/minor spelling errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Net WPM = Gross WPM − (Effective Mistakes / Minutes); Error % = (Full + 0.5 × Half) / Total Words × 100.',
+    netWpmSource: 'official',
+    qualifyingSummary: '35 WPM (English) / 30 WPM (Hindi) in 10 minutes with ≤ 7% mistakes for UR (≤ 10% for Reserved).',
+    qualifyingSource: 'official'
+  },
+
+  'ssc-cgl-dest': {
+    examId: 'ssc-cgl-dest',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Verified per SSC CGL DEST Official Notice',
+    sourceReference: 'SSC CGL Tier-II Module-II DEST Guidelines (ssc.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Candidates may use Backspace to correct errors before submitting within 15 minutes.',
+    backspaceSource: 'official',
+    usesKdph: true,
+    kdphTargetEnglish: 8000,
+    kdphSummary: '8,000 KDPH benchmark (2,000 key depressions in 15 minutes, approx. 27 WPM).',
+    kdphSource: 'official',
+    fullMistakeRule: 'Complete word omission, substitution of a wrong word/figure, or insertion of extra words counts as 1 Full Mistake.',
+    halfMistakeRule: 'Wrong capitalization, spacing/punctuation errors, and minor character errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'KDPH = (Total Key Depressions / Minutes) × 60; Net WPM = (Gross Words − Mistakes) / Minutes.',
+    netWpmSource: 'official',
+    qualifyingSummary: '2,000 key depressions in 15 minutes (~8,000 KDPH) with ≤ 5% error cutoff (UR standard).',
+    qualifyingSource: 'official'
+  },
+
+  'ssc-selection-post': {
+    examId: 'ssc-selection-post',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Verified per SSC Skill Test Standard',
+    sourceReference: 'SSC Selection Posts Skill Test Guidelines (ssc.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Standard SSC computer typing interface permits Backspace corrections.',
+    backspaceSource: 'official',
+    usesKdph: true,
+    kdphTargetEnglish: 10500,
+    kdphTargetHindi: 9000,
+    kdphSummary: '10,500 KDPH (English, 1,750 strokes / 10 min) or 9,000 KDPH (Hindi, 1,500 strokes / 10 min) for LDC/DEO posts.',
+    kdphSource: 'official',
+    fullMistakeRule: 'Word omissions, substitutions, and extra added words count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, spacing, and minor spelling errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Error % = (Full Mistakes + 0.5 × Half Mistakes) / Total Words × 100; Net WPM = Gross WPM − (Mistakes / Minutes).',
+    netWpmSource: 'official',
+    qualifyingSummary: '35 WPM (English) / 30 WPM (Hindi) in 10 minutes with ≤ 7% permissible error for UR.',
+    qualifyingSource: 'official'
+  },
+
+  'ssc-steno': {
+    examId: 'ssc-steno',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Official SSC Mistake Rules (Site Standard speed benchmark)',
+    sourceReference: 'SSC Stenographer Grade C & D Evaluation Guidelines (ssc.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Backspace and text editing are permitted during computer transcription.',
+    backspaceSource: 'official',
+    usesKdph: false,
+    fullMistakeRule: 'Every omission of a word/figure, substitution of a wrong word, or addition of a word not in master text counts as 1 Full Mistake.',
+    halfMistakeRule: 'Wrong spelling, singular/plural error, wrong capitalization, and punctuation omissions count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Error % = (Full Mistakes + 0.5 × Half Mistakes) / Total Words × 100; Net WPM tracked via site standard.',
+    netWpmSource: 'official',
+    qualifyingSummary: '≤ 5% mistakes (Grade C UR) / ≤ 7% mistakes (Grade D UR); site practice speed benchmark 30 WPM Eng / 25 WPM Hin.',
+    qualifyingSource: 'site_standard'
+  },
+
+  'rrb-ntpc': {
+    examId: 'rrb-ntpc',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Verified per Indian Railways RRB NTPC Formula',
+    sourceReference: 'RRB NTPC CEN Typing Skill Test (TST) Instructions (rrbcdg.gov.in)',
+    backspaceAllowed: false,
+    backspaceSummary: 'Disabled in Exam Mode — RRB TST disables editing/spell-check tools; Typing Wallah locks Backspace in Exam Mode.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Omitted, substituted, or extra words count as 1 Full Mistake; first 5% of total typed words are ignored as free mistakes.',
+    halfMistakeRule: 'Capitalization, punctuation, and minor spelling errors count as 0.5 Half Mistakes (total mistakes = Full + 0.5 × Half).',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Net WPM = (Total Words Typed − (Excess Mistakes beyond 5% × 10)) / 10 Minutes.',
+    netWpmSource: 'official',
+    qualifyingSummary: '30 Net WPM (English) / 25 Net WPM (Hindi Mangal) in 10 minutes after 10× excess mistake deduction.',
+    qualifyingSource: 'official'
+  },
+
+  'delhi-police-hcm': {
+    examId: 'delhi-police-hcm',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Official 25-Mark Speed Brackets (Site Standard error model)',
+    sourceReference: 'Delhi Police Head Constable (Ministerial) Standing Order (delhipolice.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Site Standard setting (candidates may also toggle Backspace Lock in Settings for strict drills).',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Whole word omissions, substitutions, and extra inserted words count as 1 Full Mistake.',
+    halfMistakeRule: 'Case, punctuation, and minor spelling mismatches count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Mistakes) / 10 Minutes; Merit Marks awarded out of 25 by Net WPM bracket.',
+    netWpmSource: 'official',
+    qualifyingSummary: '≥ 30 WPM Eng / ≥ 25 WPM Hin for 10 marks; up to 25 merit marks at 50+ Net WPM (≥ 90% accuracy recommended).',
+    qualifyingSource: 'official',
+    meritMarksNote: 'English Brackets: 30–34 WPM = 10m · 35–39 = 12m · 40–44 = 15m · 45–49 = 18m · 50+ = 25m (out of 25).'
+  },
+
+  'high-court': {
+    examId: 'high-court',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Site Standard Judicial Rule (varies by High Court notice)',
+    sourceReference: 'Consolidated High Court Clerk / Typist Skill Test Norms (Site Standard)',
+    backspaceAllowed: false,
+    backspaceSummary: 'Disabled in Exam Mode — Several High Courts restrict Backspace; toggleable in Settings for courts that allow it.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Word omissions, wrong legal word substitutions, and extra words count as 1 Full Mistake (1 word deducted).',
+    halfMistakeRule: 'Capitalization, punctuation, and single-character errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Total Mistake Words) / Test Minutes (1 Error = 1 Word deduction).',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: '35 Net WPM (English) / 30 Net WPM (Hindi) in 10 minutes with ≥ 90% accuracy (Site Standard benchmark).',
+    qualifyingSource: 'site_standard'
+  },
+
+  'patna-hc': {
+    examId: 'patna-hc',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Official Patna HC Cutoffs (with Site Standard mistake model)',
+    sourceReference: 'High Court of Judicature at Patna Recruitment Guidelines (patnahighcourt.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Patna HC exam instructions allow editing typed text contents during the test window.',
+    backspaceSource: 'official',
+    usesKdph: false,
+    fullMistakeRule: 'Omitted words, substituted words, and extra inserted words count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, and minor spelling errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Total Mistake Words) / 10 Minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: '40 Net WPM (English) / 30 Net WPM (Hindi) in 10 minutes with ≥ 90% minimum accuracy.',
+    qualifyingSource: 'official'
+  },
+
+  'supreme-court-jca': {
+    examId: 'supreme-court-jca',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Verified per Supreme Court JCA Gazette Notice',
+    sourceReference: 'Supreme Court of India Junior Court Assistant Notice (main.sci.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Site Standard default (official notice specifies speed & 3% mistake limit without prohibiting backspace).',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Omitted, substituted, and extra words count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, and minor spelling errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Effective Mistake Words) / 10 Minutes; Error % must not exceed 3.0%.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'English Only: ≥ 35 Net WPM in 10 minutes with strictly ≤ 3.0% maximum permissible mistakes.',
+    qualifyingSource: 'official'
+  },
+
+  upsssc: {
+    examId: 'upsssc',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Official UPSSSC Cutoffs (Site Standard penalty model)',
+    sourceReference: 'UPSSSC Junior Assistant Recruitment Notification (upsssc.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Site Standard setting (UPSSSC computer typing sessions typically permit backspace editing).',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Omitted, substituted, and extra words count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, and minor spelling mismatches count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Effective Mistake Words) / 5 Minutes (evaluated independently per language).',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Both mandatory: ≥ 30 Net WPM (English) & ≥ 25 Net WPM (Hindi Mangal) in 5-minute tests (≥ 85% site accuracy target).',
+    qualifyingSource: 'official'
+  },
+
+  'bssc-bihar': {
+    examId: 'bssc-bihar',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Official BSSC Speed Cutoffs (Site Standard mistake model)',
+    sourceReference: 'Bihar Staff Selection Commission (BSSC) Typing Notice (bssc.bihar.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Site Standard setting (can be locked in Settings for stricter accuracy training).',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Omitted words, substitutions, and extra words count as 1 Full Mistake.',
+    halfMistakeRule: 'Punctuation, capitalization, and minor matra/spelling slips count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Effective Mistake Words) / 10 Minutes; mistake rate must be ≤ 2.0%.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: '≥ 35 Net WPM (English) / ≥ 30 Net WPM (Hindi Mangal) in 10 minutes with strict ≤ 2.0% error ceiling.',
+    qualifyingSource: 'official'
+  },
+
+  dsssb: {
+    examId: 'dsssb',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Verified per DSSSB Skill Test Benchmark',
+    sourceReference: 'DSSSB Junior Assistant / LDC Notification (dsssb.delhi.gov.in)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Site Standard setting matching standard DSSSB computer typing halls.',
+    backspaceSource: 'site_standard',
+    usesKdph: true,
+    kdphTargetEnglish: 10500,
+    kdphTargetHindi: 9000,
+    kdphSummary: '10,500 KDPH (English / 35 WPM) or 9,000 KDPH (Hindi / 30 WPM) over 10 minutes.',
+    kdphSource: 'official',
+    fullMistakeRule: 'Word omissions, substitutions, and extra insertions count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, and minor spelling errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Effective Mistake Words) / 10 Minutes; KDPH = (Depressions / Min) × 60.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: '≥ 35 Net WPM English (10,500 KDPH) or ≥ 30 Net WPM Hindi (9,000 KDPH) with ≤ 5.0% mistake limit.',
+    qualifyingSource: 'official'
+  },
+
+  'state-gov': {
+    examId: 'state-gov',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Site Standard Rule (multi-state secretarial benchmark)',
+    sourceReference: 'Typing Wallah Standard State Ministerial Benchmark (varies by state board)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Site Standard setting (verify individual state PSC/board circular before exam day).',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Omitted, substituted, and extra words count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, and minor spelling errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Effective Mistake Words) / 10 Minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: '≥ 30 Net WPM (English) / ≥ 25 Net WPM (Hindi) in 10 minutes with ≤ 8% error limit (Site Standard).',
+    qualifyingSource: 'site_standard'
+  },
+
+  'autonomous-inst': {
+    examId: 'autonomous-inst',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Site Standard Rule (NTA / AIIMS JAA pattern)',
+    sourceReference: 'AIIMS CRE / NTA Autonomous Institute Skill Test Pattern (Site Standard)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed — Site Standard setting matching NTA computer-based typing portals.',
+    backspaceSource: 'site_standard',
+    usesKdph: true,
+    kdphTargetEnglish: 10500,
+    kdphTargetHindi: 9000,
+    kdphSummary: '10,500 KDPH (English, 1,750 depressions / 10 min) or 9,000 KDPH (Hindi, 1,500 depressions / 10 min).',
+    kdphSource: 'site_standard',
+    fullMistakeRule: 'Word omissions, substitutions, and extra words count as 1 Full Mistake.',
+    halfMistakeRule: 'Capitalization, punctuation, and minor spelling errors count as 0.5 Half Mistakes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words − Effective Mistake Words) / 10 Minutes; KDPH = (Depressions / Min) × 60.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: '≥ 35 Net WPM (English) / ≥ 30 Net WPM (Hindi) with ≤ 7% error cutoff (Site Standard).',
+    qualifyingSource: 'site_standard'
+  }
+};
+
+export function getExamScoringRule(examId?: ExamId | 'general'): ExamScoringRuleSpec | null {
+  if (!examId || examId === 'general') return null;
+  return EXAM_SCORING_RULES[examId] || null;
+}

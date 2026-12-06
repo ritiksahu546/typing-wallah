@@ -8,9 +8,11 @@ import {
   UserProfile
 } from '../types';
 import { EXAMS_DATA } from '../data/exams';
+import { getExamScoringRule } from '../data/examScoringRules';
 import { PASSAGES_DATA } from '../data/passages';
 import { calculateTypingMetrics } from '../engine/metrics';
 import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
+import { formatDifficultyLabel } from '../utils/passageRecommendations';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
 import {
@@ -76,6 +78,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [keyboardLayout, setKeyboardLayout] = useState<HindiKeyboardLayout>(initialLayout);
   const [scoringMode, setScoringMode] = useState<'exam' | 'practice'>(initialMode);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedDifficulty, setSelectedDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>('all');
   const [wordLimit, setWordLimit] = useState<WordLimitOption>(() =>
     getRecommendedWordLimitForDuration(initialDuration)
   );
@@ -163,8 +166,18 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       ? user.name
       : 'Guest Aspirant';
 
-  // Get Exam Data
+  // Get Exam Data & Per-Exam Scoring Rules
   const currentExam = EXAMS_DATA[selectedExamId] || EXAMS_DATA['high-court'] || EXAMS_DATA['cpct'];
+  const examRule = useMemo(() => getExamScoringRule(selectedExamId), [selectedExamId]);
+
+  // Enforce per-exam Backspace rule automatically in Official Exam mode
+  useEffect(() => {
+    if (scoringMode === 'exam' && examRule && !examRule.backspaceAllowed) {
+      setDisableBackspace(true);
+    } else {
+      setDisableBackspace(false);
+    }
+  }, [scoringMode, examRule]);
 
   // Filter passages by active language (including any custom passages saved by admin)
   const availablePassages = useMemo(() => {
@@ -188,17 +201,24 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     if (selectedCategory !== 'All') {
       list = list.filter((p) => p.category?.toLowerCase() === selectedCategory.toLowerCase());
     }
+    if (selectedDifficulty !== 'all') {
+      list = list.filter((p) => {
+        const normalized = p.difficulty === 'exam_level' ? 'hard' : p.difficulty;
+        return normalized === selectedDifficulty;
+      });
+    }
     if (passageSearchQuery.trim() !== '') {
       const q = passageSearchQuery.toLowerCase();
       list = list.filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||
+          (p.syllabusTopic && p.syllabusTopic.toLowerCase().includes(q)) ||
           p.content.toLowerCase().includes(q) ||
           String(p.passageNumber).includes(q)
       );
     }
     return list;
-  }, [availablePassages, selectedCategory, passageSearchQuery]);
+  }, [availablePassages, selectedCategory, selectedDifficulty, passageSearchQuery]);
 
   // Active Passage (strictly scoped to availablePassages of current language)
   const activePassage = useMemo(() => {
@@ -703,6 +723,25 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   ))}
                 </div>
 
+                {/* Difficulty Filter inside Dropdown */}
+                <div className="px-2.5 py-1.5 border-b border-[#2c2e35] flex items-center gap-1 text-[10px]">
+                  <span className="text-slate-500 font-semibold mr-1">Level:</span>
+                  {(['all', 'easy', 'medium', 'hard'] as const).map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setSelectedDifficulty(lvl)}
+                      className={`px-2 py-0.5 rounded capitalize font-semibold transition-colors ${
+                        selectedDifficulty === lvl
+                          ? 'bg-amber-400 text-slate-950'
+                          : 'bg-[#242730] text-slate-300 hover:bg-[#2f3340]'
+                      }`}
+                    >
+                      {lvl}
+                    </button>
+                  ))}
+                </div>
+
                 {/* Passage List */}
                 <div className="max-h-72 overflow-y-auto divide-y divide-[#262830]">
                   {filteredPassages.length === 0 ? (
@@ -727,14 +766,24 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                               : 'hover:bg-[#242730] text-slate-300'
                           }`}
                         >
-                          <div className="flex items-center gap-2 truncate">
-                            <span className="text-slate-400 font-mono text-[11px] shrink-0">
-                              {p.passageNumber ? `${p.passageNumber}.` : '•'}
-                            </span>
-                            <span className="truncate">{p.title}</span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 truncate">
+                              <span className="text-slate-400 font-mono text-[11px] shrink-0">
+                                {p.passageNumber ? `${p.passageNumber}.` : '•'}
+                              </span>
+                              <span className="truncate">{p.title}</span>
+                            </div>
+                            {p.syllabusTopic && (
+                              <div className="text-[10px] text-indigo-300 truncate mt-0.5 pl-4">
+                                Syllabus: {p.syllabusTopic}
+                              </div>
+                            )}
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
+                            <span className="px-1.5 py-0.5 rounded bg-[#242730] text-slate-300 text-[9px] font-semibold">
+                              {formatDifficultyLabel(p.difficulty)}
+                            </span>
                             {p.isPro && (
                               <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[9px] font-bold">
                                 Pro
@@ -1192,6 +1241,50 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 </div>
               </div>
 
+              {/* Active Per-Exam Scoring Rules Summary */}
+              {examRule && (
+                <div className="p-2.5 rounded-lg bg-[#141519] border border-[#2c2e35] text-[10px] space-y-1.5">
+                  <div className="flex items-center justify-between gap-1 border-b border-[#2c2e35] pb-1">
+                    <span className="font-bold text-white uppercase tracking-wider">
+                      {currentExam.shortTag} Rules
+                    </span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded font-semibold ${
+                        examRule.overallRuleSource === 'official'
+                          ? 'bg-emerald-500/15 text-emerald-300'
+                          : 'bg-slate-700 text-slate-300'
+                      }`}
+                    >
+                      {examRule.overallRuleSource === 'official' ? 'Official' : 'Site Standard'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-slate-300">
+                    <span className="text-slate-400">Backspace:</span>
+                    <span className={`font-semibold ${disableBackspace ? 'text-rose-400' : 'text-emerald-400'}`}>
+                      {disableBackspace ? 'Locked (Exam Rule)' : 'Allowed'}
+                    </span>
+                  </div>
+                  {examRule.usesKdph && (
+                    <div className="flex items-center justify-between text-slate-300 tabular-nums">
+                      <span className="text-slate-400">Live KDPH:</span>
+                      <span className="font-mono font-bold text-purple-300">
+                        {typedText.length > 0 ? liveMetrics.kdph : 0}
+                        {' / '}
+                        {language === 'hindi' && examRule.kdphTargetHindi
+                          ? examRule.kdphTargetHindi
+                          : examRule.kdphTargetEnglish ?? 8000}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between text-slate-300 tabular-nums">
+                    <span className="text-slate-400">Error Limit:</span>
+                    <span className="font-mono font-semibold text-amber-300">
+                      ≤ {currentExam.allowedErrorPercent}%
+                    </span>
+                  </div>
+                </div>
+              )}
+
               {/* Instructions Card (Screenshot Exact Match) */}
               <div className="p-3 rounded-lg bg-[#141519] border border-[#2c2e35] text-[10px] text-slate-300 space-y-1.5 leading-relaxed">
                 <span className="font-bold text-white text-[11px] block border-b border-[#2c2e35] pb-1">
@@ -1377,6 +1470,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               result={activeResult}
               exam={currentExam}
               onRestart={handleReset}
+              onSelectNextPassage={(nextPass) => {
+                setSelectedPassageId(nextPass.id);
+                handleReset();
+              }}
               onNextTest={() => {
                 handleReset();
                 const currIdx = availablePassages.findIndex((p) => p.id === selectedPassageId);

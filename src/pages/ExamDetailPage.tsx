@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { EXAM_DETAILED_GUIDES } from '../data/examSeoGuides';
+import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { PASSAGES_DATA } from '../data/passages';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
 import {
   Clock,
   Play,
@@ -38,12 +40,29 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'practice' | 'mock' | 'instructions' | 'faqs'>('overview');
   const [selectedLang, setSelectedLang] = useState<'english' | 'hindi'>('english');
+  const [selectedDifficulty, setSelectedDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>('all');
+  const [syllabusOnly, setSyllabusOnly] = useState<boolean>(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const exam = EXAMS_DATA[examId] || EXAMS_DATA['ssc-chsl'];
   const isCpctDetail = exam.id === 'cpct';
   const detailedGuide = EXAM_DETAILED_GUIDES[exam.id];
-  const examPassages = PASSAGES_DATA.filter((p) => p.examId === exam.id || p.category.toLowerCase().includes(exam.shortTag.toLowerCase()));
+  const examRule = EXAM_SCORING_RULES[exam.id];
+  const examPassages = PASSAGES_DATA.filter(
+    (p) =>
+      p.examId === exam.id ||
+      p.targetExams?.includes(exam.id) ||
+      p.category.toLowerCase().includes(exam.shortTag.toLowerCase())
+  );
+  const filteredPracticePassages = examPassages.filter((p) => {
+    if (p.language !== selectedLang) return false;
+    if (syllabusOnly && !p.isSyllabusPassage) return false;
+    if (selectedDifficulty !== 'all') {
+      const normalized = p.difficulty === 'exam_level' ? 'hard' : p.difficulty;
+      if (normalized !== selectedDifficulty) return false;
+    }
+    return true;
+  });
 
   return (
     <div id="exam-detail-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -155,6 +174,9 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
         </div>
       </div>
 
+      {/* Per-Exam Scoring Fidelity Panel */}
+      {examRule && <ExamScoringRulesCard examName={exam.name} rule={examRule} />}
+
       {/* Tabs */}
       <div className="flex border-b border-slate-200 text-xs sm:text-sm font-bold gap-2 overflow-x-auto pb-1">
         <button
@@ -241,42 +263,79 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
       {/* Tab: Practice Passages */}
       {activeTab === 'practice' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-lg font-bold text-slate-900">
               Passages Tailored for {exam.name}
             </h3>
-            <div className="flex rounded-lg bg-slate-100 p-1 text-xs font-bold">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex rounded-lg bg-slate-100 p-1 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setSelectedLang('english')}
+                  className={`px-3 py-1 rounded-md ${selectedLang === 'english' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
+                >
+                  English
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedLang('hindi')}
+                  className={`px-3 py-1 rounded-md ${selectedLang === 'hindi' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
+                >
+                  Hindi
+                </button>
+              </div>
+
+              <div className="flex rounded-lg bg-slate-100 p-1 text-xs font-bold">
+                {(['all', 'easy', 'medium', 'hard'] as const).map((diff) => (
+                  <button
+                    key={diff}
+                    type="button"
+                    onClick={() => setSelectedDifficulty(diff)}
+                    className={`px-2.5 py-1 rounded-md capitalize ${selectedDifficulty === diff ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
+                  >
+                    {diff}
+                  </button>
+                ))}
+              </div>
+
               <button
                 type="button"
-                onClick={() => setSelectedLang('english')}
-                className={`px-3 py-1 rounded-md ${selectedLang === 'english' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
+                onClick={() => setSyllabusOnly((v) => !v)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                  syllabusOnly
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }`}
               >
-                English
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedLang('hindi')}
-                className={`px-3 py-1 rounded-md ${selectedLang === 'hindi' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
-              >
-                Hindi
+                Syllabus Revision Only
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {examPassages
-              .filter((p) => p.language === selectedLang)
-              .map((pass) => (
+          {filteredPracticePassages.length === 0 ? (
+            <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">
+              No passages match this filter combination. Try switching difficulty to All or toggling Syllabus Revision off.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredPracticePassages.map((pass) => (
                 <div
                   key={pass.id}
                   className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 flex flex-col justify-between shadow-xs"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="px-2 py-0.5 rounded font-bold bg-blue-50 text-blue-700 capitalize">
-                        {pass.difficulty.replace('_', ' ')}
-                      </span>
-                      <span className="text-slate-400">{pass.wordCount} words</span>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="px-2 py-0.5 rounded font-bold bg-blue-50 text-blue-700 capitalize">
+                          {pass.difficulty === 'exam_level' ? 'Hard (Exam)' : pass.difficulty}
+                        </span>
+                        {pass.syllabusTopic && (
+                          <span className="px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-700">
+                            {pass.syllabusTopic}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-slate-400 tabular-nums shrink-0">{pass.wordCount} words</span>
                     </div>
                     <h4 className="font-bold text-slate-900 text-sm mt-2">{pass.title}</h4>
                     <p className="text-xs text-slate-500 mt-1 line-clamp-3 leading-relaxed">
@@ -284,7 +343,9 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                     </p>
                   </div>
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">{pass.category}</span>
+                    <span className="text-[11px] text-slate-400">
+                      {pass.isSyllabusPassage ? 'Syllabus Revision Passage' : pass.category}
+                    </span>
                     <button
                       type="button"
                       onClick={() => onStartTest(exam.id, pass.language, exam.durationMinutes * 60, undefined, pass.id)}
@@ -296,7 +357,8 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                   </div>
                 </div>
               ))}
-          </div>
+            </div>
+          )}
         </div>
       )}
 

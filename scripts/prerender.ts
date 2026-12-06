@@ -261,6 +261,20 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       ${renderFaqSectionHtml('Touch Typing Course Frequently Asked Questions', TOUCH_TYPING_FAQS)}`;
   }
 
+  if (route.page === 'efficiency-test') {
+    return `
+      <section>
+        <h2>MS Word Formatting &amp; MS Excel Formula Efficiency Simulators</h2>
+        <p>Many Indian state clerical and judicial recruitments—including Rajasthan High Court Clerk, RSSB LDC, MP CPCT, and district court ministerial exams—evaluate practical computer efficiency in addition to typing speed. Typing Wallah provides browser-based MS Word and MS Excel simulators with instant task-wise marks.</p>
+        <ul>
+          <li><strong>MS Word Efficiency Simulator (5 Papers):</strong> Practice heading typography, font family and size changes, Bold/Italic/Underline, paragraph alignment and justification, 1.5 and 2.0 line spacing, first-line indentation, bulleted lists, case conversion, highlighting, and global Find &amp; Replace.</li>
+          <li><strong>MS Excel Efficiency Simulator (5 Papers):</strong> Practice structured data entry, live formula bar entry (=SUM, =AVERAGE, =MIN, =MAX, =COUNT, =IF, and arithmetic formulas), header styling, and Indian Rupee currency and percentage formatting.</li>
+          <li><strong>Practice Mode &amp; Exam Mode:</strong> Use Practice Mode for live per-task verification checks and hints, or switch to Exam Mode for strict countdown timing and a full task-wise marks breakdown upon submission.</li>
+          <li><strong>Free Starter Papers:</strong> Paper #1 of MS Word and Paper #1 of MS Excel are completely free to practice anytime; additional pro papers are marked for upcoming Pro tiers.</li>
+        </ul>
+      </section>`;
+  }
+
   if (route.page === 'blog') {
     const articles = BLOG_POSTS.map(
       (post) =>
@@ -624,6 +638,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
     { href: '/english-typing-test', label: 'English Typing' },
     { href: '/hindi-typing-test', label: 'Hindi Typing' },
     { href: '/learn-touch-typing', label: 'Learn Touch Typing' },
+    { href: '/efficiency-test', label: 'Efficiency Test' },
     { href: '/exams', label: 'Govt Exams' },
     { href: '/leaderboard', label: 'Leaderboard' },
     { href: '/pricing', label: 'Pricing' },

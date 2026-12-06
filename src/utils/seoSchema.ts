@@ -155,6 +155,15 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
     );
   }
 
+  if (page === 'efficiency-test') {
+    graph.push({
+      '@type': 'CollectionPage',
+      name: 'MS Word & MS Excel Computer Efficiency Test Simulator',
+      url: canonicalUrl,
+      description
+    });
+  }
+
   if (page === 'blog') {
     graph.push(
       {

@@ -54,6 +54,7 @@ export const PassageSelectorModal: React.FC<PassageSelectorModalProps> = ({
         !searchQuery.trim() ||
         p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (p.syllabusTopic && p.syllabusTopic.toLowerCase().includes(searchQuery.toLowerCase())) ||
         (p.domain && p.domain.toLowerCase().includes(searchQuery.toLowerCase())) ||
         p.content.toLowerCase().includes(searchQuery.toLowerCase());
 
@@ -213,6 +214,11 @@ export const PassageSelectorModal: React.FC<PassageSelectorModalProps> = ({
                         </p>
 
                         <div className="flex items-center gap-2 mt-2 flex-wrap">
+                          {passage.syllabusTopic && (
+                            <span className="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">
+                              Syllabus: {passage.syllabusTopic}
+                            </span>
+                          )}
                           {passage.domain && (
                             <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
                               {passage.domain}

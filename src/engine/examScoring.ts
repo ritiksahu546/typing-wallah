@@ -1,5 +1,6 @@
 import { ExamId, TypingMetrics } from '../types';
 import { EXAMS_DATA } from '../data/exams';
+import { getExamScoringRule } from '../data/examScoringRules';
 
 /**
  * Splits a string into Unicode grapheme clusters (handling Devanagari base characters + matras/halant/nukta)
@@ -15,27 +16,25 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official Scoring Formulas Documented per Exam Mode:
- * - General / Standard Practice: Gross WPM = (Total Characters / 5) / Minutes; Net WPM = max(0, Gross WPM - (Effective Mistake Words / Minutes)); Accuracy = (Correct Characters / Total Characters) * 100.
- * - SSC CHSL Tier-II: 1,750 Key Depressions (English) / 1,500 Key Depressions (Hindi) in 10 mins; Full & Half Mistake evaluation; max 7% error cutoff.
- * - SSC CGL DEST: 2,000 Key Depressions in 15 mins (~8,000 KDPH); max 5% error cutoff.
- * - RRB NTPC: 30 WPM (English) / 25 WPM (Hindi); first 5% mistakes ignored, excess mistakes penalized at 10x words deducted: Net WPM = (Gross Words - (Excess Mistakes * 10)) / Minutes.
- * - MP CPCT: 30 WPM (English) / 20 WPM (Hindi) with minimum 80% accuracy under MAP_IT evaluation norms.
- * - Patna High Court / High Court / Supreme Court JCA / BSSC / DSSSB / Delhi Police HCM / UPSSSC: Word-level Full & Half mistake deduction with exam-specific WPM and maximum error percentage cutoffs.
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 15 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
-  general: 'Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
-  'ssc-chsl': 'SSC CHSL Tier-II: Full & Half Mistakes evaluation with 1,750 (Eng) / 1,500 (Hin) KD target',
-  'ssc-cgl-dest': 'SSC CGL DEST: Key Depressions Per Hour (KDPH) benchmark (8,000 KDPH target, <=5% error)',
-  'rrb-ntpc': 'RRB NTPC Official: 5% of total words allowed as free errors; 10x word penalty on excess mistakes',
-  cpct: 'MP CPCT (MAP_IT): Net WPM with >=30 WPM (English) / >=20 WPM (Hindi) and >=80% accuracy',
-  'patna-hc': 'Patna High Court: 1 Error = 1 Word deduction, >=40 WPM (Eng) / >=30 WPM (Hin), >=90% accuracy',
-  'high-court': 'Judicial High Court: 1 Error = 1 Word deduction, >=35 WPM (Eng) / >=30 WPM (Hin), >=90% accuracy',
-  'supreme-court-jca': 'Supreme Court JCA: >=35 WPM English with strict <=3.0% maximum mistake limit',
-  'bssc-bihar': 'Bihar BSSC: >=35 WPM (Eng) / >=30 WPM (Hin) with strict <=2.0% mistake cutoff',
-  dsssb: 'DSSSB LDC/Jr Asst: >=35 WPM (Eng) / >=30 WPM (Hin) with <=5.0% mistake limit',
-  'delhi-police-hcm': 'Delhi Police HCM: >=30 WPM (Eng) / >=25 WPM (Hin) with >=90% accuracy',
-  upsssc: 'UPSSSC Jr Asst: >=30 WPM (Eng) / >=25 WPM (Hin) with >=85% accuracy'
+  general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
+  'ssc-chsl': 'SSC CHSL Tier-II (Official): Full & Half Mistakes, 10,500 KDPH (Eng) / 9,000 KDPH (Hin), <=7% error',
+  'ssc-cgl-dest': 'SSC CGL DEST (Official): 2,000 Key Depressions in 15 min (8,000 KDPH), Full & Half Mistakes, <=5% error',
+  'ssc-selection-post': 'SSC Selection Post (Official SSC Norms): Full & Half Mistakes, 10,500 KDPH (Eng) / 9,000 KDPH (Hin), <=7% error',
+  'ssc-steno': 'SSC Stenographer (Official Mistake Rules): Full & Half Mistakes, <=5% (Grade C) / <=7% (Grade D)',
+  'rrb-ntpc': 'RRB NTPC (Official): 5% of total words allowed free; excess mistakes penalized at 10x words deducted',
+  cpct: 'MP CPCT (Official Cutoffs / Site Standard Model): >=30 WPM (Eng) / >=20 WPM (Hin) in 15 min, >=80% accuracy',
+  'patna-hc': 'Patna High Court (Official Cutoffs): >=40 WPM (Eng) / >=30 WPM (Hin), >=90% accuracy, 1 Error = 1 Word',
+  'high-court': 'Judicial High Court (Site Standard): >=35 WPM (Eng) / >=30 WPM (Hin), >=90% accuracy, Backspace locked in Exam Mode',
+  'supreme-court-jca': 'Supreme Court JCA (Official Cutoffs): >=35 WPM English with strict <=3.0% maximum mistake limit',
+  'bssc-bihar': 'Bihar BSSC (Official Cutoffs): >=35 WPM (Eng) / >=30 WPM (Hin) with strict <=2.0% mistake cutoff',
+  dsssb: 'DSSSB LDC/Jr Asst (Official Cutoffs): >=35 WPM (10,500 KDPH Eng) / >=30 WPM (9,000 KDPH Hin), <=5.0% error',
+  'delhi-police-hcm': 'Delhi Police HCM (Official 25-Mark Brackets): >=30 WPM (Eng) / >=25 WPM (Hin); up to 25 merit marks at 50+ WPM',
+  upsssc: 'UPSSSC Jr Asst (Official Cutoffs): >=30 WPM (Eng) & >=25 WPM (Hin) in 5-min sessions, >=85% accuracy',
+  'state-gov': 'State Secretariat & Ministerial (Site Standard): >=30 WPM (Eng) / >=25 WPM (Hin), <=8% error limit',
+  'autonomous-inst': 'AIIMS & Autonomous JAA (Site Standard NTA Pattern): >=35 WPM (10,500 KDPH Eng) / >=30 WPM (Hin), <=7% error'
 };
 
 export interface DetailedMistakes {
@@ -51,11 +50,22 @@ export interface DetailedMistakes {
 
 export interface ExamScoreResult extends TypingMetrics {
   kdph: number;
+  usesKdph: boolean;
+  kdphTarget?: number;
   mistakesDetail: DetailedMistakes;
+  fullMistakes: number;
+  halfMistakes: number;
+  totalMistakes: number;
   allowedMistakes: number;
   penaltyMistakes: number;
   penaltyDeductionWords: number;
   errorPercentage: number;
+  mistakePercentage: number;
+  allowedErrorPercent: number;
+  backspaceAllowed: boolean;
+  ruleVerification: 'official' | 'site_standard';
+  meritMarks?: number;
+  maxMeritMarks?: number;
   targetSpeed: number;
   speedUnit: 'WPM' | 'KDPH';
   isQualified: boolean;
@@ -339,6 +349,22 @@ export function calculateExamScore(
   const effectiveScoringMode: 'exam' | 'practice' =
     scoringMode === 'practice' || !examId || examId === 'general' ? 'practice' : 'exam';
   const examConfig = examId && examId !== 'general' ? EXAMS_DATA[examId] : null;
+  const ruleSpec = getExamScoringRule(examId);
+  const usesKdph = Boolean(ruleSpec?.usesKdph);
+  const kdphTarget = usesKdph
+    ? language === 'hindi'
+      ? ruleSpec?.kdphTargetHindi ?? ruleSpec?.kdphTargetEnglish
+      : ruleSpec?.kdphTargetEnglish
+    : undefined;
+  const backspaceAllowed = effectiveScoringMode === 'practice' ? true : (ruleSpec?.backspaceAllowed ?? true);
+  const ruleVerification: 'official' | 'site_standard' =
+    effectiveScoringMode === 'practice' ? 'site_standard' : (ruleSpec?.overallRuleSource ?? 'site_standard');
+  const allowedErrorPercent = examConfig?.allowedErrorPercent ?? 5;
+  const mistakePercentage = grossWords > 0
+    ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
+    : 0;
+  let meritMarks: number | undefined = undefined;
+  let maxMeritMarks: number | undefined = undefined;
 
   if (examConfig) {
     targetSpeed = language === 'hindi'
@@ -352,8 +378,7 @@ export function calculateExamScore(
     case 'patna-hc': {
       // Official High Court of Judicature at Patna:
       // Minimum Qualifying: 40 WPM (English) / 30 WPM (Hindi) with 90% accuracy
-      // Net Words = Gross Words - Total Mistakes
-      scoringFormulaName = 'Patna High Court Official Standard (1 Error = 1 Word Deduction)';
+      scoringFormulaName = 'Patna High Court Evaluation (1 Error = 1 Word Deduction)';
       const reqSpeed = language === 'hindi' ? 30 : 40;
       targetSpeed = reqSpeed;
 
@@ -405,23 +430,19 @@ export function calculateExamScore(
       targetSpeed = language === 'hindi' ? 30 : 35;
       const maxAllowedErrorPercent = examConfig?.allowedErrorPercent || 7;
 
-      // In SSC: Net WPM = Gross WPM - (Mistakes / elapsedMinutes)
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
-      const mistakePercent = grossWords > 0
-        ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
-        : 0;
 
       const meetsKD = keyDepressions >= (targetKD * (elapsedSeconds / totalDurationSeconds) * 0.95);
-      const meetsError = mistakePercent <= maxAllowedErrorPercent;
+      const meetsError = mistakePercentage <= maxAllowedErrorPercent;
       isQualified = meetsKD && meetsError;
 
       if (isQualified) {
-        qualificationReason = `Qualified! Total KDPH: ${kdph} (${keyDepressions} depressions), Mistake %: ${mistakePercent}% (Within ${maxAllowedErrorPercent}% cutoff).`;
+        qualificationReason = `Qualified! Total KDPH: ${kdph} (${keyDepressions} depressions), Mistake %: ${mistakePercentage}% (Within ${maxAllowedErrorPercent}% cutoff).`;
       } else {
         qualificationReason = !meetsKD
           ? `Not Qualified: Key depressions (${keyDepressions}) below target (${targetKD} needed for full test).`
-          : `Not Qualified: Mistake percentage (${mistakePercent}%) exceeds permitted ${maxAllowedErrorPercent}% limit.`;
+          : `Not Qualified: Mistake percentage (${mistakePercentage}%) exceeds permitted ${maxAllowedErrorPercent}% limit.`;
       }
       break;
     }
@@ -429,35 +450,77 @@ export function calculateExamScore(
     case 'ssc-cgl-dest': {
       // SSC CGL Data Entry Skill Test (DEST):
       // Target: 2,000 Key Depressions (approx 8,000 KDPH / ~27 WPM). Maximum 5% error.
-      scoringFormulaName = 'SSC CGL DEST Evaluation (2,000 Key Depressions Cutoff)';
+      scoringFormulaName = 'SSC CGL DEST Evaluation (2,000 Key Depressions / 8,000 KDPH)';
       speedUnit = 'KDPH';
       targetSpeed = 8000;
       const maxAllowedErrorPercent = examConfig?.allowedErrorPercent || 5;
 
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
-      const mistakePercent = grossWords > 0
-        ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
-        : 0;
 
-      const meetsKD = kdph >= 7600; // Target approx 8000 KDPH
-      const meetsError = mistakePercent <= maxAllowedErrorPercent;
+      const meetsKD = kdph >= 7600;
+      const meetsError = mistakePercentage <= maxAllowedErrorPercent;
       isQualified = meetsKD && meetsError;
 
       if (isQualified) {
-        qualificationReason = `Qualified! Speed: ${kdph} KDPH with ${mistakePercent}% errors (within ${maxAllowedErrorPercent}% tolerance).`;
+        qualificationReason = `Qualified! Speed: ${kdph} KDPH with ${mistakePercentage}% errors (within ${maxAllowedErrorPercent}% tolerance).`;
       } else {
         qualificationReason = !meetsKD
           ? `Not Qualified: Pace of ${kdph} KDPH is below DEST benchmark (approx 8,000 KDPH).`
-          : `Not Qualified: Mistake percentage (${mistakePercent}%) exceeds ${maxAllowedErrorPercent}% tolerance limit.`;
+          : `Not Qualified: Mistake percentage (${mistakePercentage}%) exceeds ${maxAllowedErrorPercent}% tolerance limit.`;
+      }
+      break;
+    }
+
+    case 'ssc-selection-post': {
+      // SSC Selection Post Skill Test: mirrors SSC CHSL Tier-II Full & Half mistake + KDPH criteria
+      scoringFormulaName = 'SSC Selection Post Skill Test (Full & Half Mistakes + KDPH)';
+      const targetKD = language === 'hindi' ? 1500 : 1750;
+      const targetKdphValue = language === 'hindi' ? 9000 : 10500;
+      targetSpeed = language === 'hindi' ? 30 : 35;
+      const maxAllowedErrorPercent = examConfig?.allowedErrorPercent || 7;
+
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+
+      const meetsKD = keyDepressions >= (targetKD * (elapsedSeconds / totalDurationSeconds) * 0.95);
+      const meetsError = mistakePercentage <= maxAllowedErrorPercent;
+      isQualified = meetsKD && meetsError;
+
+      if (isQualified) {
+        qualificationReason = `Qualified! Achieved ${kdph} KDPH (Target: ${targetKdphValue} KDPH) with ${mistakePercentage}% mistakes (within ${maxAllowedErrorPercent}% UR cutoff).`;
+      } else {
+        qualificationReason = !meetsKD
+          ? `Not Qualified: Key depressions (${keyDepressions}, ${kdph} KDPH) below SSC Selection Post target (${targetKD} depressions / ${targetKdphValue} KDPH).`
+          : `Not Qualified: Mistake rate (${mistakePercentage}%) exceeds permitted ${maxAllowedErrorPercent}% cutoff.`;
+      }
+      break;
+    }
+
+    case 'ssc-steno': {
+      // SSC Stenographer Grade C & D: Official Full & Half mistake ceiling (<=5% Grade C / <=7% Grade D)
+      scoringFormulaName = 'SSC Stenographer Evaluation (Full & Half Mistakes <=5% Cutoff)';
+      const reqSpeed = language === 'hindi' ? 25 : 30;
+      targetSpeed = reqSpeed;
+      const maxAllowedErrorPercent = examConfig?.allowedErrorPercent || 5;
+
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed && mistakePercentage <= maxAllowedErrorPercent;
+
+      if (isQualified) {
+        qualificationReason = `Qualified! Transcription accuracy meets SSC Steno cutoff (${mistakePercentage}% mistakes <= ${maxAllowedErrorPercent}%) at ${netWpm} Net WPM.`;
+      } else {
+        qualificationReason = mistakePercentage > maxAllowedErrorPercent
+          ? `Not Qualified: Mistake percentage (${mistakePercentage}%) exceeds SSC Steno Grade C ceiling of ${maxAllowedErrorPercent}%.`
+          : `Not Qualified: Net speed of ${netWpm} WPM is below site transcription practice target of ${reqSpeed} WPM.`;
       }
       break;
     }
 
     case 'cpct': {
-      // MP CPCT Official Evaluation (MAP_IT Norms):
-      // English: 30 WPM, Hindi: 20 WPM. Accuracy >= 80%.
-      scoringFormulaName = 'MP CPCT Official Evaluation (MAP_IT Norms)';
+      // MP CPCT Evaluation (MAP_IT Cutoffs): English 30 WPM, Hindi 20 WPM, Accuracy >= 80%
+      scoringFormulaName = 'MP CPCT Evaluation (30 Eng / 20 Hin Net WPM, >=80% Accuracy)';
       const reqSpeed = language === 'hindi' ? 20 : 30;
       targetSpeed = reqSpeed;
 
@@ -476,8 +539,8 @@ export function calculateExamScore(
     }
 
     case 'high-court': {
-      // High Court / Judicial Stenographer & Typist:
-      scoringFormulaName = 'Judicial / High Court Evaluation (1 Error = 1 Word Deduction)';
+      // High Court / Judicial Stenographer & Typist (Site Standard Judicial Model)
+      scoringFormulaName = 'Judicial / High Court Site Standard (1 Error = 1 Word, Backspace Locked)';
       const reqSpeed = language === 'hindi' ? 30 : 35;
       targetSpeed = reqSpeed;
 
@@ -501,19 +564,16 @@ export function calculateExamScore(
       // Supreme Court Junior Court Assistant: English 35 WPM, strictly <= 3% mistakes
       scoringFormulaName = 'Supreme Court of India JCA (35 WPM, Max 3% Error Limit)';
       targetSpeed = 35;
-      const mistakePercent = grossWords > 0
-        ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
-        : 0;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
-      isQualified = netWpm >= 35 && mistakePercent <= 3.0;
+      isQualified = netWpm >= 35 && mistakePercentage <= 3.0;
 
       if (isQualified) {
-        qualificationReason = `Qualified! Speed: ${netWpm} WPM with ${mistakePercent}% errors (under Supreme Court 3.0% threshold).`;
+        qualificationReason = `Qualified! Speed: ${netWpm} WPM with ${mistakePercentage}% errors (under Supreme Court 3.0% threshold).`;
       } else {
         qualificationReason = netWpm < 35
           ? `Not Qualified: Net speed ${netWpm} WPM is under required 35 WPM.`
-          : `Not Qualified: Error rate of ${mistakePercent}% exceeds strict 3.0% Supreme Court cutoff.`;
+          : `Not Qualified: Error rate of ${mistakePercentage}% exceeds strict 3.0% Supreme Court cutoff.`;
       }
       break;
     }
@@ -523,64 +583,76 @@ export function calculateExamScore(
       scoringFormulaName = 'Bihar BSSC Typist (Hindi 30 WPM / English 35 WPM, 2% Cutoff)';
       const reqSpeed = language === 'hindi' ? 30 : 35;
       targetSpeed = reqSpeed;
-      const mistakePercent = grossWords > 0
-        ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
-        : 0;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
-      isQualified = netWpm >= reqSpeed && mistakePercent <= 2.0;
+      isQualified = netWpm >= reqSpeed && mistakePercentage <= 2.0;
 
       if (isQualified) {
-        qualificationReason = `Qualified! Net speed: ${netWpm} WPM with ${mistakePercent}% errors (within 2% limit).`;
+        qualificationReason = `Qualified! Net speed: ${netWpm} WPM with ${mistakePercentage}% errors (within 2% limit).`;
       } else {
         qualificationReason = netWpm < reqSpeed
           ? `Not Qualified: Net speed of ${netWpm} WPM is below BSSC target of ${reqSpeed} WPM.`
-          : `Not Qualified: Error rate ${mistakePercent}% exceeds BSSC 2% cutoff.`;
+          : `Not Qualified: Error rate ${mistakePercentage}% exceeds BSSC 2% cutoff.`;
       }
       break;
     }
 
     case 'dsssb': {
-      // DSSSB Junior Assistant / LDC: English 35 WPM / Hindi 30 WPM, max 5% error
-      scoringFormulaName = 'DSSSB Junior Assistant / LDC (English 35 WPM / Hindi 30 WPM)';
+      // DSSSB Junior Assistant / LDC: English 35 WPM (10,500 KDPH) / Hindi 30 WPM (9,000 KDPH), max 5% error
+      scoringFormulaName = 'DSSSB Junior Assistant / LDC (35 Eng / 30 Hin WPM, 5% Error Limit)';
       const reqSpeed = language === 'hindi' ? 30 : 35;
       targetSpeed = reqSpeed;
-      const mistakePercent = grossWords > 0
-        ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
-        : 0;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
-      isQualified = netWpm >= reqSpeed && mistakePercent <= 5.0;
+      isQualified = netWpm >= reqSpeed && mistakePercentage <= 5.0;
 
       if (isQualified) {
-        qualificationReason = `Qualified! Speed: ${netWpm} WPM with ${mistakePercent}% errors satisfies DSSSB cutoff.`;
+        qualificationReason = `Qualified! Speed: ${netWpm} WPM (${kdph} KDPH) with ${mistakePercentage}% errors satisfies DSSSB cutoff.`;
       } else {
         qualificationReason = netWpm < reqSpeed
           ? `Not Qualified: Net speed of ${netWpm} WPM is below DSSSB requirement of ${reqSpeed} WPM.`
-          : `Not Qualified: Mistake percentage of ${mistakePercent}% exceeds 5% ceiling.`;
+          : `Not Qualified: Mistake percentage of ${mistakePercentage}% exceeds 5% ceiling.`;
       }
       break;
     }
 
     case 'delhi-police-hcm': {
-      // Delhi Police Head Constable (Ministerial):
-      scoringFormulaName = 'Delhi Police HCM Standard (30 WPM English / 25 WPM Hindi)';
+      // Delhi Police Head Constable (Ministerial): Official 25-Mark Speed Bracket System
+      scoringFormulaName = 'Delhi Police HCM (25-Mark Merit Speed Brackets)';
       const reqSpeed = language === 'hindi' ? 25 : 30;
       targetSpeed = reqSpeed;
+      maxMeritMarks = 25;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+
+      if (language === 'hindi') {
+        if (netWpm >= 45) meritMarks = 25;
+        else if (netWpm >= 40) meritMarks = 18;
+        else if (netWpm >= 35) meritMarks = 15;
+        else if (netWpm >= 30) meritMarks = 12;
+        else if (netWpm >= 25) meritMarks = 10;
+        else meritMarks = 0;
+      } else {
+        if (netWpm >= 50) meritMarks = 25;
+        else if (netWpm >= 45) meritMarks = 18;
+        else if (netWpm >= 40) meritMarks = 15;
+        else if (netWpm >= 35) meritMarks = 12;
+        else if (netWpm >= 30) meritMarks = 10;
+        else meritMarks = 0;
+      }
+
       isQualified = netWpm >= reqSpeed && accuracy >= 90;
 
       if (isQualified) {
-        qualificationReason = `Qualified! Speed of ${netWpm} WPM meets Delhi Police HCM standard (>= ${reqSpeed} WPM).`;
+        qualificationReason = `Qualified! Net speed of ${netWpm} WPM earns ${meritMarks} / 25 merit marks under Delhi Police HCM speed brackets.`;
       } else {
-        qualificationReason = `Not Qualified: Speed of ${netWpm} WPM or accuracy ${accuracy}% did not satisfy qualifying marks.`;
+        qualificationReason = `Not Qualified: Net speed of ${netWpm} WPM or accuracy ${accuracy}% did not satisfy minimum cutoff (>= ${reqSpeed} WPM, >= 90% accuracy; projected ${meritMarks}/25 marks).`;
       }
       break;
     }
 
     case 'upsssc': {
-      // UPSSSC Junior Assistant:
+      // UPSSSC Junior Assistant: 30 WPM Eng / 25 WPM Hin in 5 minutes
       scoringFormulaName = 'UPSSSC Typing Standard (30 WPM English / 25 WPM Hindi)';
       const reqSpeed = language === 'hindi' ? 25 : 30;
       targetSpeed = reqSpeed;
@@ -596,20 +668,61 @@ export function calculateExamScore(
       break;
     }
 
+    case 'state-gov': {
+      // State Secretariat & Ministerial (Site Standard Benchmark)
+      scoringFormulaName = 'State Secretariat Site Standard (30 Eng / 25 Hin WPM, <=8% Error)';
+      const reqSpeed = language === 'hindi' ? 25 : 30;
+      targetSpeed = reqSpeed;
+      const maxAllowedErrorPercent = examConfig?.allowedErrorPercent || 8;
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed && mistakePercentage <= maxAllowedErrorPercent;
+
+      if (isQualified) {
+        qualificationReason = `Qualified! Net speed of ${netWpm} WPM with ${mistakePercentage}% mistakes meets State Secretariat site benchmark.`;
+      } else {
+        qualificationReason = netWpm < reqSpeed
+          ? `Not Qualified: Net speed of ${netWpm} WPM is below target of ${reqSpeed} WPM.`
+          : `Not Qualified: Mistake rate (${mistakePercentage}%) exceeds ${maxAllowedErrorPercent}% benchmark.`;
+      }
+      break;
+    }
+
+    case 'autonomous-inst': {
+      // AIIMS & Autonomous Institutes JAA (Site Standard NTA Pattern)
+      scoringFormulaName = 'AIIMS & Autonomous JAA Site Standard (35 Eng / 30 Hin WPM, KDPH)';
+      const reqSpeed = language === 'hindi' ? 30 : 35;
+      const targetKdphValue = language === 'hindi' ? 9000 : 10500;
+      targetSpeed = reqSpeed;
+      const maxAllowedErrorPercent = examConfig?.allowedErrorPercent || 7;
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed && mistakePercentage <= maxAllowedErrorPercent;
+
+      if (isQualified) {
+        qualificationReason = `Qualified! Net speed of ${netWpm} WPM (${kdph} / ${targetKdphValue} KDPH) with ${mistakePercentage}% errors meets NTA JAA benchmark.`;
+      } else {
+        qualificationReason = netWpm < reqSpeed
+          ? `Not Qualified: Net speed of ${netWpm} WPM (${kdph} KDPH) is below target of ${reqSpeed} WPM (${targetKdphValue} KDPH).`
+          : `Not Qualified: Mistake rate (${mistakePercentage}%) exceeds permitted ${maxAllowedErrorPercent}% ceiling.`;
+      }
+      break;
+    }
+
     default: {
       // Practice Mode / General Standard Scoring (separate from official exam penalties)
       scoringFormulaName =
         effectiveScoringMode === 'practice' && examConfig
-          ? `Practice Mode (${examConfig.name} Passage — Standard Net WPM)`
-          : 'Standard Net WPM Evaluation (Practice Mode)';
+          ? `Practice Mode (${examConfig.name} Passage — Site Standard Net WPM)`
+          : 'Site Standard Net WPM Evaluation (Practice Mode)';
       const practiceTarget = language === 'hindi' ? Math.min(targetSpeed, 25) : Math.max(targetSpeed, 30);
       targetSpeed = examConfig ? targetSpeed : practiceTarget;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= targetSpeed && accuracy >= 90;
       qualificationReason = isQualified
-        ? `Practice Goal Met! Net speed: ${netWpm} WPM with ${accuracy}% accuracy (Standard Practice Formula).`
-        : `Practice Mode: Aim for >= ${targetSpeed} WPM and >= 90% accuracy. Switch to Official Exam Mode for exam-specific penalty rules.`;
+        ? `Practice Goal Met! Net speed: ${netWpm} WPM with ${accuracy}% accuracy (Site Standard Practice Formula).`
+        : `Practice Mode: Aim for >= ${targetSpeed} WPM and >= 90% accuracy. Switch to Official Exam Mode for exam-specific rules.`;
       break;
     }
   }
@@ -642,11 +755,22 @@ export function calculateExamScore(
     remainingSeconds,
     isQualified,
     kdph,
+    usesKdph,
+    kdphTarget,
     mistakesDetail,
+    fullMistakes: mistakesDetail.fullMistakes,
+    halfMistakes: mistakesDetail.halfMistakes,
+    totalMistakes: mistakesDetail.totalMistakes,
     allowedMistakes,
     penaltyMistakes,
     penaltyDeductionWords,
     errorPercentage,
+    mistakePercentage,
+    allowedErrorPercent,
+    backspaceAllowed,
+    ruleVerification,
+    meritMarks,
+    maxMeritMarks,
     targetSpeed,
     speedUnit,
     qualificationReason,

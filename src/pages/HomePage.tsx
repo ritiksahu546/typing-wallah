@@ -22,7 +22,8 @@ import {
   Flame,
   BarChart3,
   ChevronDown,
-  Hand
+  Hand,
+  FileSpreadsheet
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -467,6 +468,37 @@ export const HomePage: React.FC<HomePageProps> = ({
             >
               <Hand className="w-4 h-4" />
               <span>Start Touch Typing Course →</span>
+            </a>
+          </div>
+        </div>
+
+        {/* 4.2 MS WORD & MS EXCEL EFFICIENCY TEST BANNER */}
+        <div
+          id="efficiency-test-home-banner"
+          className="mt-6 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-200 dark:border-slate-800"
+        >
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 text-xs font-bold uppercase tracking-wider">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <span>MS Word &amp; MS Excel Efficiency Simulator</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+              Practice Formatting, Find &amp; Replace, and Excel Formula Papers
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Prepare for Rajasthan High Court, RSSB LDC, CPCT, and state clerical skill tests with real MS Word formatting tasks and MS Excel formula sheets (SUM, AVERAGE, MAX, IF) in Practice and Exam modes with task-wise marks.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+            <a
+              id="home-open-efficiency-cta"
+              href={getPathForRoute('efficiency-test')}
+              onClick={(e) => handleAnchorNav(e, 'efficiency-test')}
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center space-x-2 cursor-pointer"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              <span>Open Efficiency Test Hub →</span>
             </a>
           </div>
         </div>

@@ -477,6 +477,263 @@ const RAW_PASSAGES_DATA: Passage[] = [
     charCount: 1710,
     content:
       'वैश्विक स्तर पर हो रहे जलवायु परिवर्तनों के प्रतिकूल प्रभावों से निपटने के लिए सतत विकास और हरित ऊर्जा का विस्तार समय की सर्वोच्च मांग है। वनों का अंधाधुंध कटान, औद्योगिकीकरण से उत्पन्न अपशिष्ट और रासायनिक उर्वरकों के अत्यधिक प्रयोग ने जैव विविधता को गंभीर संकट में डाल दिया है। सरकारी कार्यालयों में पर्यावरण प्रभाव आकलन रिपोर्ट तथा वन संरक्षण योजनाओं का रिकॉर्ड संधारित करने वाले कंप्यूटर ऑपरेटरों को वैज्ञानिक और वानस्पतिक शब्दावली का शुद्ध अंकन करना होता है। मंगल इनस्क्रिप्ट और रेमिंगटन गेल कीबोर्ड पर जटिल शब्दों का अभ्यास करने से अभ्यर्थियों की टंकण क्षमता में उल्लेखनीय निपुणता आती है।'
+  },
+
+  // =========================================================================
+  // --- Syllabus & PYQ-Topic Passages (English & Hindi — Free Revision) ---
+  // =========================================================================
+
+  {
+    id: 'syl-cpct-eng-01',
+    passageNumber: 21,
+    title: 'Computer Fundamentals: CPU, Memory Hierarchy & I/O Devices',
+    language: 'english',
+    difficulty: 'easy',
+    isPro: false,
+    examId: 'cpct',
+    targetExams: ['cpct', 'ssc-chsl', 'ssc-cgl-dest', 'delhi-police-hcm', 'dsssb'],
+    category: 'Syllabus',
+    domain: 'Computer Proficiency',
+    syllabusTopic: 'Computer Fundamentals & Hardware',
+    isSyllabusPassage: true,
+    wordCount: 285,
+    charCount: 1850,
+    content:
+      'Every modern digital computer operates on the classic input, processing, storage, and output cycle proposed in the Von Neumann architecture. The Central Processing Unit serves as the brain of the system and consists of three primary components: the Arithmetic Logic Unit, the Control Unit, and high-speed internal registers. The Arithmetic Logic Unit executes mathematical additions, subtractions, and logical comparisons, while the Control Unit decodes program instructions and directs electronic signals across system buses. Memory in a computer follows a clear hierarchy balanced between speed, storage capacity, and cost. Processor registers sit at the very top, followed closely by Level One, Level Two, and Level Three cache memory built from static random access memory. Main memory, commonly called dynamic RAM, holds active applications and operating system routines temporarily while electrical power remains supplied. Because RAM is volatile, computers depend on non-volatile secondary storage such as solid-state drives, magnetic hard disks, and optical media to retain files permanently. Read-Only Memory stores essential firmware like the Basic Input Output System or Unified Extensible Firmware Interface that initializes hardware during startup. Input devices including keyboards, optical mice, barcode readers, magnetic ink character recognition scanners, and biometric sensors translate physical human actions into binary digits. Output peripherals such as liquid crystal monitors, laser printers, plotters, and audio speakers convert processed binary data back into readable documents or visuals. Understanding bus width, clock speed measured in gigahertz, and storage units from kilobytes to petabytes forms a core pillar of the MP CPCT syllabus and helps clerical candidates type technical specifications with confidence and steady accuracy.'
+  },
+  {
+    id: 'syl-cpct-eng-02',
+    passageNumber: 22,
+    title: 'Operating Systems, MS Office Productivity & Essential Shortcuts',
+    language: 'english',
+    difficulty: 'medium',
+    isPro: false,
+    examId: 'cpct',
+    targetExams: ['cpct', 'ssc-chsl', 'delhi-police-hcm', 'dsssb', 'autonomous-inst'],
+    category: 'Syllabus',
+    domain: 'Office Productivity',
+    syllabusTopic: 'OS & MS Office Suites',
+    isSyllabusPassage: true,
+    wordCount: 295,
+    charCount: 1940,
+    content:
+      'An operating system acts as the indispensable software intermediary between computer hardware and end-user applications. Its kernel manages processor scheduling, virtual memory allocation, hierarchical file directories, and peripheral device drivers so multiple programs can run smoothly without colliding in memory. Multitasking operating systems divide processor cycles into rapid time slices, while spooling queues print jobs neatly in background storage so office workers can continue drafting documents uninterrupted. In Indian government offices, daily clerical productivity revolves around word processors, electronic spreadsheets, and slide presentation suites. Word processing tools allow assistants to apply consistent heading styles, configure page margins, insert automated page numbers, generate mail-merge letters for thousands of beneficiaries, and track editorial revisions cleanly. Keyboard shortcuts dramatically reduce repetitive mouse travel: pressing Control with C copies text, Control with V pastes content, Control with Z undoes recent edits, Control with H opens Find and Replace, and Control with Shift plus L toggles bulleted lists. Electronic spreadsheets extend clerical capability further through structured cell references, absolute dollar anchors, conditional formatting, pivot tables, and built-in formulas like SUM, AVERAGE, COUNT, VLOOKUP, and IF statements. Maintaining clean data validation rules inside worksheets prevents invalid dates, duplicate registration identifiers, and calculation drift during district budget audits. Presentation applications organize quarterly project reviews with master slides, vector charts, and concise speaker notes. Mastering these core operating system mechanisms and office software workflows prepares candidates simultaneously for computer proficiency objective papers, skill efficiency tests, and rapid clerical typing benchmarks.'
+  },
+  {
+    id: 'syl-cpct-eng-03',
+    passageNumber: 23,
+    title: 'Computer Networks, OSI Layers, TCP/IP & Cybersecurity Hygiene',
+    language: 'english',
+    difficulty: 'hard',
+    isPro: false,
+    examId: 'cpct',
+    targetExams: ['cpct', 'ssc-cgl-dest', 'delhi-police-hcm', 'autonomous-inst'],
+    category: 'Syllabus',
+    domain: 'Networking & Security',
+    syllabusTopic: 'Networking & Cybersecurity',
+    isSyllabusPassage: true,
+    wordCount: 300,
+    charCount: 2040,
+    content:
+      'Computer networks link autonomous computing nodes across local offices, metropolitan campuses, and global fiber-optic backbones to enable reliable information exchange. The seven-layer Open Systems Interconnection reference model standardizes communication into Physical, Data Link, Network, Transport, Session, Presentation, and Application layers. Switches forward Ethernet frames inside local area networks using burned-in Media Access Control addresses at Layer Two, whereas routers inspect logical Internet Protocol packets at Layer Three to determine optimal cross-network paths. In practical internet operations, the four-layer TCP/IP suite governs data delivery: Transmission Control Protocol guarantees ordered, error-checked byte streams through three-way handshakes, while User Datagram Protocol offers lightweight low-latency transmission for voice streams and domain name lookups. Application protocols such as HTTPS, SMTP, IMAP, and SFTP secure web browsing, electronic mail transfer, and encrypted file synchronization across government portals. Because public networks constantly face automated intrusion attempts, institutional cybersecurity relies on defense-in-depth safeguards. Network firewalls filter unauthorized ports, cryptographic Transport Layer Security certificates authenticate legitimate web servers, and multi-factor authentication blocks credential stuffing even when passwords leak. Clerical personnel must recognize phishing emails, spoofed sender domains, malicious macro attachments, and ransomware social engineering tactics before clicking unfamiliar hyperlinks. Regular offline backups, timely operating system security patches, and principle-of-least-privilege account policies protect sensitive citizen registries from unauthorized tampering. Typing dense networking terminology, uppercase protocol acronyms, and hyphenated technical expressions sharpens both subject recall for CPCT computer theory and high-precision keyboard control under strict examination error ceilings.'
+  },
+  {
+    id: 'syl-ssc-eng-01',
+    passageNumber: 24,
+    title: 'Indian Constitution: Fundamental Rights & Directive Principles',
+    language: 'english',
+    difficulty: 'easy',
+    isPro: false,
+    examId: 'ssc-chsl',
+    targetExams: ['ssc-chsl', 'ssc-cgl-dest', 'ssc-selection-post', 'dsssb', 'patna-hc'],
+    category: 'Syllabus',
+    domain: 'Indian Polity',
+    syllabusTopic: 'Indian Polity & Constitution',
+    isSyllabusPassage: true,
+    wordCount: 290,
+    charCount: 1920,
+    content:
+      'The Constitution of India, adopted by the Constituent Assembly on twenty-sixth November nineteen forty-nine and brought into full force on twenty-sixth January nineteen fifty, establishes a sovereign, socialist, secular, democratic republic. Part Three of the Constitution enshrines Fundamental Rights from Articles twelve to thirty-five, guaranteeing every citizen enforceable protections against arbitrary state action. These six foundational categories include the Right to Equality, the Right to Freedom, the Right against Exploitation, the Right to Freedom of Religion, Cultural and Educational Rights, and the Right to Constitutional Remedies. Dr. B. R. Ambedkar famously described Article thirty-two as the heart and soul of the Constitution because it empowers citizens to approach the Supreme Court directly through writs of habeas corpus, mandamus, prohibition, certiorari, and quo warranto. Complementing these justiciable liberties, Part Four sets out the Directive Principles of State Policy from Articles thirty-six to fifty-one, inspired by the Irish constitutional framework. Although Directive Principles are not directly enforceable by courts, they serve as guiding beacons for Parliament and state legislatures when framing welfare statutes, promoting village panchayats, securing equal justice and free legal aid, and protecting environmental heritage. Later, the Forty-second Constitutional Amendment Act of nineteen seventy-six inserted Part Four-A containing Fundamental Duties under Article fifty-one-A to remind citizens of their civic obligations alongside democratic freedoms. Revising constitutional articles and landmark amendments through timed typing passages builds both general awareness accuracy for SSC Tier-One and Tier-Two papers and effortless command over formal legal English.'
+  },
+  {
+    id: 'syl-ssc-eng-02',
+    passageNumber: 25,
+    title: 'Indian Economy: Monetary Policy, RBI Functions & Banking Structure',
+    language: 'english',
+    difficulty: 'medium',
+    isPro: false,
+    examId: 'ssc-chsl',
+    targetExams: ['ssc-chsl', 'ssc-cgl-dest', 'ssc-selection-post', 'rrb-ntpc', 'state-gov'],
+    category: 'Syllabus',
+    domain: 'Indian Economy',
+    syllabusTopic: 'Indian Economy & Banking',
+    isSyllabusPassage: true,
+    wordCount: 295,
+    charCount: 1970,
+    content:
+      'The Reserve Bank of India serves as the central monetary authority responsible for maintaining price stability while supporting sustainable economic growth across the nation. Established in nineteen thirty-five under the Reserve Bank of India Act of nineteen thirty-four and nationalized in nineteen forty-nine, the institution issues currency notes, acts as banker to central and state governments, supervises commercial banks, and manages foreign exchange reserves. Every two months, the six-member Monetary Policy Committee reviews retail inflation trends measured by the Consumer Price Index and adjusts key policy rates within the flexible inflation targeting band of four percent plus or minus two percent. Quantitative policy instruments directly influence economy-wide liquidity: the Repo Rate governs short-term borrowing by commercial banks against government securities, the Standing Deposit Facility absorbs surplus overnight funds, the Cash Reserve Ratio mandates non-earning cash balances held with the central bank, and the Statutory Liquidity Ratio requires banks to hold liquid assets such as treasury bills and gold. Open Market Operations further calibrate money supply when the central bank buys or sells sovereign bonds in secondary markets. Across retail finance, scheduled commercial banks, regional rural banks, small finance banks, payments banks, and cooperative credit societies extend formal savings, agricultural loans, and Unified Payments Interface transfers into every district. Practicing macroeconomic vocabulary and monetary ratios improves reading comprehension for competitive exams while strengthening typing accuracy on capitalized institutional names and hyphenated financial terms.'
+  },
+  {
+    id: 'syl-ssc-eng-03',
+    passageNumber: 26,
+    title: 'Union Budget, GST Framework & Direct Tax Administration',
+    language: 'english',
+    difficulty: 'hard',
+    isPro: false,
+    examId: 'ssc-cgl-dest',
+    targetExams: ['ssc-cgl-dest', 'ssc-chsl', 'ssc-selection-post', 'state-gov'],
+    category: 'Syllabus',
+    domain: 'Fiscal Policy & Taxation',
+    syllabusTopic: 'Union Budget & Taxation',
+    isSyllabusPassage: true,
+    wordCount: 300,
+    charCount: 2020,
+    content:
+      'Article one hundred twelve of the Indian Constitution mandates the presentation of the Annual Financial Statement, widely known as the Union Budget, before both Houses of Parliament each fiscal year. Public receipts and expenditures are systematically classified into the Revenue Account and the Capital Account. Revenue receipts comprise direct tax collections such as corporate income tax and personal income tax administered by the Central Board of Direct Taxes, alongside indirect levies overseen by the Central Board of Indirect Taxes and Customs. Capital expenditure funds long-term productive infrastructure including national highways, railway freight corridors, power transmission grids, and public research laboratories, whereas revenue expenditure finances salaries, interest payments, subsidies, and routine departmental operations. Fiscal discipline is evaluated through primary ratios including Fiscal Deficit, Revenue Deficit, and Primary Deficit, guided by the Fiscal Responsibility and Budget Management Act. On the indirect tax front, the One Hundred and First Constitutional Amendment introduced the nationwide Goods and Services Tax in July twenty seventeen, subsuming fragmented central excise duties, service taxes, and state value-added taxes into a unified destination-based regime. Under dual administration, intra-state supplies attract Central GST and State GST, while inter-state commerce is governed by Integrated GST reconciled through automated electronic input tax credit ledgers. For SSC CGL DEST candidates aiming for Tax Assistant postings, typing fiscal policy prose containing precise statutory terms builds steady endurance toward the two-thousand-key-depression benchmark with under five percent errors.'
+  },
+  {
+    id: 'syl-rrb-eng-01',
+    passageNumber: 27,
+    title: 'General Science: ISRO Space Missions & Clean Energy Transitions',
+    language: 'english',
+    difficulty: 'easy',
+    isPro: false,
+    examId: 'rrb-ntpc',
+    targetExams: ['rrb-ntpc', 'ssc-chsl', 'ssc-selection-post', 'autonomous-inst'],
+    category: 'Syllabus',
+    domain: 'General Science',
+    syllabusTopic: 'General Science & Space Tech',
+    isSyllabusPassage: true,
+    wordCount: 285,
+    charCount: 1870,
+    content:
+      'Indian space science has achieved global recognition through cost-effective launch vehicles, remote-sensing satellites, and deep-space exploration milestones managed by the Indian Space Research Organisation. The Polar Satellite Launch Vehicle earned a reputation as a dependable workhorse for placing earth observation and navigation satellites into sun-synchronous polar orbits, while the heavier Launch Vehicle Mark-Three enabled lunar and interplanetary missions. Chandrayaan-Three made history by executing a controlled soft landing near the southern polar region of the Moon, deploying the Pragyan rover to analyze lunar surface elements through laser-induced breakdown spectroscopy. Shortly afterward, the Aditya-L1 solar observatory entered a halo orbit around the first Sun-Earth Lagrange point to study coronal mass ejections, solar wind particles, and space weather disturbances that can affect communication satellites. Closer to earth, meteorological and communication constellations assist farmers with monsoon forecasts, guide fishing vessels during coastal cyclones, and support disaster relief mapping across remote mountain districts. Alongside space technology, India is accelerating clean energy engineering through utility-scale solar photovoltaic parks, offshore wind turbines, pumped hydro storage, and national green hydrogen missions. Basic scientific principles behind photovoltaic cells, electromagnetic induction, and lithium-ion battery chemistry frequently appear in Railway Recruitment Board NTPC General Awareness sections. Typing structured science revision passages strengthens memory of mission names, scientific instruments, and physics concepts while training steady ten-minute rhythm without backspacing.'
+  },
+  {
+    id: 'syl-rrb-eng-02',
+    passageNumber: 28,
+    title: 'Modern Indian History: Social Reformers & Freedom Movement Milestones',
+    language: 'english',
+    difficulty: 'medium',
+    isPro: false,
+    examId: 'rrb-ntpc',
+    targetExams: ['rrb-ntpc', 'ssc-chsl', 'upsssc', 'bssc-bihar', 'dsssb'],
+    category: 'Syllabus',
+    domain: 'Modern History',
+    syllabusTopic: 'Modern Indian History',
+    isSyllabusPassage: true,
+    wordCount: 295,
+    charCount: 1940,
+    content:
+      'India’s modern history reflects a sustained intellectual awakening and mass political struggle spanning the nineteenth and twentieth centuries. Early socio-religious reformers challenged entrenched social inequities and championed rational inquiry, vernacular journalism, and women’s education. Raja Ram Mohan Roy founded the Brahmo Samaj in eighteen twenty-eight and campaigned relentlessly for the abolition of Sati, while Ishwar Chandra Vidyasagar worked tirelessly to secure legal sanction for widow remarriage and girls’ schooling. Jyotirao Phule and Savitribai Phule established pioneering schools for marginalized communities and girls in Maharashtra, laying vital foundations for social equality. Following the Revolt of eighteen fifty-seven and the transfer of administration to the British Crown in eighteen fifty-eight, organized political consciousness grew through regional associations and the founding of the Indian National Congress in eighteen eighty-five. The partition of Bengal in nineteen zero-five ignited the Swadeshi and Boycott movements, encouraging indigenous industries, national colleges, and civic solidarity across provinces. After returning from South Africa in nineteen fifteen, Mahatma Gandhi transformed the freedom movement into a nationwide mass campaign anchored in Satyagraha and non-violence, starting with Champaran, Kheda, and Ahmedabad before leading the Non-Cooperation Movement, the nineteen thirty Dandi Salt March, and the nineteen forty-two Quit India call. Parallel revolutionary efforts, peasant movements, and Subhas Chandra Bose’s Azad Hind Fauj intensified momentum toward independence in August nineteen forty-seven. Revising historical chronology while typing helps candidates master proper nouns, dates, and smooth punctuation transitions.'
+  },
+  {
+    id: 'syl-court-eng-01',
+    passageNumber: 29,
+    title: 'Indian Judiciary: Supreme Court, High Courts & Essential Legal Maxims',
+    language: 'english',
+    difficulty: 'hard',
+    isPro: false,
+    examId: 'high-court',
+    targetExams: ['high-court', 'patna-hc', 'supreme-court-jca', 'ssc-steno'],
+    category: 'Syllabus',
+    domain: 'Judicial System & Law',
+    syllabusTopic: 'Judiciary & Legal Maxims',
+    isSyllabusPassage: true,
+    wordCount: 295,
+    charCount: 1980,
+    content:
+      'India operates an integrated, independent single-tier judicial hierarchy headed by the Supreme Court of India at New Delhi, followed by State High Courts and subordinate District and Sessions Courts. Under Article one hundred twenty-four of the Constitution, the Supreme Court exercises original jurisdiction in federal disputes between the Union and States, appellate jurisdiction over constitutional, civil, and criminal judgments, and advisory jurisdiction under Article one hundred forty-three. High Courts act as Courts of Record under Article two hundred fifteen and wield broad writ jurisdiction under Article two hundred twenty-six not only to enforce Fundamental Rights but also for any other legal purpose within their territorial limits. Subordinate civil judges adjudicate property, contract, and family disputes under the Code of Civil Procedure, whereas Sessions Judges and Judicial Magistrates conduct criminal trials following established procedural safeguards and rules of evidence. Court assistants, deposition writers, and judicial typists routinely encounter concise Latin legal maxims inside orders and pleadings: audi alteram partem affirms that no party shall be condemned unheard; res judicata bars re-litigating an issue already finally decided between the same parties; ultra vires denotes an administrative act exceeding statutory authority; prima facie indicates evidence sufficient on initial examination unless rebutted; and suo motu describes judicial cognizance initiated on the court’s own motion. Practicing dense judicial prose containing Latin phrases, statutory citations, and semicolons trains the exact precision demanded by High Court and Supreme Court JCA cutoffs.'
+  },
+  {
+    id: 'syl-delhi-eng-01',
+    passageNumber: 30,
+    title: 'Public Administration, Right to Information & Digital Citizen Services',
+    language: 'english',
+    difficulty: 'medium',
+    isPro: false,
+    examId: 'dsssb',
+    targetExams: ['dsssb', 'delhi-police-hcm', 'upsssc', 'state-gov', 'ssc-steno'],
+    category: 'Syllabus',
+    domain: 'Public Administration',
+    syllabusTopic: 'Governance & Digital India',
+    isSyllabusPassage: true,
+    wordCount: 285,
+    charCount: 1910,
+    content:
+      'Transparent, citizen-centric public administration rests on institutional accountability, statutory timelines, and accessible digital record systems. Enacted in two thousand five, the Right to Information Act empowered citizens to inspect public records, obtain certified copies of official orders, and seek reasoned replies from designated Public Information Officers within thirty days, or within forty-eight hours when matters concern life and liberty. State and Central Information Commissions serve as independent appellate authorities overseeing proactive disclosure norms and penalizing unjustified administrative delays. Complementing statutory transparency, the Digital India architecture has modernized public service delivery through open interoperable platforms. Electronic identity verification, paperless DigiLocker document repositories, Direct Benefit Transfer gateways, and unified e-Office file tracking systems have significantly reduced physical paperwork, duplicate beneficiary entries, and processing bottlenecks across metropolitan and district offices. Within municipal corporations, police headquarters, and state secretariats, clerical assistants and head constables ministerial draft official memorandums, maintain dispatch registers, verify grievance redressal logs, and compile monthly statistical returns accurately under tight deadlines. Cyber hygiene practices such as role-based access control, digital signature tokens, and regular audit logs ensure that digitized citizen files remain tamper-resistant and legally admissible. Practicing administrative governance passages sharpens familiarity with official correspondence phrasing, acronyms, and multi-clause sentences while sustaining thirty-five to forty-five Net WPM accuracy.'
+  },
+  {
+    id: 'syl-cpct-hin-01',
+    passageNumber: 31,
+    title: 'कंप्यूटर मूल सिद्धांत: सीपीयू, मेमोरी और इनपुट-आउटपुट उपकरण (CPCT पाठ्यक्रम)',
+    language: 'hindi',
+    difficulty: 'easy',
+    isPro: false,
+    examId: 'cpct',
+    targetExams: ['cpct', 'upsssc', 'bssc-bihar', 'state-gov'],
+    category: 'Syllabus',
+    domain: 'कंप्यूटर ज्ञान',
+    syllabusTopic: 'Computer Fundamentals & Hardware',
+    isSyllabusPassage: true,
+    wordCount: 265,
+    charCount: 1680,
+    content:
+      'कंप्यूटर एक स्वचालित इलेक्ट्रॉनिक प्रणाली है जो निर्देशों के अनुसार कच्चे आंकड़ों को ग्रहण कर उन्हें उपयोगी सूचना में रूपांतरित करती है। किसी भी डिजिटल कंप्यूटर की कार्यप्रणाली चार प्रमुख चरणों इनपुट, प्रोसेसिंग, भंडारण और आउटपुट पर आधारित होती है। सेंट्रल प्रोसेसिंग यूनिट को कंप्यूटर का मस्तिष्क कहा जाता है जिसके तीन मुख्य भाग होते हैं: अंकगणितीय तर्क इकाई, नियंत्रण इकाई और अत्यंत तीव्र आंतरिक रजिस्टर। अंकगणितीय तर्क इकाई सभी गणितीय गणनाएं और तार्किक तुलनाएं संपादित करती है, जबकि नियंत्रण इकाई स्मृति से निर्देश पढ़कर उन्हें संबंधित उपकरणों तक प्रेषित करती है। कंप्यूटर की मेमोरी को मुख्यतः प्राथमिक और द्वितीयक दो श्रेणियों में विभाजित किया जाता है। रैंडम एक्सेस मेमोरी एक अस्थायी प्राथमिक स्मृति है जो विद्युत आपूर्ति बंद होते ही अपने आंकड़े खो देती है, जबकि रीड ओनली मेमोरी में प्रणाली को प्रारंभ करने वाले स्थायी निर्देश सुरक्षित रहते हैं। कैश मेमोरी प्रोसेसर और मुख्य मेमोरी के मध्य तीव्र सेतु का कार्य करती है जिससे कार्यक्रमों की निष्पादन गति बढ़ जाती है। स्थायी भंडारण के लिए हार्ड डिस्क, सॉलिड स्टेट ड्राइव और पेन ड्राइव का उपयोग किया जाता है। कीबोर्ड, माउस, स्कैनर, बारकोड रीडर और बायोमेट्रिक उपकरण प्रमुख इनपुट साधन हैं, जबकि मॉनिटर, लेजर प्रिंटर और स्पीकर आउटपुट उपकरण कहलाते हैं। सीपीसीटी परीक्षा की तैयारी करने वाले अभ्यर्थियों के लिए यह पाठ्यक्रम-आधारित अभ्यास टंकण गति और कंप्यूटर ज्ञान दोनों को एक साथ सुदृढ़ बनाता है।'
+  },
+  {
+    id: 'syl-cpct-hin-02',
+    passageNumber: 32,
+    title: 'इंटरनेट नेटवर्किंग, प्रोटोकॉल और साइबर सुरक्षा के नियम (CPCT पाठ्यक्रम)',
+    language: 'hindi',
+    difficulty: 'medium',
+    isPro: false,
+    examId: 'cpct',
+    targetExams: ['cpct', 'delhi-police-hcm', 'dsssb', 'state-gov'],
+    category: 'Syllabus',
+    domain: 'नेटवर्किंग एवं साइबर सुरक्षा',
+    syllabusTopic: 'Networking & Cybersecurity',
+    isSyllabusPassage: true,
+    wordCount: 265,
+    charCount: 1710,
+    content:
+      'कंप्यूटर नेटवर्क विभिन्न स्वतंत्र उपकरणों को केबल अथवा वायरलेस माध्यम से जोड़कर सुरक्षित सूचना और संसाधन साझा करने की सुविधा प्रदान करता है। भौगोलिक विस्तार के आधार पर नेटवर्क को लोकल एरिया नेटवर्क, मेट्रोपॉलिटन एरिया नेटवर्क और वाइड एरिया नेटवर्क में वर्गीकृत किया जाता है। इंटरनेट पर डेटा के सुरक्षित और व्यवस्थित संचरण के लिए टीसीपी आईपी प्रोटोकॉल मानक का प्रयोग होता है, जहां प्रत्येक उपकरण की पहचान एक विशिष्ट आईपी पते द्वारा की जाती है। राउटर विभिन्न नेटवर्कों के मध्य डेटा पैकेट के लिए सर्वोत्तम मार्ग निर्धारित करता है, जबकि स्विच स्थानीय नेटवर्क के भीतर उपकरणों को जोड़ता है। वेब ब्राउजिंग में एचटीटीपीएस प्रोटोकॉल एन्क्रिप्शन के माध्यम से उपयोगकर्ता की गोपनीय जानकारी की सुरक्षा सुनिश्चित करता है। वर्तमान डिजिटल युग में शासकीय कार्यालयों तथा सामान्य नागरिकों को फिशिंग ईमेल, मैलवेयर, रैंसमवेयर और संदिग्ध लिंक जैसे साइबर खतरों के प्रति निरंतर सतर्क रहना आवश्यक है। मजबूत पासवर्ड का चुनाव, द्वि-स्तरीय प्रमाणीकरण, नियमित सॉफ्टवेयर अद्यतन और फायरवॉल का सक्रिय उपयोग कंप्यूटर प्रणाली को अनधिकृत प्रवेश से बचाता है। शासकीय अभिलेखों का नियमित बैकअप लेने से किसी तकनीकी खराबी या साइबर हमले की स्थिति में महत्वपूर्ण डेटा की पुनः प्राप्ति संभव हो पाती है। मंगल यूनिकोड पर तकनीकी और नेटवर्किंग शब्दावली का नियमित अभ्यास सीपीसीटी और विभागीय कंप्यूटर दक्षता परीक्षाओं में उच्च शुद्धता दिलाने में अत्यंत सहायक सिद्ध होता है।'
+  },
+  {
+    id: 'syl-ssc-hin-01',
+    passageNumber: 33,
+    title: 'भारतीय संविधान: मौलिक अधिकार, नीति निदेशक तत्व एवं संसदीय व्यवस्था',
+    language: 'hindi',
+    difficulty: 'medium',
+    isPro: false,
+    examId: 'ssc-chsl',
+    targetExams: ['ssc-chsl', 'upsssc', 'bssc-bihar', 'patna-hc', 'high-court'],
+    category: 'Syllabus',
+    domain: 'भारतीय राजव्यवस्था',
+    syllabusTopic: 'Indian Polity & Constitution',
+    isSyllabusPassage: true,
+    wordCount: 265,
+    charCount: 1690,
+    content:
+      'भारत का संविधान विश्व का सबसे विस्तृत लिखित संविधान है जिसे संविधान सभा द्वारा छब्बीस नवंबर उन्नीस सौ उनचास को अंगीकृत किया गया और छब्बीस जनवरी उन्नीस सौ पचास से संपूर्ण देश में लागू किया गया। संविधान की प्रस्तावना भारत को एक संपूर्ण प्रभुत्व-संपन्न, समाजवादी, पंथनिरपेक्ष, लोकतंत्रात्मक गणराज्य घोषित करती है तथा समस्त नागरिकों के लिए सामाजिक, आर्थिक और राजनीतिक न्याय सुनिश्चित करती है। भाग तीन के अंतर्गत अनुच्छेद बारह से पैंतीस तक मौलिक अधिकारों का वर्णन किया गया है, जिनमें समता का अधिकार, स्वतंत्रता का अधिकार, शोषण के विरुद्ध अधिकार, धर्म की स्वतंत्रता, संस्कृति एवं शिक्षा संबंधी अधिकार तथा संवैधानिक उपचारों का अधिकार सम्मिलित हैं। अनुच्छेद बत्तीस के अंतर्गत सर्वोच्च न्यायालय और अनुच्छेद दो सौ छब्बीस के अंतर्गत उच्च न्यायालय मौलिक अधिकारों के संरक्षण हेतु बंदी प्रत्यक्षीकरण, परमादेश, प्रतिषेध, उत्प्रेषण और अधिकार पृच्छा जैसी रिट जारी कर सकते हैं। भाग चार में राज्य के नीति निदेशक तत्व वर्णित हैं जो लोक कल्याणकारी राज्य की स्थापना के लिए सरकार का मार्गदर्शन करते हैं। बयालीसवें संविधान संशोधन अधिनियम द्वारा अनुच्छेद इक्यावन क के अंतर्गत मौलिक कर्तव्यों को जोड़ा गया। भारत की संसदीय शासन प्रणाली में राष्ट्रपति, लोकसभा और राज्यसभा मिलकर विधि निर्माण करते हैं तथा मंत्रिपरिषद सामूहिक रूप से लोकसभा के प्रति उत्तरदायी होती है। संवैधानिक शब्दावली का यह टंकण अभ्यास राजव्यवस्था के दोहराव और परीक्षा स्तरीय शुद्धता दोनों में समान रूप से उपयोगी है।'
+  },
+  {
+    id: 'syl-rrb-hin-01',
+    passageNumber: 34,
+    title: 'सामान्य विज्ञान, भारतीय अंतरिक्ष अभियान और नवीकरणीय ऊर्जा संसाधन',
+    language: 'hindi',
+    difficulty: 'hard',
+    isPro: false,
+    examId: 'rrb-ntpc',
+    targetExams: ['rrb-ntpc', 'bssc-bihar', 'upsssc', 'ssc-chsl'],
+    category: 'Syllabus',
+    domain: 'सामान्य विज्ञान एवं प्रौद्योगिकी',
+    syllabusTopic: 'General Science & Space Tech',
+    isSyllabusPassage: true,
+    wordCount: 265,
+    charCount: 1720,
+    content:
+      'भारतीय अंतरिक्ष अनुसंधान संगठन ने स्वदेशी प्रक्षेपण यानों और उपग्रह प्रौद्योगिकी के विकास द्वारा देश को वैज्ञानिक आत्मनिर्भरता के शिखर पर पहुंचाया है। ध्रुवीय उपग्रह प्रक्षेपण यान ने पृथ्वी अवलोकन, मौसम पूर्वानुमान, कृषि मानचित्रण और आपदा प्रबंधन के लिए दर्जनों उपग्रहों को सफलतापूर्वक उनकी निर्धारित कक्षाओं में स्थापित किया है। चंद्रयान तीन अभियान के अंतर्गत चंद्रमा के दक्षिणी ध्रुव क्षेत्र के समीप सुरक्षित सॉफ्ट लैंडिंग कर भारत ने अंतरिक्ष इतिहास में गौरवशाली उपलब्धि दर्ज की। इसी क्रम में आदित्य एल-वन सौर वेधशाला सूर्य के कोरोना, सौर पवन और चुंबकीय गतिविधियों का सूक्ष्म वैज्ञानिक अध्ययन कर रही है। आधुनिक विज्ञान में स्वच्छ और नवीकरणीय ऊर्जा का महत्व निरंतर बढ़ रहा है। सौर प्रकाश-वोल्टीय पैनल सूर्य के प्रकाश को सीधे विद्युत ऊर्जा में परिवर्तित करते हैं, जबकि पवन टरबाइन गतिज ऊर्जा से विद्युत उत्पादन करती हैं। विद्युत चुंबकीय प्रेरण, अर्धचालक भौतिकी, प्रकाश संश्लेषण और पारिस्थितिकी संतुलन जैसे सिद्धांत रेलवे तथा राज्य स्तरीय प्रतियोगी परीक्षाओं के सामान्य विज्ञान खंड में बार-बार पूछे जाते हैं। इसके अतिरिक्त हरित हाइड्रोजन मिशन, बैटरी ऊर्जा भंडारण और विद्युतीकृत रेल परिवहन कार्बन उत्सर्जन को नियंत्रित करने में निर्णायक योगदान दे रहे हैं। वैज्ञानिक और तकनीकी संयुक्त व्यंजनों से युक्त इस गद्यांश का समयबद्ध अभ्यास अभ्यर्थियों की हिंदी टंकण सटीकता, एकाग्रता और सामान्य विज्ञान की तैयारी को एक साथ सशक्त करता है।'
   }
 ];
 

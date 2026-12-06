@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { EXAM_DETAILED_GUIDES } from '../data/examSeoGuides';
+import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { PASSAGES_DATA } from '../data/passages';
 import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
 import {
   Keyboard,
   Clock,
@@ -34,7 +36,13 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
   const [showKeyboardMap, setShowKeyboardMap] = useState(false);
 
   const cpctInfo = EXAMS_DATA['cpct'];
-  const cpctPassages = PASSAGES_DATA.filter((p) => p.examId === 'cpct' || p.category.includes('CPCT') || p.category.includes('प्रशासन'));
+  const cpctPassages = PASSAGES_DATA.filter(
+    (p) =>
+      p.examId === 'cpct' ||
+      p.targetExams?.includes('cpct') ||
+      p.category.includes('CPCT') ||
+      p.category.includes('प्रशासन')
+  );
 
   return (
     <div id="cpct-portal-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -206,6 +214,8 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                 </div>
               </div>
             </div>
+
+            <ExamScoringRulesCard examName={cpctInfo.name} rule={EXAM_SCORING_RULES.cpct} />
 
             {/* Pattern & Guidelines */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
@@ -405,11 +415,21 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                 className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="px-2 py-0.5 rounded font-bold bg-slate-100 text-slate-700 uppercase">
-                      {pass.language}
-                    </span>
-                    <span className="text-slate-400">{pass.wordCount} words</span>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="px-2 py-0.5 rounded font-bold bg-slate-100 text-slate-700 uppercase">
+                        {pass.language}
+                      </span>
+                      <span className="px-2 py-0.5 rounded font-semibold bg-blue-50 text-blue-700 capitalize">
+                        {pass.difficulty === 'exam_level' ? 'Hard' : pass.difficulty}
+                      </span>
+                      {pass.syllabusTopic && (
+                        <span className="px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-700">
+                          {pass.syllabusTopic}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-slate-400 shrink-0 tabular-nums">{pass.wordCount} words</span>
                   </div>
                   <h4 className="font-bold text-slate-900 text-sm mt-2">{pass.title}</h4>
                   <p className="text-xs text-slate-500 mt-1 line-clamp-3">{pass.content}</p>

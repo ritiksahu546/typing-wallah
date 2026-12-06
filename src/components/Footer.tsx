@@ -99,6 +99,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  id="footer-nav-efficiency-test"
+                  {...makeLinkProps('efficiency-test')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Efficiency Test (MS Word &amp; Excel)
+                </a>
+              </li>
+              <li>
+                <a
                   id="footer-nav-hindi"
                   {...makeLinkProps('hindi-typing')}
                   className="hover:text-blue-400 transition-colors text-left"

@@ -58,6 +58,8 @@ export function getPathForRoute(
       return '/hindi-typing-test';
     case 'touch-typing':
       return '/learn-touch-typing';
+    case 'efficiency-test':
+      return '/efficiency-test';
     case 'cpct':
     case 'cpct-portal':
       return '/mp-cpct-typing-test';
@@ -110,6 +112,7 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   if (clean === '/english-typing-test' || clean === '/english-typing') return { page: 'english-typing' };
   if (clean === '/hindi-typing-test' || clean === '/hindi-typing') return { page: 'hindi-typing' };
   if (clean === '/learn-touch-typing' || clean === '/touch-typing') return { page: 'touch-typing' };
+  if (clean === '/efficiency-test') return { page: 'efficiency-test' };
   if (clean === '/mp-cpct-typing-test' || clean === '/cpct' || clean === '/cpct-portal') return { page: 'cpct' };
   if (clean === '/exams' || clean === '/seo-page') return { page: 'exams' };
   if (clean === '/dashboard') return { page: 'dashboard' };
@@ -183,6 +186,8 @@ export function getBreadcrumbsForRoute(
       return [home, { label: 'Hindi Typing Test', path: '/hindi-typing-test' }];
     case 'touch-typing':
       return [home, { label: 'Learn Touch Typing', path: '/learn-touch-typing' }];
+    case 'efficiency-test':
+      return [home, { label: 'Efficiency Test', path: '/efficiency-test' }];
     case 'exams':
     case 'seo-page':
       return [home, { label: 'Govt Exams', path: '/exams' }];
@@ -250,6 +255,11 @@ export function getPageSeoMetadata(
       title = `Learn Touch Typing Course (92 Free Lessons) | ${SITE_NAME}`;
       description =
         'Step-by-step 10-finger touch typing course across 11 levels and 92 lessons with home-row drills, visual hand guides, and Hindi/English practice.';
+      break;
+    case 'efficiency-test':
+      title = `MS Word & MS Excel Efficiency Test Simulator | ${SITE_NAME}`;
+      description =
+        'Practice government exam MS Word formatting and MS Excel formula efficiency papers in Practice and Exam modes with task-wise automated marking.';
       break;
     case 'cpct':
     case 'cpct-portal':

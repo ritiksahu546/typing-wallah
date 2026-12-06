@@ -14,7 +14,7 @@ export interface HomePassagePreview {
  * Lightweight homepage metadata summary so HomePage.tsx does not eagerly import
  * the full 107 KB touch-typing curriculum or 40 KB full-text passage bank on first paint.
  */
-export const TOTAL_BUILTIN_PASSAGES = 29;
+export const TOTAL_BUILTIN_PASSAGES = 43;
 export const TOTAL_BUILTIN_LESSONS = 92;
 
 export const COURSE_LEVEL_SUMMARY_LABELS: string[] = [

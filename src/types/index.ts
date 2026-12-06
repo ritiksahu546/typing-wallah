@@ -77,6 +77,8 @@ export interface Passage {
   targetExams?: ExamId[];
   category: string;
   domain?: string;
+  syllabusTopic?: string;
+  isSyllabusPassage?: boolean;
   wordCount: number;
   charCount: number;
   isPro?: boolean;
@@ -96,12 +98,21 @@ export interface TypingMetrics {
   remainingSeconds: number;
   isQualified?: boolean;
   kdph?: number;
+  usesKdph?: boolean;
+  kdphTarget?: number;
   fullMistakes?: number;
   halfMistakes?: number;
+  totalMistakes?: number;
   allowedMistakes?: number;
   penaltyMistakes?: number;
   penaltyDeductionWords?: number;
   errorPercentage?: number;
+  mistakePercentage?: number;
+  allowedErrorPercent?: number;
+  backspaceAllowed?: boolean;
+  ruleVerification?: 'official' | 'site_standard';
+  meritMarks?: number;
+  maxMeritMarks?: number;
   grade?: string;
   qualificationReason?: string;
   scoringFormulaName?: string;
@@ -200,6 +211,7 @@ export interface BlogPost {
 export type ActivePage =
   | 'home'
   | 'typing-test'
+  | 'efficiency-test'
   | 'touch-typing'
   | 'exams'
   | 'exam-detail'
