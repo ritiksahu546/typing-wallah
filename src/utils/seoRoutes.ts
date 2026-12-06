@@ -10,6 +10,8 @@ export interface BreadcrumbNode {
 
 export interface PublicSeoRoute {
   path: string;
+  canonicalPath?: string;
+  excludeFromSitemap?: boolean;
   page: ActivePage;
   examId?: ExamId;
   blogSlug?: string;
@@ -34,7 +36,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'home',
     title: `${SITE_NAME} — Free Hindi & English Exam Typing Practice`,
     description: SITE_DEFAULT_DESCRIPTION,
-    h1: 'Improve Your Typing Speed. Prepare for Your Exam.',
+    h1: 'Free Online Typing Test. Prepare for Your Exam.',
     summary:
       'Free online typing practice in English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL & InScript) with official exam timers, mistake evaluation, and progressive touch-typing lessons.',
     changefreq: 'daily',
@@ -63,7 +65,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     title: `MP CPCT Typing Test (English 30 & Hindi 20 WPM) | ${SITE_NAME}`,
     description:
       'Authentic 15-minute MP CPCT typing test simulator for English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency.',
-    h1: 'MP CPCT Typing Portal',
+    h1: 'MP CPCT Typing Test Portal',
     summary: 'Complete MP CPCT exam simulation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency benchmarks.',
     changefreq: 'daily',
     priority: '0.95',
@@ -303,11 +305,17 @@ export const PRIVATE_NOINDEX_ROUTES: PrivateNoindexRoute[] = [
 
 export function buildExamSeoTitle(examId: ExamId): string {
   const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
+  if (exam.id === 'cpct') {
+    return `MP CPCT Exam Pattern, Qualifying Speed & Scoring Rules | ${SITE_NAME}`;
+  }
   return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${SITE_NAME}`;
 }
 
 export function buildExamSeoDescription(examId: ExamId): string {
   const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
+  if (exam.id === 'cpct') {
+    return `Complete MP CPCT exam pattern, 15-minute English (30 WPM) & Hindi Mangal (20 WPM) rules, A+ to C grade brackets, and syllabus overview on ${SITE_NAME}.`;
+  }
   const speedParts: string[] = [];
   if (exam.qualifyingEnglishWpm) speedParts.push(`English ${exam.qualifyingEnglishWpm} WPM`);
   if (exam.qualifyingHindiWpm) speedParts.push(`Hindi ${exam.qualifyingHindiWpm} WPM`);
@@ -316,22 +324,26 @@ export function buildExamSeoDescription(examId: ExamId): string {
 }
 
 export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
-  const examRoutes: PublicSeoRoute[] = Object.values(EXAMS_DATA).map((exam) => ({
-    path: `/exam/${exam.id}`,
-    page: 'exam-detail',
-    examId: exam.id,
-    title: buildExamSeoTitle(exam.id),
-    description: buildExamSeoDescription(exam.id),
-    h1: `${exam.name} Typing Test`,
-    summary: exam.overview,
-    changefreq: 'weekly',
-    priority: exam.id === 'cpct' || exam.id === 'ssc-chsl' || exam.id === 'ssc-cgl-dest' || exam.id === 'rrb-ntpc' ? '0.90' : '0.85',
-    breadcrumbs: [
-      { label: 'Home', path: '/' },
-      { label: 'Govt Exams', path: '/exams' },
-      { label: exam.name, path: `/exam/${exam.id}` }
-    ]
-  }));
+  const examRoutes: PublicSeoRoute[] = Object.values(EXAMS_DATA).map((exam) => {
+    const isCpctDetail = exam.id === 'cpct';
+    return {
+      path: `/exam/${exam.id}`,
+      ...(isCpctDetail ? { canonicalPath: '/mp-cpct-typing-test', excludeFromSitemap: true } : {}),
+      page: 'exam-detail',
+      examId: exam.id,
+      title: buildExamSeoTitle(exam.id),
+      description: buildExamSeoDescription(exam.id),
+      h1: isCpctDetail ? 'MP CPCT Exam Pattern, Syllabus & Scoring Rules' : `${exam.name} Typing Test`,
+      summary: exam.overview,
+      changefreq: 'weekly',
+      priority: exam.id === 'cpct' || exam.id === 'ssc-chsl' || exam.id === 'ssc-cgl-dest' || exam.id === 'rrb-ntpc' ? '0.90' : '0.85',
+      breadcrumbs: [
+        { label: 'Home', path: '/' },
+        { label: 'Govt Exams', path: '/exams' },
+        { label: isCpctDetail ? 'MP CPCT Exam Pattern' : exam.name, path: `/exam/${exam.id}` }
+      ]
+    };
+  });
 
   const blogRoutes: PublicSeoRoute[] = BLOG_POSTS.map((post) => ({
     path: `/blog/${post.slug}`,

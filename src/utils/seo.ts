@@ -1,7 +1,16 @@
 import { ActivePage, BlogPost, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { BLOG_POSTS } from '../data/blogs';
-import { getSiteBaseUrl, SITE_BASE_URL, SITE_DEFAULT_DESCRIPTION, SITE_NAME } from '../config/siteConfig';
+import {
+  getSiteBaseUrl,
+  SITE_BASE_URL,
+  SITE_DEFAULT_DESCRIPTION,
+  SITE_NAME,
+  SITE_OG_IMAGE_ALT,
+  SITE_OG_IMAGE_HEIGHT,
+  SITE_OG_IMAGE_PATH,
+  SITE_OG_IMAGE_WIDTH
+} from '../config/siteConfig';
 import { BreadcrumbNode, buildExamSeoDescription, buildExamSeoTitle } from './seoRoutes';
 import { buildSeoJsonLdPayload } from './seoSchema';
 
@@ -326,11 +335,16 @@ export function getPageSeoMetadata(
       break;
   }
 
+  const canonicalPath =
+    page === 'exam-detail' && (examId || 'cpct') === 'cpct'
+      ? '/mp-cpct-typing-test'
+      : getPathForRoute(page, examId, blogPost);
+
   return {
     title,
     description,
     robots: PRIVATE_NOINDEX_PAGES.has(page) ? 'noindex, nofollow' : 'index, follow',
-    canonicalPath: getPathForRoute(page, examId, blogPost)
+    canonicalPath
   };
 }
 
@@ -343,6 +357,9 @@ export function updatePageSeo(
   blogPost?: BlogPost | null
 ) {
   const { title, description, robots, canonicalPath } = getPageSeoMetadata(page, examId, blogPost);
+  const origin = getSiteBaseUrl();
+  const canonicalUrl = `${origin}${canonicalPath === '/' ? '/' : canonicalPath}`;
+  const ogImageUrl = `${origin}${SITE_OG_IMAGE_PATH}`;
 
   document.title = title;
   setMetaTag('meta[name="robots"]', 'name', 'robots', robots);
@@ -351,12 +368,15 @@ export function updatePageSeo(
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', page === 'blog-post' ? 'article' : 'website');
+  setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
+  setMetaTag('meta[property="og:image:width"]', 'property', 'og:image:width', String(SITE_OG_IMAGE_WIDTH));
+  setMetaTag('meta[property="og:image:height"]', 'property', 'og:image:height', String(SITE_OG_IMAGE_HEIGHT));
+  setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', SITE_OG_IMAGE_ALT);
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-
-  const origin = getSiteBaseUrl();
-  const canonicalUrl = `${origin}${canonicalPath === '/' ? '/' : canonicalPath}`;
+  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
+  setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', SITE_OG_IMAGE_ALT);
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
   let canonicalLink = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;

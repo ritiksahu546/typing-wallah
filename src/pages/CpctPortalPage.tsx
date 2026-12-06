@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
+import { EXAM_DETAILED_GUIDES } from '../data/examSeoGuides';
 import { PASSAGES_DATA } from '../data/passages';
 import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -66,7 +67,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          MP CPCT Typing Portal
+          MP CPCT Typing Test Portal
         </h1>
 
         <p className="text-sm sm:text-base text-blue-100 max-w-3xl leading-relaxed">
@@ -461,6 +462,51 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
             </button>
           </div>
         </div>
+      )}
+
+      {/* Detailed MP CPCT Rules, Scoring Breakdown & Frequently Asked Questions */}
+      {EXAM_DETAILED_GUIDES.cpct && (
+        <section className="space-y-4 pt-2">
+          {EXAM_DETAILED_GUIDES.cpct.sections.map((sec, idx) => (
+            <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs">
+              <h2 className="text-lg sm:text-xl font-black text-slate-900">{sec.heading}</h2>
+              {sec.paragraphs.map((para, pIdx) => (
+                <p key={pIdx} className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {para}
+                </p>
+              ))}
+              {sec.bullets && sec.bullets.length > 0 && (
+                <ul className="space-y-2 pt-1">
+                  {sec.bullets.map((b, bIdx) => (
+                    <li key={bIdx} className="flex items-start space-x-2 text-xs sm:text-sm text-slate-700">
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
+
+      {cpctInfo.faqs.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg sm:text-xl font-black text-slate-900">
+            MP CPCT Typing Test Frequently Asked Questions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {cpctInfo.faqs.map((faq, idx) => (
+              <article
+                key={idx}
+                className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-xs"
+              >
+                <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

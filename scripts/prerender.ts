@@ -1,7 +1,14 @@
 import fs from 'fs';
 import path from 'path';
 import { build as esbuild } from 'esbuild';
-import { getSiteBaseUrl, SITE_NAME } from '../src/config/siteConfig';
+import {
+  getSiteBaseUrl,
+  SITE_NAME,
+  SITE_OG_IMAGE_ALT,
+  SITE_OG_IMAGE_HEIGHT,
+  SITE_OG_IMAGE_PATH,
+  SITE_OG_IMAGE_WIDTH
+} from '../src/config/siteConfig';
 import {
   getAllPublicSeoRoutes,
   PRIVATE_NOINDEX_ROUTES,
@@ -10,6 +17,7 @@ import {
 } from '../src/utils/seoRoutes';
 import { buildSeoJsonLdPayload } from '../src/utils/seoSchema';
 import { EXAMS_DATA } from '../src/data/exams';
+import { EXAM_DETAILED_GUIDES, ExamGuideSection, LEADERBOARD_SCORING_GUIDE } from '../src/data/examSeoGuides';
 import { BLOG_POSTS } from '../src/data/blogs';
 import { PASSAGES_DATA } from '../src/data/passages';
 import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../src/config/plans';
@@ -101,8 +109,22 @@ function renderBenchmarkTableHtml(
   return `<section><h2>${escapeHtml(heading)}</h2><table><thead><tr>${headers}</tr></thead><tbody>${bodyRows}</tbody></table></section>`;
 }
 
+function renderGuideSectionsHtml(sections?: ExamGuideSection[]): string {
+  if (!sections || sections.length === 0) return '';
+  return sections
+    .map((sec) => {
+      const paras = sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      const bullets =
+        sec.bullets && sec.bullets.length > 0
+          ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+          : '';
+      return `<section><h2>${escapeHtml(sec.heading)}</h2>${paras}${bullets}</section>`;
+    })
+    .join('');
+}
+
 function buildJsonLd(route: PublicSeoRoute, baseUrl: string): string {
-  const canonicalUrl = toCanonicalUrl(baseUrl, route.path);
+  const canonicalUrl = toCanonicalUrl(baseUrl, route.canonicalPath || route.path);
   const blogPost = route.blogSlug
     ? BLOG_POSTS.find((post) => post.slug === route.blogSlug) || null
     : null;
@@ -277,7 +299,13 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${e.id}`))}">${escapeHtml(e.name)} Typing Test</a></li>`
       )
       .join('');
+    const detailedGuideHtml = renderGuideSectionsHtml(EXAM_DETAILED_GUIDES[exam.id]?.sections);
+    const cpctPrimaryLinkHtml =
+      exam.id === 'cpct'
+        ? `<p>Looking for the full interactive 15-minute simulator and Hindi keyboard map? Open the primary <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Typing Test Portal</a>.</p>`
+        : '';
     return `
+      ${cpctPrimaryLinkHtml}
       <section>
         <h2>${escapeHtml(exam.fullName)} — Official Specifications</h2>
         <ul>
@@ -295,6 +323,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <ul>${highlights}</ul>
         <ul>${instructionsList}</ul>
       </section>
+      ${detailedGuideHtml}
       ${faqHtml}
       <section>
         <h2>Related Government Typing Exam Simulators</h2>
@@ -369,6 +398,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
 
   if (route.page === 'cpct') {
     const cpct = EXAMS_DATA.cpct;
+    const cpctGuideHtml = renderGuideSectionsHtml(EXAM_DETAILED_GUIDES.cpct?.sections);
     return `
       <section>
         <h2>MP CPCT Qualifying Criteria (MAP_IT Standard)</h2>
@@ -380,20 +410,31 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           <li>Scorecard Grades: 50+ WPM (A+), 40–49 WPM (A), 30–39 WPM (B), 20–29 WPM (C)</li>
         </ul>
       </section>
+      ${cpctGuideHtml}
       ${renderFaqSectionHtml('MP CPCT Frequently Asked Questions', cpct.faqs)}`;
   }
 
   if (route.page === 'leaderboard') {
+    const formulaItems = LEADERBOARD_SCORING_GUIDE.formulaBullets
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join('');
     return `
       <section>
         <h2>Aspirants Typing Speed Rankings</h2>
         <p>Typing Wallah ranks completed English and Hindi typing tests by Net WPM and accuracy percentage. Guest test scores are saved locally on your device, and signed-in candidates sync results to their personal Candidate Dashboard.</p>
         <ul>
           <li>Filter rankings across English QWERTY and Hindi Mangal (Remington GAIL &amp; InScript) mock tests.</li>
-          <li>Compare your Net WPM against qualifying benchmarks for <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/ssc-chsl'))}">SSC CHSL (35 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/cpct'))}">MP CPCT (30/20 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/rrb-ntpc'))}">RRB NTPC (30/25 WPM)</a>, and <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/patna-hc'))}">Patna High Court (40/30 WPM)</a>.</li>
+          <li>Compare your Net WPM against qualifying benchmarks for <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/ssc-chsl'))}">SSC CHSL (35 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT (30/20 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/rrb-ntpc'))}">RRB NTPC (30/25 WPM)</a>, and <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/patna-hc'))}">Patna High Court (40/30 WPM)</a>.</li>
           <li>Start a <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">timed typing test</a> to record your score locally or sync it to your account.</li>
         </ul>
-      </section>`;
+      </section>
+      <section>
+        <h2>${escapeHtml(LEADERBOARD_SCORING_GUIDE.heading)}</h2>
+        <p>${escapeHtml(LEADERBOARD_SCORING_GUIDE.intro)}</p>
+        <ul>${formulaItems}</ul>
+        <p>${escapeHtml(LEADERBOARD_SCORING_GUIDE.policyParagraph)}</p>
+      </section>
+      ${renderBenchmarkTableHtml('Official Government Exam Speed & Accuracy Cutoffs', EXAM_SPEED_BENCHMARKS.slice(0, 7), baseUrl, 'both')}`;
   }
 
   if (route.page === 'about') {
@@ -461,8 +502,50 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     </section>`;
 }
 
+function upsertSocialImageTags(html: string, baseUrl: string): string {
+  const ogImageUrl = escapeHtml(`${baseUrl}${SITE_OG_IMAGE_PATH}`);
+  const ogImageAlt = escapeHtml(SITE_OG_IMAGE_ALT);
+  let out = html;
+  out = upsertHeadTag(
+    out,
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image" content="${ogImageUrl}" />`
+  );
+  out = upsertHeadTag(
+    out,
+    /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image:width" content="${SITE_OG_IMAGE_WIDTH}" />`
+  );
+  out = upsertHeadTag(
+    out,
+    /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image:height" content="${SITE_OG_IMAGE_HEIGHT}" />`
+  );
+  out = upsertHeadTag(
+    out,
+    /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image:alt" content="${ogImageAlt}" />`
+  );
+  out = upsertHeadTag(
+    out,
+    /<meta\s+name="twitter:card"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:card" content="summary_large_image" />`
+  );
+  out = upsertHeadTag(
+    out,
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:image" content="${ogImageUrl}" />`
+  );
+  out = upsertHeadTag(
+    out,
+    /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:image:alt" content="${ogImageAlt}" />`
+  );
+  return out;
+}
+
 function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, baseUrl: string): string {
-  const canonicalUrl = toCanonicalUrl(baseUrl, route.path);
+  const canonicalUrl = toCanonicalUrl(baseUrl, route.canonicalPath || route.path);
   const escapedTitle = escapeHtml(route.title);
   const escapedDesc = escapeHtml(route.description);
   const escapedUrl = escapeHtml(canonicalUrl);
@@ -526,6 +609,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:description" content="${escapedDesc}" />`
   );
+  html = upsertSocialImageTags(html, baseUrl);
   html = upsertHeadTag(
     html,
     /<script\s+id="typing-wallah-jsonld"[\s\S]*?<\/script>/i,
@@ -615,6 +699,7 @@ function buildNoindexShellHtml(templateHtml: string, route: PrivateNoindexRoute,
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:description" content="${escapedDesc}" />`
   );
+  html = upsertSocialImageTags(html, baseUrl);
   html = html.replace(
     /<div id="root"><\/div>/i,
     `<div id="root"><main style="max-width:720px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif"><h1>${escapeHtml(route.h1)}</h1><p>${escapedDesc}</p></main></div>`
@@ -668,6 +753,7 @@ function build404Html(templateHtml: string, baseUrl: string): string {
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:description" content="${escapeHtml(desc)}" />`
   );
+  html = upsertSocialImageTags(html, baseUrl);
   html = html.replace(
     /<div id="root"><\/div>/i,
     `<div id="root"><main style="max-width:720px;margin:48px auto;padding:24px;text-align:center;font-family:system-ui,sans-serif"><h1>Page Not Found</h1><p>${escapeHtml(desc)}</p><p><a href="${escapeHtml(baseUrl)}/">Return to Typing Wallah Home</a></p></main></div>`
@@ -678,6 +764,7 @@ function build404Html(templateHtml: string, baseUrl: string): string {
 function generateSitemapXml(routes: PublicSeoRoute[], baseUrl: string): string {
   const lastmod = new Date().toISOString().split('T')[0];
   const urls = routes
+    .filter((route) => !route.excludeFromSitemap)
     .map((route) => {
       const loc = `${baseUrl}${route.path === '/' ? '/' : route.path}`;
       return [
@@ -787,8 +874,9 @@ async function main() {
 
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), build404Html(rawTemplate, baseUrl), 'utf-8');
 
+  const sitemapUrlCount = routes.filter((r) => !r.excludeFromSitemap).length;
   console.log(
-    `[prerender] Generated sitemap.xml (${routes.length} URLs), robots.txt, server-lib.mjs, ${prerenderCount} public SEO HTML routes, and ${PRIVATE_NOINDEX_ROUTES.length} noindex shells for ${baseUrl}`
+    `[prerender] Generated sitemap.xml (${sitemapUrlCount} canonical URLs), robots.txt, server-lib.mjs, ${prerenderCount} pre-rendered HTML routes, and ${PRIVATE_NOINDEX_ROUTES.length} noindex shells for ${baseUrl}`
   );
 }
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
+import { EXAM_DETAILED_GUIDES } from '../data/examSeoGuides';
 import { PASSAGES_DATA } from '../data/passages';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
@@ -40,6 +41,8 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const exam = EXAMS_DATA[examId] || EXAMS_DATA['ssc-chsl'];
+  const isCpctDetail = exam.id === 'cpct';
+  const detailedGuide = EXAM_DETAILED_GUIDES[exam.id];
   const examPassages = PASSAGES_DATA.filter((p) => p.examId === exam.id || p.category.toLowerCase().includes(exam.shortTag.toLowerCase()));
 
   return (
@@ -48,7 +51,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
         items={[
           { label: 'Home', page: 'home' },
           { label: 'All Exams', page: 'exams' },
-          { label: `${exam.name} Typing Test` }
+          { label: isCpctDetail ? 'MP CPCT Exam Pattern' : `${exam.name} Typing Test` }
         ]}
         onNavigate={onNavigate}
       />
@@ -59,17 +62,35 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
             {exam.conductedBy}
           </span>
           <span className="text-xs text-white/70">
-            Official Simulation Hub
+            {isCpctDetail ? 'Exam Pattern & Scoring Guide' : 'Official Simulation Hub'}
           </span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          {exam.name} Typing Test
+          {isCpctDetail ? 'MP CPCT Exam Pattern, Syllabus & Scoring Rules' : `${exam.name} Typing Test`}
         </h1>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
           {exam.overview}
         </p>
+
+        {isCpctDetail && (
+          <div>
+            <a
+              href="/mp-cpct-typing-test"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  onNavigate('cpct');
+                }
+              }}
+              className="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-bold text-amber-300 hover:text-amber-200 underline underline-offset-4"
+            >
+              <span>Open Primary MP CPCT Typing Test Portal (15-Min Simulator &amp; Keyboard Map)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        )}
 
         {/* Quick Launch Buttons */}
         <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -361,6 +382,32 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
             );
           })}
         </div>
+      )}
+
+      {/* Detailed Exam Rules, Speed/Accuracy Targets & Scoring Breakdown */}
+      {detailedGuide && (
+        <section className="space-y-4 pt-2">
+          {detailedGuide.sections.map((sec, idx) => (
+            <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs">
+              <h2 className="text-lg sm:text-xl font-black text-slate-900">{sec.heading}</h2>
+              {sec.paragraphs.map((para, pIdx) => (
+                <p key={pIdx} className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {para}
+                </p>
+              ))}
+              {sec.bullets && sec.bullets.length > 0 && (
+                <ul className="space-y-2 pt-1">
+                  {sec.bullets.map((b, bIdx) => (
+                    <li key={bIdx} className="flex items-start space-x-2 text-xs sm:text-sm text-slate-700">
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
       )}
 
       {/* Related Exams Section */}

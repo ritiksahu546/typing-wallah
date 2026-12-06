@@ -1008,7 +1008,7 @@ async function runTypingEngineTests() {
     );
 
     // If dist/ has been built, verify pre-rendered pages have deduplicated canonical/OG tags & primary domain JSON-LD
-    const distExamHtmlPath = path.resolve(process.cwd(), 'dist/exam/cpct/index.html');
+    const distExamHtmlPath = path.resolve(process.cwd(), 'dist/exam/ssc-chsl/index.html');
     if (fs.existsSync(distExamHtmlPath)) {
       const html = fs.readFileSync(distExamHtmlPath, 'utf-8');
       const canonicalMatches = html.match(/<link\s+rel="canonical"/gi) || [];
@@ -1016,8 +1016,8 @@ async function runTypingEngineTests() {
       assert.equal(canonicalMatches.length, 1, 'Pre-rendered HTML must have exactly one canonical tag');
       assert.equal(ogUrlMatches.length, 1, 'Pre-rendered HTML must have exactly one og:url tag');
       assert.ok(
-        html.includes('<link rel="canonical" href="https://www.typingwallah.co.in/exam/cpct" />'),
-        'Pre-rendered /exam/cpct must emit the primary domain canonical URL'
+        html.includes('<link rel="canonical" href="https://www.typingwallah.co.in/exam/ssc-chsl" />'),
+        'Pre-rendered /exam/ssc-chsl must emit the primary domain canonical URL'
       );
       assert.ok(
         html.includes('"item":"https://www.typingwallah.co.in/exams"'),
@@ -1197,10 +1197,12 @@ async function runTypingEngineTests() {
 
         assert.ok(!seenTitles.has(titleMatch[1]), `Duplicate <title> detected on ${route.path}: ${titleMatch[1]}`);
         assert.ok(!seenDescriptions.has(descMatch[1]), `Duplicate description detected on ${route.path}`);
-        assert.ok(!seenCanonicals.has(canonicalMatch[1]), `Duplicate canonical detected on ${route.path}`);
+        if (!route.canonicalPath) {
+          assert.ok(!seenCanonicals.has(canonicalMatch[1]), `Duplicate canonical detected on ${route.path}`);
+          seenCanonicals.add(canonicalMatch[1]);
+        }
         seenTitles.add(titleMatch[1]);
         seenDescriptions.add(descMatch[1]);
-        seenCanonicals.add(canonicalMatch[1]);
       }
 
       // Verify all private shells + 404.html emit noindex, nofollow
@@ -1459,7 +1461,9 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 34, 'public/sitemap.xml must contain all 34 public URLs');
+    assert.equal(sitemapUrls.length, 33, 'public/sitemap.xml must contain all 33 canonical public URLs (excluding canonicalized /exam/cpct)');
+    assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
 
     const fiveTargetPaths = [
       '/typing-test',
@@ -1522,13 +1526,14 @@ async function runTypingEngineTests() {
 
         const title = titleMatch[1].trim();
         const desc = descMatch[1].trim();
-        const expectedCanonical = route.path === '/' ? `${SITE_BASE_URL}/` : `${SITE_BASE_URL}${route.path}`;
+        const expectedCanonicalPath = route.canonicalPath || route.path;
+        const expectedCanonical = expectedCanonicalPath === '/' ? `${SITE_BASE_URL}/` : `${SITE_BASE_URL}${expectedCanonicalPath}`;
 
         assert.ok(!seenTitles.has(title), `Duplicate title detected on ${route.path}: "${title}"`);
         seenTitles.add(title);
         assert.ok(!seenDescriptions.has(desc), `Duplicate description detected on ${route.path}: "${desc}"`);
         seenDescriptions.add(desc);
-        assert.equal(canonicalMatch[1], expectedCanonical, `${route.path} must have self-referencing canonical`);
+        assert.equal(canonicalMatch[1], expectedCanonical, `${route.path} must emit expected canonical URL`);
         assert.equal(robotsMatch[1], 'index, follow', `${route.path} must be index, follow`);
 
         // Validate JSON-LD parses cleanly and contains zero fabricated ratings/reviews
@@ -1694,7 +1699,146 @@ async function runTypingEngineTests() {
     console.log('✓ Test 26 passed: All 15 confirmed production bug fixes verified');
   }
 
-  console.log('\nAll 26 automated test suites passed successfully!');
+  // 27. Confirmed SEO Fixes: OG Image, Favicons, 15-Exam FAQPage JSON-LD, CPCT Canonicalization, Expanded Content & Homepage H1
+  {
+    const rootDir = process.cwd();
+    const publicDir = path.join(rootDir, 'public');
+    const distDir = path.join(rootDir, 'dist');
+
+    // 1. OG Image asset + favicon set in public/
+    assert.ok(fs.existsSync(path.join(publicDir, 'og-image.png')), 'public/og-image.png must exist');
+    assert.ok(fs.existsSync(path.join(publicDir, 'favicon.ico')), 'public/favicon.ico must exist');
+    assert.ok(fs.existsSync(path.join(publicDir, 'favicon.svg')), 'public/favicon.svg must exist');
+    assert.ok(fs.existsSync(path.join(publicDir, 'favicon-32x32.png')), 'public/favicon-32x32.png must exist');
+    assert.ok(fs.existsSync(path.join(publicDir, 'apple-touch-icon.png')), 'public/apple-touch-icon.png must exist');
+
+    // 2. index.html contains favicon links, apple-touch-icon, theme-color, og:image, and twitter:image
+    const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
+    assert.ok(indexHtml.includes('<meta name="theme-color" content="#2563eb" />'), 'index.html must include theme-color meta tag');
+    assert.ok(indexHtml.includes('rel="icon" href="/favicon.ico"'), 'index.html must link /favicon.ico');
+    assert.ok(indexHtml.includes('rel="apple-touch-icon"'), 'index.html must link apple-touch-icon');
+    assert.ok(indexHtml.includes(`property="og:image" content="${SITE_BASE_URL}/og-image.png"`), 'index.html must set og:image');
+    assert.ok(indexHtml.includes(`name="twitter:image" content="${SITE_BASE_URL}/og-image.png"`), 'index.html must set twitter:image');
+
+    // 3. FAQPage JSON-LD emitted for all 15 exam pages + CPCT portal
+    const examIds = Object.keys(EXAMS_DATA) as Array<keyof typeof EXAMS_DATA>;
+    assert.equal(examIds.length, 15, 'Expected 15 exam profiles in EXAMS_DATA');
+    for (const examId of examIds) {
+      const payload = buildSeoJsonLdPayload({
+        page: 'exam-detail',
+        examId,
+        canonicalUrl: `${SITE_BASE_URL}/exam/${examId}`,
+        origin: SITE_BASE_URL,
+        description: EXAMS_DATA[examId].overview,
+        breadcrumbs: getBreadcrumbsForRoute('exam-detail', examId)
+      });
+      const graph = payload['@graph'] as Array<Record<string, unknown>>;
+      const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+      assert.ok(faqNode, `Exam /exam/${examId} must emit FAQPage JSON-LD`);
+      const mainEntity = faqNode.mainEntity as Array<Record<string, unknown>>;
+      assert.equal(
+        mainEntity.length,
+        EXAMS_DATA[examId].faqs.length,
+        `Exam /exam/${examId} FAQPage schema must reuse all visible FAQs`
+      );
+    }
+
+    // 4. CPCT duplication resolved: /mp-cpct-typing-test is primary; /exam/cpct is differentiated and canonicalized to /mp-cpct-typing-test
+    const cpctPortalMeta = getPageSeoMetadata('cpct');
+    const cpctDetailMeta = getPageSeoMetadata('exam-detail', 'cpct');
+    assert.equal(cpctPortalMeta.canonicalPath, '/mp-cpct-typing-test');
+    assert.equal(cpctDetailMeta.canonicalPath, '/mp-cpct-typing-test', '/exam/cpct must canonicalize to /mp-cpct-typing-test');
+    assert.notEqual(cpctPortalMeta.title, cpctDetailMeta.title, '/mp-cpct-typing-test and /exam/cpct must have differentiated titles');
+    assert.ok(cpctPortalMeta.title.includes('MP CPCT Typing Test'), '/mp-cpct-typing-test must own the primary MP CPCT Typing Test keyword');
+    assert.ok(cpctDetailMeta.title.includes('Exam Pattern'), '/exam/cpct must differentiate toward Exam Pattern & Scoring Rules');
+
+    // 5. Homepage H1 carries primary keyword "typing test"
+    const homePageSrc = fs.readFileSync(path.join(rootDir, 'src/pages/HomePage.tsx'), 'utf-8');
+    const homeH1Match = homePageSrc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+    assert.ok(
+      homeH1Match && homeH1Match[1].toLowerCase().includes('typing test'),
+      'Homepage H1 must carry the primary keyword "typing test"'
+    );
+
+    // 6. Verify pre-rendered dist/ pages for OG image, FAQPage on all 15 exams, CPCT canonical, Homepage H1, and expanded word counts
+    if (fs.existsSync(path.join(distDir, 'index.html'))) {
+      assert.ok(fs.existsSync(path.join(distDir, 'og-image.png')), 'dist/og-image.png must exist');
+      assert.ok(fs.existsSync(path.join(distDir, 'favicon.ico')), 'dist/favicon.ico must exist');
+      assert.ok(fs.existsSync(path.join(distDir, 'apple-touch-icon.png')), 'dist/apple-touch-icon.png must exist');
+
+      const extractMainWords = (html: string): number => {
+        const m = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+        if (!m) return 0;
+        const txt = m[1]
+          .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+          .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/&[a-z#0-9]+;/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return txt ? txt.split(' ').length : 0;
+      };
+
+      const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+      const prerenderHomeH1 = homeHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+      assert.ok(
+        prerenderHomeH1 && prerenderHomeH1[1].toLowerCase().includes('typing test'),
+        'Pre-rendered homepage H1 must include "typing test"'
+      );
+
+      for (const route of getAllPublicSeoRoutes()) {
+        const htmlPath =
+          route.path === '/'
+            ? path.join(distDir, 'index.html')
+            : path.join(distDir, route.path.replace(/^\/+/, ''), 'index.html');
+        const html = fs.readFileSync(htmlPath, 'utf-8');
+        assert.equal(
+          (html.match(/<meta\s+property="og:image"\s+content="/gi) || []).length,
+          1,
+          `${route.path} must have exactly one og:image tag`
+        );
+        assert.equal(
+          (html.match(/<meta\s+name="twitter:image"\s+content="/gi) || []).length,
+          1,
+          `${route.path} must have exactly one twitter:image tag`
+        );
+        assert.ok(
+          html.includes(`property="og:image" content="${SITE_BASE_URL}/og-image.png"`),
+          `${route.path} og:image must point to ${SITE_BASE_URL}/og-image.png`
+        );
+        if (route.page === 'exam-detail' || route.page === 'cpct') {
+          assert.ok(html.includes('"@type":"FAQPage"'), `${route.path} pre-rendered HTML must include FAQPage JSON-LD`);
+        }
+      }
+
+      // Expanded content word counts on CPCT, RRB, SSC exam pages & /leaderboard
+      const minWordChecks: Array<[string, number]> = [
+        ['mp-cpct-typing-test/index.html', 500],
+        ['exam/cpct/index.html', 550],
+        ['exam/rrb-ntpc/index.html', 550],
+        ['exam/ssc-chsl/index.html', 550],
+        ['exam/ssc-cgl-dest/index.html', 550],
+        ['exam/ssc-selection-post/index.html', 400],
+        ['exam/ssc-steno/index.html', 400],
+        ['leaderboard/index.html', 400]
+      ];
+      for (const [relFile, minWords] of minWordChecks) {
+        const html = fs.readFileSync(path.join(distDir, relFile), 'utf-8');
+        const wc = extractMainWords(html);
+        assert.ok(wc >= minWords, `${relFile} must have >= ${minWords} substantive words (found ${wc})`);
+      }
+
+      const cpctDetailHtml = fs.readFileSync(path.join(distDir, 'exam/cpct/index.html'), 'utf-8');
+      assert.ok(
+        cpctDetailHtml.includes(`<link rel="canonical" href="${SITE_BASE_URL}/mp-cpct-typing-test" />`),
+        'dist/exam/cpct/index.html must canonicalize to https://www.typingwallah.co.in/mp-cpct-typing-test'
+      );
+    }
+
+    console.log('✓ Test 27 passed: OG image, favicons, 15-exam FAQPage JSON-LD, CPCT canonicalization, expanded pages & Homepage H1 verified');
+  }
+
+  console.log('\nAll 27 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {

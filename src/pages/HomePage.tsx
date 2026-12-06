@@ -74,9 +74,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="truncate">Practice Smart. Type Fast. Crack Your Exam.</span>
             </div>
 
-            {/* Headline & Subheadline (Master Prompt Section 5) */}
+            {/* Headline & Subheadline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-              Improve Your Typing Speed. <br className="hidden sm:inline" />
+              Free Online Typing Test. <br className="hidden sm:inline" />
               <span className="text-blue-600 dark:text-blue-400">
                 Prepare for Your Exam.
               </span>

@@ -1,7 +1,12 @@
 import { ActivePage, BlogPost, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { BLOG_POSTS } from '../data/blogs';
-import { SITE_DEFAULT_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '../config/siteConfig';
+import {
+  SITE_DEFAULT_DESCRIPTION,
+  SITE_NAME,
+  SITE_OG_IMAGE_PATH,
+  SITE_TAGLINE
+} from '../config/siteConfig';
 import {
   BLOG_HUB_FAQS,
   ENGLISH_TYPING_FAQS,
@@ -87,6 +92,7 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
         '@id': `${origin}/#organization`,
         name: SITE_NAME,
         url: siteRoot,
+        logo: `${origin}/apple-touch-icon.png`,
         description: SITE_DEFAULT_DESCRIPTION
       },
       {
@@ -191,12 +197,24 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
     });
   }
 
+  if (page === 'exam-detail' && input.examId) {
+    const exam = EXAMS_DATA[input.examId];
+    if (exam?.faqs?.length) {
+      graph.push(buildFaqSchema(exam.faqs));
+    }
+  }
+
+  if ((page === 'cpct' || page === 'cpct-portal') && EXAMS_DATA.cpct?.faqs?.length) {
+    graph.push(buildFaqSchema(EXAMS_DATA.cpct.faqs));
+  }
+
   if (page === 'blog-post' && blogPost) {
     const isoDate = toIsoDate(blogPost.date);
     graph.push({
       '@type': 'Article',
       headline: blogPost.title,
       description: blogPost.summary,
+      image: `${origin}${SITE_OG_IMAGE_PATH}`,
       ...(isoDate ? { datePublished: isoDate, dateModified: isoDate } : {}),
       ...(blogPost.tags?.length ? { keywords: blogPost.tags.join(', ') } : {}),
       articleSection: blogPost.category,
@@ -208,7 +226,11 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
       publisher: {
         '@type': 'Organization',
         name: SITE_NAME,
-        url: siteRoot
+        url: siteRoot,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${origin}/apple-touch-icon.png`
+        }
       },
       mainEntityOfPage: canonicalUrl
     });

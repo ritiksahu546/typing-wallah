@@ -2,12 +2,15 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { ActivePage, ExamId, LeaderboardItem, UserProfile } from '../types';
 import { StorageService } from '../services/storageService';
 import { getFirebaseDb, withFirestoreTimeout } from '../services/firebase';
+import { LEADERBOARD_SCORING_GUIDE } from '../data/examSeoGuides';
+import { EXAM_SPEED_BENCHMARKS } from '../data/seoContent';
 import {
   Trophy,
   Info,
   Sparkles,
   Play,
-  RefreshCw
+  RefreshCw,
+  CheckCircle2
 } from 'lucide-react';
 
 interface LeaderboardPageProps {
@@ -311,6 +314,55 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           </div>
         )}
       </div>
+      {/* Scoring Formulas & Official Qualifying Speed Benchmarks */}
+      <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="space-y-2">
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+            {LEADERBOARD_SCORING_GUIDE.heading}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {LEADERBOARD_SCORING_GUIDE.intro}
+          </p>
+        </div>
+
+        <ul className="space-y-2.5">
+          {LEADERBOARD_SCORING_GUIDE.formulaBullets.map((item, idx) => (
+            <li key={idx} className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 uppercase text-[11px] tracking-wider">
+                <th className="py-3 px-4 font-bold">Exam</th>
+                <th className="py-3 px-4 font-bold">Duration</th>
+                <th className="py-3 px-4 font-bold">English Cutoff</th>
+                <th className="py-3 px-4 font-bold">Hindi Cutoff</th>
+                <th className="py-3 px-4 font-bold">Error Rule</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              {EXAM_SPEED_BENCHMARKS.slice(0, 7).map((row) => (
+                <tr key={row.examId}>
+                  <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">{row.examName}</td>
+                  <td className="py-2.5 px-4 whitespace-nowrap">{row.durationLabel}</td>
+                  <td className="py-2.5 px-4 font-semibold text-blue-700 dark:text-blue-400">{row.englishTarget}</td>
+                  <td className="py-2.5 px-4 font-semibold text-amber-700 dark:text-amber-400">{row.hindiTarget}</td>
+                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400">{row.errorRule}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          {LEADERBOARD_SCORING_GUIDE.policyParagraph}
+        </p>
+      </section>
     </div>
   );
 };
