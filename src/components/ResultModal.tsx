@@ -275,9 +275,9 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           </div>
 
           <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 text-xs block">Errors (Mistakes)</span>
+            <span className="text-slate-500 dark:text-slate-400 text-xs block">Error Count</span>
             <span className="text-lg font-bold text-rose-600 dark:text-rose-400 tabular-nums">
-              {(metrics as any).mistakesDetail?.totalMistakes ?? metrics.errors}
+              {metrics.incorrectChars ?? metrics.errors}
             </span>
           </div>
 

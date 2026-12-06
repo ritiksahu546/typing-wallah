@@ -117,16 +117,17 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     };
   }, [isActive, isPaused, isFinished]);
 
-  // Real-time metrics computed via master exam scoring engine (separating Practice vs Exam scoring)
+  // Real-time metrics computed via master exam scoring engine (stabilized against near-zero elapsed spikes)
   const currentMetrics: ExamScoreResult = calculateTypingMetrics(
     typedText,
     targetText,
-    typedText.length > 0 ? Math.max(1.5, elapsedSeconds) : 0,
+    typedText.length > 0 ? elapsedSeconds : 0,
     durationSeconds,
     backspaceCount,
     examId,
     passage.language,
-    mode === 'exam' ? 'exam' : 'practice'
+    mode === 'exam' ? 'exam' : 'practice',
+    { evaluationBasis: 'elapsed' }
   );
 
   // Scroll active character into view
@@ -157,7 +158,7 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     setIsActive(false);
     setIsFinished(true);
 
-    const finalElapsed = Math.max(2, Math.round(elapsedSeconds));
+    const finalElapsed = Math.max(1, Math.round(elapsedSeconds));
     const safeDurationSeconds = Math.max(10, Math.round(durationSeconds || 600), finalElapsed);
     const finalMetrics = calculateTypingMetrics(
       typedText,
@@ -167,7 +168,8 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
       backspaceCount,
       examId,
       passage.language,
-      mode === 'exam' ? 'exam' : 'practice'
+      mode === 'exam' ? 'exam' : 'practice',
+      { evaluationBasis: 'total_duration' }
     );
 
     const resultRecord: TestResultRecord = {
@@ -226,12 +228,12 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     };
   }, [isActive, isPaused, isFinished, durationSeconds]);
 
-  // Check for time expiry or completed text
+  // Check for time expiry or completed text (require >=5s elapsed floor before auto-submit)
   useEffect(() => {
     if (isActive && !isFinished) {
       if (elapsedSeconds >= durationSeconds && durationSeconds > 0) {
         finishTest();
-      } else if (typedText.length >= targetText.length && targetText.length > 0) {
+      } else if (elapsedSeconds >= 5 && typedText.length >= targetText.length && targetText.length > 0) {
         finishTest();
       }
     }
@@ -241,14 +243,23 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (isFinished) return;
 
+    // Block clipboard paste shortcuts across ALL modes (Practice and Exam)
+    if (
+      ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') ||
+      (e.shiftKey && e.key === 'Insert')
+    ) {
+      e.preventDefault();
+      return;
+    }
+
     if (!isActive && !isPaused && e.key.length === 1) {
       lastTickRef.current = Date.now();
       setIsActive(true);
     }
 
-    // Exam mode anti-cheat: prevent common shortcuts
+    // Exam mode anti-cheat: prevent copy/select/cut shortcuts
     if (mode === 'exam') {
-      if (e.ctrlKey && (e.key === 'a' || e.key === 'c' || e.key === 'v' || e.key === 'x')) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'c' || e.key === 'x')) {
         e.preventDefault();
         return;
       }
@@ -298,6 +309,9 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
     if (isFinished || isPaused) return;
 
     let val = e.target.value;
+    if (val.length - typedText.length > 10) {
+      return;
+    }
     if (!isActive && val.length > 0) {
       setIsActive(true);
     }
@@ -723,9 +737,10 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
               onPaste={(e) => {
-                if (mode === 'exam') {
-                  e.preventDefault();
-                }
+                e.preventDefault();
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
               }}
               autoFocus
               spellCheck={false}

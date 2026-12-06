@@ -13,6 +13,7 @@ interface TypingTestPageProps {
   initialDuration?: number;
   initialLayout?: HindiKeyboardLayout;
   initialMode?: 'exam' | 'practice';
+  initialPassageId?: string;
   showGuideSection?: boolean;
   user: UserProfile;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
@@ -24,6 +25,7 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
   initialDuration = 600,
   initialLayout = 'remington_gail',
   initialMode = 'practice',
+  initialPassageId,
   showGuideSection = false,
   user,
   onNavigate
@@ -53,6 +55,7 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
         initialDuration={initialDuration}
         initialLayout={initialLayout}
         initialMode={initialMode}
+        initialPassageId={initialPassageId}
         onNavigate={onNavigate}
         onOpenSubscriptionModal={() => setShowSubModal(true)}
         isUserPro={isPro}

@@ -13,6 +13,11 @@ import { calculateTypingMetrics } from '../engine/metrics';
 import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
+import {
+  buildPassageWords,
+  getRecommendedWordLimitForDuration,
+  WordLimitOption
+} from '../utils/passageLength';
 import { playTypingFeedbackSound } from '../utils/soundEffects';
 import { ResultModal } from './ResultModal';
 import { SubscriptionModal } from './SubscriptionModal';
@@ -46,6 +51,7 @@ interface AuthenticExamTypingProps {
   initialDuration?: number;
   initialLayout?: HindiKeyboardLayout;
   initialMode?: 'exam' | 'practice';
+  initialPassageId?: string;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
   onOpenSubscriptionModal: () => void;
   isUserPro: boolean;
@@ -58,6 +64,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   initialDuration = 600,
   initialLayout = 'remington_gail',
   initialMode = 'practice',
+  initialPassageId,
   onNavigate,
   onOpenSubscriptionModal,
   isUserPro
@@ -69,12 +76,19 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [keyboardLayout, setKeyboardLayout] = useState<HindiKeyboardLayout>(initialLayout);
   const [scoringMode, setScoringMode] = useState<'exam' | 'practice'>(initialMode);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [wordLimit, setWordLimit] = useState<'all' | '100' | '200' | '300' | '420'>('420');
-
-  // Passage selection
-  const [selectedPassageId, setSelectedPassageId] = useState<string>(
-    initialLanguage === 'hindi' ? 'hin-free-01' : 'eng-free-02'
+  const [wordLimit, setWordLimit] = useState<WordLimitOption>(() =>
+    getRecommendedWordLimitForDuration(initialDuration)
   );
+
+  // Passage selection (honor initialPassageId when passed from Homepage / Hub cards)
+  const [selectedPassageId, setSelectedPassageId] = useState<string>(() => {
+    if (initialPassageId) return initialPassageId;
+    const examSpecific = PASSAGES_DATA.find(
+      (p) => p.language === initialLanguage && p.examId === initialExamId
+    );
+    if (examSpecific) return examSpecific.id;
+    return initialLanguage === 'hindi' ? 'hin-free-01' : 'eng-free-01';
+  });
   const [isPassageDropdownOpen, setIsPassageDropdownOpen] = useState<boolean>(false);
   const [passageSearchQuery, setPassageSearchQuery] = useState<string>('');
 
@@ -93,6 +107,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [disableBackspace, setDisableBackspace] = useState<boolean>(false);
   const [useVirtualRemington, setUseVirtualRemington] = useState<boolean>(true);
   const [backspaceWarning, setBackspaceWarning] = useState<boolean>(false);
+  const [pasteBlockedWarning, setPasteBlockedWarning] = useState<boolean>(false);
 
   // Typing Session State
   const [typedText, setTypedText] = useState<string>('');
@@ -117,20 +132,30 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const lastKeystrokeAtRef = useRef<number | null>(null);
   const pasteEventsRef = useRef<number>(0);
 
-  // Sync props when navigating with new initial language/exam/layout
+  // Sync props when navigating with new initial language/exam/layout/passage
   useEffect(() => {
     setSelectedExamId(initialExamId);
     setLanguage(initialLanguage);
     setDurationSeconds(initialDuration);
+    setWordLimit(getRecommendedWordLimitForDuration(initialDuration));
     setKeyboardLayout(initialLayout);
     setScoringMode(initialMode);
     setSelectedCategory('All');
     const customList = StorageService.getCustomPassages().filter((p) => p.language === initialLanguage);
-    const firstForLang = customList[0] || PASSAGES_DATA.find((p) => p.language === initialLanguage);
+    const allForLang = [...customList, ...PASSAGES_DATA.filter((p) => p.language === initialLanguage)];
+    if (initialPassageId) {
+      const matched = allForLang.find((p) => p.id === initialPassageId);
+      if (matched) {
+        setSelectedPassageId(matched.id);
+        return;
+      }
+    }
+    const examMatch = allForLang.find((p) => p.examId === initialExamId);
+    const firstForLang = examMatch || allForLang[0];
     if (firstForLang) {
       setSelectedPassageId(firstForLang.id);
     }
-  }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode]);
+  }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode, initialPassageId]);
 
   // Candidate Name (never hardcode a personal name for guests)
   const candidateName =
@@ -184,16 +209,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     );
   }, [selectedPassageId, availablePassages]);
 
-  // Handle word limit truncation
-  const baseWords = useMemo(() => {
-    return activePassage.content.trim().split(/\s+/);
-  }, [activePassage]);
-
+  // Build target words strictly matching the selected wordLimit (100w, 200w, 300w, 420w, All)
   const targetWords = useMemo(() => {
-    if (wordLimit === 'all') return baseWords;
-    const limit = parseInt(wordLimit, 10);
-    return baseWords.slice(0, Math.min(limit, baseWords.length));
-  }, [baseWords, wordLimit]);
+    return buildPassageWords(activePassage.content, wordLimit);
+  }, [activePassage.content, wordLimit]);
 
   const targetText = useMemo(() => {
     return targetWords.join(' ');
@@ -230,17 +249,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     : Math.max(0, typedWords.length - 1);
   const pendingWordsCount = Math.max(0, totalWordsCount - completedWordsCount);
 
-  // Compute exact wall-clock elapsed seconds for accurate speed calculation
-  const effectiveElapsed = useMemo(() => {
-    if (typedText.length === 0) return 0;
-    if (startTimeRef.current && !isPaused) {
-      const wallElapsed = accumulatedElapsedRef.current + (Date.now() - startTimeRef.current) / 1000;
-      return Math.min(durationSeconds, Math.max(elapsedSeconds, wallElapsed, 1.5));
-    }
-    return Math.max(elapsedSeconds, accumulatedElapsedRef.current, 1.5);
-  }, [typedText.length, elapsedSeconds, durationSeconds, isPaused]);
+  // Use the single consistent elapsedSeconds clock so live WPM never jitters or disagrees across displays
+  const effectiveElapsed = typedText.length === 0 ? 0 : Math.min(durationSeconds, elapsedSeconds);
 
-  // Real-time metrics computed via master exam scoring engine (separating Practice vs Official Exam scoring)
+  // Real-time metrics computed via master exam scoring engine (stabilized against near-zero elapsed spikes)
   const liveMetrics = useMemo(() => {
     return calculateTypingMetrics(
       typedText,
@@ -250,12 +262,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       backspaceCount,
       selectedExamId,
       language,
-      scoringMode
+      scoringMode,
+      { evaluationBasis: 'elapsed' }
     );
   }, [typedText, targetText, effectiveElapsed, durationSeconds, backspaceCount, selectedExamId, language, scoringMode]);
 
-  // Speed Metrics & Error Counts
-  const errorCount = liveMetrics.mistakesDetail.totalMistakes;
+  // Speed Metrics & Real Error Count (actual incorrect characters)
+  const errorCount = liveMetrics.incorrectChars;
   const grossWpm = typedText.length > 0 ? liveMetrics.grossWpm : 0;
   const netWpm = typedText.length > 0 ? liveMetrics.netWpm : 0;
   const accuracy = typedText.length > 0 ? liveMetrics.accuracy : 100;
@@ -286,11 +299,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     setIsFinished(true);
 
     const rawElapsed = startTimeRef.current
-      ? Math.min(durationSeconds, Math.max(2, accumulatedElapsedRef.current + (Date.now() - startTimeRef.current) / 1000))
-      : Math.max(2, elapsedSeconds);
-    const finalElapsed = Math.max(2, Math.round(rawElapsed));
+      ? Math.min(durationSeconds, Math.max(1, accumulatedElapsedRef.current + (Date.now() - startTimeRef.current) / 1000))
+      : Math.max(1, elapsedSeconds);
+    const finalElapsed = Math.max(1, Math.round(rawElapsed));
     const safeDurationSeconds = Math.max(10, Math.round(durationSeconds || 600), finalElapsed);
 
+    // Final submission always computes WPM over totalDurationSeconds (with >=5s floor)
+    // so Early Submit can never score higher than a full-time run for identical typing.
     const metrics = calculateTypingMetrics(
       typedText,
       targetText,
@@ -299,7 +314,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       backspaceCount,
       selectedExamId,
       language,
-      scoringMode
+      scoringMode,
+      { evaluationBasis: 'total_duration' }
     );
 
     const resultRecord: TestResultRecord = {
@@ -379,12 +395,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     };
   }, [isActive, isPaused, isFinished, durationSeconds]);
 
-  // Trigger test completion when time expires or passage is fully completed
+  // Trigger test completion when time expires or passage is fully completed (after >=5s floor)
   useEffect(() => {
     if (isActive && !isFinished) {
       if (elapsedSeconds >= durationSeconds && durationSeconds > 0) {
         finishTest();
       } else if (
+        elapsedSeconds >= 5 &&
         totalWordsCount > 0 &&
         typedWords.length >= totalWordsCount &&
         (typedText.endsWith(' ') || typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1])
@@ -476,10 +493,24 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     setIsActive(true);
   };
 
-  // Handle Input Changes
+  const triggerPasteBlockedNotice = () => {
+    pasteEventsRef.current += 1;
+    setPasteBlockedWarning(true);
+    setTimeout(() => setPasteBlockedWarning(false), 2500);
+  };
+
+  // Handle Input Changes (with anti-paste bulk insertion guard across ALL modes)
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     if (isFinished) return;
     let val = e.target.value;
+
+    // Reject sudden bulk insertions (e.g. clipboard paste or drag-drop bypass) in all modes
+    const delta = val.length - typedText.length;
+    if (delta > 10) {
+      triggerPasteBlockedNotice();
+      return;
+    }
+
     if (!isActive && val.length > 0) {
       markTestStarted();
     }
@@ -495,6 +526,16 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // Handle Key Down
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (isFinished) return;
+
+    // Block clipboard paste shortcuts in ALL modes (Practice and Official Exam)
+    if (
+      ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') ||
+      (e.shiftKey && e.key === 'Insert')
+    ) {
+      e.preventDefault();
+      triggerPasteBlockedNotice();
+      return;
+    }
 
     // Prevent leading space or consecutive spaces from shifting word alignment
     if (e.key === ' ' && (typedText.length === 0 || typedText.endsWith(' '))) {
@@ -914,7 +955,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <select
               value={durationSeconds}
               onChange={(e) => {
-                setDurationSeconds(Number(e.target.value));
+                const nextDuration = Number(e.target.value);
+                setDurationSeconds(nextDuration);
+                setWordLimit(getRecommendedWordLimitForDuration(nextDuration));
                 handleReset();
               }}
               className="px-2 py-1 rounded bg-[#242730] border border-[#374151] text-xs font-bold text-white cursor-pointer"
@@ -960,6 +1003,16 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
               <span>
                 <strong>Backspace Restriction:</strong> Backspace is disabled for this test as per official exam rules.
+              </span>
+            </div>
+          )}
+
+          {/* Paste Blocked Warning Notice */}
+          {pasteBlockedWarning && (
+            <div className="p-2 bg-amber-950/80 border border-amber-700 text-amber-200 text-xs rounded-lg flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>
+                <strong>Paste Disabled:</strong> Copy-paste and drag-drop are disabled in all typing test modes. Please type manually.
               </span>
             </div>
           )}
@@ -1027,10 +1080,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
               onPaste={(e) => {
-                pasteEventsRef.current += 1;
-                if (scoringMode === 'exam') {
-                  e.preventDefault();
-                }
+                e.preventDefault();
+                triggerPasteBlockedNotice();
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                triggerPasteBlockedNotice();
               }}
               disabled={isFinished}
               placeholder="Click here or start typing to begin the test... Kindly type the highlighted word to proceed further."

@@ -178,7 +178,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <h2>Mangal Unicode Keyboard Layouts: Remington GAIL vs. InScript</h2>
         <p>Practice Hindi government exam typing directly in Mangal Unicode Devanagari with accurate Unicode NFC normalization and grapheme cluster evaluation for matras, anusvara, halant, and conjunct characters.</p>
         <ul>
-          <li><strong>Remington GAIL (Hindi Indic Input 3):</strong> Typewriter-compatible layout preferred by KrutiDev-trained candidates. Core keys: k = ा, e = म (Shift+e = म्), f = ि, h = ी, d = क (Shift+d = क्), = = ् (Halant), g = ह, j = र, r = त.</li>
+          <li><strong>Remington GAIL (Hindi Indic Input 3):</strong> Typewriter-compatible Mangal Unicode layout preferred by traditional Hindi typewriter candidates. Core keys: k = ा, e = म (Shift+e = म्), f = ि, h = ी, d = क (Shift+d = क्), = = ् (Halant), g = ह, j = र, r = त.</li>
           <li><strong>InScript (BIS IS 13194 / C-DAC Standard):</strong> Phonetic national layout with vowels and matras on the left hand (e = ा, f = ि, r = ी, g = ु, t = ू, w = ै, d = ् Halant) and consonants on the right hand (k = क, l = त, j = र, h = प, u = ह).</li>
         </ul>
         <p>Need help choosing? Read our detailed guide on <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/inscript-vs-remington-gail-hindi-typing-guide'))}">InScript vs Remington GAIL for Government Exams</a> or open the <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Typing Portal</a>.</p>
@@ -386,12 +386,12 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
   if (route.page === 'leaderboard') {
     return `
       <section>
-        <h2>Server-Verified Typing Speed Rankings</h2>
-        <p>Typing Wallah ranks completed English and Hindi typing tests by verified Net WPM and accuracy percentage. All leaderboard submissions are recomputed and validated server-side against authentic passage text and elapsed duration before publishing.</p>
+        <h2>Aspirants Typing Speed Rankings</h2>
+        <p>Typing Wallah ranks completed English and Hindi typing tests by Net WPM and accuracy percentage. Guest test scores are saved locally on your device, and signed-in candidates sync results to their personal Candidate Dashboard.</p>
         <ul>
           <li>Filter rankings across English QWERTY and Hindi Mangal (Remington GAIL &amp; InScript) mock tests.</li>
           <li>Compare your Net WPM against qualifying benchmarks for <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/ssc-chsl'))}">SSC CHSL (35 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/cpct'))}">MP CPCT (30/20 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/rrb-ntpc'))}">RRB NTPC (30/25 WPM)</a>, and <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/patna-hc'))}">Patna High Court (40/30 WPM)</a>.</li>
-          <li>Start a <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">timed typing test</a> while signed in to submit your own verified score.</li>
+          <li>Start a <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">timed typing test</a> to record your score locally or sync it to your account.</li>
         </ul>
       </section>`;
   }
@@ -436,7 +436,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     return `
       <section>
         <h2>Acceptable Use &amp; Fair Play Guidelines</h2>
-        <p>By using Typing Wallah, you agree to use the English and Hindi typing simulators, touch-typing course, and server-verified leaderboard responsibly for lawful educational practice.</p>
+        <p>By using Typing Wallah, you agree to use the English and Hindi typing simulators, touch-typing course, and aspirants leaderboard responsibly for lawful educational practice.</p>
         <ul>
           <li><strong>Fair Leaderboard Conduct:</strong> Automated typing scripts, copy-paste macros, and forged network payloads are prohibited and rejected by server-side verification and rate limits.</li>
           <li><strong>Educational Accuracy:</strong> Exam speed benchmarks are compiled from public notifications for practice guidance; always confirm final rules on official recruitment portals.</li>

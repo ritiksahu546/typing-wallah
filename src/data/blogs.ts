@@ -16,25 +16,25 @@ export const BLOG_POSTS: BlogPost[] = [
 When preparing for Hindi typing in Indian government exams, the biggest dilemma aspirants face is choosing between InScript and Remington GAIL keyboard layouts on Mangal (Unicode) font.
 
 ### 1. What is Remington GAIL?
-Remington GAIL mimics the traditional mechanical typewriter layout. If you already learned Hindi typing on KrutiDev 010 or Devlys, Remington GAIL feels familiar because nearly 90% of the keystroke mappings are identical.
-- **Pros:** Easy transition for traditional typewriter typists; widely supported across northern states.
-- **Cons:** Requires memorizing special alt-codes for certain half-characters and conjuncts.
+Remington GAIL mimics the traditional mechanical Hindi typewriter layout while producing modern Mangal Unicode Devanagari text.
+- **Pros:** Familiar key positions for candidates trained on traditional Hindi typewriters; widely supported across northern states.
+- **Cons:** Requires practicing dedicated Shift keys and Halant combinations for half-characters and conjuncts.
 
 ### 2. What is InScript?
 InScript (Indian Script) is the official standardized keyboard layout designed by the Government of India (C-DAC). It follows phonetic logic:
 - Left hand controls vowels and matras.
 - Right hand controls consonants.
 - **Pros:** Standard across all Indian languages; logical layout; halant automatically forms conjuncts without obscure alt-codes.
-- **Cons:** Initial learning curve if you have prior KrutiDev muscle memory.
+- **Cons:** Initial learning curve if you previously trained on a mechanical Hindi typewriter layout.
 
 ### 3. Which Exams Accept Which Layout?
-- **MP CPCT:** Officially permits both Remington GAIL and InScript.
-- **UPSSSC:** Allows KrutiDev 010, Mangal InScript, and Remington GAIL.
-- **SSC & RRB:** Support standard InScript as well as Remington options depending on test center console software.
+- **MP CPCT:** Officially permits both Remington GAIL and InScript on Mangal Unicode.
+- **UPSSSC:** Supports Mangal Unicode InScript and Remington GAIL layouts.
+- **SSC & RRB:** Support standard Mangal InScript as well as Remington options depending on test center console software.
 - **High Courts:** Frequently specify Remington GAIL, though InScript is increasingly permitted.
 
 ### Our Recommendation
-If you are starting from scratch, learn **InScript**—its phonetic logic yields faster typing speeds with fewer ligature errors. If you already possess 20+ WPM on KrutiDev, stick to **Remington GAIL** on Mangal to preserve your muscle memory.
+If you are starting from scratch, learn **InScript**—its phonetic logic yields faster typing speeds with fewer ligature errors. If you already trained on a traditional Hindi typewriter keyboard, choose **Remington GAIL** on Mangal Unicode to preserve your muscle memory.
     `
   },
   {

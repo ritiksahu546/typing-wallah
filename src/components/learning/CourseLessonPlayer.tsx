@@ -68,7 +68,10 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
   }, [lesson]);
 
   const testText = useMemo(() => {
-    return (lesson.testText || lesson.practiceText || 'fff jjj fff jjj').normalize('NFC');
+    return (lesson.testText || lesson.practiceText || 'fff jjj fff jjj')
+      .normalize('NFC')
+      .replace(/\s+/g, ' ')
+      .trim();
   }, [lesson]);
 
   // Stage state for practice
@@ -84,6 +87,7 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
   const [testIsActive, setTestIsActive] = useState(false);
   const [testWpm, setTestWpm] = useState(0);
   const [testAccuracy, setTestAccuracy] = useState(100);
+  const [pasteBlockedWarning, setPasteBlockedWarning] = useState(false);
 
   // Result modal state
   const [showResultModal, setShowResultModal] = useState(false);
@@ -93,18 +97,21 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
   // Focus input ref
   const hiddenInputRef = useRef<HTMLInputElement>(null);
   const testTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const testStartTimeRef = useRef<number | null>(null);
 
   // Reset states when lesson changes
   useEffect(() => {
     setPracticeIdx(0);
     setTestInput('');
     setTestStartTime(null);
+    testStartTimeRef.current = null;
     setTestEndTime(null);
     setTestErrors(0);
     setTestBackspaces(0);
     setTestIsActive(false);
     setTestWpm(0);
     setTestAccuracy(100);
+    setPasteBlockedWarning(false);
     setShowResultModal(false);
     setActiveTab(lesson.mode === 'test' ? 'test' : 'practice');
   }, [lesson.id]);
@@ -216,12 +223,23 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
 
   // Handle Test Mode typing & real-time analytics
   const handleTestChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    if (!isLessonUnlocked) return;
-    const val = e.target.value.normalize('NFC');
+    if (!isLessonUnlocked || showResultModal) return;
+    const rawVal = e.target.value.normalize('NFC').replace(/[\r\n]+/g, ' ');
+
+    // Block bulk paste/scripted insertions
+    if (rawVal.length - testInput.length > 8) {
+      setPasteBlockedWarning(true);
+      setTimeout(() => setPasteBlockedWarning(false), 3000);
+      return;
+    }
+
+    const val = rawVal.slice(0, testText.length);
+    const now = Date.now();
 
     if (!testIsActive && val.length > 0) {
       setTestIsActive(true);
-      setTestStartTime(Date.now());
+      setTestStartTime(now);
+      testStartTimeRef.current = now;
     }
 
     // Count backspaces
@@ -232,9 +250,9 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
     setTestInput(val);
     playTone('key', soundEnabled);
 
-    // Calculate real-time speed & accuracy
-    const now = Date.now();
-    const elapsedSeconds = testStartTime ? Math.max(1.5, (now - testStartTime) / 1000) : 1.5;
+    // Calculate real-time speed & accuracy using ref-backed start timestamp
+    const startMs = testStartTimeRef.current ?? testStartTime ?? now;
+    const rawElapsedSeconds = Math.max(0, (now - startMs) / 1000);
 
     let errors = 0;
     for (let i = 0; i < val.length; i++) {
@@ -245,17 +263,23 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
     setTestErrors(errors);
 
     const typedWords = val.length / 5;
-    const grossWpm = Math.round((typedWords / (elapsedSeconds / 60)) || 0);
     const errorWords = errors / 5;
-    const netWpm = Math.max(0, Math.round(((typedWords - errorWords) / (elapsedSeconds / 60)) || 0));
+    const stabilizedLiveSeconds = Math.max(rawElapsedSeconds, 10);
+    const liveGrossWpm = rawElapsedSeconds < 3 ? 0 : Math.round(typedWords / (stabilizedLiveSeconds / 60));
+    const liveNetWpm =
+      rawElapsedSeconds < 3 ? 0 : Math.max(0, Math.round((typedWords - errorWords) / (stabilizedLiveSeconds / 60)));
     const accuracy = val.length > 0 ? Math.max(0, Math.round(((val.length - errors) / val.length) * 100)) : 100;
 
-    setTestWpm(netWpm);
+    setTestWpm(liveNetWpm);
     setTestAccuracy(accuracy);
 
     // Check completion
     if (val.length >= testText.length) {
-      finishTest(val, errors, Math.round(elapsedSeconds), grossWpm, netWpm, accuracy);
+      const finalElapsedSeconds = Math.max(5, rawElapsedSeconds);
+      const finalGrossWpm = Math.round(typedWords / (finalElapsedSeconds / 60));
+      const finalNetWpm = Math.max(0, Math.round((typedWords - errorWords) / (finalElapsedSeconds / 60)));
+      setTestWpm(finalNetWpm);
+      finishTest(val, errors, Math.round(finalElapsedSeconds), finalGrossWpm, finalNetWpm, accuracy);
     }
   };
 
@@ -314,12 +338,14 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
   const handleRestartTest = () => {
     setTestInput('');
     setTestStartTime(null);
+    testStartTimeRef.current = null;
     setTestEndTime(null);
     setTestErrors(0);
     setTestBackspaces(0);
     setTestIsActive(false);
     setTestWpm(0);
     setTestAccuracy(100);
+    setPasteBlockedWarning(false);
     setShowResultModal(false);
     setTimeout(() => testTextareaRef.current?.focus({ preventScroll: true }), 100);
   };
@@ -548,7 +574,7 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
           </div>
 
           {/* Benchmark Text Display */}
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 font-mono text-base sm:text-lg leading-relaxed tracking-wider select-none relative min-h-32">
+          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 font-mono text-base sm:text-lg leading-relaxed tracking-normal whitespace-pre-wrap select-none relative min-h-32">
             {testText.split('').map((char, index) => {
               const isTyped = index < testInput.length;
               const isCorrect = isTyped && testInput[index] === char;
@@ -561,9 +587,9 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
                     isCorrect
                       ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30'
                       : isTyped
-                      ? 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 line-through'
+                      ? 'text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-950/50 underline decoration-rose-500'
                       : isCurrent
-                      ? 'bg-blue-600 text-white rounded-xs px-0.5 animate-pulse'
+                      ? 'bg-blue-600 text-white rounded-xs animate-pulse'
                       : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
@@ -573,12 +599,43 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
             })}
           </div>
 
+          {pasteBlockedWarning && (
+            <div className="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold">
+              Copy-paste is disabled during benchmark tests. Please type each character using your keyboard.
+            </div>
+          )}
+
           {/* Interactive Typing Textarea */}
           <div className="relative">
             <textarea
               ref={testTextareaRef}
               value={testInput}
               onChange={handleTestChange}
+              onPaste={(e) => {
+                e.preventDefault();
+                setPasteBlockedWarning(true);
+                setTimeout(() => setPasteBlockedWarning(false), 3000);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                setPasteBlockedWarning(true);
+                setTimeout(() => setPasteBlockedWarning(false), 3000);
+              }}
+              onKeyDown={(e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') {
+                  e.preventDefault();
+                  setPasteBlockedWarning(true);
+                  setTimeout(() => setPasteBlockedWarning(false), 3000);
+                } else if (e.shiftKey && e.key === 'Insert') {
+                  e.preventDefault();
+                  setPasteBlockedWarning(true);
+                  setTimeout(() => setPasteBlockedWarning(false), 3000);
+                }
+              }}
+              spellCheck={false}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
               placeholder="Click here and start typing the benchmark test above..."
               rows={3}
               className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 focus:border-blue-500 dark:focus:border-blue-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-base focus:ring-0 focus:outline-hidden transition-colors"

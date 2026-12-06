@@ -136,11 +136,11 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/leaderboard',
     page: 'leaderboard',
-    title: `Live Aspirant Typing Leaderboard | ${SITE_NAME}`,
+    title: `Aspirant Typing Leaderboard | ${SITE_NAME}`,
     description:
-      'Compare server-verified Net WPM and accuracy scores with government exam typing aspirants across English and Hindi mock tests in India.',
+      'Track your completed Net WPM and accuracy scores across English and Hindi government exam typing tests on Typing Wallah.',
     h1: 'Aspirants Leaderboard',
-    summary: 'Track top server-verified typing speeds and accuracy percentages across English and Hindi government exam mock tests.',
+    summary: 'Track your typing speeds and accuracy percentages across English and Hindi government exam mock tests.',
     changefreq: 'daily',
     priority: '0.75',
     breadcrumbs: [
@@ -292,6 +292,12 @@ export const PRIVATE_NOINDEX_ROUTES: PrivateNoindexRoute[] = [
     title: `Exam Mode Mock Test Session | ${SITE_NAME}`,
     description: 'Timed government exam typing simulation session on Typing Wallah.',
     h1: 'Official Exam Mock Test Session'
+  },
+  {
+    path: '/login',
+    title: `Sign In to Your Account | ${SITE_NAME}`,
+    description: 'Sign in or create a free Typing Wallah aspirant account to sync your typing history and exam progress.',
+    h1: 'Sign In to Typing Wallah'
   }
 ];
 
@@ -379,7 +385,8 @@ export const VALID_STATIC_PATHS = new Set<string>([
   '/privacy',
   '/terms-and-conditions',
   '/terms',
-  '/disclaimer'
+  '/disclaimer',
+  '/login'
 ]);
 
 /**

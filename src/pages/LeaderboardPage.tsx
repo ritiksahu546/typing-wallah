@@ -126,7 +126,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold uppercase tracking-wider">
             <Trophy className="w-3.5 h-3.5 text-amber-300" />
-            <span>Verified Aspirant Leaderboard</span>
+            <span>Aspirants Leaderboard</span>
           </div>
 
           <button
@@ -136,7 +136,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-bold transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoadingFirestore ? 'animate-spin' : ''}`} />
-            <span>{isLoadingFirestore ? 'Syncing...' : 'Refresh Live Scores'}</span>
+            <span>{isLoadingFirestore ? 'Syncing...' : 'Refresh Scores'}</span>
           </button>
         </div>
 
@@ -145,13 +145,13 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         </h1>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-          Real, validated typing test scores submitted by candidates across MP CPCT, SSC, RRB, and High Court test categories. No fabricated or simulated profiles are shown.
+          Track your completed typing test scores across MP CPCT, SSC, RRB, and High Court test categories alongside available public entries. No fabricated or simulated profiles are shown.
         </p>
 
         <div className="bg-white/5 border border-white/15 rounded-2xl p-3.5 text-xs text-white/90 flex items-start space-x-2.5 max-w-2xl">
           <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
           <p>
-            <strong>Validation Policy:</strong> Public leaderboard rankings are server-verified and protected against direct browser edits. Your completed test scores are always saved locally and synced to your personal Candidate Dashboard when signed in.
+            <strong>Score Storage Policy:</strong> Your completed typing test scores are saved locally on this device and synced to your personal Candidate Dashboard when signed in. Local entries are clearly labeled as <strong>Saved Locally</strong> and are visible only on your device.
           </p>
         </div>
       </div>
@@ -204,10 +204,10 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             </div>
             <div className="space-y-1 max-w-md mx-auto">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                No Verified Scores Recorded Yet for This Filter
+                No Scores Recorded Yet for This Filter
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Complete a typing test to record your real Net WPM and accuracy on the leaderboard.
+                Complete a typing test to record your Net WPM and accuracy locally on this device (or sign in to sync to your personal dashboard).
               </p>
             </div>
             <div className="pt-1 flex items-center justify-center gap-3">
@@ -274,8 +274,13 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                         }`}>
                           {item.avatarSeed || 'A'}
                         </div>
-                        <div className="font-semibold text-slate-900 dark:text-slate-100 flex items-center space-x-1.5">
+                        <div className="font-semibold text-slate-900 dark:text-slate-100 flex flex-wrap items-center gap-1.5">
                           <span>{item.username}</span>
+                          {item.id.startsWith('local_') && (
+                            <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-bold uppercase tracking-wide">
+                              Saved Locally
+                            </span>
+                          )}
                         </div>
                       </div>
                     </td>

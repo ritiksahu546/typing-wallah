@@ -1,6 +1,7 @@
 import { ExamId, TestResultRecord } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
 import { calculateExamScore } from '../engine/examScoring';
+import { buildPassageWords, WordLimitOption } from '../utils/passageLength';
 import {
   isFiniteNum,
   verifyLeaderboardSubmissionPayload,
@@ -69,14 +70,8 @@ export function verifyAndScoreResultServerSide(
     if (typeof context.typedText === 'string' && context.typedText.length > 0 && result.passageId) {
       const canonicalPassage = PASSAGES_DATA.find((p) => p.id === result.passageId);
       if (canonicalPassage) {
-        let targetText = canonicalPassage.content.trim();
-        if (context.targetWordLimit && context.targetWordLimit !== 'all') {
-          const parsedLimit = parseInt(context.targetWordLimit, 10);
-          if (Number.isFinite(parsedLimit) && parsedLimit > 0) {
-            const words = targetText.split(/\s+/);
-            targetText = words.slice(0, Math.min(parsedLimit, words.length)).join(' ');
-          }
-        }
+        const requestedLimit = (context.targetWordLimit || 'all') as WordLimitOption;
+        const targetText = buildPassageWords(canonicalPassage.content, requestedLimit).join(' ');
 
         const scoringMode: 'exam' | 'practice' =
           context.scoringMode === 'practice' ? 'practice' : 'exam';
@@ -88,7 +83,8 @@ export function verifyAndScoreResultServerSide(
           result.metrics.backspaceCount,
           result.examId as ExamId | 'general',
           result.language,
-          scoringMode
+          scoringMode,
+          { evaluationBasis: 'total_duration' }
         );
         serverRecomputed = true;
 

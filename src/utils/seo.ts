@@ -11,6 +11,7 @@ export interface RouteParseResult {
   page: ActivePage;
   examId?: ExamId;
   blogSlug?: string;
+  openAuthModal?: boolean;
 }
 
 const VALID_EXAM_IDS = new Set<string>(Object.keys(EXAMS_DATA));
@@ -93,6 +94,7 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   const clean = pathname.replace(/\/+$/, '') || '/';
 
   if (clean === '/' || clean === '/index.html') return { page: 'home' };
+  if (clean === '/login') return { page: 'home', openAuthModal: true };
   if (clean === '/typing-test') return { page: 'typing-test' };
   if (clean === '/practice') return { page: 'practice' };
   if (clean === '/mock-tests') return { page: 'mock-tests' };
@@ -263,9 +265,9 @@ export function getPageSeoMetadata(
       description = 'Personal typing performance analytics and exam readiness dashboard.';
       break;
     case 'leaderboard':
-      title = `Live Aspirant Typing Leaderboard | ${SITE_NAME}`;
+      title = `Aspirant Typing Leaderboard | ${SITE_NAME}`;
       description =
-        'Compare server-verified Net WPM and accuracy scores with government exam typing aspirants across English and Hindi mock tests in India.';
+        'Track your completed Net WPM and accuracy scores across English and Hindi government exam typing tests on Typing Wallah.';
       break;
     case 'pricing':
       title = `Practice Plans & Free Access | ${SITE_NAME}`;

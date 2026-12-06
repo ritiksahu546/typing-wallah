@@ -9,7 +9,8 @@ export function calculateTypingMetrics(
   backspaceCount: number,
   examId?: ExamId | 'general',
   language: 'english' | 'hindi' = 'english',
-  scoringMode: 'exam' | 'practice' = 'exam'
+  scoringMode: 'exam' | 'practice' = 'exam',
+  options?: { evaluationBasis?: 'elapsed' | 'total_duration' }
 ): ExamScoreResult {
   return calculateExamScore(
     typedText,
@@ -19,7 +20,8 @@ export function calculateTypingMetrics(
     backspaceCount,
     examId,
     language,
-    scoringMode
+    scoringMode,
+    options
   );
 }
 

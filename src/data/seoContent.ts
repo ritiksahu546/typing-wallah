@@ -25,7 +25,7 @@ export const HOME_FAQS: SeoFaqItem[] = [
   {
     question: 'Which Hindi keyboard layout should I use for MP CPCT and SSC exams?',
     answer:
-      'MP CPCT officially permits both InScript and Remington GAIL on Mangal Unicode font. If you learned typing on KrutiDev 010, choose Remington GAIL. If you are learning Devanagari typing afresh, InScript is recommended due to its phonetic vowel-and-consonant split.'
+      'MP CPCT officially permits both InScript and Remington GAIL on Mangal Unicode font, and Typing Wallah supports both layouts in-browser. Choose Remington GAIL if you prefer the traditional Hindi typewriter layout, or InScript if you are learning Devanagari typing afresh.'
   },
   {
     question: 'How does Typing Wallah calculate Net WPM?',
@@ -76,7 +76,7 @@ export const HINDI_TYPING_FAQS: SeoFaqItem[] = [
   {
     question: 'What is the difference between Mangal Remington GAIL and Mangal InScript?',
     answer:
-      'Both layouts output standard Mangal Unicode Devanagari text. Remington GAIL mirrors legacy mechanical typewriter and KrutiDev key positions (for example, d = क, k = ा, f = ि, h = ी, = = ्), whereas InScript follows the BIS IS 13194 phonetic layout with vowels and matras on the left hand and consonants on the right hand (d = ्, k = क, l = त, e = ा).'
+      'Both layouts output standard Mangal Unicode Devanagari text. Remington GAIL mirrors traditional mechanical Hindi typewriter key positions (for example, d = क, k = ा, f = ि, h = ी, = = ्), whereas InScript follows the BIS IS 13194 phonetic layout with vowels and matras on the left hand and consonants on the right hand (d = ्, k = क, l = त, e = ा).'
   },
   {
     question: 'Which Hindi typing speed is required for MP CPCT, UPSSSC, and BSSC exams?',
@@ -186,7 +186,7 @@ export const EXAM_SPEED_BENCHMARKS: ExamSpeedBenchmarkRow[] = [
   },
   {
     examId: 'rrb-ntpc',
-    examName: 'RRB NTPC Typing',
+    examName: 'RRB NTPC',
     durationLabel: '10 min',
     englishTarget: '30 Net WPM',
     hindiTarget: '25 Net WPM',

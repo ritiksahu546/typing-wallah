@@ -36,7 +36,7 @@ export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
     id: 'eng-free-01',
     title: 'Welcome to Typing Wallah',
     language: 'english',
-    wordCount: 220,
+    wordCount: 427,
     category: 'Daily',
     preview:
       'Typing speed is not an innate talent, but a technical skill honed through consistent and structured practice. When beginners embark on touch typing, their primary focus must remain steadfastly on accuracy rather than rushing for raw velocity.'
@@ -45,7 +45,7 @@ export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
     id: 'eng-free-02',
     title: 'Micro, Small and Medium Enterprises',
     language: 'english',
-    wordCount: 420,
+    wordCount: 425,
     category: 'Daily',
     examId: 'patna-hc',
     preview:
@@ -55,7 +55,7 @@ export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
     id: 'eng-free-03',
     title: 'Urbanisation and Smart Cities',
     language: 'english',
-    wordCount: 310,
+    wordCount: 282,
     category: 'Daily',
     examId: 'patna-hc',
     preview:
@@ -65,7 +65,7 @@ export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
     id: 'eng-pro-04',
     title: 'Pollution and its Effects',
     language: 'english',
-    wordCount: 295,
+    wordCount: 250,
     category: 'Current Affairs',
     examId: 'patna-hc',
     preview:
@@ -75,7 +75,7 @@ export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
     id: 'eng-pro-05',
     title: 'The Green Revolution',
     language: 'english',
-    wordCount: 305,
+    wordCount: 230,
     category: 'Current Affairs',
     examId: 'patna-hc',
     preview:
@@ -85,7 +85,7 @@ export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
     id: 'eng-pro-06',
     title: 'Artificial Intelligence and Employment',
     language: 'english',
-    wordCount: 320,
+    wordCount: 230,
     category: 'Current Affairs',
     examId: 'patna-hc',
     preview:

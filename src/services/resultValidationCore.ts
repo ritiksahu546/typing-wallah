@@ -128,13 +128,15 @@ export function verifyLeaderboardSubmissionPayload(
     return { valid: false, leaderboardEligible: false, reason: 'Invalid elapsed seconds' };
   }
 
-  // Mathematical consistency check: grossWpm must align with (totalChars / 5) / (elapsedSeconds / 60)
-  const expectedGrossWpm = (m.totalChars / 5) / (m.elapsedSeconds / 60);
+  // Mathematical consistency check: final grossWpm is computed over total test duration
+  // (and must be 0 if elapsedSeconds < 5 to prevent instant-submit inflation).
+  const expectedGrossWpm =
+    m.elapsedSeconds < 5 ? 0 : (m.totalChars / 5) / (result.durationSeconds / 60);
   if (Math.abs(m.grossWpm - expectedGrossWpm) > 8) {
     return {
       valid: false,
       leaderboardEligible: false,
-      reason: 'Reported WPM does not match character count and elapsed time'
+      reason: 'Reported WPM does not match character count and test duration'
     };
   }
 

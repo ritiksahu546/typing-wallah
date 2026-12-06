@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 interface HindiTypingPageProps {
-  onStartTest: (examId?: ExamId, lang?: 'english' | 'hindi', duration?: number, layout?: HindiKeyboardLayout) => void;
+  onStartTest: (examId?: ExamId, lang?: 'english' | 'hindi', duration?: number, layout?: HindiKeyboardLayout, passageId?: string) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
@@ -154,7 +154,7 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
             </h2>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Preferred by candidates transitioning from KrutiDev 010. Keystrokes map directly to traditional typewriter positions using Mangal Unicode.
+            Typewriter-style Mangal Unicode layout. Keystrokes map directly to traditional Hindi typewriter positions using standard Mangal Unicode characters.
           </p>
           <ul className="space-y-1.5 text-xs text-slate-600">
             <li>• <strong>k</strong> = ा (Aa Matra), <strong>s</strong> = े (E Matra), <strong>a</strong> = ं (Anusvara)</li>
@@ -273,7 +273,7 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
                 <span className="text-[11px] text-slate-400">{pass.category}</span>
                 <button
                   type="button"
-                  onClick={() => onStartTest(pass.examId, 'hindi', duration, layout)}
+                  onClick={() => onStartTest(pass.examId, 'hindi', duration, layout, pass.id)}
                   className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center space-x-1"
                 >
                   <Play className="w-3 h-3 fill-current" />

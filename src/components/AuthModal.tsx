@@ -139,7 +139,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {mode === 'register' && 'Create Aspirant Account'}
               {mode === 'forgot' && 'Reset Your Password'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
               {mode === 'forgot'
                 ? 'Enter your email address to receive a password reset link'
                 : 'Save your typing speed history, accuracy stats, and exam progress'}

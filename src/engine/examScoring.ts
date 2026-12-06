@@ -219,14 +219,25 @@ export function calculateExamScore(
   backspaceCount: number,
   examId?: ExamId | 'general',
   language: 'english' | 'hindi' = 'english',
-  scoringMode: 'exam' | 'practice' = 'exam'
+  scoringMode: 'exam' | 'practice' = 'exam',
+  options?: { evaluationBasis?: 'elapsed' | 'total_duration' }
 ): ExamScoreResult {
   const normTyped = typedText.normalize('NFC');
   const normTarget = targetText.normalize('NFC');
+  const evaluationBasis = options?.evaluationBasis ?? 'elapsed';
 
-  // Stabilize elapsed time (min 1.5s when active) so WPM does not spike on the first keystroke
-  const effectiveElapsedSeconds = normTyped.length > 0 ? Math.max(elapsedSeconds, 1.5) : Math.max(elapsedSeconds, 1);
-  const safeElapsedMinutes = effectiveElapsedSeconds / 60;
+  // Enforce elapsed-time stabilization floors so WPM is never computed by dividing by near-zero time:
+  // - Live mode ('elapsed'): 0 WPM until >=3s elapsed, stabilized with a 10s floor for the first 10s.
+  // - Final submission ('total_duration'): requires >=5s elapsed floor and divides by totalDurationSeconds
+  //   so Early Submit can never score higher than a full-time run for identical typing.
+  const canScoreSpeed =
+    normTyped.length > 0 &&
+    (evaluationBasis === 'total_duration' ? elapsedSeconds >= 5 : elapsedSeconds >= 3);
+  const speedDenominatorSeconds =
+    evaluationBasis === 'total_duration'
+      ? Math.max(totalDurationSeconds, 10)
+      : Math.max(elapsedSeconds, 10);
+  const safeElapsedMinutes = speedDenominatorSeconds / 60;
   const remainingSeconds = Math.max(0, Math.ceil(totalDurationSeconds - elapsedSeconds));
 
   const targetWords = normTarget.trim().split(/\s+/).filter(Boolean);
@@ -300,14 +311,14 @@ export function calculateExamScore(
   incorrectChars = Math.max(0, totalChars - correctChars);
 
   const keyDepressions = totalChars;
-  const kdph = totalChars > 0 && elapsedSeconds > 0 ? Math.round((keyDepressions / safeElapsedMinutes) * 60) : 0;
+  const kdph = canScoreSpeed ? Math.round((keyDepressions / safeElapsedMinutes) * 60) : 0;
 
   // Standard word conversion: 5 characters / keystrokes = 1 word
   const grossWords = totalChars / 5;
-  const grossWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.round(grossWords / safeElapsedMinutes) : 0;
+  const grossWpm = canScoreSpeed ? Math.round(grossWords / safeElapsedMinutes) : 0;
 
-  // Detailed full and half mistakes evaluation (only on completed words)
-  const mistakesDetail = analyzeMistakes(normTyped, normTarget, false);
+  // Detailed full and half mistakes evaluation (include final word on test completion)
+  const mistakesDetail = analyzeMistakes(normTyped, normTarget, evaluationBasis === 'total_duration');
   const accuracy = totalChars > 0 ? Number(((correctChars / totalChars) * 100).toFixed(1)) : 100;
   const errorPercentage = totalChars > 0 ? Number(((incorrectChars / totalChars) * 100).toFixed(2)) : 0;
 
@@ -349,7 +360,7 @@ export function calculateExamScore(
       penaltyMistakes = mistakesDetail.totalMistakes;
       penaltyDeductionWords = effectiveMistakeWords;
       const netWords = Math.max(0, grossWords - penaltyDeductionWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= reqSpeed && accuracy >= 90;
 
       if (isQualified) {
@@ -365,13 +376,13 @@ export function calculateExamScore(
     case 'rrb-ntpc': {
       // Official Indian Railways RRB NTPC Formula:
       // Allowed mistakes = 5% of Total Words Typed (TWT)
-      // Mistakes beyond 5% attract 10x word deduction
+      // Mistakes within 5% are ignored (free); excess mistakes beyond 5% attract 10x word deduction.
       scoringFormulaName = 'Indian Railways RRB NTPC (5% Free + 10x Excess Penalty)';
       allowedMistakes = Number((grossWords * 0.05).toFixed(1));
       penaltyMistakes = Number(Math.max(0, mistakesDetail.totalMistakes - allowedMistakes).toFixed(1));
       penaltyDeductionWords = Number((penaltyMistakes * 10).toFixed(1));
-      const netWords = Math.max(0, grossWords - Math.max(penaltyDeductionWords, incorrectChars / 5));
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      const netWords = Math.max(0, grossWords - penaltyDeductionWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
 
       const requiredSpeed = language === 'hindi' ? 25 : 30;
       isQualified = netWpm >= requiredSpeed && accuracy >= 85;
@@ -396,7 +407,7 @@ export function calculateExamScore(
 
       // In SSC: Net WPM = Gross WPM - (Mistakes / elapsedMinutes)
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       const mistakePercent = grossWords > 0
         ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
         : 0;
@@ -424,7 +435,7 @@ export function calculateExamScore(
       const maxAllowedErrorPercent = examConfig?.allowedErrorPercent || 5;
 
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       const mistakePercent = grossWords > 0
         ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
         : 0;
@@ -451,7 +462,7 @@ export function calculateExamScore(
       targetSpeed = reqSpeed;
 
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= reqSpeed && accuracy >= 80;
 
       if (isQualified) {
@@ -473,7 +484,7 @@ export function calculateExamScore(
       penaltyMistakes = mistakesDetail.totalMistakes;
       penaltyDeductionWords = effectiveMistakeWords;
       const netWords = Math.max(0, grossWords - penaltyDeductionWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= reqSpeed && accuracy >= 90;
 
       if (isQualified) {
@@ -494,7 +505,7 @@ export function calculateExamScore(
         ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
         : 0;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= 35 && mistakePercent <= 3.0;
 
       if (isQualified) {
@@ -516,7 +527,7 @@ export function calculateExamScore(
         ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
         : 0;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= reqSpeed && mistakePercent <= 2.0;
 
       if (isQualified) {
@@ -538,7 +549,7 @@ export function calculateExamScore(
         ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
         : 0;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= reqSpeed && mistakePercent <= 5.0;
 
       if (isQualified) {
@@ -557,7 +568,7 @@ export function calculateExamScore(
       const reqSpeed = language === 'hindi' ? 25 : 30;
       targetSpeed = reqSpeed;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= reqSpeed && accuracy >= 90;
 
       if (isQualified) {
@@ -574,7 +585,7 @@ export function calculateExamScore(
       const reqSpeed = language === 'hindi' ? 25 : 30;
       targetSpeed = reqSpeed;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= reqSpeed && accuracy >= 85;
 
       if (isQualified) {
@@ -594,7 +605,7 @@ export function calculateExamScore(
       const practiceTarget = language === 'hindi' ? Math.min(targetSpeed, 25) : Math.max(targetSpeed, 30);
       targetSpeed = examConfig ? targetSpeed : practiceTarget;
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = totalChars > 0 && elapsedSeconds > 0 ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       isQualified = netWpm >= targetSpeed && accuracy >= 90;
       qualificationReason = isQualified
         ? `Practice Goal Met! Net speed: ${netWpm} WPM with ${accuracy}% accuracy (Standard Practice Formula).`

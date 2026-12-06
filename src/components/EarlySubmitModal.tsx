@@ -73,7 +73,7 @@ export const EarlySubmitModal: React.FC<EarlySubmitModalProps> = ({
             </span>
           </div>
           <p className="text-[11px] text-amber-700 dark:text-amber-400 pt-1 border-t border-slate-200 dark:border-slate-700">
-            Note: Submitting early will calculate your Net Speed (WPM) based on the current elapsed time.
+            Note: Submitting early calculates your Net Speed (WPM) over the full test duration, so finishing early will not inflate your score.
           </p>
         </div>
 

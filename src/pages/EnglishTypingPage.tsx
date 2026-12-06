@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivePage, ExamId } from '../types';
+import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
 import { ENGLISH_EXAM_BENCHMARKS, ENGLISH_TYPING_FAQS } from '../data/seoContent';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -15,7 +15,13 @@ import {
 } from 'lucide-react';
 
 interface EnglishTypingPageProps {
-  onStartTest: (examId?: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
+  onStartTest: (
+    examId?: ExamId,
+    lang?: 'english' | 'hindi',
+    duration?: number,
+    layout?: HindiKeyboardLayout,
+    passageId?: string
+  ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
@@ -217,7 +223,7 @@ export const EnglishTypingPage: React.FC<EnglishTypingPageProps> = ({
                 <span className="text-[11px] text-slate-400">{pass.category}</span>
                 <button
                   type="button"
-                  onClick={() => onStartTest(pass.examId, 'english', duration)}
+                  onClick={() => onStartTest(pass.examId, 'english', duration, undefined, pass.id)}
                   className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center space-x-1"
                 >
                   <Play className="w-3 h-3 fill-current" />

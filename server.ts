@@ -346,7 +346,7 @@ async function startServer() {
     res.status(404).type('text/plain').send('robots.txt not found');
   });
 
-  const NOINDEX_ROUTES = new Set(['/admin', '/dashboard', '/referrals', '/practice', '/mock-tests', '/404']);
+  const NOINDEX_ROUTES = new Set(['/admin', '/dashboard', '/referrals', '/practice', '/mock-tests', '/login', '/404']);
 
   if (!IS_PROD) {
     // Development mode: mount Vite middleware inside Express

@@ -97,13 +97,15 @@ function AppContent() {
   const [testLanguage, setTestLanguage] = useState<'english' | 'hindi'>('english');
   const [testDuration, setTestDuration] = useState<number>(300);
   const [hindiLayout, setHindiLayout] = useState<HindiKeyboardLayout>('remington_gail');
+  const [selectedPassageId, setSelectedPassageId] = useState<string | undefined>(undefined);
+  const [testMode, setTestMode] = useState<'practice' | 'exam'>('practice');
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(() => {
     if (initialRoute.blogSlug) {
       return BLOG_POSTS.find((b) => b.slug === initialRoute.blogSlug) || BLOG_POSTS[0] || null;
     }
     return null;
   });
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(Boolean(initialRoute.openAuthModal));
 
   // Capture ?ref= query parameter if present
   useEffect(() => {
@@ -119,6 +121,7 @@ function AppContent() {
     const handlePopState = () => {
       const parsed = parseRouteFromPath(window.location.pathname);
       setActivePage(parsed.page);
+      setIsAuthModalOpen(Boolean(parsed.openAuthModal));
       if (parsed.examId) {
         setSelectedExamId(parsed.examId);
       }
@@ -137,13 +140,14 @@ function AppContent() {
     updatePageSeo(activePage, selectedExamId, selectedBlogPost);
 
     const targetPath = getPathForRoute(activePage, selectedExamId, selectedBlogPost);
-    if (window.location.pathname !== targetPath && activePage !== '404') {
+    const isLoginRouteOpen = window.location.pathname === '/login' && isAuthModalOpen;
+    if (window.location.pathname !== targetPath && activePage !== '404' && !isLoginRouteOpen) {
       window.history.pushState({}, '', targetPath);
     }
 
-    const trackedPath = activePage === '404' ? window.location.pathname : targetPath;
+    const trackedPath = activePage === '404' || isLoginRouteOpen ? window.location.pathname : targetPath;
     trackPageView(trackedPath, document.title);
-  }, [activePage, selectedExamId, selectedBlogPost]);
+  }, [activePage, selectedExamId, selectedBlogPost, isAuthModalOpen]);
 
   const handleNavigate = (page: ActivePage, examId?: ExamId) => {
     if (examId) {
@@ -164,10 +168,12 @@ function AppContent() {
     examId?: ExamId,
     lang?: 'english' | 'hindi',
     duration?: number,
-    layout?: HindiKeyboardLayout
+    layout?: HindiKeyboardLayout,
+    passageId?: string
   ) => {
     if (examId) {
       setSelectedExamId(examId);
+      setTestMode('exam');
       trackEvent('exam_selected', {
         exam_type: examId,
         typing_language: lang,
@@ -175,10 +181,13 @@ function AppContent() {
         test_duration: duration,
         selection_source: 'start_test'
       });
+    } else {
+      setTestMode('practice');
     }
     if (lang) setTestLanguage(lang);
     if (duration) setTestDuration(duration);
     if (layout) setHindiLayout(layout);
+    setSelectedPassageId(passageId);
     setActivePage('typing-test');
   };
 
@@ -229,7 +238,8 @@ function AppContent() {
               initialLanguage={testLanguage}
               initialDuration={testDuration}
               initialLayout={hindiLayout}
-              initialMode="practice"
+              initialMode={testMode}
+              initialPassageId={selectedPassageId}
               showGuideSection={true}
               user={profile}
               onNavigate={handleNavigate}
@@ -257,6 +267,7 @@ function AppContent() {
               initialDuration={testDuration}
               initialLayout={hindiLayout}
               initialMode={activePage === 'mock-tests' ? 'exam' : 'practice'}
+              initialPassageId={selectedPassageId}
               user={profile}
               onNavigate={handleNavigate}
             />
@@ -357,7 +368,12 @@ function AppContent() {
         <Suspense fallback={null}>
           <AuthModal
             isOpen={isAuthModalOpen}
-            onClose={() => setIsAuthModalOpen(false)}
+            onClose={() => {
+              setIsAuthModalOpen(false);
+              if (window.location.pathname === '/login') {
+                window.history.replaceState({}, '', '/');
+              }
+            }}
           />
         </Suspense>
       )}

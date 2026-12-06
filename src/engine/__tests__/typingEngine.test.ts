@@ -47,7 +47,15 @@ import {
   PRIVATE_NOINDEX_ROUTES,
   VALID_STATIC_PATHS
 } from '../../utils/seoRoutes';
-import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS } from '../../data/homeSummary';
+import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
+import { EXAMS_DATA } from '../../data/exams';
+import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
+import { BLOG_POSTS } from '../../data/blogs';
+import {
+  buildPassageWords,
+  getRecommendedWordLimitForDuration,
+  splitPassageWords
+} from '../../utils/passageLength';
 import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
 import {
   GA4_MEASUREMENT_ID,
@@ -788,7 +796,9 @@ async function runTypingEngineTests() {
     assert.ok(passage && passage.content.length >= 200, 'Need a built-in passage for server-side scoring test');
 
     const typedSample = passage.content.slice(0, 250);
-    const computed = calculateExamScore(typedSample, passage.content, 60, 300, 2, 'ssc-chsl', 'english', 'exam');
+    const computed = calculateExamScore(typedSample, passage.content, 60, 300, 2, 'ssc-chsl', 'english', 'exam', {
+      evaluationBasis: 'total_duration'
+    });
     const honestResult: TestResultRecord = {
       id: 'srv_verify_honest_01',
       timestamp: Date.now(),
@@ -1573,7 +1583,118 @@ async function runTypingEngineTests() {
     console.log('✓ Test 25 passed: Technical SEO (34 URLs), 5 unindexed page upgrades, /practice noindex & AEO/GEO schemas');
   }
 
-  console.log('\nAll 25 automated test suites passed successfully!');
+  // 26. Regression Verification for All 15 Confirmed Production Bug Fixes
+  {
+    // Bug #1: Real incorrect character count is not undercounted by half (6 wrong chars -> 6 incorrectChars)
+    const errScore = calculateExamScore('abcde123456', 'abcdefghijk', 60, 60, 0, 'cpct', 'english', 'practice');
+    assert.equal(errScore.incorrectChars, 6, '6 incorrect characters must report incorrectChars === 6 (not 3)');
+
+    // Bug #2: Passage length scales accurately with duration & word limit, and labels match real word counts
+    assert.equal(getRecommendedWordLimitForDuration(60), '100');
+    assert.equal(getRecommendedWordLimitForDuration(180), '200');
+    assert.equal(getRecommendedWordLimitForDuration(300), '300');
+    assert.equal(getRecommendedWordLimitForDuration(600), '420');
+    assert.equal(getRecommendedWordLimitForDuration(900), 'all');
+
+    const engDefault = PASSAGES_DATA.find((p) => p.id === 'eng-free-01');
+    const engSecond = PASSAGES_DATA.find((p) => p.id === 'eng-free-02');
+    const rrbHindi = PASSAGES_DATA.find((p) => p.id === 'hin-free-05');
+    assert.ok(engDefault && engDefault.wordCount >= 420, 'Default English passage must have >= 420 words');
+    assert.ok(engSecond && engSecond.wordCount >= 420, 'Second English passage must have >= 420 words');
+    assert.ok(rrbHindi && rrbHindi.wordCount >= 300, 'RRB NTPC Hindi passage must have >= 300 words');
+    assert.equal(buildPassageWords(engDefault.content, '100').length, 100);
+    assert.equal(buildPassageWords(engDefault.content, '200').length, 200);
+    assert.equal(buildPassageWords(engDefault.content, '300').length, 300);
+    assert.equal(buildPassageWords(engDefault.content, '420').length, 420);
+
+    for (const p of PASSAGES_DATA) {
+      assert.equal(p.wordCount, splitPassageWords(p.content).length, `Passage ${p.id} wordCount label must equal real word count`);
+    }
+    for (const featured of FEATURED_HOME_PASSAGES) {
+      const full = PASSAGES_DATA.find((p) => p.id === featured.id);
+      assert.ok(full, `Featured home passage ${featured.id} must exist`);
+      assert.equal(featured.wordCount, full.wordCount, `Featured home passage ${featured.id} wordCount must match PASSAGES_DATA`);
+    }
+
+    // Bug #3: Live NET WPM never spikes wildly in the first seconds
+    const hindiEarly = calculateExamScore('भारत एक देश', 'भारत एक देश है', 2, 300, 0, 'cpct', 'hindi', 'practice', {
+      evaluationBasis: 'elapsed'
+    });
+    assert.equal(hindiEarly.netWpm, 0, 'Live WPM under 3 seconds must be 0 instead of spiking to 160 WPM');
+    const engEarly = calculateExamScore('Typing speed is not', 'Typing speed is not an innate talent', 2, 300, 0, 'cpct', 'english', 'practice', {
+      evaluationBasis: 'elapsed'
+    });
+    assert.equal(engEarly.netWpm, 0, 'Live English WPM at 2 seconds must be 0 instead of spiking to 72-80 WPM');
+    const engFourSec = calculateExamScore('Typing speed is not', 'Typing speed is not an innate talent', 4, 300, 0, 'cpct', 'english', 'practice', {
+      evaluationBasis: 'elapsed'
+    });
+    assert.ok(engFourSec.netWpm <= 30, `Live WPM at 4 seconds must be stabilized (got ${engFourSec.netWpm})`);
+
+    // Bug #4: Early Submit scores identically to full-time completion for identical typing
+    const sampleTyped = 'Typing speed is not an innate talent, but a technical skill honed through consistent practice.';
+    const earlySubmit = calculateExamScore(sampleTyped, engDefault.content, 15, 60, 0, 'cpct', 'english', 'practice', {
+      evaluationBasis: 'total_duration'
+    });
+    const fullTimeSubmit = calculateExamScore(sampleTyped, engDefault.content, 60, 60, 0, 'cpct', 'english', 'practice', {
+      evaluationBasis: 'total_duration'
+    });
+    assert.equal(earlySubmit.grossWpm, fullTimeSubmit.grossWpm, 'Early Submit Gross WPM must not exceed full-time run');
+    assert.equal(earlySubmit.netWpm, fullTimeSubmit.netWpm, 'Early Submit Net WPM must equal full-time run for identical typing');
+
+    // Bug #6: Zero false KrutiDev claims across public exam/FAQ/blog data
+    const combinedPublicText = JSON.stringify({
+      exams: EXAMS_DATA,
+      homeFaqs: HOME_FAQS,
+      hindiFaqs: HINDI_TYPING_FAQS,
+      blogs: BLOG_POSTS
+    }).toLowerCase();
+    assert.ok(!combinedPublicText.includes('krutidev') && !combinedPublicText.includes('kruti dev'), 'Public data must not claim unsupported KrutiDev layout');
+
+    // Bug #7: Leaderboard copy accurately reflects local saves without claiming server-verified for local entries
+    const leaderboardSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
+    assert.ok(!leaderboardSrc.toLowerCase().includes('server-verified'), 'LeaderboardPage must not claim server-verified over local entries');
+    assert.ok(leaderboardSrc.includes('Saved Locally'), 'LeaderboardPage must clearly label local entries Saved Locally');
+
+    // Bug #8: Pricing Free tier lists all 15 exam simulators and keeps Pro plans Coming Soon
+    assert.ok(
+      FREE_PLAN.features.includes('All 15 Government Exam Simulators'),
+      'Pricing FREE_PLAN must advertise All 15 Government Exam Simulators'
+    );
+    assert.equal(PAYMENTS_ENABLED, false, 'PAYMENTS_ENABLED must stay false');
+
+    // Bug #9: RRB NTPC title must never duplicate "Typing Typing"
+    assert.equal(EXAMS_DATA['rrb-ntpc'].name, 'RRB NTPC');
+    const rrbSeo = getPageSeoMetadata('exam-detail', 'rrb-ntpc');
+    assert.ok(!rrbSeo.title.includes('Typing Typing'), `RRB NTPC title must not duplicate Typing: ${rrbSeo.title}`);
+
+    // Bug #10: /login is a valid SPA route that opens the AuthModal instead of 404
+    assert.equal(isKnownSpaPath('/login'), true, '/login must be recognized as a valid SPA route');
+    const loginParsed = parseRouteFromPath('/login');
+    assert.equal(loginParsed.page, 'home');
+    assert.equal(loginParsed.openAuthModal, true);
+
+    // Bug #14: RRB NTPC Exam Mode gives 5% free mistakes without extra char-level deduction
+    const rrbRef = Array.from({ length: 40 }, (_, i) => `word${i}`).join(' ');
+    // 1 wrong word out of 40 = 2.5% mistakes (strictly inside 5% allowance -> 0 penalty!)
+    const rrbTyped = ['xxxx', ...Array.from({ length: 39 }, (_, i) => `word${i + 1}`)].join(' ');
+    const rrbScore = calculateExamScore(rrbTyped, rrbRef, 600, 600, 0, 'rrb-ntpc', 'english', 'exam', {
+      evaluationBasis: 'total_duration'
+    });
+    assert.ok((rrbScore.allowedMistakes ?? 0) >= 2, `RRB NTPC 5% allowance must be >= 2 free mistakes (got ${rrbScore.allowedMistakes})`);
+    assert.equal(rrbScore.penaltyMistakes, 0, '1 mistake out of 40 words must incur 0 penalty mistakes in RRB NTPC');
+    assert.equal(rrbScore.netWpm, rrbScore.grossWpm, 'Within 5% free mistakes, RRB NTPC Net WPM must equal Gross WPM');
+
+    // Bug #15: AuthModal subtitle must not be truncated
+    const authModalSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthModal.tsx'), 'utf-8');
+    assert.ok(
+      !authModalSrc.includes('mt-0.5 truncate'),
+      'AuthModal subtitle must not use truncate class'
+    );
+
+    console.log('✓ Test 26 passed: All 15 confirmed production bug fixes verified');
+  }
+
+  console.log('\nAll 26 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {

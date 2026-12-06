@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivePage, ExamId } from '../types';
+import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { HOME_FAQS } from '../data/seoContent';
 import { getPathForRoute } from '../utils/seo';
@@ -26,7 +26,13 @@ import {
 } from 'lucide-react';
 
 interface HomePageProps {
-  onStartTest: (examId?: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
+  onStartTest: (
+    examId?: ExamId,
+    lang?: 'english' | 'hindi',
+    duration?: number,
+    layout?: HindiKeyboardLayout,
+    passageId?: string
+  ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
@@ -564,7 +570,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase">{pass.category}</span>
                 <button
                   type="button"
-                  onClick={() => onStartTest(pass.examId, pass.language, 300)}
+                  onClick={() => onStartTest(pass.examId, pass.language, 300, undefined, pass.id)}
                   className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center space-x-1 cursor-pointer"
                 >
                   <Play className="w-3 h-3 fill-current" />

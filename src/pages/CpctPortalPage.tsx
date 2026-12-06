@@ -322,7 +322,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
             <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
               <h4 className="font-bold text-slate-900 text-sm">Remington GAIL Key Bindings</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Identical to KrutiDev 010 key mappings. Standard matras are keyed using:
+                Traditional Hindi typewriter key positions on Mangal Unicode. Standard matras are keyed using:
                 <br />• <strong>k</strong> for 'ा' (aa matra)
                 <br />• <strong>e</strong> for 'म'
                 <br />• <strong>u</strong> for 'न'

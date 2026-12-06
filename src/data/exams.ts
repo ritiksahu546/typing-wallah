@@ -280,7 +280,7 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
 
   'rrb-ntpc': {
     id: 'rrb-ntpc',
-    name: 'RRB NTPC Typing',
+    name: 'RRB NTPC',
     fullName: 'Railway Recruitment Board NTPC Typing Skill Test (TST)',
     shortTag: 'RRB NTPC',
     slug: 'rrb-ntpc',
@@ -313,7 +313,7 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     status: 'Active',
     patternSummary: [
       'English Medium: 30 WPM minimum net speed',
-      'Hindi Medium: 25 WPM minimum net speed (KrutiDev / Mangal InScript / Remington)',
+      'Hindi Medium: 25 WPM minimum net speed (Mangal Unicode — InScript & Remington GAIL)',
       'Duration: 10 Minutes continuous typing',
       'Formula: Net Words = Gross Words - (Mistakes exceeding 5% * 10)'
     ],
@@ -328,8 +328,8 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
         answer: '5% of total words typed are ignored as permissible errors. For every additional error, 10 words are deducted from gross words before dividing by 10 minutes.'
       },
       {
-        question: 'Is Hindi typing allowed on KrutiDev in RRB NTPC?',
-        answer: 'RRB official guidelines specify Mangal (InScript / Remington) as standard unicode layouts, while some centers have historically provided KrutiDev.'
+        question: 'Which Hindi keyboard layouts are available for RRB NTPC practice?',
+        answer: 'RRB official guidelines specify Mangal Unicode layouts. On Typing Wallah, you can practice Hindi typing in Mangal Unicode using both InScript and Remington GAIL layouts.'
       }
     ],
     relatedExams: ['ssc-chsl', 'cpct']
@@ -418,7 +418,7 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     status: 'Active',
     patternSummary: [
       'English: 35-40 WPM on specialized judicial passages',
-      'Hindi: 30-35 WPM on Mangal / Remington GAIL or KrutiDev font',
+      'Hindi: 30-35 WPM on Mangal Unicode (Remington GAIL & InScript)',
       'Duration: 5 to 10 Minutes depending on the specific High Court rule book',
       'High weightage placed on correct legal terminology and citations'
     ],
@@ -429,8 +429,8 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     ],
     faqs: [
       {
-        question: 'Which Hindi font is used in Allahabad and MP High Court?',
-        answer: 'MP High Court predominantly utilizes Remington GAIL (Mangal Unicode), while Allahabad HC has officially supported InScript and KrutiDev.'
+        question: 'Which Hindi font is supported for High Court typing practice?',
+        answer: 'Typing Wallah provides Mangal Unicode Hindi typing with both Remington GAIL and InScript keyboard layouts used across High Court skill tests.'
       }
     ],
     relatedExams: ['supreme-court-jca', 'cpct', 'upsssc']
@@ -569,7 +569,7 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     durationMinutes: 5,
     accuracyRequirement: 'Minimum 85% Accuracy on both English and Hindi sections',
     allowedErrorPercent: 15,
-    supportedKeyboards: ['standard', 'remington_gail', 'inscript', 'krutidev'],
+    supportedKeyboards: ['standard', 'remington_gail', 'inscript'],
     scoringMethod: 'Net WPM calculated across 5-minute session for each language independently',
     passageType: 'UP State Administration, Rural Development, Public Health, Infrastructure',
     freeOrPro: 'free',
@@ -579,7 +579,7 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     status: 'Active',
     patternSummary: [
       'Both Hindi and English typing are mandatory to qualify the exam',
-      'Hindi Typing: 25 WPM for 5 Minutes duration (Mangal InScript / Remington GAIL / KrutiDev)',
+      'Hindi Typing: 25 WPM for 5 Minutes duration (Mangal Unicode — InScript & Remington GAIL)',
       'English Typing: 30 WPM for 5 Minutes duration',
       'Qualifying in nature; mandatory for final recommendation'
     ],
@@ -593,8 +593,8 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
         answer: 'Yes. Qualifying both Hindi (25 WPM) and English (30 WPM) typing tests is strictly compulsory.'
       },
       {
-        question: 'Which Hindi layout is supported in UPSSSC typing?',
-        answer: 'Candidates can select Mangal InScript, Remington GAIL, or KrutiDev 010 during the skill test slotting.'
+        question: 'Which Hindi layout is supported in UPSSSC typing practice?',
+        answer: 'Typing Wallah supports Mangal Unicode Hindi typing using both InScript and Remington GAIL layouts.'
       }
     ],
     relatedExams: ['cpct', 'high-court', 'bssc-bihar']

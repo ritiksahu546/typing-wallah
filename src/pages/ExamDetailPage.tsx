@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivePage, ExamId } from '../types';
+import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { PASSAGES_DATA } from '../data/passages';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -20,7 +20,13 @@ import {
 
 interface ExamDetailPageProps {
   examId: ExamId;
-  onStartTest: (examId: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
+  onStartTest: (
+    examId: ExamId,
+    lang?: 'english' | 'hindi',
+    duration?: number,
+    layout?: HindiKeyboardLayout,
+    passageId?: string
+  ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
@@ -260,7 +266,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                     <span className="text-[11px] text-slate-400">{pass.category}</span>
                     <button
                       type="button"
-                      onClick={() => onStartTest(exam.id, pass.language, exam.durationMinutes * 60)}
+                      onClick={() => onStartTest(exam.id, pass.language, exam.durationMinutes * 60, undefined, pass.id)}
                       className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center space-x-1"
                     >
                       <Play className="w-3 h-3 fill-current" />
