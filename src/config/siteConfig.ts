@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Typing Wallah';
 export const SITE_TAGLINE = 'Practice Smart. Type Fast. Crack Your Exam.';
 export const SITE_DEFAULT_DESCRIPTION =
-  'Professional Indian government-exam typing practice platform for MP CPCT, SSC CHSL, SSC CGL DEST, RRB NTPC, Patna High Court, and State exams in Hindi (Mangal Remington GAIL & InScript) and English.';
+  'Free Hindi (Mangal Remington GAIL & InScript) and English typing test platform for MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and High Court exams.';
 
 export const PRIMARY_PRODUCTION_DOMAIN = 'https://www.typingwallah.co.in';
 

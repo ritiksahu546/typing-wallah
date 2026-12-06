@@ -1,8 +1,9 @@
 import { ActivePage, BlogPost, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { BLOG_POSTS } from '../data/blogs';
-import { getSiteBaseUrl, SITE_BASE_URL, SITE_NAME, SITE_TAGLINE } from '../config/siteConfig';
-import { BreadcrumbNode } from './seoRoutes';
+import { getSiteBaseUrl, SITE_BASE_URL, SITE_DEFAULT_DESCRIPTION, SITE_NAME } from '../config/siteConfig';
+import { BreadcrumbNode, buildExamSeoDescription, buildExamSeoTitle } from './seoRoutes';
+import { buildSeoJsonLdPayload } from './seoSchema';
 
 export { SITE_BASE_URL };
 
@@ -141,7 +142,7 @@ function setMetaTag(selector: string, attrName: string, attrValue: string, conte
   el.setAttribute('content', content);
 }
 
-function getBreadcrumbsForRoute(
+export function getBreadcrumbsForRoute(
   page: ActivePage,
   examId?: ExamId,
   blogPost?: BlogPost | null
@@ -150,6 +151,8 @@ function getBreadcrumbsForRoute(
   switch (page) {
     case 'home':
       return [home];
+    case 'typing-test':
+      return [home, { label: 'Typing Test', path: '/typing-test' }];
     case 'exam-detail': {
       const exam = examId ? EXAMS_DATA[examId] : EXAMS_DATA.cpct;
       return [home, { label: 'Govt Exams', path: '/exams' }, { label: exam?.name || 'Exam', path: getPathForRoute(page, examId) }];
@@ -160,7 +163,7 @@ function getBreadcrumbsForRoute(
     case 'blog-post':
       return [
         home,
-        { label: 'Guides', path: '/blog' },
+        { label: 'Preparation Guides', path: '/blog' },
         { label: blogPost?.title || 'Article', path: getPathForRoute(page, examId, blogPost) }
       ];
     case 'english-typing':
@@ -177,7 +180,7 @@ function getBreadcrumbsForRoute(
     case 'pricing':
       return [home, { label: 'Plans & Pricing', path: '/pricing' }];
     case 'blog':
-      return [home, { label: 'Guides', path: '/blog' }];
+      return [home, { label: 'Preparation Guides', path: '/blog' }];
     case 'about':
       return [home, { label: 'About Us', path: '/about' }];
     case 'contact':
@@ -193,106 +196,125 @@ function getBreadcrumbsForRoute(
   }
 }
 
-/**
- * Dynamically update document title, meta description, canonical URL, Open Graph tags, and JSON-LD schema.
- */
-export function updatePageSeo(
+export interface PageSeoMetadata {
+  title: string;
+  description: string;
+  robots: 'index, follow' | 'noindex, nofollow';
+  canonicalPath: string;
+}
+
+export function getPageSeoMetadata(
   page: ActivePage,
   examId?: ExamId,
   blogPost?: BlogPost | null
-) {
-  let title = `${SITE_NAME} — Free Hindi & English Exam Typing Practice Platform`;
-  let description =
-    'Practice Smart. Type Fast. Crack Your Exam. Free online English and Hindi (Mangal InScript & Remington GAIL) typing tests for SSC CHSL, SSC CGL DEST, RRB NTPC, and MP CPCT.';
+): PageSeoMetadata {
+  let title = `${SITE_NAME} — Free Hindi & English Exam Typing Practice`;
+  let description = SITE_DEFAULT_DESCRIPTION;
 
   switch (page) {
-    case 'english-typing':
-      title = `English Typing Test (SSC DEST & TCS Pattern) | ${SITE_NAME}`;
+    case 'typing-test':
+      title = `Online Typing Test Simulator (1–15 Min Exam Mode) | ${SITE_NAME}`;
       description =
-        'Practice online English typing tests with 1, 3, 5, 10, and 15-minute timers, real-time Gross & Net WPM, and SSC CGL/CHSL DEST 2,000 key-depression evaluation.';
+        'Practice free English and Hindi typing tests with 1 to 15-minute timers, Net WPM, Gross WPM, KDPH, and Full & Half mistake breakdown.';
+      break;
+    case 'practice':
+      title = `Practice Mode Typing Session | ${SITE_NAME}`;
+      description = 'Interactive English and Hindi typing practice session on Typing Wallah.';
+      break;
+    case 'mock-tests':
+      title = `Exam Mode Mock Test Session | ${SITE_NAME}`;
+      description = 'Timed government exam typing simulation session on Typing Wallah.';
+      break;
+    case 'english-typing':
+      title = `English Typing Test (SSC DEST & Exam Pattern) | ${SITE_NAME}`;
+      description =
+        'Free online English typing test with 1 to 15-minute timers, real-time Gross & Net WPM, KDPH, and SSC CHSL/CGL DEST mistake evaluation.';
       break;
     case 'hindi-typing':
       title = `Hindi Typing Test — Mangal InScript & Remington GAIL | ${SITE_NAME}`;
       description =
-        'Free online Hindi Unicode typing test in Mangal font supporting both Remington GAIL and InScript keyboard layouts for MP CPCT, UPSSSC, and Rajasthan LDC.';
+        'Free online Hindi Unicode typing test in Mangal font supporting Remington GAIL and InScript layouts for MP CPCT, UPSSSC, High Court, and BSSC.';
       break;
     case 'touch-typing':
-      title = `Learn Touch Typing Course (Home Row to 50 WPM) | ${SITE_NAME}`;
+      title = `Learn Touch Typing Course (92 Free Lessons) | ${SITE_NAME}`;
       description =
-        'Step-by-step interactive touch typing course in English and Hindi with animated finger guidance, home-row drills, and progressive WPM benchmarks.';
+        'Step-by-step 10-finger touch typing course across 11 levels and 92 lessons with home-row drills, visual hand guides, and Hindi/English practice.';
       break;
     case 'cpct':
     case 'cpct-portal':
-      title = `MP CPCT Typing Test Simulator (English 30 WPM & Hindi 20 WPM) | ${SITE_NAME}`;
+      title = `MP CPCT Typing Test (English 30 & Hindi 20 WPM) | ${SITE_NAME}`;
       description =
-        'Authentic MP CPCT typing test practice with 15-minute English and Hindi Mangal (Remington GAIL & InScript) simulation and official proficiency scorecard.';
+        'Authentic 15-minute MP CPCT typing test simulator for English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency.';
       break;
     case 'exams':
     case 'seo-page':
-      title = `Government Exam Typing Tests — SSC, RRB NTPC, CPCT & High Court | ${SITE_NAME}`;
+      title = `Government Exam Typing Tests (15 Exam Simulators) | ${SITE_NAME}`;
       description =
-        'Select your target Indian government typing exam: SSC CHSL, SSC CGL DEST, RRB NTPC, MP CPCT, Delhi Police HCM, UPSSSC Junior Assistant, and Rajasthan LDC.';
+        'Practice official typing speed cutoffs and error rules for 15 Indian government exams including MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and Courts.';
       break;
     case 'exam-detail': {
-      const exam = examId ? EXAMS_DATA[examId] : EXAMS_DATA.cpct;
-      if (exam) {
-        title = `${exam.name} Typing Test (${exam.fullName}) | ${SITE_NAME}`;
-        description = `${exam.overview} Practice ${exam.durationMinutes}-minute mock tests with official evaluation rules.`;
-      }
+      const resolvedId = examId || 'cpct';
+      title = buildExamSeoTitle(resolvedId);
+      description = buildExamSeoDescription(resolvedId);
       break;
     }
     case 'dashboard':
-      title = `Candidate Dashboard & Typing Progress Analytics | ${SITE_NAME}`;
-      description =
-        'Track your personal best WPM, average accuracy, English vs. Hindi typing metrics, and target government exam readiness on Typing Wallah.';
+      title = `Candidate Dashboard | ${SITE_NAME}`;
+      description = 'Personal typing performance analytics and exam readiness dashboard.';
       break;
     case 'leaderboard':
       title = `Live Aspirant Typing Leaderboard | ${SITE_NAME}`;
       description =
-        'Compare your Net WPM and accuracy percentage with fellow government exam aspirants across India.';
+        'Compare server-verified Net WPM and accuracy scores with government exam typing aspirants across English and Hindi mock tests in India.';
       break;
     case 'pricing':
       title = `Practice Plans & Free Access | ${SITE_NAME}`;
       description =
-        'Access free English and Hindi typing practice tests, government exam simulators, and structured touch-typing lessons on Typing Wallah.';
+        'Access free English and Hindi typing tests, 15 government exam simulators, and 92 touch-typing lessons on Typing Wallah with no payment required.';
       break;
     case 'referrals':
-      title = `Invite Fellow Aspirants & Referrals | ${SITE_NAME}`;
-      description =
-        'Share Typing Wallah with your study group using your personal invite code.';
+      title = `Invite Fellow Exam Aspirants | ${SITE_NAME}`;
+      description = 'Manage your personal Typing Wallah invite code and referral links.';
       break;
     case 'blog':
       title = `Typing Exam Preparation Guides & Articles | ${SITE_NAME}`;
       description =
-        'Read practical guides on SSC DEST mistake calculation, Mangal Remington GAIL vs. InScript keyboard selection, and increasing typing speed to 50+ WPM.';
+        'Actionable guides on SSC CGL DEST 2,000 key depressions, Mangal Remington GAIL vs. InScript Hindi layouts, MP CPCT scoring, and backspace rules.';
       break;
     case 'blog-post':
       if (blogPost) {
-        title = `${blogPost.title} | ${SITE_NAME} Guides`;
+        title = `${blogPost.title} | ${SITE_NAME}`;
         description = blogPost.summary;
       }
       break;
+    case 'admin':
+      title = `Admin Control Plane | ${SITE_NAME}`;
+      description = 'Restricted platform administration area for verified Typing Wallah administrators.';
+      break;
     case 'about':
-      title = `About ${SITE_NAME} — ${SITE_TAGLINE}`;
+      title = `About ${SITE_NAME} — Exam Typing Preparation Platform`;
       description =
-        'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB, CPCT, and state clerical typing skill tests.';
+        'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB NTPC, MP CPCT, High Court, and state clerical typing tests.';
       break;
     case 'contact':
-      title = `Contact Support | ${SITE_NAME}`;
-      description = 'Get in touch with the Typing Wallah team for passage requests, feedback, or support.';
+      title = `Contact ${SITE_NAME} Support & Passage Requests`;
+      description =
+        'Reach the Typing Wallah team for government exam passage suggestions, Hindi/English keyboard bug reports, and platform support inquiries.';
       break;
     case 'privacy':
-      title = `Privacy Policy | ${SITE_NAME}`;
-      description = 'Read how Typing Wallah protects your typing history, privacy, and account data.';
+      title = `Privacy Policy & Data Protection | ${SITE_NAME}`;
+      description =
+        'Read how Typing Wallah keeps keystrokes inside browser memory, protects Firebase account data, and handles opt-in analytics consent.';
       break;
     case 'terms':
-      title = `Terms & Conditions | ${SITE_NAME}`;
-      description = 'Terms of service and acceptable use guidelines for the Typing Wallah typing simulator.';
+      title = `Terms & Conditions of Use | ${SITE_NAME}`;
+      description =
+        'Review the Typing Wallah terms of service, fair leaderboard verification rules, acceptable use guidelines, and educational content policies.';
       break;
     case 'disclaimer':
       title = `Legal Disclaimer & Non-Affiliation Notice | ${SITE_NAME}`;
       description =
-        'Typing Wallah is an independent educational platform and is not affiliated with any government agency or recruitment board.';
+        'Typing Wallah is an independent educational typing practice platform not affiliated with SSC, RRB, MAP_IT, High Courts, or any government body.';
       break;
     case '404':
       title = `Page Not Found (404) | ${SITE_NAME}`;
@@ -302,9 +324,26 @@ export function updatePageSeo(
       break;
   }
 
+  return {
+    title,
+    description,
+    robots: PRIVATE_NOINDEX_PAGES.has(page) ? 'noindex, nofollow' : 'index, follow',
+    canonicalPath: getPathForRoute(page, examId, blogPost)
+  };
+}
+
+/**
+ * Dynamically update document title, meta description, canonical URL, Open Graph tags, and JSON-LD schema.
+ */
+export function updatePageSeo(
+  page: ActivePage,
+  examId?: ExamId,
+  blogPost?: BlogPost | null
+) {
+  const { title, description, robots, canonicalPath } = getPageSeoMetadata(page, examId, blogPost);
+
   document.title = title;
-  const robotsContent = PRIVATE_NOINDEX_PAGES.has(page) ? 'noindex, nofollow' : 'index, follow';
-  setMetaTag('meta[name="robots"]', 'name', 'robots', robotsContent);
+  setMetaTag('meta[name="robots"]', 'name', 'robots', robots);
   setMetaTag('meta[name="description"]', 'name', 'description', description);
   setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_NAME);
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
@@ -315,8 +354,7 @@ export function updatePageSeo(
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
   const origin = getSiteBaseUrl();
-  const routePath = getPathForRoute(page, examId, blogPost);
-  const canonicalUrl = `${origin}${routePath === '/' ? '/' : routePath}`;
+  const canonicalUrl = `${origin}${canonicalPath === '/' ? '/' : canonicalPath}`;
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
   let canonicalLink = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -327,7 +365,6 @@ export function updatePageSeo(
   }
   canonicalLink.setAttribute('href', canonicalUrl);
 
-  // Inject or update Schema.org JSON-LD (@graph with WebApplication + BreadcrumbList + optional Article)
   const scriptId = 'typing-wallah-jsonld';
   let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
   if (!scriptEl) {
@@ -338,52 +375,15 @@ export function updatePageSeo(
   }
 
   const breadcrumbs = getBreadcrumbsForRoute(page, examId, blogPost);
-  const graph: Record<string, unknown>[] = [
-    {
-      '@type': 'WebApplication',
-      name: SITE_NAME,
-      slogan: SITE_TAGLINE,
-      applicationCategory: 'EducationalApplication',
-      operatingSystem: 'All',
-      url: canonicalUrl,
-      description,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'INR'
-      }
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs.map((crumb, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: crumb.label,
-        item: `${origin}${crumb.path === '/' ? '/' : crumb.path}`
-      }))
-    }
-  ];
-
-  if (page === 'blog-post' && blogPost) {
-    graph.push({
-      '@type': 'Article',
-      headline: blogPost.title,
-      description: blogPost.summary,
-      author: {
-        '@type': 'Person',
-        name: blogPost.author || SITE_NAME
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: `${origin}/`
-      },
-      mainEntityOfPage: canonicalUrl
-    });
-  }
-
-  scriptEl.textContent = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': graph
+  const jsonLdPayload = buildSeoJsonLdPayload({
+    page,
+    canonicalUrl,
+    origin,
+    description,
+    breadcrumbs,
+    examId,
+    blogPost
   });
+
+  scriptEl.textContent = JSON.stringify(jsonLdPayload);
 }

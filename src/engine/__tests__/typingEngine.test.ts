@@ -34,7 +34,13 @@ import {
   sanitizeLessonAttemptPayload,
   mergeGuestAndAccountProgress
 } from '../../services/learningProgressService';
-import { parseRouteFromPath, SITE_BASE_URL } from '../../utils/seo';
+import {
+  parseRouteFromPath,
+  getPageSeoMetadata,
+  getBreadcrumbsForRoute,
+  SITE_BASE_URL
+} from '../../utils/seo';
+import { buildSeoJsonLdPayload } from '../../utils/seoSchema';
 import {
   isKnownSpaPath,
   getAllPublicSeoRoutes,
@@ -1400,7 +1406,174 @@ async function runTypingEngineTests() {
     console.log('✓ Test 24 passed: GA4 (G-WRWX7VVTMR) hostname gating, consent, SPA page_view dedupe, PII guard & 8 custom events');
   }
 
-  console.log('\nAll 24 automated test suites passed successfully!');
+  // Test 25: Technical SEO, Unindexed Page Content Depth, /practice Noindex & AEO/GEO Structured Data
+  {
+    const homeMeta = getPageSeoMetadata('home');
+    const typingTestMeta = getPageSeoMetadata('typing-test');
+    const practiceMeta = getPageSeoMetadata('practice');
+    const mockTestsMeta = getPageSeoMetadata('mock-tests');
+
+    assert.notEqual(
+      typingTestMeta.title,
+      homeMeta.title,
+      '/typing-test runtime title must not fall back to homepage title'
+    );
+    assert.notEqual(
+      typingTestMeta.description,
+      homeMeta.description,
+      '/typing-test runtime description must not fall back to homepage description'
+    );
+    assert.equal(typingTestMeta.robots, 'index, follow');
+    assert.equal(typingTestMeta.canonicalPath, '/typing-test');
+    assert.equal(practiceMeta.robots, 'noindex, nofollow', '/practice must remain noindex, nofollow');
+    assert.equal(mockTestsMeta.robots, 'noindex, nofollow', '/mock-tests must remain noindex, nofollow');
+
+    const typingBreadcrumbs = getBreadcrumbsForRoute('typing-test');
+    assert.equal(typingBreadcrumbs.length, 2, '/typing-test must emit 2-level breadcrumbs (Home -> Typing Test)');
+    assert.equal(typingBreadcrumbs[1].path, '/typing-test');
+
+    // Verify shared JSON-LD builder emits accurate Schema.org types without fabricated ratings/reviews
+    const homeGraph = (buildSeoJsonLdPayload({
+      page: 'home',
+      canonicalUrl: `${SITE_BASE_URL}/`,
+      origin: SITE_BASE_URL,
+      description: homeMeta.description,
+      breadcrumbs: getBreadcrumbsForRoute('home')
+    })['@graph'] as Array<Record<string, unknown>>);
+    const homeTypes = new Set(homeGraph.map((node) => node['@type']));
+    assert.ok(homeTypes.has('Organization'), 'Homepage JSON-LD must include Organization');
+    assert.ok(homeTypes.has('WebSite'), 'Homepage JSON-LD must include WebSite');
+    assert.ok(homeTypes.has('FAQPage'), 'Homepage JSON-LD must include FAQPage');
+
+    const rootDir = process.cwd();
+    const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
+    const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
+    const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+    assert.equal(sitemapUrls.length, 34, 'public/sitemap.xml must contain all 34 public URLs');
+
+    const fiveTargetPaths = [
+      '/typing-test',
+      '/hindi-typing-test',
+      '/english-typing-test',
+      '/learn-touch-typing',
+      '/blog'
+    ];
+    for (const targetPath of fiveTargetPaths) {
+      assert.ok(
+        sitemapUrls.includes(`${SITE_BASE_URL}${targetPath}`),
+        `public/sitemap.xml must include ${targetPath}`
+      );
+    }
+    for (const excludedPath of ['/practice', '/mock-tests', '/admin', '/dashboard', '/referrals']) {
+      assert.ok(
+        !sitemapUrls.includes(`${SITE_BASE_URL}${excludedPath}`),
+        `public/sitemap.xml must exclude noindex route ${excludedPath}`
+      );
+    }
+
+    const distDir = path.join(rootDir, 'dist');
+    if (fs.existsSync(path.join(distDir, 'index.html'))) {
+      const publicRoutes = getAllPublicSeoRoutes();
+      const seenTitles = new Set<string>();
+      const seenDescriptions = new Set<string>();
+
+      const extractMainWordCount = (html: string): number => {
+        const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+        assert.ok(mainMatch, 'Pre-rendered public HTML must contain a semantic <main> landmark');
+        const text = mainMatch[1]
+          .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+          .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/&[a-z#0-9]+;/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return text ? text.split(' ').length : 0;
+      };
+
+      for (const route of publicRoutes) {
+        const htmlPath =
+          route.path === '/'
+            ? path.join(distDir, 'index.html')
+            : path.join(distDir, route.path.replace(/^\/+/, ''), 'index.html');
+        assert.ok(fs.existsSync(htmlPath), `Missing pre-rendered HTML for ${route.path}`);
+        const html = fs.readFileSync(htmlPath, 'utf-8');
+
+        const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+        const descMatch = html.match(/<meta name="description" content="([^"]+)"/i);
+        const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/i);
+        const robotsMatch = html.match(/<meta name="robots" content="([^"]+)"/i);
+        const ldMatch = html.match(/<script id="typing-wallah-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+
+        assert.ok(titleMatch, `${route.path} missing <title>`);
+        assert.ok(descMatch, `${route.path} missing <meta name="description">`);
+        assert.ok(canonicalMatch, `${route.path} missing canonical link`);
+        assert.ok(robotsMatch, `${route.path} missing robots meta`);
+        assert.ok(ldMatch, `${route.path} missing JSON-LD script`);
+
+        const title = titleMatch[1].trim();
+        const desc = descMatch[1].trim();
+        const expectedCanonical = route.path === '/' ? `${SITE_BASE_URL}/` : `${SITE_BASE_URL}${route.path}`;
+
+        assert.ok(!seenTitles.has(title), `Duplicate title detected on ${route.path}: "${title}"`);
+        seenTitles.add(title);
+        assert.ok(!seenDescriptions.has(desc), `Duplicate description detected on ${route.path}: "${desc}"`);
+        seenDescriptions.add(desc);
+        assert.equal(canonicalMatch[1], expectedCanonical, `${route.path} must have self-referencing canonical`);
+        assert.equal(robotsMatch[1], 'index, follow', `${route.path} must be index, follow`);
+
+        // Validate JSON-LD parses cleanly and contains zero fabricated ratings/reviews
+        const parsedLd = JSON.parse(ldMatch[1]) as { '@graph': Array<Record<string, unknown>> };
+        assert.ok(Array.isArray(parsedLd['@graph']) && parsedLd['@graph'].length >= 2, `${route.path} JSON-LD graph incomplete`);
+        assert.ok(!ldMatch[1].includes('aggregateRating'), `${route.path} must not contain fabricated aggregateRating`);
+        assert.ok(!ldMatch[1].includes('"@type":"Review"'), `${route.path} must not contain fabricated Review schema`);
+
+        const graphTypes = new Set(parsedLd['@graph'].map((n) => n['@type']));
+        const wordCount = extractMainWordCount(html);
+        assert.ok(wordCount >= 120, `${route.path} pre-rendered <main> is too thin (${wordCount} words)`);
+
+        if (fiveTargetPaths.includes(route.path)) {
+          assert.ok(
+            wordCount >= 250,
+            `Previously unindexed route ${route.path} must have >=250 substantive pre-rendered words (found ${wordCount})`
+          );
+          assert.ok(
+            graphTypes.has('FAQPage'),
+            `Previously unindexed route ${route.path} must include FAQPage JSON-LD matching visible FAQs`
+          );
+        }
+
+        if (route.path === '/') {
+          assert.ok(graphTypes.has('Organization') && graphTypes.has('WebSite') && graphTypes.has('FAQPage'));
+        }
+        if (route.path === '/learn-touch-typing') {
+          assert.ok(graphTypes.has('Course'), '/learn-touch-typing must include Course JSON-LD');
+        }
+        if (route.path === '/blog' || route.path === '/exams') {
+          const collectionNode = parsedLd['@graph'].find((n) => n['@type'] === 'CollectionPage');
+          const mainEntity = collectionNode?.mainEntity as Record<string, unknown> | undefined;
+          assert.ok(
+            collectionNode && mainEntity?.['@type'] === 'ItemList' && Array.isArray(mainEntity.itemListElement) && mainEntity.itemListElement.length > 0,
+            `${route.path} must include CollectionPage with mainEntity ItemList JSON-LD`
+          );
+        }
+        if (route.path.startsWith('/blog/')) {
+          const articleNode = parsedLd['@graph'].find((n) => n['@type'] === 'Article');
+          assert.ok(articleNode && typeof articleNode.datePublished === 'string', `${route.path} must include Article schema with datePublished`);
+        }
+      }
+
+      // Verify /practice remains noindex, nofollow in built dist/
+      const practiceHtml = fs.readFileSync(path.join(distDir, 'practice', 'index.html'), 'utf-8');
+      assert.ok(
+        practiceHtml.includes('<meta name="robots" content="noindex, nofollow" />'),
+        'dist/practice/index.html must retain noindex, nofollow'
+      );
+    }
+
+    console.log('✓ Test 25 passed: Technical SEO (34 URLs), 5 unindexed page upgrades, /practice noindex & AEO/GEO schemas');
+  }
+
+  console.log('\nAll 25 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {

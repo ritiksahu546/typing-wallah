@@ -116,6 +116,31 @@ Loop 6 Final Launch Validation completed all security, serverless API, anti-forg
     - `sanitizeAnalyticsParams()` allowlists only non-personal fields (`exam_type`, `typing_language`, `keyboard_layout`, `test_duration`, `wpm`, `accuracy`, `lesson_number`, `passed`, `method`, `selection_source`, `page_path`, `page_title`) and strips names, emails, passwords, Firebase UIDs, and typed text. All analytics calls are wrapped in `try/catch` so script or ad-blocker failures never disrupt typing tests.
 - **Test Evidence**: `npm test` **Test 24** passed, verifying `G-WRWX7VVTMR`, exact hostname gating, opt-in consent & revocation, singleton script load, `send_page_view: false`, consecutive SPA `page_view` deduplication, PII parameter stripping, all 8 custom events, and error isolation. *(Live GA4 Realtime / DebugView receipt on `https://www.typingwallah.co.in` has NOT yet been verified externally and should be confirmed after deploying to Vercel.)*
 
+### 7. SEO Indexing, AEO & GEO Audit (34 Sitemap URLs + `/practice`)
+- **Affected Files**: `src/data/seoContent.ts` (new), `src/utils/seoSchema.ts` (new), `src/data/homeSummary.ts`, `src/config/siteConfig.ts`, `index.html`, `src/utils/seoRoutes.ts`, `src/utils/seo.ts`, `scripts/prerender.ts`, `src/App.tsx`, `src/pages/TypingTestPage.tsx`, `src/pages/HindiTypingPage.tsx`, `src/pages/EnglishTypingPage.tsx`, `src/pages/LearnTouchTypingPage.tsx`, `src/pages/BlogPage.tsx`, `src/pages/HomePage.tsx`, `src/components/Footer.tsx`, `src/engine/__tests__/typingEngine.test.ts`
+- **Root Causes Diagnosed for the 5 "Crawled - currently not indexed" Public URLs**:
+  1. `/typing-test`: Missing `case 'typing-test':` in `src/utils/seo.ts` caused client hydration to overwrite `<title>` and `<meta name="description">` with the homepage's exact metadata; `scripts/prerender.ts` fell back to a 41-word shell; live page rendered only the simulator without an `<h1>`, scoring instructions, or FAQs.
+  2. `/hindi-typing-test`, `/english-typing-test`, `/learn-touch-typing`, `/blog`: Thin pre-rendered HTML (`70–179` words), missing visible AEO/FAQ sections and exam cutoff tables, missing `<h1>` on the default `/learn-touch-typing` course view, non-crawlable `<div onClick>` article cards on `/blog`, and two factual Hindi keymap table inaccuracies on `/hindi-typing-test` (fixed to match `src/engine/hindiKeyboards.ts`: Remington GAIL `d = क`, `Shift+d = क्`, `= = ् (Halant)`, `e = म`, `Shift+e = म्`; InScript `t = ू`, `w = ै`).
+- **Phase 3 — `/practice` Audit Decision**:
+  - `/practice` is strictly a distraction-free interactive session rendering the same `<TypingTestPage>` simulator as `/typing-test`. Retained `<meta name="robots" content="noindex, nofollow" />`, `X-Robots-Tag: noindex, nofollow`, and exclusion from `public/sitemap.xml`. Updated internal crawl links in `Footer.tsx` and `HomePage.tsx` from `/practice` and `/mock-tests` to canonical `/typing-test` and `/exam/patna-hc`.
+- **Measured Pre-Rendered HTML & Structured Data Results (`npm run build` + `dist/` audit)**:
+  - **All 34 Sitemap URLs**: `34/34` unique `<title>` tags, `34/34` unique `<meta name="description">` tags (`119–163` chars), `34/34` self-referencing canonical URLs on `https://www.typingwallah.co.in`, `34/34` `<meta name="robots" content="index, follow" />`, and `minWords = 138` inside `<main>` (eliminating all previous 22–41 word static fallbacks across `/leaderboard`, `/about`, `/contact`, `/privacy-policy`, `/terms-and-conditions`, and `/disclaimer`).
+  - **5 Previously Unindexed Public Pages (Measured `<main>` Word Count & JSON-LD `@graph`)**:
+    - `/typing-test`: `41 -> 702` words | `WebApplication`, `BreadcrumbList`, `FAQPage` (plus fixed unique runtime title/description & visible simulator guide + 10-exam benchmark table)
+    - `/hindi-typing-test`: `70 -> 721` words | `WebApplication`, `BreadcrumbList`, `FAQPage` (corrected Remington GAIL & InScript mapping guide + Hindi exam table)
+    - `/english-typing-test`: `75 -> 771` words | `WebApplication`, `BreadcrumbList`, `FAQPage` (English exam cutoff table + DEST/KDPH scoring breakdown)
+    - `/learn-touch-typing`: `179 -> 829` words | `WebApplication`, `BreadcrumbList`, `Course`, `FAQPage` (visible `<h1>`, 11-level 92-lesson roadmap + 10-finger home-row table)
+    - `/blog`: `164 -> 431` words | `WebApplication`, `BreadcrumbList`, `CollectionPage(ItemList)`, `FAQPage` (crawlable `<a href>` article cards + hub FAQs)
+  - **Additional Structured Data & Zero-Fabrication Guard**: `/` emits `Organization`, `WebSite`, `FAQPage`, `WebApplication`, `BreadcrumbList` (`690` words); `/exams` emits `CollectionPage(ItemList)` (`640` words); `/blog/:slug` emits `Article` with ISO `datePublished`/`dateModified`. Zero fabricated `aggregateRating` or `Review` schemas anywhere.
+  - **Bundle Performance Preserved**: Lightweight `COURSE_LEVEL_SUMMARY_LABELS` added to `src/data/homeSummary.ts` so `seoSchema.ts` does not eagerly bundle the 107 kB `data-curriculum` chunk on first paint (`dist/assets/index-*.js`: `202.91 kB` / `46.74 kB` gzip; `data-curriculum` remains lazy-loaded).
+- **Fresh Verification Evidence**:
+  - `npm run lint`: **Passed** (0 TypeScript errors)
+  - `npm run build`: **Passed** (`34` public pre-rendered HTML routes + `5` noindex shells + `404.html` + `sitemap.xml` + `robots.txt`)
+  - `npm test`: **25/25 automated test suites passed** (new **Test 25** validates runtime `/typing-test` vs `/` metadata isolation, `/practice` noindex, 34-URL uniqueness/canonicals/word depth, and valid JSON-LD schemas)
+  - **Live Express Production `curl` Check**: `HTTP 200` on `/`, `/typing-test`, `/hindi-typing-test`, `/english-typing-test`, `/learn-touch-typing`, `/blog`, `/sitemap.xml`, `/robots.txt`, `/api/health`; `HTTP 200` + `X-Robots-Tag: noindex, nofollow` on `/practice`; `HTTP 301` `/cpct -> /mp-cpct-typing-test`; `HTTP 404` + `X-Robots-Tag: noindex, nofollow` on `/does-not-exist`.
+  - *(Note: `bun audit` currently reports 7 newly published transitive advisories in `websocket-driver` via `firebase`/`firebase-admin` and `ws` via `@google/genai`, unrelated to this SEO pass.)*
+  - *(Indexing Disclaimer: Google's crawl budget, quality evaluation, and indexing decisions are controlled solely by Google Search systems and cannot be guaranteed; re-deploying and requesting re-inspection in Google Search Console is the appropriate next step.)*
+
 ---
 
 ## Core Platform Checks Preserved (Phases 1–7)
@@ -137,7 +162,9 @@ All code-level critical issues are resolved and verified. The following items st
 2. **Distributed Cross-Instance Serverless Rate Limiting (Requires External Store)**:
    - Current IP burst, user sliding-window, and duplicate-replay limiters operate cleanly in bounded memory per warm Vercel container (`MAX_TRACKED_KEYS = 10,000`).
    - **For multi-region/cold-start strictness**: Connect Upstash Redis or Vercel KV via environment variables to persist rate-limit and replay keys across serverless instances.
-3. **Live Vercel Production Smoke Check, GA4 Realtime Verification & Firebase Authorized Domain Confirmation**:
+3. **Live Vercel Production Smoke Check, GSC Re-Inspection, GA4 Realtime & Firebase Domain Confirmation**:
    - After deploying this commit to Vercel, verify live responses on `https://www.typingwallah.co.in/api/health`, `https://www.typingwallah.co.in/api/results/verify`, `https://typing-wallah.vercel.app/` (308/301 -> `www`), direct refresh on `/exam/cpct`, `/cpct`, `/admin`, and `/does-not-exist` (404).
+   - In **Google Search Console**, use **URL Inspection -> Test Live URL -> Request Indexing** on `/typing-test`, `/hindi-typing-test`, `/english-typing-test`, `/learn-touch-typing`, and `/blog`, and validate Rich Results / Schema.org markup on the deployed URLs.
    - After opting in on `https://www.typingwallah.co.in`, verify live `page_view` and custom events (`typing_test_start`, `typing_test_complete`, `mock_test_start`, `mock_test_complete`, `lesson_complete`, `sign_up`, `login`, `exam_selected`) appear in **GA4 Realtime / DebugView** for property `G-WRWX7VVTMR` with zero PII parameters, and confirm zero GA4 requests occur on `localhost` or preview deployments.
    - Confirm `www.typingwallah.co.in` is listed in **Firebase Console -> Authentication -> Settings -> Authorized domains**.
+

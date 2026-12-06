@@ -117,20 +117,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  id="footer-nav-practice"
-                  {...makeLinkProps('practice')}
+                  id="footer-nav-typing-test"
+                  {...makeLinkProps('typing-test')}
                   className="hover:text-blue-400 transition-colors text-left"
                 >
-                  1 / 3 / 5 / 10 / 15 Min Modes
+                  Online Typing Test (1–15 Min)
                 </a>
               </li>
               <li>
                 <a
-                  id="footer-nav-mock"
-                  {...makeLinkProps('mock-tests')}
+                  id="footer-nav-patna-hc"
+                  {...makeLinkProps('exam-detail', 'patna-hc')}
                   className="hover:text-blue-400 transition-colors text-left"
                 >
-                  Official Exam Mocks
+                  Patna High Court &amp; Judiciary
                 </a>
               </li>
               <li>

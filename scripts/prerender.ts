@@ -1,17 +1,33 @@
 import fs from 'fs';
 import path from 'path';
 import { build as esbuild } from 'esbuild';
-import { getSiteBaseUrl, SITE_NAME, SITE_TAGLINE } from '../src/config/siteConfig';
+import { getSiteBaseUrl, SITE_NAME } from '../src/config/siteConfig';
 import {
   getAllPublicSeoRoutes,
   PRIVATE_NOINDEX_ROUTES,
   PrivateNoindexRoute,
   PublicSeoRoute
 } from '../src/utils/seoRoutes';
+import { buildSeoJsonLdPayload } from '../src/utils/seoSchema';
 import { EXAMS_DATA } from '../src/data/exams';
 import { BLOG_POSTS } from '../src/data/blogs';
+import { PASSAGES_DATA } from '../src/data/passages';
 import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../src/config/plans';
-import { BUILTIN_COURSE_LESSONS } from '../src/data/touchTypingCourseCurriculum';
+import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../src/data/touchTypingCourseCurriculum';
+import {
+  BLOG_HUB_FAQS,
+  ENGLISH_EXAM_BENCHMARKS,
+  ENGLISH_TYPING_FAQS,
+  EXAM_SPEED_BENCHMARKS,
+  ExamSpeedBenchmarkRow,
+  HINDI_EXAM_BENCHMARKS,
+  HINDI_TYPING_FAQS,
+  HOME_FAQS,
+  SeoFaqItem,
+  TEN_FINGER_HOME_ROW_GUIDE,
+  TOUCH_TYPING_FAQS,
+  TYPING_TEST_FAQS
+} from '../src/data/seoContent';
 
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
@@ -46,56 +62,62 @@ function upsertHeadTag(html: string, pattern: RegExp, replacement: string): stri
   return html.replace(/<\/head>/i, `    ${replacement}\n  </head>`);
 }
 
+function renderFaqSectionHtml(heading: string, faqs: SeoFaqItem[]): string {
+  const items = faqs
+    .map(
+      (faq) =>
+        `<article><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></article>`
+    )
+    .join('');
+  return `<section><h2>${escapeHtml(heading)}</h2>${items}</section>`;
+}
+
+function renderBenchmarkTableHtml(
+  heading: string,
+  rows: ExamSpeedBenchmarkRow[],
+  baseUrl: string,
+  mode: 'both' | 'hindi' | 'english'
+): string {
+  const headers =
+    mode === 'both'
+      ? '<th>Examination</th><th>Duration</th><th>English Target</th><th>Hindi Target</th><th>Error Rule</th>'
+      : mode === 'hindi'
+      ? '<th>Examination</th><th>Duration</th><th>Hindi Qualifying Speed</th><th>Error Rule</th>'
+      : '<th>Examination</th><th>Duration</th><th>English Qualifying Speed</th><th>Error Rule</th>';
+
+  const bodyRows = rows
+    .map((row) => {
+      const link = `<a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${row.examId}`))}">${escapeHtml(row.examName)}</a>`;
+      if (mode === 'both') {
+        return `<tr><td>${link}</td><td>${escapeHtml(row.durationLabel)}</td><td>${escapeHtml(row.englishTarget)}</td><td>${escapeHtml(row.hindiTarget)}</td><td>${escapeHtml(row.errorRule)}</td></tr>`;
+      }
+      if (mode === 'hindi') {
+        return `<tr><td>${link}</td><td>${escapeHtml(row.durationLabel)}</td><td>${escapeHtml(row.hindiTarget)}</td><td>${escapeHtml(row.errorRule)}</td></tr>`;
+      }
+      return `<tr><td>${link}</td><td>${escapeHtml(row.durationLabel)}</td><td>${escapeHtml(row.englishTarget)}</td><td>${escapeHtml(row.errorRule)}</td></tr>`;
+    })
+    .join('');
+
+  return `<section><h2>${escapeHtml(heading)}</h2><table><thead><tr>${headers}</tr></thead><tbody>${bodyRows}</tbody></table></section>`;
+}
+
 function buildJsonLd(route: PublicSeoRoute, baseUrl: string): string {
   const canonicalUrl = toCanonicalUrl(baseUrl, route.path);
-  const graph: Record<string, unknown>[] = [
-    {
-      '@type': 'WebApplication',
-      name: SITE_NAME,
-      slogan: SITE_TAGLINE,
-      applicationCategory: 'EducationalApplication',
-      operatingSystem: 'All',
-      url: canonicalUrl,
-      description: route.description,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'INR'
-      }
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: route.breadcrumbs.map((crumb, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: crumb.label,
-        item: toCanonicalUrl(baseUrl, crumb.path)
-      }))
-    }
-  ];
+  const blogPost = route.blogSlug
+    ? BLOG_POSTS.find((post) => post.slug === route.blogSlug) || null
+    : null;
 
-  if (route.isArticle) {
-    graph.push({
-      '@type': 'Article',
-      headline: route.h1,
-      description: route.description,
-      author: {
-        '@type': 'Person',
-        name: route.author || SITE_NAME
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: `${baseUrl}/`
-      },
-      mainEntityOfPage: canonicalUrl
-    });
-  }
-
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': graph
+  const payload = buildSeoJsonLdPayload({
+    page: route.page,
+    canonicalUrl,
+    origin: baseUrl,
+    description: route.description,
+    breadcrumbs: route.breadcrumbs,
+    examId: route.examId,
+    blogPost
   });
+
+  return JSON.stringify(payload);
 }
 
 function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
@@ -110,7 +132,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       .join('');
     const guideLinks = BLOG_POSTS.map(
       (post) =>
-        `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/blog/${post.slug}`))}">${escapeHtml(post.title)}</a></li>`
+        `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/blog/${post.slug}`))}">${escapeHtml(post.title)}</a> — ${escapeHtml(post.summary)}</li>`
     ).join('');
     return `
       <section>
@@ -119,18 +141,134 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       </section>
       <section>
         <h2>Typing Modes &amp; Course Highlights</h2>
-        <p>Practice in English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL &amp; InScript) with official 5-character word evaluation, Full &amp; Half mistake rules, KDPH metrics, and a ${BUILTIN_COURSE_LESSONS.length}-lesson touch typing course.</p>
+        <p>Practice in English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL &amp; InScript) with official 5-character word evaluation, Full &amp; Half mistake rules, KDPH metrics, and a ${BUILTIN_COURSE_LESSONS.length}-lesson touch typing course across ${COURSE_LEVELS.length} progressive levels.</p>
       </section>
       <section>
         <h2>Preparation Guides</h2>
         <ul>${guideLinks}</ul>
-      </section>`;
+      </section>
+      ${renderFaqSectionHtml('Frequently Asked Questions', HOME_FAQS)}`;
+  }
+
+  if (route.page === 'typing-test') {
+    return `
+      <section>
+        <h2>How the Online Government Exam Typing Simulator Works</h2>
+        <p>Select Practice Mode for live word-level feedback or Exam Mode for strict countdown timing across 1, 3, 5, 10, and 15-minute durations. Both English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL and InScript) work natively inside your browser without installing extra fonts or keyboard software.</p>
+      </section>
+      <section>
+        <h2>Official Typing Score Formulas (WPM, KDPH &amp; Mistake Rules)</h2>
+        <ul>
+          <li><strong>Gross WPM:</strong> (Total Characters Typed ÷ 5) ÷ Elapsed Minutes.</li>
+          <li><strong>Net WPM:</strong> Gross output minus exam-specific error penalties (standard deduction or RRB NTPC 10x excess mistake penalty beyond 5%).</li>
+          <li><strong>KDPH (Key Depressions Per Hour):</strong> (Total Key Depressions ÷ Test Minutes) × 60 — used for SSC CHSL (10,500 KDPH / 1,750 strokes in 10 min) and SSC CGL DEST (8,000 KDPH / 2,000 strokes in 15 min).</li>
+          <li><strong>Full Mistakes vs. Half Mistakes:</strong> Omitting, substituting, or adding a whole word counts as 1 Full Mistake; spacing, capitalization, punctuation, and spelling mismatches count as 0.5 Half Mistakes.</li>
+        </ul>
+      </section>
+      ${renderBenchmarkTableHtml('Official Typing Speed & Accuracy Cutoffs by Exam', EXAM_SPEED_BENCHMARKS, baseUrl, 'both')}
+      ${renderFaqSectionHtml('Online Typing Test Frequently Asked Questions', TYPING_TEST_FAQS)}`;
+  }
+
+  if (route.page === 'hindi-typing') {
+    const hindiPassages = PASSAGES_DATA.filter((p) => p.language === 'hindi')
+      .map((p) => `<li><strong>${escapeHtml(p.title)}</strong> (${p.wordCount} words, ${escapeHtml(p.category)})</li>`)
+      .join('');
+    return `
+      <section>
+        <h2>Mangal Unicode Keyboard Layouts: Remington GAIL vs. InScript</h2>
+        <p>Practice Hindi government exam typing directly in Mangal Unicode Devanagari with accurate Unicode NFC normalization and grapheme cluster evaluation for matras, anusvara, halant, and conjunct characters.</p>
+        <ul>
+          <li><strong>Remington GAIL (Hindi Indic Input 3):</strong> Typewriter-compatible layout preferred by KrutiDev-trained candidates. Core keys: k = ा, e = म (Shift+e = म्), f = ि, h = ी, d = क (Shift+d = क्), = = ् (Halant), g = ह, j = र, r = त.</li>
+          <li><strong>InScript (BIS IS 13194 / C-DAC Standard):</strong> Phonetic national layout with vowels and matras on the left hand (e = ा, f = ि, r = ी, g = ु, t = ू, w = ै, d = ् Halant) and consonants on the right hand (k = क, l = त, j = र, h = प, u = ह).</li>
+        </ul>
+        <p>Need help choosing? Read our detailed guide on <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/inscript-vs-remington-gail-hindi-typing-guide'))}">InScript vs Remington GAIL for Government Exams</a> or open the <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Typing Portal</a>.</p>
+      </section>
+      ${renderBenchmarkTableHtml('Hindi Typing Speed & Layout Requirements by Exam', HINDI_EXAM_BENCHMARKS, baseUrl, 'hindi')}
+      <section>
+        <h2>Curated Hindi Exam Passages</h2>
+        <ul>${hindiPassages}</ul>
+      </section>
+      ${renderFaqSectionHtml('Hindi Typing Test Frequently Asked Questions', HINDI_TYPING_FAQS)}`;
+  }
+
+  if (route.page === 'english-typing') {
+    const englishPassages = PASSAGES_DATA.filter((p) => p.language === 'english')
+      .map((p) => `<li><strong>${escapeHtml(p.title)}</strong> (${p.wordCount} words, ${escapeHtml(p.category)})</li>`)
+      .join('');
+    return `
+      <section>
+        <h2>English Exam Patterns &amp; Scoring Standards</h2>
+        <ul>
+          <li><strong>SSC CHSL (LDC / JSA):</strong> 35 WPM in 10 minutes (1,750 key depressions / 10,500 KDPH) with maximum 7% errors for UR and 10% for reserved categories.</li>
+          <li><strong>SSC CGL DEST:</strong> 2,000 key depressions in 15 minutes (8,000 KDPH / ~27 WPM) with strict Full and Half mistake accounting.</li>
+          <li><strong>RRB NTPC Typing Skill Test:</strong> 30 Net WPM in 10 minutes with 5% permissible error allowance and 10-word deduction for each excess mistake.</li>
+          <li><strong>Supreme Court JCA &amp; High Courts:</strong> 35–40 WPM on legal passages with 3%–5% error ceilings.</li>
+        </ul>
+        <p>Read our strategy guide on <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/ssc-cgl-dest-2000-key-depressions-strategy'))}">cracking SSC CGL DEST 2,000 key depressions</a> and <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/backspace-penalty-rules-in-government-typing-exams'))}">backspace rules in government typing tests</a>.</p>
+      </section>
+      ${renderBenchmarkTableHtml('English Government Exam Typing Cutoffs & Scoring Rules', ENGLISH_EXAM_BENCHMARKS, baseUrl, 'english')}
+      <section>
+        <h2>English Practice Passages</h2>
+        <ul>${englishPassages}</ul>
+      </section>
+      ${renderFaqSectionHtml('English Typing Test Frequently Asked Questions', ENGLISH_TYPING_FAQS)}`;
+  }
+
+  if (route.page === 'touch-typing') {
+    const levelList = COURSE_LEVELS.map(
+      (lvl) =>
+        `<li><strong>${escapeHtml(lvl.name)} — ${escapeHtml(lvl.title)} (Lessons ${lvl.startLesson}–${lvl.endLesson}):</strong> ${escapeHtml(lvl.description)}</li>`
+    ).join('');
+    const fingerRows = TEN_FINGER_HOME_ROW_GUIDE.map(
+      (item) =>
+        `<tr><td>${escapeHtml(item.finger)}</td><td>${escapeHtml(item.homeKey)}</td><td>${escapeHtml(item.primaryKeys)}</td><td>${escapeHtml(item.role)}</td></tr>`
+    ).join('');
+    return `
+      <section>
+        <h2>Complete ${COURSE_LEVELS.length}-Level Touch Typing Roadmap (${BUILTIN_COURSE_LESSONS.length} Free Lessons)</h2>
+        <p>Master 10-finger touch typing from home row anchors (A S D F J K L ;) through top row, bottom row, Shift capitalization, top-row numbers, punctuation, speed ladders (20 to 50 WPM), and official Indian government exam passages. Switch anytime between the 92-lesson English course and the Free Layout &amp; Hindi Guide (Remington GAIL and InScript).</p>
+        <ol>${levelList}</ol>
+      </section>
+      <section>
+        <h2>10-Finger Home Row &amp; Keyboard Zone Reference</h2>
+        <table>
+          <thead><tr><th>Finger</th><th>Home Anchor Key</th><th>Assigned Keys</th><th>Technique Focus</th></tr></thead>
+          <tbody>${fingerRows}</tbody>
+        </table>
+      </section>
+      ${renderFaqSectionHtml('Touch Typing Course Frequently Asked Questions', TOUCH_TYPING_FAQS)}`;
+  }
+
+  if (route.page === 'blog') {
+    const articles = BLOG_POSTS.map(
+      (post) =>
+        `<article><h3><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/blog/${post.slug}`))}">${escapeHtml(post.title)}</a></h3><p><strong>${escapeHtml(post.category)}</strong> • ${escapeHtml(post.author)} • ${escapeHtml(post.date)} • ${escapeHtml(post.readTime)}</p><p>${escapeHtml(post.summary)}</p></article>`
+    ).join('');
+    return `
+      <section>
+        <h2>Latest Government Typing Exam Preparation Guides</h2>
+        ${articles}
+      </section>
+      <section>
+        <h2>Practice Simulators Mentioned in Our Guides</h2>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">Online Typing Test Simulator (1–15 Minutes)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Typing Portal (English 30 WPM &amp; Hindi 20 WPM)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-typing-test'))}">Hindi Typing Master Hub (Remington GAIL &amp; InScript)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/english-typing-test'))}">English Typing Master Hub (SSC CHSL &amp; CGL DEST)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/learn-touch-typing'))}">Free 92-Lesson Touch Typing Course</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('Typing Exam Preparation Frequently Asked Questions', BLOG_HUB_FAQS)}`;
   }
 
   if (route.page === 'exam-detail' && route.examId && EXAMS_DATA[route.examId]) {
     const exam = EXAMS_DATA[route.examId];
     const highlights = exam.patternSummary.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
     const instructionsList = exam.instructions.map((ins) => `<li>${escapeHtml(ins)}</li>`).join('');
+    const faqHtml = exam.faqs.length
+      ? renderFaqSectionHtml(`${exam.name} Frequently Asked Questions`, exam.faqs)
+      : '';
     const relatedExams = examsList
       .filter((e) => e.id !== exam.id)
       .slice(0, 6)
@@ -157,6 +295,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <ul>${highlights}</ul>
         <ul>${instructionsList}</ul>
       </section>
+      ${faqHtml}
       <section>
         <h2>Related Government Typing Exam Simulators</h2>
         <ul>${relatedExams}</ul>
@@ -166,11 +305,23 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
   if (route.page === 'blog-post' && route.blogSlug) {
     const post = BLOG_POSTS.find((b) => b.slug === route.blogSlug);
     if (post) {
-      const paragraphs = post.content
+      const blocks = post.content
         .split(/\n{2,}/)
         .map((chunk) => chunk.trim())
         .filter(Boolean)
-        .map((para) => `<p>${escapeHtml(para)}</p>`)
+        .map((chunk) => {
+          if (chunk.startsWith('### ')) {
+            return `<h2>${escapeHtml(chunk.replace(/^###\s+/, ''))}</h2>`;
+          }
+          if (chunk.split('\n').every((line) => /^[-*]\s+/.test(line.trim()))) {
+            const lis = chunk
+              .split('\n')
+              .map((line) => `<li>${escapeHtml(line.trim().replace(/^[-*]\s+/, '').replace(/\*\*/g, ''))}</li>`)
+              .join('');
+            return `<ul>${lis}</ul>`;
+          }
+          return `<p>${escapeHtml(chunk.replace(/\*\*/g, ''))}</p>`;
+        })
         .join('');
       const otherPosts = BLOG_POSTS.filter((b) => b.slug !== post.slug)
         .map(
@@ -181,7 +332,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       return `
         <article>
           <p><strong>Category:</strong> ${escapeHtml(post.category)} | <strong>Author:</strong> ${escapeHtml(post.author)} | <strong>Published:</strong> ${escapeHtml(post.date)} | <strong>Read Time:</strong> ${escapeHtml(post.readTime)}</p>
-          ${paragraphs}
+          ${blocks}
         </article>
         <section>
           <h2>More Typing Exam Preparation Guides</h2>
@@ -200,14 +351,6 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     return `<section><h2>All ${examsList.length} Government Typing Exam Simulators</h2><ul>${examCards}</ul></section>`;
   }
 
-  if (route.page === 'blog') {
-    const articles = BLOG_POSTS.map(
-      (post) =>
-        `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/blog/${post.slug}`))}"><strong>${escapeHtml(post.title)}</strong></a> (${escapeHtml(post.readTime)}) — ${escapeHtml(post.summary)}</li>`
-    ).join('');
-    return `<section><h2>Latest Government Typing Exam Guides</h2><ul>${articles}</ul></section>`;
-  }
-
   if (route.page === 'pricing') {
     const freeFeats = FREE_PLAN.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
     const upcoming = UPCOMING_PAID_PLANS.map(
@@ -224,18 +367,6 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       </section>`;
   }
 
-  if (route.page === 'touch-typing') {
-    const sampleLessons = BUILTIN_COURSE_LESSONS.slice(0, 12)
-      .map((l) => `<li>Lesson ${l.lessonNumber}: ${escapeHtml(l.name)} (Target ${l.targetWpm} WPM, ${l.minAccuracy}% accuracy)</li>`)
-      .join('');
-    return `
-      <section>
-        <h2>Structured ${BUILTIN_COURSE_LESSONS.length}-Lesson Curriculum</h2>
-        <p>Progress through Home Row, Top Row, Bottom Row, Shift/Capitals, Numbers, Symbols, and full-speed government exam passages with visual finger-zone guidance.</p>
-        <ul>${sampleLessons}</ul>
-      </section>`;
-  }
-
   if (route.page === 'cpct') {
     const cpct = EXAMS_DATA.cpct;
     return `
@@ -246,30 +377,47 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           <li>English Typing: ${cpct.qualifyingEnglishWpm} Net WPM (15 Minutes)</li>
           <li>Hindi Typing: ${cpct.qualifyingHindiWpm} Net WPM (15 Minutes, Mangal Remington GAIL &amp; InScript)</li>
           <li>Accuracy &amp; Evaluation: ${escapeHtml(cpct.scoringMethod || cpct.accuracyRequirement)}</li>
+          <li>Scorecard Grades: 50+ WPM (A+), 40–49 WPM (A), 30–39 WPM (B), 20–29 WPM (C)</li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('MP CPCT Frequently Asked Questions', cpct.faqs)}`;
+  }
+
+  if (route.page === 'leaderboard') {
+    return `
+      <section>
+        <h2>Server-Verified Typing Speed Rankings</h2>
+        <p>Typing Wallah ranks completed English and Hindi typing tests by verified Net WPM and accuracy percentage. All leaderboard submissions are recomputed and validated server-side against authentic passage text and elapsed duration before publishing.</p>
+        <ul>
+          <li>Filter rankings across English QWERTY and Hindi Mangal (Remington GAIL &amp; InScript) mock tests.</li>
+          <li>Compare your Net WPM against qualifying benchmarks for <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/ssc-chsl'))}">SSC CHSL (35 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/cpct'))}">MP CPCT (30/20 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/rrb-ntpc'))}">RRB NTPC (30/25 WPM)</a>, and <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/patna-hc'))}">Patna High Court (40/30 WPM)</a>.</li>
+          <li>Start a <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">timed typing test</a> while signed in to submit your own verified score.</li>
         </ul>
       </section>`;
   }
 
-  if (route.page === 'hindi-typing') {
+  if (route.page === 'about') {
     return `
       <section>
-        <h2>Mangal Unicode Keyboard Layouts Supported</h2>
+        <h2>Built for Indian Government Exam Typing Aspirants</h2>
+        <p>Typing Wallah was created to give candidates preparing for Indian clerical, judicial, and data-entry examinations a free, browser-based simulator that mirrors official test conditions without requiring third-party font installations.</p>
         <ul>
-          <li><strong>Remington GAIL (Hindi Indic Input 3):</strong> Ideal for MP CPCT, UPSSSC, High Court, and KrutiDev-trained typists.</li>
-          <li><strong>InScript (BIS IS 13194):</strong> Official phonetic Indian government standard layout for Devanagari typing.</li>
+          <li>Covers ${examsList.length} government exam profiles including MP CPCT, SSC CHSL, SSC CGL DEST, RRB NTPC, Delhi Police HCM, Patna High Court, Supreme Court JCA, UPSSSC Junior Assistant, BSSC, and DSSSB.</li>
+          <li>Supports English QWERTY and Hindi Mangal Unicode (Remington GAIL and InScript) with Unicode NFC normalization and Devanagari grapheme-accurate mistake scoring.</li>
+          <li>Includes a structured ${BUILTIN_COURSE_LESSONS.length}-lesson touch typing curriculum across ${COURSE_LEVELS.length} levels from Home Row to 50 WPM exam preparation.</li>
         </ul>
-        <p>Practice realistic Hindi passages with Unicode NFC normalization and Devanagari grapheme-accurate mistake calculation.</p>
       </section>`;
   }
 
-  if (route.page === 'english-typing') {
+  if (route.page === 'contact') {
     return `
       <section>
-        <h2>English Exam Patterns Supported</h2>
+        <h2>How to Reach the Typing Wallah Team</h2>
+        <p>Have a suggestion for a new state or central government exam typing passage, noticed a Hindi Mangal key-mapping edge case, or need help with your candidate account? Use the contact form on this page to reach our editorial and engineering team.</p>
         <ul>
-          <li><strong>SSC CHSL &amp; SSC CGL DEST:</strong> 35 WPM / 2,000 Key Depressions in 15 minutes (8,000 KDPH).</li>
-          <li><strong>RRB NTPC:</strong> 30 WPM English with 5% free mistake allowance and 10x excess mistake deduction.</li>
-          <li><strong>High Court &amp; State Clerical Exams:</strong> 30–40 WPM with strict backspace and accuracy verification.</li>
+          <li><strong>Passage &amp; Exam Pattern Requests:</strong> Share official recruitment notification details so we can verify speed cutoffs and error rules accurately.</li>
+          <li><strong>Keyboard &amp; Scoring Feedback:</strong> Report browser, Remington GAIL, or InScript layout behavior along with your operating system and keyboard model.</li>
+          <li><strong>Account &amp; Privacy Inquiries:</strong> Request data assistance or review our <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/privacy-policy'))}">Privacy Policy</a>.</li>
         </ul>
       </section>`;
   }
@@ -280,13 +428,36 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <h2>Privacy, Keystroke Protection &amp; Opt-In Google Analytics 4</h2>
         <p>Typing Wallah evaluates keystrokes inside browser memory and never transmits names, emails, passwords, Firebase User IDs, or typed passage text to external analytics providers.</p>
         <p>On www.typingwallah.co.in, optional Google Analytics 4 (G-WRWX7VVTMR) is disabled by default until you explicitly opt in, and collects only non-personal usage metrics (exam type, typing language, keyboard layout, test duration, WPM, and accuracy).</p>
+        <p>Signed-in accounts use Firebase Authentication and Firestore to store personal test results and learning progress under user-scoped security rules. You can revoke analytics consent or sign out at any time.</p>
+      </section>`;
+  }
+
+  if (route.page === 'terms') {
+    return `
+      <section>
+        <h2>Acceptable Use &amp; Fair Play Guidelines</h2>
+        <p>By using Typing Wallah, you agree to use the English and Hindi typing simulators, touch-typing course, and server-verified leaderboard responsibly for lawful educational practice.</p>
+        <ul>
+          <li><strong>Fair Leaderboard Conduct:</strong> Automated typing scripts, copy-paste macros, and forged network payloads are prohibited and rejected by server-side verification and rate limits.</li>
+          <li><strong>Educational Accuracy:</strong> Exam speed benchmarks are compiled from public notifications for practice guidance; always confirm final rules on official recruitment portals.</li>
+          <li><strong>Free Practice Access:</strong> All core typing simulators, passages, and lessons remain open for practice without payment obligations.</li>
+        </ul>
+      </section>`;
+  }
+
+  if (route.page === 'disclaimer') {
+    return `
+      <section>
+        <h2>Independent Educational Platform — Non-Affiliation Notice</h2>
+        <p>Typing Wallah is an independent online educational platform created exclusively for typing skill preparation. Typing Wallah is not affiliated with, endorsed by, authorized by, or officially connected with Physics Wallah, MAP_IT (MP CPCT), Staff Selection Commission (SSC), Railway Recruitment Boards (RRB), Delhi Police, Supreme Court of India, State High Courts, UPSSSC, BSSC, DSSSB, or any government department.</p>
+        <p>All examination names, qualifying WPM targets, key-depression targets, and mistake formulas are referenced purely for mock test training. Candidates must verify official exam circulars directly on respective government websites.</p>
       </section>`;
   }
 
   return `
     <section>
       <h2>Explore Typing Wallah</h2>
-      <p>Practice free English and Hindi government exam typing tests with real-time Gross WPM, Net WPM, KDPH, and exam-specific mistake analytics.</p>
+      <p>Practice free English and Hindi government exam typing tests with real-time Gross WPM, Net WPM, KDPH, and exam-specific mistake analytics across ${examsList.length} recruitment exam simulators.</p>
     </section>`;
 }
 

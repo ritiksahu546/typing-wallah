@@ -32,7 +32,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/',
     page: 'home',
-    title: `${SITE_NAME} — Free Hindi & English Exam Typing Practice Platform`,
+    title: `${SITE_NAME} — Free Hindi & English Exam Typing Practice`,
     description: SITE_DEFAULT_DESCRIPTION,
     h1: 'Improve Your Typing Speed. Prepare for Your Exam.',
     summary:
@@ -44,11 +44,12 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/typing-test',
     page: 'typing-test',
-    title: `Online Typing Test Simulator (TCS Exam Interface) | ${SITE_NAME}`,
+    title: `Online Typing Test Simulator (1–15 Min Exam Mode) | ${SITE_NAME}`,
     description:
-      'Practice realistic English and Hindi typing mock tests with 1 to 15 minute timers, Net WPM, Gross WPM, KDPH, and Full & Half mistake breakdown.',
+      'Practice free English and Hindi typing tests with 1 to 15-minute timers, Net WPM, Gross WPM, KDPH, and Full & Half mistake breakdown.',
     h1: 'Online Government Exam Typing Test Simulator',
-    summary: 'Authentic exam-interface typing practice with official evaluation modes and real-time accuracy diagnostics.',
+    summary:
+      'Practice timed English (QWERTY) and Hindi (Mangal Remington GAIL & InScript) typing tests with official Gross WPM, Net WPM, KDPH, and Full/Half mistake evaluation.',
     changefreq: 'daily',
     priority: '0.95',
     breadcrumbs: [
@@ -59,9 +60,9 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/mp-cpct-typing-test',
     page: 'cpct',
-    title: `MP CPCT Typing Test Simulator (English 30 WPM & Hindi 20 WPM) | ${SITE_NAME}`,
+    title: `MP CPCT Typing Test (English 30 & Hindi 20 WPM) | ${SITE_NAME}`,
     description:
-      'Authentic MP CPCT typing test practice with 15-minute English and Hindi Mangal (Remington GAIL & InScript) simulation and MAP_IT proficiency evaluation.',
+      'Authentic 15-minute MP CPCT typing test simulator for English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency.',
     h1: 'MP CPCT Typing Portal',
     summary: 'Complete MP CPCT exam simulation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency benchmarks.',
     changefreq: 'daily',
@@ -75,9 +76,9 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/english-typing-test',
     page: 'english-typing',
-    title: `English Typing Test (SSC DEST & TCS Pattern) | ${SITE_NAME}`,
+    title: `English Typing Test (SSC DEST & Exam Pattern) | ${SITE_NAME}`,
     description:
-      'Practice online English typing tests with 1, 3, 5, 10, and 15-minute timers, real-time Gross & Net WPM, and SSC CGL/CHSL DEST 2,000 key-depression evaluation.',
+      'Free online English typing test with 1 to 15-minute timers, real-time Gross & Net WPM, KDPH, and SSC CHSL/CGL DEST mistake evaluation.',
     h1: 'English Typing Master Hub',
     summary: 'Build accuracy and 35–45+ Net WPM speed with exam-grade English passages and Full/Half mistake evaluation for SSC, RRB, and High Court.',
     changefreq: 'daily',
@@ -92,7 +93,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'hindi-typing',
     title: `Hindi Typing Test — Mangal InScript & Remington GAIL | ${SITE_NAME}`,
     description:
-      'Free online Hindi Unicode typing test in Mangal font supporting both Remington GAIL and InScript keyboard layouts for MP CPCT, UPSSSC, High Court, and BSSC.',
+      'Free online Hindi Unicode typing test in Mangal font supporting Remington GAIL and InScript layouts for MP CPCT, UPSSSC, High Court, and BSSC.',
     h1: 'Hindi Typing Master Hub',
     summary: 'Built-in QWERTY-to-Devanagari Mangal Unicode (Remington GAIL & InScript) typing simulator for MP CPCT, UPSSSC, High Court, and state exams.',
     changefreq: 'daily',
@@ -105,11 +106,11 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/learn-touch-typing',
     page: 'touch-typing',
-    title: `Learn Touch Typing Course (Home Row to 50 WPM) | ${SITE_NAME}`,
+    title: `Learn Touch Typing Course (92 Free Lessons) | ${SITE_NAME}`,
     description:
-      'Step-by-step interactive touch typing course in English and Hindi with finger-zone guidance, home-row drills, and progressive WPM mastery benchmarks.',
-    h1: 'Learn Touch Typing — Structured 10-Finger Course',
-    summary: 'Master home row, top row, bottom row, numbers, and full-speed passages with visual finger coaching across 92 progressive lessons.',
+      'Step-by-step 10-finger touch typing course across 11 levels and 92 lessons with home-row drills, visual hand guides, and Hindi/English practice.',
+    h1: 'Learn Touch Typing — Free 92-Lesson 10-Finger Course',
+    summary: 'Master home row, top row, bottom row, numbers, and full-speed passages with visual finger coaching across 11 levels and 92 progressive lessons.',
     changefreq: 'weekly',
     priority: '0.90',
     breadcrumbs: [
@@ -120,9 +121,9 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests — SSC, RRB NTPC, CPCT & High Court | ${SITE_NAME}`,
+    title: `Government Exam Typing Tests (15 Exam Simulators) | ${SITE_NAME}`,
     description:
-      'Select your target Indian government typing exam: MP CPCT, SSC CHSL, SSC CGL DEST, RRB NTPC, Patna High Court, Supreme Court JCA, UPSSSC, BSSC, and DSSSB.',
+      'Practice official typing speed cutoffs and error rules for 15 Indian government exams including MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and Courts.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -137,7 +138,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'leaderboard',
     title: `Live Aspirant Typing Leaderboard | ${SITE_NAME}`,
     description:
-      'Compare your verified Net WPM and accuracy percentage with fellow government exam aspirants across India.',
+      'Compare server-verified Net WPM and accuracy scores with government exam typing aspirants across English and Hindi mock tests in India.',
     h1: 'Aspirants Leaderboard',
     summary: 'Track top server-verified typing speeds and accuracy percentages across English and Hindi government exam mock tests.',
     changefreq: 'daily',
@@ -152,7 +153,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'pricing',
     title: `Practice Plans & Free Access | ${SITE_NAME}`,
     description:
-      'Access free English and Hindi typing practice tests, government exam simulators, and structured touch-typing lessons on Typing Wallah.',
+      'Access free English and Hindi typing tests, 15 government exam simulators, and 92 touch-typing lessons on Typing Wallah with no payment required.',
     h1: 'Practice Plans for Every Aspirant',
     summary: 'All core English & Hindi typing practice tests, exam simulators, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
     changefreq: 'monthly',
@@ -167,7 +168,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'blog',
     title: `Typing Exam Preparation Guides & Articles | ${SITE_NAME}`,
     description:
-      'Read practical guides on SSC DEST mistake calculation, Mangal Remington GAIL vs. InScript keyboard selection, and increasing typing speed to 50+ WPM.',
+      'Actionable guides on SSC CGL DEST 2,000 key depressions, Mangal Remington GAIL vs. InScript Hindi layouts, MP CPCT scoring, and backspace rules.',
     h1: 'Typing Wallah Blog & Exam Guides',
     summary: 'Actionable articles covering official exam rules, mistake formulas, and Hindi/English speed-building strategies.',
     changefreq: 'weekly',
@@ -180,9 +181,9 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/about',
     page: 'about',
-    title: `About ${SITE_NAME} — Practice Smart. Type Fast. Crack Your Exam.`,
+    title: `About ${SITE_NAME} — Exam Typing Preparation Platform`,
     description:
-      'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB, CPCT, and state clerical typing skill tests.',
+      'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB NTPC, MP CPCT, High Court, and state clerical typing tests.',
     h1: 'About Typing Wallah',
     summary: 'Typing Wallah is an independent online typing practice and test preparation platform built for Indian competitive examination candidates preparing for government computer skill tests.',
     changefreq: 'monthly',
@@ -195,8 +196,9 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/contact',
     page: 'contact',
-    title: `Contact Support | ${SITE_NAME}`,
-    description: 'Get in touch with the Typing Wallah team for passage requests, bug reports, or support.',
+    title: `Contact ${SITE_NAME} Support & Passage Requests`,
+    description:
+      'Reach the Typing Wallah team for government exam passage suggestions, Hindi/English keyboard bug reports, and platform support inquiries.',
     h1: 'Contact Typing Wallah',
     summary: 'Have queries about exam guidelines, passage suggestions, or platform feedback? Reach out to our community team.',
     changefreq: 'monthly',
@@ -209,8 +211,9 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/privacy-policy',
     page: 'privacy',
-    title: `Privacy Policy | ${SITE_NAME}`,
-    description: 'Read how Typing Wallah protects your typing history, privacy, and account data.',
+    title: `Privacy Policy & Data Protection | ${SITE_NAME}`,
+    description:
+      'Read how Typing Wallah keeps keystrokes inside browser memory, protects Firebase account data, and handles opt-in analytics consent.',
     h1: 'Privacy Policy',
     summary: 'How Typing Wallah protects your typing history, keystroke privacy, local storage records, and signed-in account data.',
     changefreq: 'monthly',
@@ -223,8 +226,9 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/terms-and-conditions',
     page: 'terms',
-    title: `Terms & Conditions | ${SITE_NAME}`,
-    description: 'Terms of service and acceptable use guidelines for the Typing Wallah typing simulator.',
+    title: `Terms & Conditions of Use | ${SITE_NAME}`,
+    description:
+      'Review the Typing Wallah terms of service, fair leaderboard verification rules, acceptable use guidelines, and educational content policies.',
     h1: 'Terms of Service',
     summary: 'Acceptable use guidelines, anti-bot leaderboard rules, and intellectual property policies for Typing Wallah.',
     changefreq: 'monthly',
@@ -239,7 +243,7 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'disclaimer',
     title: `Legal Disclaimer & Non-Affiliation Notice | ${SITE_NAME}`,
     description:
-      'Typing Wallah is an independent educational platform and is not affiliated with any government agency or recruitment board.',
+      'Typing Wallah is an independent educational typing practice platform not affiliated with SSC, RRB, MAP_IT, High Courts, or any government body.',
     h1: 'Legal Disclaimer & Non-Affiliation Notice',
     summary: 'Typing Wallah is an independent educational initiative created solely for candidate skill preparation and is not affiliated with SSC, RRB, MAP_IT, or any government agency.',
     changefreq: 'monthly',
@@ -291,13 +295,27 @@ export const PRIVATE_NOINDEX_ROUTES: PrivateNoindexRoute[] = [
   }
 ];
 
+export function buildExamSeoTitle(examId: ExamId): string {
+  const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
+  return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${SITE_NAME}`;
+}
+
+export function buildExamSeoDescription(examId: ExamId): string {
+  const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
+  const speedParts: string[] = [];
+  if (exam.qualifyingEnglishWpm) speedParts.push(`English ${exam.qualifyingEnglishWpm} WPM`);
+  if (exam.qualifyingHindiWpm) speedParts.push(`Hindi ${exam.qualifyingHindiWpm} WPM`);
+  const speedSummary = speedParts.length > 0 ? speedParts.join(' & ') : `${exam.durationMinutes}-minute skill test`;
+  return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test: ${speedSummary}, ${exam.allowedErrorPercent}% error limit, and official scoring on ${SITE_NAME}.`;
+}
+
 export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
   const examRoutes: PublicSeoRoute[] = Object.values(EXAMS_DATA).map((exam) => ({
     path: `/exam/${exam.id}`,
     page: 'exam-detail',
     examId: exam.id,
-    title: `${exam.name} Typing Test (${exam.fullName}) | ${SITE_NAME}`,
-    description: `${exam.overview} Practice ${exam.durationMinutes}-minute mock tests with official evaluation rules.`,
+    title: buildExamSeoTitle(exam.id),
+    description: buildExamSeoDescription(exam.id),
     h1: `${exam.name} Typing Test`,
     summary: exam.overview,
     changefreq: 'weekly',
@@ -313,7 +331,7 @@ export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
     path: `/blog/${post.slug}`,
     page: 'blog-post',
     blogSlug: post.slug,
-    title: `${post.title} | ${SITE_NAME} Guides`,
+    title: `${post.title} | ${SITE_NAME}`,
     description: post.summary,
     h1: post.title,
     summary: post.summary,
@@ -321,7 +339,7 @@ export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
     priority: '0.70',
     breadcrumbs: [
       { label: 'Home', path: '/' },
-      { label: 'Guides', path: '/blog' },
+      { label: 'Preparation Guides', path: '/blog' },
       { label: post.title, path: `/blog/${post.slug}` }
     ],
     isArticle: true,

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
+import { HOME_FAQS } from '../data/seoContent';
+import { getPathForRoute } from '../utils/seo';
 import {
   FEATURED_HOME_PASSAGES,
   TOTAL_BUILTIN_LESSONS,
@@ -40,24 +42,16 @@ export const HomePage: React.FC<HomePageProps> = ({
   const totalPassagesCount = TOTAL_BUILTIN_PASSAGES;
   const totalLessonsCount = TOTAL_BUILTIN_LESSONS;
 
-  const homeFaqs = [
-    {
-      q: 'Which Hindi keyboard layout should I use for MP CPCT and SSC exams?',
-      a: 'MP CPCT officially permits both InScript and Remington GAIL on Mangal Unicode font. If you learned typing on KrutiDev 010, choose Remington GAIL. If you are learning Devanagari typing afresh, InScript is strongly recommended due to its logical phonetic structure.'
-    },
-    {
-      q: 'How does Typing Wallah calculate Net WPM?',
-      a: 'Following standard recruitment norms (5 characters = 1 word), Gross WPM = (Total characters typed ÷ 5) ÷ Time in minutes. Net WPM deducts exam-specific mistake penalties (such as 1 word per mistake, or 10x excess mistake deduction in RRB NTPC after the 5% free error allowance).'
-    },
-    {
-      q: 'Is backspace allowed in actual government typing skill tests?',
-      a: 'In most computer-based examinations (such as MP CPCT, SSC CHSL, SSC CGL DEST, and UPSSSC), backspace is enabled within the active passage, though you can also enable Strict Backspace Lock in Exam Settings to practice under judicial hall conditions.'
-    },
-    {
-      q: 'What is the DEST 2,000 key depressions requirement in SSC CGL?',
-      a: 'In SSC CGL DEST, candidates must complete 2,000 key depressions in 15 minutes (~8,000 KDPH or ~27 WPM) with a maximum error tolerance of 5% to 7% depending on category.'
+  const handleAnchorNav = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: ActivePage,
+    examId?: ExamId
+  ) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      onNavigate(page, examId);
     }
-  ];
+  };
 
   return (
     <div id="homepage-root" className="space-y-12 sm:space-y-20 pb-16 w-full max-w-full overflow-x-hidden">
@@ -98,25 +92,25 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>Start Typing Test</span>
               </button>
 
-              <button
+              <a
                 id="hero-explore-exams-cta"
-                type="button"
-                onClick={() => onNavigate('exams')}
+                href={getPathForRoute('exams')}
+                onClick={(e) => handleAnchorNav(e, 'exams')}
                 className="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-base border border-slate-300 dark:border-slate-700 shadow-xs transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
               >
                 <span>Explore Exam Practice</span>
                 <ArrowRight className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-              </button>
+              </a>
 
-              <button
+              <a
                 id="hero-learn-touch-typing-cta"
-                type="button"
-                onClick={() => onNavigate('touch-typing')}
+                href={getPathForRoute('touch-typing')}
+                onClick={(e) => handleAnchorNav(e, 'touch-typing')}
                 className="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-base shadow-md transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
               >
                 <Hand className="w-5 h-5" />
                 <span>Learn Touch Typing</span>
-              </button>
+              </a>
             </div>
 
             {/* Quick Badges */}
@@ -265,14 +259,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               Select Your Target Government Exam
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('exams')}
+          <a
+            href={getPathForRoute('exams')}
+            onClick={(e) => handleAnchorNav(e, 'exams')}
             className="text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center space-x-1 cursor-pointer"
           >
             <span>View All Exam Patterns</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
@@ -325,13 +319,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Play className="w-3 h-3 fill-current" />
                   <span>Start Test</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('exam-detail', exam.id)}
+                <a
+                  href={getPathForRoute('exam-detail', exam.id)}
+                  onClick={(e) => handleAnchorNav(e, 'exam-detail', exam.id)}
                   className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
                 >
                   Pattern
-                </button>
+                </a>
               </div>
             </div>
           ))}
@@ -375,13 +369,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('hindi-typing')}
+              <a
+                href={getPathForRoute('hindi-typing')}
+                onClick={(e) => handleAnchorNav(e, 'hindi-typing')}
                 className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
               >
                 Open Hindi Typing Hub →
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => onStartTest('cpct', 'hindi', 900)}
@@ -426,13 +420,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('english-typing')}
+              <a
+                href={getPathForRoute('english-typing')}
+                onClick={(e) => handleAnchorNav(e, 'english-typing')}
                 className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
               >
                 Open English Typing Hub →
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => onStartTest('ssc-chsl', 'english', 600)}
@@ -460,14 +454,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('touch-typing')}
+            <a
+              href={getPathForRoute('touch-typing')}
+              onClick={(e) => handleAnchorNav(e, 'touch-typing')}
               className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-sm shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer"
             >
               <Hand className="w-4 h-4" />
               <span>Start Touch Typing Course →</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -536,13 +530,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Practice Passages</span>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Popular Exam Passages</h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('practice')}
+          <a
+            href={getPathForRoute('typing-test')}
+            onClick={(e) => handleAnchorNav(e, 'typing-test')}
             className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 cursor-pointer"
           >
-            Browse All Passages →
-          </button>
+            Open Full Typing Simulator →
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
@@ -590,7 +584,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <div className="space-y-3">
-          {homeFaqs.map((faq, idx) => {
+          {HOME_FAQS.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
             return (
               <div
@@ -602,12 +596,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                   className="w-full text-left p-4 sm:p-5 flex items-center justify-between font-bold text-sm text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
                 >
-                  <span>{faq.q}</span>
+                  <span>{faq.question}</span>
                   <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'}`} />
                 </button>
                 {isOpen && (
                   <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
-                    {faq.a}
+                    {faq.answer}
                   </div>
                 )}
               </div>

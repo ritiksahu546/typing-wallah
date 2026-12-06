@@ -230,6 +230,7 @@ function AppContent() {
               initialDuration={testDuration}
               initialLayout={hindiLayout}
               initialMode="practice"
+              showGuideSection={true}
               user={profile}
               onNavigate={handleNavigate}
             />

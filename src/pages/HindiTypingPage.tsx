@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
+import { HINDI_EXAM_BENCHMARKS, HINDI_TYPING_FAQS } from '../data/seoContent';
 import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
@@ -148,45 +149,107 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
         <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 shadow-xs">
           <div className="flex items-center space-x-2">
             <Award className="w-5 h-5 text-amber-600" />
-            <h3 className="font-bold text-slate-900 text-base">
-              Remington GAIL Guide (Mangal)
-            </h3>
+            <h2 className="font-bold text-slate-900 text-base">
+              Remington GAIL Guide (Mangal Unicode)
+            </h2>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Preferred by candidates transitioning from KrutiDev 010. Keystrokes correspond to typewriter mechanical keys.
+            Preferred by candidates transitioning from KrutiDev 010. Keystrokes map directly to traditional typewriter positions using Mangal Unicode.
           </p>
           <ul className="space-y-1.5 text-xs text-slate-600">
-            <li>• <strong>k</strong> = ा (Aa Matra)</li>
-            <li>• <strong>e</strong> = म, <strong>Shift+e</strong> = ?</li>
-            <li>• <strong>f</strong> = िक (Small I Matra), <strong>h</strong> = ी (Big I Matra)</li>
-            <li>• <strong>d</strong> = क् (Half Ka) / Halant</li>
+            <li>• <strong>k</strong> = ा (Aa Matra), <strong>s</strong> = े (E Matra), <strong>a</strong> = ं (Anusvara)</li>
+            <li>• <strong>e</strong> = म, <strong>Shift+e</strong> = म्, <strong>r</strong> = त, <strong>j</strong> = र, <strong>g</strong> = ह</li>
+            <li>• <strong>f</strong> = ि (Chhoti I Matra), <strong>h</strong> = ी (Badi I Matra)</li>
+            <li>• <strong>d</strong> = क, <strong>Shift+d</strong> = क् (Half Ka), <strong>=</strong> = ् (Halant / Virama)</li>
           </ul>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 shadow-xs">
           <div className="flex items-center space-x-2">
             <Sparkles className="w-5 h-5 text-blue-600" />
-            <h3 className="font-bold text-slate-900 text-base">
-              InScript Layout Guide (C-DAC Standard)
-            </h3>
+            <h2 className="font-bold text-slate-900 text-base">
+              InScript Layout Guide (BIS IS 13194 / C-DAC)
+            </h2>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
-            The national standard layout. Built on linguistic logic: Left hand = Vowels, Right hand = Consonants.
+            The national phonetic standard layout: Left hand controls vowels and matras, while Right hand controls Devanagari consonants.
           </p>
           <ul className="space-y-1.5 text-xs text-slate-600">
-            <li>• <strong>d</strong> = ् (Halant / Virama - forms conjuncts automatically)</li>
-            <li>• <strong>k</strong> = क, <strong>l</strong> = त, <strong>j</strong> = र</li>
-            <li>• <strong>e</strong> = ा, <strong>r</strong> = ी, <strong>w</strong> = ू</li>
-            <li>• Cleanest layout with zero obscure Alt codes needed</li>
+            <li>• <strong>d</strong> = ् (Halant / Virama — joins any two consonants into conjuncts)</li>
+            <li>• <strong>k</strong> = क, <strong>l</strong> = त, <strong>j</strong> = र, <strong>h</strong> = प, <strong>u</strong> = ह</li>
+            <li>• <strong>e</strong> = ा, <strong>f</strong> = ि, <strong>r</strong> = ी, <strong>g</strong> = ु, <strong>t</strong> = ू, <strong>w</strong> = ै</li>
+            <li>• Standardized across Windows and Linux with zero Alt-code memorization</li>
           </ul>
         </div>
       </div>
 
+      {/* Hindi Government Exam Benchmarks Table */}
+      <section className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-black text-slate-900">
+              Hindi Typing Speed &amp; Layout Requirements by Exam
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Verified Hindi qualifying speeds, durations, and permissible error thresholds across central and state exams.
+            </p>
+          </div>
+          <a
+            href="/mp-cpct-typing-test"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onNavigate('cpct');
+              }
+            }}
+            className="text-xs font-bold text-amber-700 hover:text-amber-800 underline underline-offset-4"
+          >
+            Open Dedicated MP CPCT Portal →
+          </a>
+        </div>
+
+        <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-xs">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px] tracking-wider">
+                <th className="py-3 px-4 font-bold">Examination</th>
+                <th className="py-3 px-4 font-bold">Duration</th>
+                <th className="py-3 px-4 font-bold">Hindi Qualifying Speed</th>
+                <th className="py-3 px-4 font-bold">Evaluation &amp; Error Rule</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              {HINDI_EXAM_BENCHMARKS.map((row) => (
+                <tr key={row.examId} className="hover:bg-amber-50/40 transition-colors">
+                  <td className="py-3 px-4 font-bold text-slate-900">
+                    <a
+                      href={`/exam/${row.examId}`}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          onNavigate('exam-detail', row.examId);
+                        }
+                      }}
+                      className="text-blue-700 hover:underline"
+                    >
+                      {row.examName}
+                    </a>
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">{row.durationLabel}</td>
+                  <td className="py-3 px-4 font-semibold text-amber-800">{row.hindiTarget}</td>
+                  <td className="py-3 px-4 text-slate-600">{row.errorRule}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Hindi Practice Passages */}
       <div className="space-y-4">
-        <h3 className="text-xl font-black text-slate-900">
+        <h2 className="text-xl font-black text-slate-900">
           Curated Hindi Passages for Government Exams
-        </h3>
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {hindiPassages.map((pass) => (
             <div
@@ -200,7 +263,7 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
                   </span>
                   <span className="text-slate-400">{pass.wordCount} words</span>
                 </div>
-                <h4 className="font-bold text-slate-900 text-base mt-2 font-hindi">{pass.title}</h4>
+                <h3 className="font-bold text-slate-900 text-base mt-2 font-hindi">{pass.title}</h3>
                 <p className="text-xs text-slate-600 mt-1 line-clamp-3 font-hindi leading-relaxed">
                   {pass.content}
                 </p>
@@ -221,6 +284,83 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
           ))}
         </div>
       </div>
+
+      {/* Hindi Typing FAQs */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-black text-slate-900">
+          Hindi Typing Test Frequently Asked Questions
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {HINDI_TYPING_FAQS.map((faq, idx) => (
+            <article
+              key={idx}
+              className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-xs"
+            >
+              <h3 className="text-sm sm:text-base font-bold text-slate-900">{faq.question}</h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Related Resources */}
+      <nav
+        aria-label="Related Hindi typing resources"
+        className="bg-slate-100 rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3 text-xs font-bold"
+      >
+        <span className="text-slate-500 uppercase tracking-wider text-[11px]">Related Guides:</span>
+        <a
+          href="/typing-test"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              onNavigate('typing-test');
+            }
+          }}
+          className="text-blue-700 hover:underline"
+        >
+          Online Typing Test Simulator
+        </a>
+        <span aria-hidden="true" className="text-slate-300">•</span>
+        <a
+          href="/english-typing-test"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              onNavigate('english-typing');
+            }
+          }}
+          className="text-blue-700 hover:underline"
+        >
+          English Typing Master Hub
+        </a>
+        <span aria-hidden="true" className="text-slate-300">•</span>
+        <a
+          href="/learn-touch-typing"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              onNavigate('touch-typing');
+            }
+          }}
+          className="text-blue-700 hover:underline"
+        >
+          Learn Touch Typing Course
+        </a>
+        <span aria-hidden="true" className="text-slate-300">•</span>
+        <a
+          href="/blog"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              onNavigate('blog');
+            }
+          }}
+          className="text-blue-700 hover:underline"
+        >
+          InScript vs Remington GAIL Guide
+        </a>
+      </nav>
     </div>
   );
 };

@@ -17,6 +17,20 @@ export interface HomePassagePreview {
 export const TOTAL_BUILTIN_PASSAGES = 29;
 export const TOTAL_BUILTIN_LESSONS = 92;
 
+export const COURSE_LEVEL_SUMMARY_LABELS: string[] = [
+  'Level 1: Home Row: Home Row Foundation',
+  'Level 2: Top Row: Upper Row Mastery',
+  'Level 3: Bottom Row: Lower Row & Alphabet',
+  'Level 4: Complete Letters: Letter Combinations & Words',
+  'Level 5: Capital Letters: Shift Keys & Proper Names',
+  'Level 6: Numbers: Top Number Row',
+  'Level 7: Special Keys: Punctuation & Syntax',
+  'Level 8: Word Building: Vocabulary & Flow',
+  'Level 9: Sentence Practice: Natural Prose & Punctuation',
+  'Level 10: Speed Training: 20 to 50 WPM Ladder',
+  'Level 11: Exam Preparation: Official Government Mock Tests'
+];
+
 export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
   {
     id: 'eng-free-01',
