@@ -101,31 +101,34 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       id="main-navbar"
-      className="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
+      className="sticky top-0 z-40 w-full max-w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8 h-16">
+      <div className="w-full max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-5">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3 h-16 min-w-0">
           {/* Zone 1: Brand Wordmark */}
           <a
             id="brand-logo-container"
             {...makeLinkProps('home')}
-            className="flex items-center gap-2.5 cursor-pointer group shrink-0 whitespace-nowrap text-left"
+            className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 min-w-0 whitespace-nowrap text-left"
           >
-            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
-              <Keyboard className="w-5 h-5" aria-hidden="true" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
+              <Keyboard className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </div>
-            <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
+            <span className="text-sm sm:text-base xl:text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
               TYPING <span className="text-blue-600 dark:text-blue-400">WALLAH</span>
             </span>
           </a>
 
           {/* Zone 2: Primary Navigation Links (Crawlable <a href> links) */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 text-sm font-semibold">
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-2.5 xl:gap-3 text-xs xl:text-[13px] font-semibold"
+          >
             <a
               id="nav-home"
               {...makeLinkProps('home')}
               aria-current={activePage === 'home' ? 'page' : undefined}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`py-1 transition-colors whitespace-nowrap shrink cursor-pointer ${
                 activePage === 'home'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -138,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="nav-tests"
               {...makeLinkProps('typing-test')}
               aria-current={activePage === 'typing-test' ? 'page' : undefined}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`py-1 transition-colors whitespace-nowrap shrink cursor-pointer ${
                 activePage === 'typing-test'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -151,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="nav-touch-typing"
               {...makeLinkProps('touch-typing')}
               aria-current={activePage === 'touch-typing' ? 'page' : undefined}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`py-1 transition-colors whitespace-nowrap shrink cursor-pointer ${
                 activePage === 'touch-typing'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -164,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="nav-efficiency-test"
               {...makeLinkProps('efficiency-test')}
               aria-current={activePage === 'efficiency-test' ? 'page' : undefined}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`py-1 transition-colors whitespace-nowrap shrink cursor-pointer ${
                 activePage === 'efficiency-test'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -174,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             {/* Exams Dropdown */}
-            <div className="relative" ref={examsRef}>
+            <div className="relative shrink-0" ref={examsRef}>
               <button
                 id="nav-exams-dropdown"
                 type="button"
@@ -199,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div
                   id="exams-menu-dropdown"
                   role="menu"
-                  className="absolute left-0 mt-2 w-72 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
+                  className="absolute left-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
                 >
                   <div className="px-3 py-1.5 text-xs font-semibold text-slate-400 dark:text-slate-500">
                     Official Exam Simulators
@@ -238,8 +241,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </div>
 
+            {/* Lower-priority items shown inline at xl+ and available in hamburger drawer below xl */}
             {/* Languages Dropdown */}
-            <div className="relative" ref={langRef}>
+            <div className="relative hidden xl:block shrink-0" ref={langRef}>
               <button
                 id="nav-lang-dropdown"
                 type="button"
@@ -264,7 +268,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div
                   id="lang-menu-dropdown"
                   role="menu"
-                  className="absolute left-0 mt-2 w-64 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
+                  className="absolute left-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
                 >
                   <a
                     id="dropdown-hindi-typing"
@@ -293,7 +297,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="nav-leaderboard"
               {...makeLinkProps('leaderboard')}
               aria-current={activePage === 'leaderboard' ? 'page' : undefined}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`hidden xl:inline-flex py-1 transition-colors whitespace-nowrap shrink cursor-pointer ${
                 activePage === 'leaderboard'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -306,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="nav-pricing"
               {...makeLinkProps('pricing')}
               aria-current={activePage === 'pricing' ? 'page' : undefined}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`hidden xl:inline-flex py-1 transition-colors whitespace-nowrap shrink cursor-pointer ${
                 activePage === 'pricing'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -319,7 +323,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="nav-blog"
               {...makeLinkProps('blog')}
               aria-current={activePage === 'blog' || activePage === 'blog-post' ? 'page' : undefined}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`hidden xl:inline-flex py-1 transition-colors whitespace-nowrap shrink cursor-pointer ${
                 activePage === 'blog' || activePage === 'blog-post'
                   ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -330,12 +334,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Zone 3: Actions & Account */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 xl:gap-2 shrink-0">
             <button
               id="theme-toggle-btn"
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label="Toggle theme"
             >
@@ -347,7 +351,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {user.isLoggedIn ? (
-              <div className="relative" ref={userMenuRef}>
+              <div className="relative shrink-0" ref={userMenuRef}>
                 <button
                   id="nav-user-profile-btn"
                   type="button"
@@ -355,22 +359,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-haspopup="true"
                   aria-controls="nav-user-dropdown"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="flex items-center gap-1.5 px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
                     {user.avatarSeed || (user.name ? user.name.slice(0, 1).toUpperCase() : 'U')}
                   </div>
-                  <span className="hidden sm:inline font-bold text-xs text-slate-800 dark:text-slate-100 max-w-[100px] truncate">
+                  <span className="hidden sm:inline font-bold text-xs text-slate-800 dark:text-slate-100 max-w-[84px] truncate">
                     {(user.name || 'Candidate').split(' ')[0]}
                   </span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${userDropdownOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  <ChevronDown className={`hidden sm:block w-3.5 h-3.5 text-slate-400 transition-transform ${userDropdownOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
 
                 {userDropdownOpen && (
                   <div
                     id="nav-user-dropdown"
                     role="menu"
-                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
+                    className="absolute right-0 mt-2 w-56 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50"
                   >
                     <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-700">
                       <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{user.name}</p>
@@ -416,9 +420,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 id="nav-login-btn"
                 type="button"
                 onClick={onOpenAuth}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="hidden sm:flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                <User className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+                <User className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
                 <span>Login / Sign Up</span>
               </button>
             )}
@@ -426,7 +430,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               id="header-start-test-cta"
               {...makeLinkProps('typing-test')}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+              className="px-2.5 sm:px-3 xl:px-3.5 py-1.5 xl:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
             >
               <span>Start Test</span>
             </a>
@@ -437,7 +441,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu-drawer"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="xl:hidden p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
@@ -446,12 +450,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Medium-Screen Drawer */}
       {mobileMenuOpen && (
         <nav
           id="mobile-menu-drawer"
           aria-label="Mobile Navigation"
-          className="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="xl:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
           {user.isLoggedIn && (
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 mb-2">
