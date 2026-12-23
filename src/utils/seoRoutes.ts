@@ -30,7 +30,7 @@ export interface PublicSeoRoute {
 const VALID_EXAM_IDS = new Set<string>(Object.keys(EXAMS_DATA));
 const VALID_BLOG_SLUGS = new Set<string>(BLOG_POSTS.map((post) => post.slug));
 
-const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
+export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/',
     page: 'home',
@@ -46,17 +46,65 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/typing-test',
     page: 'typing-test',
-    title: `Online Typing Test Simulator (1–15 Min Exam Mode) | ${SITE_NAME}`,
+    title: `Apna Passage Paste Karke Hindi Typing Practice & Test | ${SITE_NAME}`,
     description:
-      'Practice free English and Hindi typing tests with 1 to 15-minute timers, Net WPM, Gross WPM, KDPH, and Full & Half mistake breakdown.',
+      'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.',
     h1: 'Online Government Exam Typing Test Simulator',
     summary:
-      'Practice timed English (QWERTY) and Hindi (Mangal Remington GAIL & InScript) typing tests with official Gross WPM, Net WPM, KDPH, and Full/Half mistake evaluation.',
+      'Practice timed English (QWERTY) and Hindi (Mangal Remington GAIL & InScript) typing tests or paste your own custom passage privately in your browser with official Gross WPM, Net WPM, KDPH, and Full/Half mistake evaluation.',
     changefreq: 'daily',
     priority: '0.95',
     breadcrumbs: [
       { label: 'Home', path: '/' },
       { label: 'Typing Test', path: '/typing-test' }
+    ]
+  },
+  {
+    path: '/custom-typing-test',
+    page: 'custom-typing-test',
+    title: `Custom Typing Test — Paste Your Own Hindi & English Passage | ${SITE_NAME}`,
+    description:
+      'Practice typing on your own Hindi (Mangal Unicode — Remington GAIL, Remington CBI & InScript) or English text. Save up to 20 private passages in your browser with zero server upload.',
+    h1: 'Custom Typing Test — Practice With Your Own Passage',
+    summary:
+      'Paste any Hindi Mangal Unicode or English passage, save a private local library in your browser, select verified keyboard layouts and exam timers, and practice with real-time Gross WPM, Net WPM, KDPH, and mistake diagnostics.',
+    changefreq: 'weekly',
+    priority: '0.88',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Custom Typing Test', path: '/custom-typing-test' }
+    ]
+  },
+  {
+    path: '/daily-challenge',
+    page: 'daily-challenge',
+    title: `Daily Typing Challenge — Hindi & English Streak Practice | ${SITE_NAME}`,
+    description:
+      'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.',
+    h1: 'Daily Typing Challenge — 5-Minute Daily Speed Drill',
+    summary:
+      'Daily 5-minute curated typing challenges for Hindi and English government exam aspirants. Build consistent typing habits, increase Net WPM, and track your daily streak privately in your browser.',
+    changefreq: 'daily',
+    priority: '0.90',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Daily Challenge', path: '/daily-challenge' }
+    ]
+  },
+  {
+    path: '/passages',
+    page: 'passages',
+    title: `Exam Typing Passage Library — Curated Hindi & English Papers | ${SITE_NAME}`,
+    description:
+      'Browse and practice curated Hindi (Mangal Unicode) and English typing passages for SSC, MP CPCT, RRB, and High Court exams with 1 to 15-minute timers.',
+    h1: 'Exam Typing Passage Library',
+    summary:
+      'Comprehensive library of curated government exam typing passages across SSC, MP CPCT, RRB NTPC, and Court patterns. Filter by language, exam, category, and difficulty, or launch timed practice tests.',
+    changefreq: 'weekly',
+    priority: '0.88',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Passage Library', path: '/passages' }
     ]
   },
   {
@@ -134,6 +182,38 @@ const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     breadcrumbs: [
       { label: 'Home', path: '/' },
       { label: 'Efficiency Test', path: '/efficiency-test' }
+    ]
+  },
+  {
+    path: '/hindi-font-converter',
+    page: 'font-converter',
+    title: `Kruti Dev 010 to Mangal Unicode Font Converter | ${SITE_NAME}`,
+    description:
+      'Free online bidirectional Hindi font converter between Kruti Dev 010 / DevLys 010 and Mangal Unicode. 100% private in browser with zero server upload.',
+    h1: 'Kruti Dev 010 & DevLys ⇄ Mangal Unicode Converter',
+    summary:
+      'Instantly convert legacy Kruti Dev and DevLys typing passages to modern Unicode Mangal with accurate chhoti i matra and reph placement. Copy or launch directly into typing practice.',
+    changefreq: 'weekly',
+    priority: '0.85',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Hindi Font Converter', path: '/hindi-font-converter' }
+    ]
+  },
+  {
+    path: '/wpm-calculator',
+    page: 'wpm-calculator',
+    title: `Typing Speed (WPM) & KDPH Calculator — Official Exam Scoring | ${SITE_NAME}`,
+    description:
+      'Calculate Gross WPM, Net WPM, Key Depressions Per Hour (KDPH), and error percentage for SSC CHSL, CGL DEST, MP CPCT, and RRB NTPC with full/half mistake deductions.',
+    h1: 'Typing Speed (WPM) & KDPH Calculator',
+    summary:
+      'Interactive typing calculator supporting official exam formulas for SSC, MP CPCT, RRB NTPC, and High Courts with real-time Gross WPM, Net WPM, KDPH, and qualifying cutoff evaluation.',
+    changefreq: 'weekly',
+    priority: '0.88',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'WPM Calculator', path: '/wpm-calculator' }
     ]
   },
   {
@@ -388,6 +468,9 @@ export const VALID_STATIC_PATHS = new Set<string>([
   '/',
   '/index.html',
   '/typing-test',
+  '/custom-typing-test',
+  '/daily-challenge',
+  '/passages',
   '/practice',
   '/mock-tests',
   '/english-typing-test',

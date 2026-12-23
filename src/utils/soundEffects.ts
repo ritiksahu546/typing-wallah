@@ -20,8 +20,40 @@ function getAudioContext(): AudioContext | null {
   return sharedAudioCtx;
 }
 
-export function playTypingFeedbackSound(type: 'click' | 'error' | 'complete' = 'click'): void {
+export type SoundTheme = 'mechanical' | 'typewriter' | 'soft' | 'off';
+
+const SOUND_THEME_STORAGE_KEY = 'typing_wallah_sound_theme';
+
+let inMemorySoundTheme: SoundTheme = 'mechanical';
+
+export function getStoredSoundTheme(): SoundTheme {
+  if (typeof localStorage === 'undefined') return inMemorySoundTheme;
+  const val = localStorage.getItem(SOUND_THEME_STORAGE_KEY);
+  if (val === 'mechanical' || val === 'typewriter' || val === 'soft' || val === 'off') {
+    return val;
+  }
+  return 'mechanical';
+}
+
+export function setStoredSoundTheme(theme: SoundTheme): void {
+  inMemorySoundTheme = theme;
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(SOUND_THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore quota errors
+    }
+  }
+}
+
+export function playTypingFeedbackSound(
+  type: 'click' | 'error' | 'complete' = 'click',
+  themeOverride?: SoundTheme
+): void {
   try {
+    const theme = themeOverride ?? getStoredSoundTheme();
+    if (theme === 'off') return;
+
     const ctx = getAudioContext();
     if (!ctx) return;
 
@@ -49,10 +81,33 @@ export function playTypingFeedbackSound(type: 'click' | 'error' | 'complete' = '
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.35);
-    } else {
+    } else if (theme === 'typewriter') {
+      // Metallic thud of manual typewriter striker
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.025);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.03);
+    } else if (theme === 'soft') {
+      // Soft gentle muffled click
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(560, now);
-      gain.gain.setValueAtTime(0.025, now);
+      osc.frequency.setValueAtTime(420, now);
+      gain.gain.setValueAtTime(0.018, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.025);
+    } else {
+      // Mechanical switch click (default)
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(680, now);
+      osc.frequency.exponentialRampToValueAtTime(420, now + 0.025);
+      gain.gain.setValueAtTime(0.03, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -61,5 +116,25 @@ export function playTypingFeedbackSound(type: 'click' | 'error' | 'complete' = '
     }
   } catch {
     // Ignore audio context restrictions when autoplay policy blocks playback
+  }
+}
+
+export function playCadenceTick(): void {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(880, now);
+    gain.gain.setValueAtTime(0.015, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.02);
+  } catch {
+    // Ignore audio errors
   }
 }

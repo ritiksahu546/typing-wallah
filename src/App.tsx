@@ -5,10 +5,12 @@ import { BLOG_POSTS } from './data/blogs';
 import { StorageService } from './services/storageService';
 import { getPathForRoute, parseRouteFromPath, updatePageSeo } from './utils/seo';
 import { trackEvent, trackPageView } from './services/analytics';
+import { isUserPastedPassageId } from './utils/customPassage';
 
 // Layout Components
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { AnalyticsConsentBanner } from './components/AnalyticsConsentBanner';
 
 // Eager HomePage for instant initial paint; lazy-load secondary routes and modals to minimize main bundle
@@ -21,6 +23,9 @@ const AuthModal = lazy(() =>
 const TypingTestPage = lazy(() =>
   import('./pages/TypingTestPage').then((m) => ({ default: m.TypingTestPage }))
 );
+const CustomTypingTestPage = lazy(() =>
+  import('./pages/CustomTypingTestPage').then((m) => ({ default: m.CustomTypingTestPage }))
+);
 const LearnTouchTypingPage = lazy(() =>
   import('./pages/LearnTouchTypingPage').then((m) => ({ default: m.LearnTouchTypingPage }))
 );
@@ -29,6 +34,12 @@ const EfficiencyTestPage = lazy(() =>
 );
 const CpctPortalPage = lazy(() =>
   import('./pages/CpctPortalPage').then((m) => ({ default: m.CpctPortalPage }))
+);
+const DailyChallengePage = lazy(() =>
+  import('./pages/DailyChallengePage').then((m) => ({ default: m.DailyChallengePage }))
+);
+const PassagesPage = lazy(() =>
+  import('./pages/PassagesPage').then((m) => ({ default: m.PassagesPage }))
 );
 const ExamDetailPage = lazy(() =>
   import('./pages/ExamDetailPage').then((m) => ({ default: m.ExamDetailPage }))
@@ -41,6 +52,12 @@ const HindiTypingPage = lazy(() =>
 );
 const EnglishTypingPage = lazy(() =>
   import('./pages/EnglishTypingPage').then((m) => ({ default: m.EnglishTypingPage }))
+);
+const HindiFontConverterPage = lazy(() =>
+  import('./pages/HindiFontConverterPage').then((m) => ({ default: m.HindiFontConverterPage }))
+);
+const WpmCalculatorPage = lazy(() =>
+  import('./pages/WpmCalculatorPage').then((m) => ({ default: m.WpmCalculatorPage }))
 );
 const UserDashboardPage = lazy(() =>
   import('./pages/UserDashboardPage').then((m) => ({ default: m.UserDashboardPage }))
@@ -174,9 +191,10 @@ function AppContent() {
     layout?: HindiKeyboardLayout,
     passageId?: string
   ) => {
+    const isCustomPasted = isUserPastedPassageId(passageId);
     if (examId) {
       setSelectedExamId(examId);
-      setTestMode('exam');
+      setTestMode(isCustomPasted ? 'practice' : 'exam');
       trackEvent('exam_selected', {
         exam_type: examId,
         typing_language: lang,
@@ -249,6 +267,13 @@ function AppContent() {
             />
           )}
 
+          {activePage === 'custom-typing-test' && (
+            <CustomTypingTestPage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
+
           {activePage === 'touch-typing' && (
             <LearnTouchTypingPage
               onStartExam={handleStartTest}
@@ -260,6 +285,20 @@ function AppContent() {
 
           {(activePage === 'cpct' || activePage === 'cpct-portal') && (
             <CpctPortalPage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'daily-challenge' && (
+            <DailyChallengePage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'passages' && (
+            <PassagesPage
               onStartTest={handleStartTest}
               onNavigate={handleNavigate}
             />
@@ -304,6 +343,20 @@ function AppContent() {
             <EnglishTypingPage
               onStartTest={handleStartTest}
               onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'font-converter' && (
+            <HindiFontConverterPage
+              onNavigate={handleNavigate}
+              onStartTest={handleStartTest}
+            />
+          )}
+
+          {activePage === 'wpm-calculator' && (
+            <WpmCalculatorPage
+              onNavigate={handleNavigate}
+              onStartTest={handleStartTest}
             />
           )}
 
@@ -363,7 +416,20 @@ function AppContent() {
       </main>
 
       {/* Universal Footer with Trust Disclaimer (hidden during typing test sessions) */}
-      {!isTypingSession && <Footer onNavigate={handleNavigate} />}
+      {!isTypingSession && (
+        <div className="pb-16 lg:pb-0">
+          <Footer onNavigate={handleNavigate} />
+        </div>
+      )}
+
+      {/* Mobile Bottom Navigation (hidden during active typing sessions) */}
+      {!isTypingSession && (
+        <MobileBottomNav
+          activePage={activePage}
+          onNavigate={handleNavigate}
+          isLoggedIn={profile.isLoggedIn}
+        />
+      )}
 
       {/* Opt-in GA4 Consent Banner (production domain only, hidden during active typing sessions) */}
       <AnalyticsConsentBanner onNavigate={handleNavigate} hidden={isTypingSession} />

@@ -48,6 +48,12 @@ export function getPathForRoute(
       return '/';
     case 'typing-test':
       return '/typing-test';
+    case 'custom-typing-test':
+      return '/custom-typing-test';
+    case 'daily-challenge':
+      return '/daily-challenge';
+    case 'passages':
+      return '/passages';
     case 'practice':
       return '/practice';
     case 'mock-tests':
@@ -60,6 +66,10 @@ export function getPathForRoute(
       return '/learn-touch-typing';
     case 'efficiency-test':
       return '/efficiency-test';
+    case 'font-converter':
+      return '/hindi-font-converter';
+    case 'wpm-calculator':
+      return '/wpm-calculator';
     case 'cpct':
     case 'cpct-portal':
       return '/mp-cpct-typing-test';
@@ -107,12 +117,17 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   if (clean === '/' || clean === '/index.html') return { page: 'home' };
   if (clean === '/login') return { page: 'home', openAuthModal: true };
   if (clean === '/typing-test') return { page: 'typing-test' };
+  if (clean === '/custom-typing-test') return { page: 'custom-typing-test' };
+  if (clean === '/daily-challenge') return { page: 'daily-challenge' };
+  if (clean === '/passages') return { page: 'passages' };
   if (clean === '/practice') return { page: 'practice' };
   if (clean === '/mock-tests') return { page: 'mock-tests' };
   if (clean === '/english-typing-test' || clean === '/english-typing') return { page: 'english-typing' };
   if (clean === '/hindi-typing-test' || clean === '/hindi-typing') return { page: 'hindi-typing' };
   if (clean === '/learn-touch-typing' || clean === '/touch-typing') return { page: 'touch-typing' };
   if (clean === '/efficiency-test') return { page: 'efficiency-test' };
+  if (clean === '/hindi-font-converter' || clean === '/font-converter') return { page: 'font-converter' };
+  if (clean === '/wpm-calculator' || clean === '/typing-calculator') return { page: 'wpm-calculator' };
   if (clean === '/mp-cpct-typing-test' || clean === '/cpct' || clean === '/cpct-portal') return { page: 'cpct' };
   if (clean === '/exams' || clean === '/seo-page') return { page: 'exams' };
   if (clean === '/dashboard') return { page: 'dashboard' };
@@ -167,6 +182,12 @@ export function getBreadcrumbsForRoute(
       return [home];
     case 'typing-test':
       return [home, { label: 'Typing Test', path: '/typing-test' }];
+    case 'custom-typing-test':
+      return [home, { label: 'Custom Typing Test', path: '/custom-typing-test' }];
+    case 'daily-challenge':
+      return [home, { label: 'Daily Challenge', path: '/daily-challenge' }];
+    case 'passages':
+      return [home, { label: 'Passage Library', path: '/passages' }];
     case 'exam-detail': {
       const exam = examId ? EXAMS_DATA[examId] : EXAMS_DATA.cpct;
       return [home, { label: 'Govt Exams', path: '/exams' }, { label: exam?.name || 'Exam', path: getPathForRoute(page, examId) }];
@@ -188,6 +209,10 @@ export function getBreadcrumbsForRoute(
       return [home, { label: 'Learn Touch Typing', path: '/learn-touch-typing' }];
     case 'efficiency-test':
       return [home, { label: 'Efficiency Test', path: '/efficiency-test' }];
+    case 'font-converter':
+      return [home, { label: 'Hindi Font Converter', path: '/hindi-font-converter' }];
+    case 'wpm-calculator':
+      return [home, { label: 'WPM Calculator', path: '/wpm-calculator' }];
     case 'exams':
     case 'seo-page':
       return [home, { label: 'Govt Exams', path: '/exams' }];
@@ -229,9 +254,24 @@ export function getPageSeoMetadata(
 
   switch (page) {
     case 'typing-test':
-      title = `Online Typing Test Simulator (1–15 Min Exam Mode) | ${SITE_NAME}`;
+      title = `Apna Passage Paste Karke Hindi Typing Practice & Test | ${SITE_NAME}`;
       description =
-        'Practice free English and Hindi typing tests with 1 to 15-minute timers, Net WPM, Gross WPM, KDPH, and Full & Half mistake breakdown.';
+        'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.';
+      break;
+    case 'custom-typing-test':
+      title = `Custom Typing Test — Paste Your Own Hindi & English Passage | ${SITE_NAME}`;
+      description =
+        'Practice typing on your own Hindi (Mangal Unicode — Remington GAIL, Remington CBI & InScript) or English text. Save up to 20 private passages in your browser with zero server upload.';
+      break;
+    case 'daily-challenge':
+      title = `Daily Typing Challenge — Hindi & English Streak Practice | ${SITE_NAME}`;
+      description =
+        'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.';
+      break;
+    case 'passages':
+      title = `Exam Typing Passage Library — Curated Hindi & English Papers | ${SITE_NAME}`;
+      description =
+        'Browse and practice curated Hindi (Mangal Unicode) and English typing passages for SSC, MP CPCT, RRB, and High Court exams with 1 to 15-minute timers.';
       break;
     case 'practice':
       title = `Practice Mode Typing Session | ${SITE_NAME}`;
@@ -260,6 +300,16 @@ export function getPageSeoMetadata(
       title = `MS Word & MS Excel Efficiency Test Simulator | ${SITE_NAME}`;
       description =
         'Practice government exam MS Word formatting and MS Excel formula efficiency papers in Practice and Exam modes with task-wise automated marking.';
+      break;
+    case 'font-converter':
+      title = `Kruti Dev 010 to Mangal Unicode Font Converter | ${SITE_NAME}`;
+      description =
+        'Free online bidirectional Hindi font converter between Kruti Dev 010 / DevLys 010 and Mangal Unicode. 100% private in browser with zero server upload.';
+      break;
+    case 'wpm-calculator':
+      title = `Typing Speed (WPM) & KDPH Calculator — Official Exam Scoring | ${SITE_NAME}`;
+      description =
+        'Calculate Gross WPM, Net WPM, Key Depressions Per Hour (KDPH), and error percentage for SSC CHSL, CGL DEST, MP CPCT, and RRB NTPC with full/half mistake deductions.';
       break;
     case 'cpct':
     case 'cpct-portal':

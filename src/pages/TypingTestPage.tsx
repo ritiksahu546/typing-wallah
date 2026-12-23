@@ -79,7 +79,7 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
                 Online Government Exam Typing Test Simulator
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Practice timed English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL and InScript) typing tests using the same split-screen layout, countdown timer, and mistake evaluation standards used across Indian central and state recruitment exams. Choose 1, 3, 5, 10, or 15-minute durations and switch between Practice Mode and Exam Mode at any time.
+                Practice timed English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL and InScript) typing tests using the same split-screen layout, countdown timer, and mistake evaluation standards used across Indian central and state recruitment exams. Choose 1, 2, 3, 5, 10, or 15-minute durations, paste your own custom passage (stored privately in your browser), and switch between Practice Mode and Exam Mode at any time.
               </p>
             </header>
 

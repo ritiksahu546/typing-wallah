@@ -10,7 +10,10 @@ import {
   Sparkles,
   Play,
   RefreshCw,
-  CheckCircle2
+  CheckCircle2,
+  ShieldCheck,
+  Award,
+  Calendar
 } from 'lucide-react';
 
 interface LeaderboardPageProps {
@@ -25,6 +28,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
 }) => {
   const [languageFilter, setLanguageFilter] = useState<'all' | 'english' | 'hindi'>('all');
   const [examFilter, setExamFilter] = useState<string>('all');
+  const [timeframeFilter, setTimeframeFilter] = useState<'all' | 'week' | 'today'>('all');
   const [firestoreLeaderboard, setFirestoreLeaderboard] = useState<LeaderboardItem[]>([]);
   const [isLoadingFirestore, setIsLoadingFirestore] = useState<boolean>(false);
 
@@ -47,6 +51,14 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         if (netWpm <= 0 || netWpm > 250 || accuracy < 0 || accuracy > 100) return;
 
         const isMe = Boolean(user.id && data.userId === user.id);
+        const isVerified = Boolean(
+          data.isVerified ||
+          data.ruleVerification === 'official' ||
+          data.serverVerified ||
+          data.verified === true
+        );
+        const timestamp = Number(data.timestamp) || (data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now());
+
         onlineItems.push({
           id: 'fs_' + docSnap.id,
           userId: data.userId,
@@ -59,7 +71,9 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           language: data.language === 'hindi' ? 'hindi' : 'english',
           date: data.date || 'Recent',
           isCurrentUser: isMe,
-          avatarSeed: (data.username || 'A').slice(0, 2).toUpperCase()
+          avatarSeed: (data.username || 'A').slice(0, 2).toUpperCase(),
+          isVerified,
+          timestamp
         });
       });
 
@@ -76,9 +90,10 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   }, [user.id]);
 
   // Validated local user test records
+  const userHistory = useMemo(() => StorageService.getTestHistory(), [user.id]);
+
   const combined = useMemo(() => {
-    const history = StorageService.getTestHistory();
-    const userLeaderboardItems: LeaderboardItem[] = history
+    const userLeaderboardItems: LeaderboardItem[] = userHistory
       .filter((t) => t.metrics.netWpm > 0 && t.metrics.netWpm <= 250)
       .map((t) => ({
         id: 'local_' + t.id,
@@ -96,7 +111,9 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           year: 'numeric'
         }),
         isCurrentUser: true,
-        avatarSeed: user.avatarSeed || 'GA'
+        avatarSeed: user.avatarSeed || 'GA',
+        isVerified: false,
+        timestamp: t.timestamp
       }));
 
     // Deduplicate by keeping highest score per (userId/username + examName + language)
@@ -109,10 +126,19 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
       }
     });
 
+    const now = Date.now();
+    const oneDayMs = 24 * 60 * 60 * 1000;
+    const oneWeekMs = 7 * oneDayMs;
+
     return Array.from(bestMap.values())
       .filter((item) => {
         if (languageFilter !== 'all' && item.language !== languageFilter) return false;
         if (examFilter !== 'all' && !item.examName.toLowerCase().includes(examFilter.toLowerCase())) return false;
+        if (timeframeFilter === 'today') {
+          if (item.timestamp && now - item.timestamp > oneDayMs) return false;
+        } else if (timeframeFilter === 'week') {
+          if (item.timestamp && now - item.timestamp > oneWeekMs) return false;
+        }
         return true;
       })
       .sort((a, b) => b.netWpm - a.netWpm || b.accuracy - a.accuracy)
@@ -120,7 +146,24 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         ...item,
         rank: index + 1
       }));
-  }, [firestoreLeaderboard, user.id, user.name, user.avatarSeed, languageFilter, examFilter]);
+  }, [firestoreLeaderboard, userHistory, user.id, user.name, user.avatarSeed, languageFilter, examFilter, timeframeFilter]);
+
+  const userBestRecord = useMemo(() => {
+    const list = userHistory.filter((t) => t.metrics.netWpm > 0);
+    if (list.length === 0) return null;
+    const top = list.reduce((prev, curr) => (curr.metrics.netWpm > prev.metrics.netWpm ? curr : prev), list[0]);
+    return {
+      netWpm: top.metrics.netWpm,
+      accuracy: top.metrics.accuracy,
+      examName: top.examName,
+      language: top.language
+    };
+  }, [userHistory]);
+
+  const userRank = useMemo(() => {
+    const found = combined.find((i) => i.isCurrentUser);
+    return found ? found.rank : 0;
+  }, [combined]);
 
   return (
     <div id="leaderboard-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -159,28 +202,85 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         </div>
       </div>
 
+      {/* Personal Best Record Card */}
+      {userBestRecord && (
+        <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white rounded-3xl p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+              <Award className="w-6 h-6 text-amber-300" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs uppercase font-bold tracking-wider text-blue-200">
+                  Your Personal Best Record
+                </span>
+                {userRank > 0 && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-xs">
+                    Current Rank #{userRank}
+                  </span>
+                )}
+              </div>
+              <div className="text-sm font-semibold text-white/90 mt-0.5">
+                {userBestRecord.examName} · <strong className="text-white font-mono text-base">{userBestRecord.netWpm} Net WPM</strong> ({userBestRecord.accuracy}% Accuracy)
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onStartTest(undefined, userBestRecord.language)}
+            className="px-5 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-xs hover:bg-blue-50 transition-colors shadow-sm shrink-0 cursor-pointer"
+          >
+            Improve Your Speed →
+          </button>
+        </div>
+      )}
+
       {/* Filter Toolbar */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
-        {/* Language Filter */}
-        <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold w-full md:w-auto">
-          {(['all', 'english', 'hindi'] as const).map((lang) => (
-            <button
-              key={lang}
-              type="button"
-              onClick={() => setLanguageFilter(lang)}
-              className={`flex-1 md:flex-none px-4 py-2 rounded-lg capitalize transition-all cursor-pointer ${
-                languageFilter === lang
-                  ? 'bg-white dark:bg-slate-700 text-blue-700 dark:text-blue-300 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400'
-              }`}
-            >
-              {lang === 'all' ? 'All Languages' : `${lang} Medium`}
-            </button>
-          ))}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+          {/* Language Filter */}
+          <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold w-full sm:w-auto">
+            {(['all', 'english', 'hindi'] as const).map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => setLanguageFilter(lang)}
+                className={`flex-1 sm:flex-none px-4 py-2 rounded-lg capitalize transition-all cursor-pointer ${
+                  languageFilter === lang
+                    ? 'bg-white dark:bg-slate-700 text-blue-700 dark:text-blue-300 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                {lang === 'all' ? 'All Languages' : `${lang} Medium`}
+              </button>
+            ))}
+          </div>
+
+          {/* Timeframe Filter */}
+          <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold w-full sm:w-auto">
+            {[
+              { id: 'all', label: 'All-Time' },
+              { id: 'week', label: 'This Week' },
+              { id: 'today', label: 'Today' }
+            ].map((tf) => (
+              <button
+                key={tf.id}
+                type="button"
+                onClick={() => setTimeframeFilter(tf.id as any)}
+                className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg capitalize transition-all cursor-pointer ${
+                  timeframeFilter === tf.id
+                    ? 'bg-white dark:bg-slate-700 text-blue-700 dark:text-blue-300 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                {tf.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Exam Filter Dropdown */}
-        <div className="flex items-center space-x-2 w-full md:w-auto justify-end">
+        <div className="flex items-center space-x-2 w-full lg:w-auto justify-end">
           <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Filter Exam:</span>
           <select
             value={examFilter}
@@ -279,11 +379,19 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                         </div>
                         <div className="font-semibold text-slate-900 dark:text-slate-100 flex flex-wrap items-center gap-1.5">
                           <span>{item.username}</span>
-                          {item.id.startsWith('local_') && (
+                          {item.isVerified ? (
+                            <span
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 text-[10px] font-bold"
+                              title="Verified Keystroke Telemetry"
+                            >
+                              <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                              <span>Verified</span>
+                            </span>
+                          ) : item.id.startsWith('local_') ? (
                             <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-bold uppercase tracking-wide">
                               Saved Locally
                             </span>
-                          )}
+                          ) : null}
                         </div>
                       </div>
                     </td>

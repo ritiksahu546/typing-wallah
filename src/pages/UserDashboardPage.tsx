@@ -1,9 +1,19 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ActivePage, ExamId, UserProfile, UserStatsSummary } from '../types';
+import {
+  ActivePage,
+  ExamId,
+  HindiKeyboardLayout,
+  SessionDiagnostics,
+  UserProfile,
+  UserStatsSummary
+} from '../types';
 import { StorageService } from '../services/storageService';
 import { EXAMS_DATA } from '../data/exams';
 import { useAuth } from '../context/AuthContext';
 import { SITE_BASE_URL } from '../config/siteConfig';
+import { getTodayDateString } from '../utils/dailyChallenge';
+import { buildMistakePracticeText } from '../engine/typingDiagnostics';
+import { buildUserPastedPassage } from '../utils/customPassage';
 import {
   Trophy,
   Zap,
@@ -19,14 +29,27 @@ import {
   Copy,
   Check,
   Gift,
-  Languages
+  Languages,
+  Flame,
+  Calendar,
+  AlertTriangle,
+  ArrowRight,
+  Activity,
+  Layers,
+  Award
 } from 'lucide-react';
 
 interface UserDashboardPageProps {
   user: UserProfile;
   onOpenAuth: () => void;
   onUserLogout: () => void;
-  onStartTest: (examId?: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
+  onStartTest: (
+    examId?: ExamId,
+    lang?: 'english' | 'hindi',
+    duration?: number,
+    layout?: HindiKeyboardLayout,
+    passageId?: string
+  ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
@@ -100,6 +123,82 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   };
 
   const targetExamInfo = EXAMS_DATA[user.targetExam];
+
+  const [latestDiagnostics, setLatestDiagnostics] = useState<SessionDiagnostics | null>(null);
+
+  useEffect(() => {
+    setLatestDiagnostics(StorageService.getLatestDiagnostics());
+  }, []);
+
+  const challengeState = useMemo(() => StorageService.getDailyChallengeState(), []);
+  const todayStr = useMemo(() => getTodayDateString(), []);
+  const todayChallengeDone = useMemo(() => {
+    return challengeState.history.some((h) => h.date === todayStr);
+  }, [challengeState, todayStr]);
+
+  const targetWpm = targetExamInfo?.qualifyingEnglishWpm || 35;
+
+  const readiness = useMemo(() => {
+    const best = stats.bestWpm;
+    const avg = stats.avgWpm;
+    const acc = stats.avgAccuracy;
+    const speedRatio = Math.min(1.2, best / targetWpm);
+    const avgRatio = Math.min(1.0, (avg || 0) / targetWpm);
+    const accRatio = Math.min(1.0, (acc || 80) / 95);
+    const score = Math.max(0, Math.min(100, Math.round((speedRatio * 0.5 + avgRatio * 0.25 + accRatio * 0.25) * 100)));
+    const gapWpm = Math.max(0, targetWpm - best);
+
+    let status: 'ready' | 'near' | 'developing' | 'beginner' = 'beginner';
+    let label = 'Foundation Stage';
+    let badgeColor = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300';
+
+    if (best >= targetWpm && (acc >= 90 || acc === 0)) {
+      status = 'ready';
+      label = 'Exam Benchmark Qualified';
+      badgeColor = 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border-emerald-300';
+    } else if (score >= 80 || gapWpm <= 5) {
+      status = 'near';
+      label = 'Near Qualifying Cutoff';
+      badgeColor = 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border-amber-300';
+    } else if (score >= 50) {
+      status = 'developing';
+      label = 'Developing Speed';
+      badgeColor = 'bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border-blue-300';
+    }
+
+    return { score, gapWpm, status, label, badgeColor, targetWpm };
+  }, [stats, targetWpm]);
+
+  // Handle 1-click mistake drill launch
+  const handleStartMistakeDrill = () => {
+    if (!latestDiagnostics || latestDiagnostics.weakWords.length === 0) return;
+    const drillText = buildMistakePracticeText(latestDiagnostics.weakWords);
+    if (!drillText) return;
+    try {
+      const passage = buildUserPastedPassage({
+        text: drillText,
+        language: latestDiagnostics.weakWords.some((w) => /[\u0900-\u097F]/.test(w)) ? 'hindi' : 'english',
+        title: 'Weak Words Mistake Drill'
+      });
+      StorageService.saveUserPastedPassage(passage);
+      onStartTest(undefined, passage.language, 300, undefined, passage.id);
+    } catch (e) {
+      console.warn('Failed to start mistake drill:', e);
+    }
+  };
+
+  const trendPoints = useMemo(() => {
+    const list = [...stats.recentTests].reverse().slice(-10);
+    if (list.length === 0) return [];
+    return list.map((t, idx) => ({
+      index: idx + 1,
+      netWpm: t.metrics.netWpm,
+      grossWpm: t.metrics.grossWpm,
+      accuracy: t.metrics.accuracy,
+      exam: t.examName,
+      date: new Date(t.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+    }));
+  }, [stats.recentTests]);
 
   return (
     <div id="user-dashboard-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -376,37 +475,301 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
         </div>
       </div>
 
-      {/* Target Exam Readiness Progress Card */}
+      {/* 1. Target Exam Readiness Score & Meter */}
       {targetExamInfo && (
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-800/70 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center space-x-2">
-              <TrendingUp className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                Target Exam Readiness: {targetExamInfo.name}
-              </h3>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <Target className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                  Target Exam Readiness: {targetExamInfo.name}
+                </h3>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Qualifying speed requirement: <strong>{targetWpm} Net WPM</strong> {targetExamInfo.keyDepressionsTarget ? `(${targetExamInfo.keyDepressionsTarget.toLocaleString()} KDPH)` : ''} · Max error limit: <strong>≤ {targetExamInfo.allowedErrorPercent}%</strong>
+              </p>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
-              Cutoff requirement: {targetExamInfo.qualifyingEnglishWpm || 30} WPM (English) / {targetExamInfo.qualifyingHindiWpm || 25} WPM (Hindi).
-              Your current peak: <strong>{stats.bestWpm} WPM</strong>.
-            </p>
+            <div className="flex items-center gap-2 self-start sm:self-center">
+              <span className={`px-3 py-1 rounded-full text-xs font-bold border ${readiness.badgeColor}`}>
+                {readiness.label} ({readiness.score}%)
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center space-x-3 shrink-0">
-            {stats.bestWpm >= (targetExamInfo.qualifyingEnglishWpm || 30) ? (
-              <span className="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center space-x-1">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Benchmark Achieved!</span>
+          {/* Visual Readiness Progress Bar */}
+          <div className="space-y-2">
+            <div className="flex justify-between items-center text-xs font-semibold text-slate-600 dark:text-slate-400">
+              <span>Overall Readiness Index</span>
+              <span className="font-mono font-bold text-slate-900 dark:text-white">{readiness.score} / 100</span>
+            </div>
+            <div className="w-full bg-slate-100 dark:bg-slate-800 h-3.5 rounded-full overflow-hidden p-0.5 border border-slate-200 dark:border-slate-700">
+              <div
+                className={`h-full rounded-full transition-all duration-700 ${
+                  readiness.status === 'ready'
+                    ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                    : readiness.status === 'near'
+                    ? 'bg-gradient-to-r from-amber-500 to-yellow-400'
+                    : 'bg-gradient-to-r from-blue-600 to-indigo-500'
+                }`}
+                style={{ width: `${Math.max(4, readiness.score)}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Breakdown Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span className="text-slate-400 block text-[11px]">Exam Cutoff</span>
+              <strong className="text-slate-900 dark:text-white text-base font-black tabular-nums">
+                {targetWpm} WPM
+              </strong>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span className="text-slate-400 block text-[11px]">Your Best WPM</span>
+              <strong className="text-blue-600 dark:text-blue-400 text-base font-black tabular-nums">
+                {stats.bestWpm} WPM
+              </strong>
+              <span className="text-[10px] block mt-0.5 text-slate-500">
+                {readiness.gapWpm === 0 ? '✓ Cutoff met' : `-${readiness.gapWpm} WPM gap`}
               </span>
-            ) : (
-              <span className="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 font-bold text-xs flex items-center space-x-1">
-                <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                <span>{Math.max(0, (targetExamInfo.qualifyingEnglishWpm || 30) - stats.bestWpm)} WPM to Qualifying Speed</span>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span className="text-slate-400 block text-[11px]">Average Speed</span>
+              <strong className="text-indigo-600 dark:text-indigo-400 text-base font-black tabular-nums">
+                {stats.avgWpm} WPM
+              </strong>
+              <span className="text-[10px] block mt-0.5 text-slate-500">
+                {stats.totalTests} tests recorded
               </span>
-            )}
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span className="text-slate-400 block text-[11px]">Accuracy Level</span>
+              <strong className="text-emerald-600 dark:text-emerald-400 text-base font-black tabular-nums">
+                {stats.avgAccuracy}%
+              </strong>
+              <span className="text-[10px] block mt-0.5 text-slate-500">
+                Target: ≥ 90%
+              </span>
+            </div>
           </div>
         </div>
       )}
+
+      {/* 2. Daily Challenge Streak Card */}
+      <div className="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-red-500/10 dark:from-amber-950/30 dark:via-orange-950/30 dark:to-red-950/30 border border-amber-300 dark:border-amber-800/60 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div className="flex items-center space-x-4">
+          <div className="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30 shrink-0">
+            <Flame className="w-8 h-8 fill-current text-white animate-pulse" />
+          </div>
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                Daily Challenge Streak: {challengeState.currentStreak} Day{challengeState.currentStreak === 1 ? '' : 's'}
+              </h3>
+              {challengeState.bestStreak > 0 && (
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 text-[11px] font-bold border border-amber-300">
+                  Best: {challengeState.bestStreak}d
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              {todayChallengeDone
+                ? 'Great job! You have already completed today\'s challenge and preserved your daily streak.'
+                : 'Today\'s 5-minute curated exam challenge is ready. Complete it today to maintain your daily streak!'}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('daily-challenge')}
+          className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 shrink-0 cursor-pointer"
+        >
+          <span>{todayChallengeDone ? 'View Daily Leaderboard' : 'Take Daily Challenge →'}</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* 3. Performance Trends Chart & Weak Keys Diagnostics Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* SVG Speed Trends Progression Chart */}
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Activity className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              <h3 className="font-bold text-slate-900 dark:text-white text-base">
+                WPM Speed Progression
+              </h3>
+            </div>
+            <span className="text-xs text-slate-400">
+              {trendPoints.length > 0 ? `Last ${trendPoints.length} Sessions` : 'No Sessions'}
+            </span>
+          </div>
+
+          {trendPoints.length < 2 ? (
+            <div className="py-12 text-center text-xs text-slate-400 space-y-2">
+              <TrendingUp className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-700" />
+              <p>Complete at least 2 tests to visualize your WPM speed progression chart.</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[11px] text-slate-500">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-0.5 bg-blue-600 inline-block" /> Net WPM
+                </span>
+                <span className="flex items-center gap-1.5 text-rose-500">
+                  <span className="w-3 border-t border-dashed border-rose-500 inline-block" /> {targetWpm} WPM Cutoff
+                </span>
+              </div>
+
+              <div className="w-full overflow-x-auto">
+                <svg viewBox="0 0 500 150" className="w-full h-40">
+                  {(() => {
+                    const maxW = Math.max(50, targetWpm + 10, ...trendPoints.map((p) => p.netWpm));
+                    const padL = 35;
+                    const padR = 20;
+                    const padT = 20;
+                    const padB = 25;
+                    const chartW = 500 - padL - padR;
+                    const chartH = 150 - padT - padB;
+
+                    const getY = (val: number) => padT + (1 - val / maxW) * chartH;
+                    const getX = (idx: number) =>
+                      padL + (idx / Math.max(1, trendPoints.length - 1)) * chartW;
+
+                    const pointsStr = trendPoints
+                      .map((p, idx) => `${getX(idx)},${getY(p.netWpm)}`)
+                      .join(' ');
+
+                    const cutoffY = getY(targetWpm);
+
+                    return (
+                      <>
+                        {/* Horizontal grid lines */}
+                        <line x1={padL} y1={padT} x2={500 - padR} y2={padT} stroke="#e2e8f0" strokeDasharray="3 3" />
+                        <line x1={padL} y1={getY(maxW / 2)} x2={500 - padR} y2={getY(maxW / 2)} stroke="#e2e8f0" strokeDasharray="3 3" />
+                        <line x1={padL} y1={padT + chartH} x2={500 - padR} y2={padT + chartH} stroke="#cbd5e1" />
+
+                        {/* Cutoff Reference Line */}
+                        <line
+                          x1={padL}
+                          y1={cutoffY}
+                          x2={500 - padR}
+                          y2={cutoffY}
+                          stroke="#f43f5e"
+                          strokeDasharray="4 4"
+                          strokeWidth="1.5"
+                        />
+
+                        {/* Trend Polyline */}
+                        <polyline
+                          fill="none"
+                          stroke="#2563eb"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          points={pointsStr}
+                        />
+
+                        {/* Data dots & labels */}
+                        {trendPoints.map((p, idx) => {
+                          const cx = getX(idx);
+                          const cy = getY(p.netWpm);
+                          return (
+                            <g key={idx}>
+                              <circle cx={cx} cy={cy} r="4" fill="#2563eb" stroke="#ffffff" strokeWidth="2" />
+                              <text
+                                x={cx}
+                                y={cy - 8}
+                                textAnchor="middle"
+                                className="text-[10px] fill-slate-700 dark:fill-slate-300 font-bold"
+                              >
+                                {p.netWpm}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </>
+                    );
+                  })()}
+                </svg>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* 4. Aggregated Weak Keys & Error Diagnostics Card */}
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                <h3 className="font-bold text-slate-900 dark:text-white text-base">
+                  Targeted Error Diagnostics
+                </h3>
+              </div>
+              <span className="text-xs text-slate-400">Keystroke Precision</span>
+            </div>
+
+            {latestDiagnostics && (latestDiagnostics.weakKeys.length > 0 || latestDiagnostics.weakWords.length > 0) ? (
+              <div className="space-y-3">
+                {latestDiagnostics.weakKeys.length > 0 && (
+                  <div className="space-y-1.5">
+                    <span className="text-xs font-semibold text-slate-500">Problematic Keystrokes:</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {latestDiagnostics.weakKeys.slice(0, 8).map((wk) => (
+                        <span
+                          key={wk.key}
+                          className="px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 text-xs font-bold font-mono"
+                        >
+                          {wk.displayKey} ({Math.round(wk.missRate * 100)}% miss)
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {latestDiagnostics.weakWords.length > 0 && (
+                  <div className="space-y-1.5">
+                    <span className="text-xs font-semibold text-slate-500">Frequent Mistake Words:</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {latestDiagnostics.weakWords.slice(0, 6).map((word, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900 text-xs font-medium"
+                        >
+                          {word}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="py-8 text-center text-xs text-slate-400 space-y-1">
+                <Layers className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-700" />
+                <p>No recent error patterns logged.</p>
+                <p className="text-[11px] text-slate-500">Complete any test to see your weak keys and 1-click mistake drill.</p>
+              </div>
+            )}
+          </div>
+
+          {latestDiagnostics && latestDiagnostics.weakWords.length > 0 && (
+            <button
+              type="button"
+              onClick={handleStartMistakeDrill}
+              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Launch 1-Click Mistake Drill ({latestDiagnostics.weakWords.length} Words)</span>
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* Recent Tests Table */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-4">

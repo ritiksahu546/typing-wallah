@@ -191,6 +191,223 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       ${renderFaqSectionHtml('Online Typing Test Frequently Asked Questions', TYPING_TEST_FAQS)}`;
   }
 
+  if (route.page === 'custom-typing-test') {
+    return `
+      <section>
+        <h2>Private Browser-Local Custom Passage Practice</h2>
+        <p>The Typing Wallah Custom Typing Test lets government exam aspirants paste their own Hindi (Mangal Unicode) or English paragraphs and launch straight into the split-screen timed exam simulator with Gross WPM, Net WPM, KDPH, Accuracy, and detailed Full/Half mistake diagnostics.</p>
+        <ul>
+          <li><strong>100% Browser-Local Privacy:</strong> Custom pasted passages and their scores stay exclusively inside your browser localStorage — they are never uploaded to Firebase or submitted to the public leaderboard.</li>
+          <li><strong>Saved Local Library:</strong> Store, edit, delete, and re-launch up to 20 personal practice passages directly in your browser.</li>
+          <li><strong>Verified Mangal Unicode Layouts:</strong> Choose between Remington GAIL (visual short-i ordering), Remington CBI (logical ordering), and InScript (BIS IS 13194 standard) with automatic Devanagari script detection and manual override.</li>
+          <li><strong>Flexible Exam Timers:</strong> Practice with 1, 2, 3, 5, 10 (SSC CHSL preset), 15 (MP CPCT preset), or 30-minute countdown timers.</li>
+          <li><strong>Actionable Diagnostics:</strong> Review speed progression graphs, weak keys, weak words, and rule-based improvement tips after every session, then launch focused Mistake Practice drills.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How to Use Custom Typing Test</h2>
+        <ol>
+          <li>Paste at least 20 words of Hindi Mangal Unicode or English text into the passage composer (up to 50,000 characters per passage).</li>
+          <li>Select your preferred language, verified keyboard layout (for Hindi), and exam duration preset.</li>
+          <li>Save to your private local library for repeated revision, or click Practice Shuru Karo to start the timed split-screen simulator immediately.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Related Free Practice Simulators</h2>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">Main Government Exam Typing Test Simulator</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-typing-test'))}">Hindi Typing Master Hub (Remington GAIL, CBI &amp; InScript)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/english-typing-test'))}">English Typing Master Hub (SSC CHSL &amp; CGL DEST)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT 15-Minute Typing Portal</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('Custom Typing Test Frequently Asked Questions', [
+        {
+          question: 'Are custom pasted passages uploaded to Typing Wallah servers?',
+          answer:
+            'No. Custom pasted passages and their scores remain strictly inside your browser localStorage and are never uploaded to Firebase or sent to the public leaderboard.'
+        },
+        {
+          question: 'Which verified Hindi keyboard layouts work on Custom Typing Test?',
+          answer:
+            'All three verified Mangal Unicode layouts are active: Remington GAIL (visual short-i ordering), Remington CBI (logical ordering), and InScript (BIS IS 13194).'
+        }
+      ])}`;
+  }
+
+  if (route.page === 'daily-challenge') {
+    return `
+      <section>
+        <h2>Daily Typing Challenge — 5-Minute Habit-Building Drills</h2>
+        <p>The Typing Wallah Daily Challenge is designed to help government exam aspirants build a consistent, discipline-focused daily typing routine. Every day at 00:00 local time, a fresh English and Hindi Mangal Unicode passage is unlocked for practice with a standard 5-minute timer.</p>
+        <ul>
+          <li><strong>Daily 5-Minute Benchmark:</strong> 5 minutes provides the optimal balance of stamina testing and speed development without finger fatigue.</li>
+          <li><strong>Both Languages Supported:</strong> Practice English (QWERTY) or Hindi Mangal Unicode (Remington GAIL, Remington CBI, or InScript) on the same day.</li>
+          <li><strong>Streak Tracking:</strong> Complete at least one challenge per day to increment your active streak (🔥) and aim for the 30-day milestone.</li>
+          <li><strong>100% Browser Privacy:</strong> Streaks, completions, and performance history are stored strictly in your browser local storage with zero server telemetry or public leaderboard leak.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Recommended Exam Preparation Strategy</h2>
+        <p>Government exams such as MP CPCT (15 min, 20/30 WPM), SSC CHSL (10 min, 35 WPM), RRB NTPC (10 min, 30 WPM), and High Courts demand consistent daily practice. Starting your day with the 5-minute Daily Challenge warms up your finger muscles and builds error discipline before diving into longer 10-minute and 15-minute mock tests.</p>
+      </section>
+      <section>
+        <h2>Explore More Typing Simulators</h2>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">Main Government Exam Typing Test Simulator</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT 15-Minute Portal &amp; Score Calculator</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/passages'))}">Government Exam Passage Library (Curated Papers)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/custom-typing-test'))}">Custom Typing Test (Paste Your Own Passage)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/learn-touch-typing'))}">92-Lesson Touch Typing Course</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('Daily Challenge Frequently Asked Questions', [
+        {
+          question: 'What is the Daily Typing Challenge on Typing Wallah?',
+          answer:
+            'A 5-minute timed typing challenge with fresh English and Hindi Mangal Unicode passages refreshed every day at midnight to build consistent speed and daily practice streaks.'
+        },
+        {
+          question: 'Are daily challenge scores and streaks stored on the server?',
+          answer:
+            'No. Your daily challenge streak, best streak, and completion history are stored strictly in your browser local storage with zero server upload.'
+        },
+        {
+          question: 'Which Hindi keyboard layouts are supported for the Daily Challenge?',
+          answer:
+            'All three verified layouts are supported: Remington GAIL, Remington CBI, and InScript.'
+        }
+      ])}`;
+  }
+
+  if (route.page === 'passages') {
+    return `
+      <section>
+        <h2>Curated Government Exam Typing Passage Library</h2>
+        <p>Explore our comprehensive collection of curated typing test passages specially formatted for Indian central and state government competitive exams. Every passage is calibrated for authentic character density, standard 5-character word benchmarks, and official Full/Half mistake scoring rules.</p>
+        <ul>
+          <li><strong>Diverse Topic Categories:</strong> Editorial essays, constitutional law &amp; High Court judgments, science &amp; technology, historical speeches, and past exam typing papers.</li>
+          <li><strong>Bilingual Availability:</strong> High-quality passages in both English (QWERTY) and Hindi Mangal Unicode (Remington GAIL, Remington CBI, and InScript).</li>
+          <li><strong>Difficulty &amp; Word Count Filters:</strong> Filter passages by difficulty (Easy, Medium, Hard) and target word count (100 to 450+ words) to match 1, 3, 5, 10, or 15-minute exam timer presets.</li>
+          <li><strong>Direct Test Launch:</strong> Launch any curated passage immediately into the split-screen typing engine with real-time Net WPM, Gross WPM, KDPH, and mistake highlights.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Exam-Specific Alignment</h2>
+        <p>Whether you are preparing for SSC CHSL LDC/JSA (1,750 key depressions), SSC CGL DEST (2,000 key depressions), MP CPCT (15-minute Hindi &amp; English papers), RRB NTPC, or State High Court ministerial tests, the Passage Library provides genuine practice texts that reflect official examination difficulty and vocabulary.</p>
+      </section>
+      <section>
+        <h2>Related Tools &amp; Hubs</h2>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">Daily Typing Challenge (5-Minute Habit Builder)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/custom-typing-test'))}">Custom Typing Test (Paste Your Own Passage)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Exam Portal</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/english-typing-test'))}">English Typing Master Hub</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-typing-test'))}">Hindi Typing Master Hub</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('Passage Library Frequently Asked Questions', [
+        {
+          question: 'What types of exam typing passages are available in the library?',
+          answer:
+            'The Passage Library features curated Hindi (Mangal Unicode) and English passages covering editorial essays, legal court judgments, current affairs, and historical speeches.'
+        },
+        {
+          question: 'Can I launch timed typing tests directly from the Passage Library?',
+          answer:
+            'Yes. You can select any passage, choose your preferred timer (1 to 15 minutes) and keyboard layout, and practice in real time with instant Gross WPM, Net WPM, and mistake feedback.'
+        }
+      ])}`;
+  }
+
+  if (route.page === 'font-converter') {
+    return `
+      <section>
+        <h2>Kruti Dev 010 &amp; DevLys 010 to Mangal Unicode Bidirectional Converter</h2>
+        <p>Convert legacy 8-bit ANSI Devanagari passages (Kruti Dev 010 and DevLys 010) into modern standard Mangal Unicode (NFC normalized) instantly in your browser, or convert Mangal Unicode back into Kruti Dev 010 format for traditional desktop typing practice. Zero server upload — your documents and passages remain 100% private in browser memory.</p>
+        <ul>
+          <li><strong>Chhoti &lsquo;i&rsquo; Matra Reordering:</strong> Automatically transposes visual pre-consonant &ldquo;f&rdquo; matras in Kruti Dev into logical post-consonant Unicode &ldquo;ि&rdquo; order (and vice versa).</li>
+          <li><strong>Reph (Z / र्) Placement:</strong> Accurately shifts Kruti Dev trailing Reph markers (&ldquo;dZ&rdquo;) to preceding Unicode halant Ra (&ldquo;र्क&rdquo;) across full and conjunct syllables.</li>
+          <li><strong>DevLys 010 Compatibility:</strong> Supports standard DevLys 010 legacy glyph tables alongside Kruti Dev 010, including nukta consonants, numerals, and Devanagari purna viram.</li>
+          <li><strong>1-Click Practice Launch:</strong> Send any converted Mangal Unicode passage straight into the split-screen Hindi typing simulator with Remington GAIL, Remington CBI, or InScript layouts.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Why Government Exams Prefer Mangal Unicode Over Legacy ANSI Fonts</h2>
+        <p>Modern examination boards such as MAP_IT (MP CPCT), SSC CHSL/CGL DEST, and most State Service Commissions mandate Mangal Unicode because every Devanagari character maps to a consistent international code point regardless of operating system or browser. When preparing from older Kruti Dev typing books, converting passages into Mangal Unicode ensures accurate grapheme evaluation, reliable rendering on every screen, and authentic exam simulation.</p>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-typing-test'))}">Hindi Typing Master Hub (Mangal Remington GAIL &amp; InScript)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/custom-typing-test'))}">Custom Typing Test (Paste or Upload .txt, .docx, .pdf)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Typing Test Portal (15-Min Hindi &amp; English)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/wpm-calculator'))}">WPM &amp; KDPH Calculator (Official Exam Formulas)</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('Hindi Font Converter Frequently Asked Questions', [
+        {
+          question: 'What is the difference between Kruti Dev 010 and Mangal Unicode?',
+          answer:
+            'Kruti Dev 010 is a legacy 8-bit ANSI font that displays Devanagari glyphs over Latin key positions. Mangal is a standard Unicode font where every Devanagari character has a unique universal code point that renders consistently across web, mobile, and official exam software.'
+        },
+        {
+          question: 'Does this converter also support DevLys 010 text?',
+          answer:
+            'Yes. DevLys 010 shares the vast majority of legacy ANSI glyph mappings with Kruti Dev 010, so you can convert DevLys 010 passages to Mangal Unicode seamlessly using the same mode.'
+        },
+        {
+          question: 'Is my pasted Hindi text uploaded to any server?',
+          answer:
+            'No. All conversion happens 100% client-side inside your web browser. No text is transmitted to or stored on any server.'
+        }
+      ])}`;
+  }
+
+  if (route.page === 'wpm-calculator') {
+    return `
+      <section>
+        <h2>Official Government Exam Typing Speed (WPM) &amp; KDPH Calculator</h2>
+        <p>Evaluate your mock typing performance accurately using exam-specific presets for SSC CHSL, SSC CGL DEST, MP CPCT (MAP_IT), RRB NTPC, and High Court clerical skill tests. Enter your test duration, words typed, total key depressions, and full/half mistakes to compute Gross WPM, Net WPM, KDPH (Key Depressions Per Hour), Error Percentage, and qualification status.</p>
+        <ul>
+          <li><strong>Gross WPM vs. Net WPM:</strong> Gross WPM measures raw speed (total words divided by duration in minutes), while Net WPM deducts mistake penalties to reflect merit-qualifying speed.</li>
+          <li><strong>KDPH (Key Depressions Per Hour):</strong> Standard 5 keystrokes equal 1 word. Computed as (Key Depressions ÷ Minutes) × 60 to check benchmarks such as 8,000 KDPH for SSC CGL DEST and 10,500 KDPH for SSC CHSL.</li>
+          <li><strong>Full vs. Half Mistake Accounting:</strong> Supports full mistake penalties (1.0 each for omissions, substitutions, additions) and half mistake penalties (0.5 each for spelling, capitalization, spacing, or punctuation errors).</li>
+          <li><strong>RRB NTPC 5% Mistake Rebate:</strong> Automatically forgives errors up to 5% of total words typed and applies the official 10-word deduction for each excess mistake.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Exam-Wise Qualifying Benchmarks</h2>
+        <ul>
+          <li><strong>SSC CHSL (LDC / JSA):</strong> 10 minutes, 35 WPM English (10,500 KDPH) or 30 WPM Hindi, max 7% error limit (UR).</li>
+          <li><strong>SSC CGL DEST:</strong> 15 minutes, 2,000 key depressions (8,000 KDPH / ~27 WPM), max 5% error limit (UR).</li>
+          <li><strong>MP CPCT (MAP_IT):</strong> 15 minutes, 20 Net WPM Hindi Mangal or 30 Net WPM English with unrestricted backspace.</li>
+          <li><strong>RRB NTPC Typing Skill Test:</strong> 10 minutes, 30 WPM English or 25 WPM Hindi with 5% rebate and 10-word penalty per excess error.</li>
+          <li><strong>High Court RO / ARO / Stenographer:</strong> Strict evaluation with full and half mistake deductions from gross speed or marks.</li>
+        </ul>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">Launch Timed Typing Test Simulator</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Exam Portal</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-font-converter'))}">Kruti Dev 010 to Mangal Unicode Converter</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exams'))}">View All 15 Government Exam Simulators</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('WPM & KDPH Calculator Frequently Asked Questions', [
+        {
+          question: 'How is KDPH (Key Depressions Per Hour) calculated?',
+          answer:
+            'KDPH is calculated as (Total Key Depressions ÷ Test Duration in Minutes) × 60. Using the standard 5 keystrokes per word convention, 35 WPM corresponds to 10,500 KDPH and 27 WPM corresponds to approximately 8,000 KDPH.'
+        },
+        {
+          question: 'What is the difference between Full Mistakes and Half Mistakes?',
+          answer:
+            'Full mistakes (1.0 penalty each) include omitted words, added words, or substituted words. Half mistakes (0.5 penalty each) include minor spelling errors, capitalization mismatches, spacing errors, or punctuation slips in exams like SSC CHSL and High Courts.'
+        },
+        {
+          question: 'How does the RRB NTPC 5% mistake rebate work?',
+          answer:
+            'Mistakes up to 5% of total words typed are forgiven. Every mistake beyond that 5% rebate triggers a 10-word deduction before dividing by 10 minutes to calculate final Net WPM.'
+        }
+      ])}`;
+  }
+
   if (route.page === 'hindi-typing') {
     const hindiPassages = PASSAGES_DATA.filter((p) => p.language === 'hindi')
       .map((p) => `<li><strong>${escapeHtml(p.title)}</strong> (${p.wordCount} words, ${escapeHtml(p.category)})</li>`)
@@ -639,6 +856,10 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
     { href: '/hindi-typing-test', label: 'Hindi Typing' },
     { href: '/learn-touch-typing', label: 'Learn Touch Typing' },
     { href: '/efficiency-test', label: 'Efficiency Test' },
+    { href: '/hindi-font-converter', label: 'Hindi Font Converter' },
+    { href: '/wpm-calculator', label: 'WPM Calculator' },
+    { href: '/daily-challenge', label: 'Daily Challenge' },
+    { href: '/passages', label: 'Passage Library' },
     { href: '/exams', label: 'Govt Exams' },
     { href: '/leaderboard', label: 'Leaderboard' },
     { href: '/pricing', label: 'Pricing' },

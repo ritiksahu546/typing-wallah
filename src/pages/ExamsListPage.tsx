@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
+import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Search,
@@ -9,7 +10,9 @@ import {
   ArrowRight,
   CheckCircle2,
   Filter,
-  Award
+  Award,
+  ShieldCheck,
+  Gauge
 } from 'lucide-react';
 
 interface ExamsListPageProps {
@@ -31,13 +34,32 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
       e.conductedBy.toLowerCase().includes(searchTerm.toLowerCase());
 
     if (filterType === 'central') {
-      return matchesSearch && (e.id.includes('ssc') || e.id.includes('rrb') || e.id.includes('delhi'));
+      return (
+        matchesSearch &&
+        (e.category === 'central_gov' ||
+          e.category === 'railways' ||
+          e.id.includes('ssc') ||
+          e.id.includes('rrb') ||
+          e.id.includes('delhi') ||
+          e.id.includes('crpf') ||
+          e.id.includes('kvs'))
+      );
     }
     if (filterType === 'state') {
-      return matchesSearch && (e.id.includes('cpct') || e.id.includes('upsssc') || e.id.includes('state'));
+      return (
+        matchesSearch &&
+        (e.category === 'state_gov' ||
+          e.id.includes('cpct') ||
+          e.id.includes('upsssc') ||
+          e.id.includes('bssc') ||
+          e.id.includes('state'))
+      );
     }
     if (filterType === 'court') {
-      return matchesSearch && e.id.includes('court');
+      return (
+        matchesSearch &&
+        (e.category === 'courts' || e.id.includes('court') || e.id.includes('hc') || e.id.includes('supreme'))
+      );
     }
     return matchesSearch;
   });
@@ -98,51 +120,69 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
 
       {/* Exam Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {exams.map((exam) => (
-          <div
-            key={exam.id}
-            className="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-blue-300 transition-all space-y-4 group"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="px-2.5 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 text-xs">
-                  {exam.shortTag}
-                </span>
-                <span className="text-xs font-semibold text-slate-400">
-                  {exam.durationMinutes} Minutes
-                </span>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">
-                  {exam.name}
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">{exam.conductedBy}</p>
-              </div>
-
-              <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                {exam.overview}
-              </p>
-
-              <div className="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                <div className="flex justify-between">
-                  <span>English Cutoff:</span>
-                  <strong className="text-blue-700">
-                    {exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'N/A'}
-                  </strong>
+        {exams.map((exam) => {
+          const rule = EXAM_SCORING_RULES[exam.id];
+          const hasKdph = rule?.usesKdph && rule?.kdphTargetEnglish;
+          return (
+            <div
+              key={exam.id}
+              className="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-blue-300 transition-all space-y-4 group"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between flex-wrap gap-1.5">
+                  <div className="flex items-center gap-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 text-xs">
+                      {exam.shortTag}
+                    </span>
+                    {hasKdph && (
+                      <span className="px-2 py-0.5 rounded-md font-bold bg-purple-50 text-purple-700 text-[10px] tracking-wide border border-purple-200">
+                        {rule.kdphTargetEnglish?.toLocaleString()} KDPH
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-xs font-semibold text-slate-400">
+                    {exam.durationMinutes} Minutes
+                  </span>
                 </div>
-                <div className="flex justify-between">
-                  <span>Hindi Cutoff:</span>
-                  <strong className="text-amber-700">
-                    {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : 'N/A'}
-                  </strong>
+
+                <div>
+                  <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">
+                    {exam.name}
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">{exam.conductedBy}</p>
                 </div>
-                <div className="flex justify-between">
-                  <span>Error Limit:</span>
-                  <strong className="text-rose-600">≤ {exam.allowedErrorPercent}%</strong>
+
+                <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                  {exam.overview}
+                </p>
+
+                <div className="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
+                  <div className="flex justify-between">
+                    <span>English Cutoff:</span>
+                    <strong className="text-blue-700">
+                      {exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'N/A'}
+                    </strong>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Hindi Cutoff:</span>
+                    <strong className="text-amber-700">
+                      {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : 'N/A'}
+                    </strong>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Error Limit:</span>
+                    <strong className="text-rose-600">≤ {exam.allowedErrorPercent}%</strong>
+                  </div>
+                  {rule && (
+                    <div className="flex justify-between text-[11px] pt-1 border-t border-slate-50 text-slate-500">
+                      <span>Backspace:</span>
+                      <strong className={rule.backspaceAllowed ? 'text-emerald-600' : 'text-rose-600'}>
+                        {rule.backspaceAllowed ? 'Allowed' : 'Disabled in Exam'}
+                      </strong>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
 
             <div className="pt-4 border-t border-slate-100 flex items-center space-x-2">
               <button
@@ -162,7 +202,8 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
               </button>
             </div>
           </div>
-        ))}
+        );
+      })}
       </div>
     </div>
   );

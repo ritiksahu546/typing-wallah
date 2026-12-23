@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { HindiKeyboardLayout } from '../types';
 import { Keyboard, HelpCircle, X } from 'lucide-react';
-import { REMINGTON_GAIL_KEYMAP, INSCRIPT_KEYMAP } from '../engine/hindiKeyboards';
+import { REMINGTON_GAIL_KEYMAP, REMINGTON_CBI_KEYMAP, INSCRIPT_KEYMAP } from '../engine/hindiKeyboards';
 
 interface Props {
   layout: 'standard' | HindiKeyboardLayout;
@@ -28,6 +28,8 @@ export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
   const keyMap =
     layout === 'remington_gail'
       ? REMINGTON_GAIL_KEYMAP
+      : layout === 'remington_cbi'
+      ? REMINGTON_CBI_KEYMAP
       : layout === 'inscript'
       ? INSCRIPT_KEYMAP
       : null;
@@ -51,9 +53,11 @@ export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
 
   const layoutLabel =
     layout === 'remington_gail'
-      ? 'Remington GAIL (Mangal Font)'
+      ? 'Remington GAIL (Mangal Unicode — Visual ि)'
+      : layout === 'remington_cbi'
+      ? 'Remington CBI (Mangal Unicode — Logical ि)'
       : layout === 'inscript'
-      ? 'InScript (Devanagari Standard)'
+      ? 'InScript (BIS IS 13194 Devanagari Standard)'
       : 'Standard English QWERTY';
 
   return (
@@ -127,9 +131,15 @@ export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
       <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
         <div className="flex items-center space-x-1">
           <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-          <span>Use native OS Hindi IME (InScript or Remington GAIL) for physical key input.</span>
+          <span>
+            {layout === 'remington_gail'
+              ? 'Visual order: press f (ि) before consonant (e.g. f + d = कि), or use native OS Hindi IME.'
+              : layout === 'remington_cbi'
+              ? 'Logical order: press consonant before f (ि) (e.g. d + f = कि), or use native OS Hindi IME.'
+              : 'Use built-in virtual converter or native OS Hindi IME (InScript / Remington) for input.'}
+          </span>
         </div>
-        <div className="text-slate-400 dark:text-slate-500">Mangal Unicode Standard | CPCT, SSC, High Court Compliant</div>
+        <div className="text-slate-400 dark:text-slate-500">Mangal Unicode Standard | Verified Layouts Only</div>
       </div>
     </div>
   );

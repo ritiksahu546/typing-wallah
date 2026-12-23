@@ -18,7 +18,8 @@ import {
   ArrowRight,
   ShieldCheck,
   Zap,
-  Target
+  Target,
+  X
 } from 'lucide-react';
 
 interface ExamDetailPageProps {
@@ -44,6 +45,14 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
   const [syllabusOnly, setSyllabusOnly] = useState<boolean>(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  // Pre-Exam Instructions Modal state
+  const [showPreExamModal, setShowPreExamModal] = useState<boolean>(false);
+  const [modalLang, setModalLang] = useState<'english' | 'hindi'>('english');
+  const [modalMode, setModalMode] = useState<'exam' | 'practice'>('exam');
+  const [modalLayout, setModalLayout] = useState<HindiKeyboardLayout>('remington_gail');
+  const [modalDuration, setModalDuration] = useState<number>(600);
+  const [modalPassageId, setModalPassageId] = useState<string | undefined>(undefined);
+
   const exam = EXAMS_DATA[examId] || EXAMS_DATA['ssc-chsl'];
   const isCpctDetail = exam.id === 'cpct';
   const detailedGuide = EXAM_DETAILED_GUIDES[exam.id];
@@ -63,6 +72,30 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
     }
     return true;
   });
+
+  const openPreExamModal = (
+    lang: 'english' | 'hindi',
+    mode: 'exam' | 'practice' = 'exam',
+    duration?: number,
+    passageId?: string
+  ) => {
+    setModalLang(lang);
+    setModalMode(mode);
+    setModalDuration(duration || exam.durationMinutes * 60);
+    setModalPassageId(passageId);
+    setShowPreExamModal(true);
+  };
+
+  const handleLaunchFromModal = () => {
+    setShowPreExamModal(false);
+    onStartTest(
+      exam.id,
+      modalLang,
+      modalDuration,
+      modalLang === 'hindi' ? modalLayout : undefined,
+      modalPassageId
+    );
+  };
 
   return (
     <div id="exam-detail-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -115,8 +148,8 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
         <div className="pt-2 flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={() => onStartTest(exam.id, 'english', exam.durationMinutes * 60)}
-            className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2"
+            onClick={() => openPreExamModal('english', 'exam')}
+            className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 cursor-pointer"
           >
             <Play className="w-4 h-4 fill-current" />
             <span>Launch English Test ({exam.durationMinutes}m)</span>
@@ -125,8 +158,8 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
           {exam.qualifyingHindiWpm && (
             <button
               type="button"
-              onClick={() => onStartTest(exam.id, 'hindi', exam.durationMinutes * 60)}
-              className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2"
+              onClick={() => openPreExamModal('hindi', 'exam')}
+              className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>Launch Hindi Test ({exam.durationMinutes}m)</span>
@@ -136,7 +169,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('mock')}
-            className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-colors"
+            className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-colors cursor-pointer"
           >
             Mock Simulator Mode
           </button>
@@ -348,8 +381,8 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                     </span>
                     <button
                       type="button"
-                      onClick={() => onStartTest(exam.id, pass.language, exam.durationMinutes * 60, undefined, pass.id)}
-                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center space-x-1"
+                      onClick={() => openPreExamModal(pass.language, 'practice', exam.durationMinutes * 60, pass.id)}
+                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center space-x-1 cursor-pointer"
                     >
                       <Play className="w-3 h-3 fill-current" />
                       <span>Start Practice</span>
@@ -380,16 +413,16 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => onStartTest(exam.id, 'english', exam.durationMinutes * 60)}
-              className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md"
+              onClick={() => openPreExamModal('english', 'exam')}
+              className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md cursor-pointer"
             >
               Start English Mock ({exam.durationMinutes}m)
             </button>
             {exam.qualifyingHindiWpm && (
               <button
                 type="button"
-                onClick={() => onStartTest(exam.id, 'hindi', exam.durationMinutes * 60)}
-                className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md"
+                onClick={() => openPreExamModal('hindi', 'exam')}
+                className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md cursor-pointer"
               >
                 Start Hindi Mock ({exam.durationMinutes}m)
               </button>
@@ -493,6 +526,217 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
           })}
         </div>
       </div>
+      {/* Pre-Exam Instructions & Mode Selection Modal */}
+      {showPreExamModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pre-exam-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto"
+        >
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative animate-in fade-in zoom-in duration-150 my-8">
+            <button
+              type="button"
+              onClick={() => setShowPreExamModal(false)}
+              className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-label="Close Pre-Exam Modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Header */}
+            <div className="space-y-1.5 pr-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[11px] font-bold uppercase tracking-wider">
+                  {exam.shortTag}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <ShieldCheck className="w-3.5 h-3.5" /> Official Instructions
+                </span>
+              </div>
+              <h3 id="pre-exam-modal-title" className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                {exam.name} Skill Test Simulator
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Review official exam conditions, timer duration, scoring parameters and layout before launching.
+              </p>
+            </div>
+
+            {/* Mode & Language Selectors */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Mode Selection */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Simulation Mode
+                </label>
+                <div className="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => setModalMode('exam')}
+                    className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      modalMode === 'exam'
+                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    }`}
+                  >
+                    Official Mock
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalMode('practice')}
+                    className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      modalMode === 'practice'
+                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    }`}
+                  >
+                    Practice Mode
+                  </button>
+                </div>
+              </div>
+
+              {/* Language Selection */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Typing Language
+                </label>
+                <div className="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => setModalLang('english')}
+                    className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      modalLang === 'english'
+                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    }`}
+                  >
+                    English ({exam.qualifyingEnglishWpm || 35} WPM)
+                  </button>
+                  {exam.qualifyingHindiWpm ? (
+                    <button
+                      type="button"
+                      onClick={() => setModalLang('hindi')}
+                      className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        modalLang === 'hindi'
+                          ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                      }`}
+                    >
+                      Hindi ({exam.qualifyingHindiWpm} WPM)
+                    </button>
+                  ) : (
+                    <div className="py-2 px-2.5 text-center text-xs text-slate-400 font-medium">
+                      Hindi N/A
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Hindi Keyboard Layout (only when Hindi is chosen) */}
+            {modalLang === 'hindi' && (
+              <div className="space-y-1.5 p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50">
+                <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                  <span>Hindi Keyboard Layout</span>
+                  <span className="text-[11px] text-amber-700 dark:text-amber-300 font-normal">Mangal Unicode Font</span>
+                </label>
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  {[
+                    { id: 'remington_gail', label: 'Remington GAIL' },
+                    { id: 'remington_cbi', label: 'Remington CBI' },
+                    { id: 'inscript', label: 'InScript' }
+                  ].map((kb) => (
+                    <button
+                      key={kb.id}
+                      type="button"
+                      onClick={() => setModalLayout(kb.id as HindiKeyboardLayout)}
+                      className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer ${
+                        modalLayout === kb.id
+                          ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-xs'
+                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {kb.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Official Exam Parameters & Rules Card */}
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
+              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <span>Verified Examination Rules &amp; Cutoffs</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+                  <span className="text-slate-400 block text-[11px]">Duration</span>
+                  <span className="font-bold text-slate-800 dark:text-slate-200 text-sm">
+                    {Math.round(modalDuration / 60)} Minutes
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+                  <span className="text-slate-400 block text-[11px]">Passing Speed</span>
+                  <span className="font-bold text-blue-600 dark:text-blue-400 text-sm">
+                    {modalLang === 'english' ? exam.qualifyingEnglishWpm : exam.qualifyingHindiWpm} Net WPM
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+                  <span className="text-slate-400 block text-[11px]">Max Error Limit</span>
+                  <span className="font-bold text-rose-600 dark:text-rose-400 text-sm">
+                    ≤ {exam.allowedErrorPercent}%
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+                  <span className="text-slate-400 block text-[11px]">Backspace</span>
+                  <span className={`font-bold text-sm ${examRule.backspaceAllowed ? 'text-emerald-600' : 'text-rose-600'}`}>
+                    {examRule.backspaceAllowed ? 'Allowed' : 'Disabled'}
+                  </span>
+                </div>
+              </div>
+
+              {examRule.usesKdph && examRule.kdphSummary && (
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-between">
+                  <span className="font-semibold">Target Key Depressions:</span>
+                  <span className="font-bold font-mono text-purple-600 dark:text-purple-400">{examRule.kdphSummary}</span>
+                </div>
+              )}
+
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 space-y-1 leading-relaxed">
+                <div className="font-semibold text-slate-800 dark:text-slate-200">Scoring &amp; Mistake Policy:</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  • {examRule.fullMistakeRule}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  • {examRule.halfMistakeRule}
+                </div>
+              </div>
+            </div>
+
+            {/* Launch Action */}
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowPreExamModal(false)}
+                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleLaunchFromModal}
+                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>
+                  Start {modalMode === 'exam' ? 'Official Mock Test' : 'Practice Test'} ({Math.round(modalDuration / 60)}m)
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

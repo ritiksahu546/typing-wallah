@@ -1,11 +1,107 @@
-import { HindiKeyboardLayout } from '../types';
+import { FontEncoding, HindiKeyboardLayout } from '../types';
 
 export interface KeyMapEntry {
   normal: string;
   shift: string;
 }
 
-// Authentic Remington GAIL (Mangal Unicode / Hindi Indic Input 3 / MP CPCT) mapping for US QWERTY physical keys
+export type HindiLayoutId = HindiKeyboardLayout | 'devlys_010' | 'krutidev_010';
+
+export interface HindiLayoutMetadata {
+  id: HindiLayoutId;
+  displayName: string;
+  shortLabel: string;
+  encoding: FontEncoding;
+  encodingLabel: string;
+  typingOrder: 'visual_pre_i' | 'logical';
+  verified: boolean;
+  availability: 'active' | 'pending_verification';
+  examNotes: string;
+  statusNote: string;
+}
+
+/**
+ * Separated Font Encoding / Keyboard Layout / Verification Registry.
+ * Honesty Rule: Only layouts whose keymaps AND encoding behavior pass deterministic
+ * unit tests are marked `verified: true` & `availability: 'active'`.
+ * Legacy ANSI non-Unicode layouts (`krutidev_010`, `devlys_010`) are NOT faked via
+ * CSS font swaps and remain strictly gated until full Alt-code/conjunct tables and
+ * font-licensing checks are completed.
+ */
+export const HINDI_LAYOUT_REGISTRY: HindiLayoutMetadata[] = [
+  {
+    id: 'remington_gail',
+    displayName: 'Remington GAIL (Mangal Unicode)',
+    shortLabel: 'Remington GAIL',
+    encoding: 'unicode_mangal',
+    encodingLabel: 'Mangal Unicode (UTF-8 / NFC)',
+    typingOrder: 'visual_pre_i',
+    verified: true,
+    availability: 'active',
+    examNotes: 'MP CPCT, SSC, High Court, BSSC',
+    statusNote: 'Verified: supports visual ि (f + consonant) & र् reph ordering plus logical fallback.'
+  },
+  {
+    id: 'remington_cbi',
+    displayName: 'Remington CBI (Mangal Unicode)',
+    shortLabel: 'Remington CBI',
+    encoding: 'unicode_mangal',
+    encodingLabel: 'Mangal Unicode (UTF-8 / NFC)',
+    typingOrder: 'logical',
+    verified: true,
+    availability: 'active',
+    examNotes: 'UPSSSC, Central/State Indic Input 3',
+    statusNote: 'Verified: identical typewriter keys to GAIL with strict logical order (consonant + ि).'
+  },
+  {
+    id: 'inscript',
+    displayName: 'InScript (BIS IS 13194 Mangal)',
+    shortLabel: 'InScript',
+    encoding: 'unicode_mangal',
+    encodingLabel: 'Mangal Unicode (UTF-8 / NFC)',
+    typingOrder: 'logical',
+    verified: true,
+    availability: 'active',
+    examNotes: 'MP CPCT, Govt of India Standard',
+    statusNote: 'Verified: official BIS IS 13194 phonetic layout (vowels left hand, consonants right hand).'
+  },
+  {
+    id: 'krutidev_010',
+    displayName: 'Kruti Dev 010 (Legacy ANSI)',
+    shortLabel: 'Kruti Dev 010',
+    encoding: 'legacy_ansi_krutidev',
+    encodingLabel: 'Legacy ANSI (Non-Unicode)',
+    typingOrder: 'visual_pre_i',
+    verified: false,
+    availability: 'pending_verification',
+    examNotes: 'Select state clerical exams',
+    statusNote:
+      'Blocked from active release: requires complete verified ANSI/Alt-code conjunct mapping & safe licensed font rendering (never faked with CSS font swap).'
+  },
+  {
+    id: 'devlys_010',
+    displayName: 'DevLys 010 (Legacy ANSI)',
+    shortLabel: 'DevLys 010',
+    encoding: 'legacy_ansi_devlys',
+    encodingLabel: 'Legacy ANSI (Non-Unicode)',
+    typingOrder: 'visual_pre_i',
+    verified: false,
+    availability: 'pending_verification',
+    examNotes: 'Select Rajasthan / UP exams',
+    statusNote:
+      'Blocked from active release: requires verified single-stroke ANSI variant table separate from Kruti Dev 010 & safe licensed font rendering.'
+  }
+];
+
+export function getActiveHindiLayouts(): HindiLayoutMetadata[] {
+  return HINDI_LAYOUT_REGISTRY.filter((item) => item.verified && item.availability === 'active');
+}
+
+export function getHindiLayoutMeta(layout: HindiLayoutId): HindiLayoutMetadata | undefined {
+  return HINDI_LAYOUT_REGISTRY.find((item) => item.id === layout);
+}
+
+// Verified Remington GAIL (Mangal Unicode / Hindi Indic Input 3 / MP CPCT) mapping for US QWERTY physical keys
 export const REMINGTON_GAIL_KEYMAP: Record<string, KeyMapEntry> = {
   // Number row
   '`': { normal: '़', shift: 'द्य' },
@@ -63,7 +159,11 @@ export const REMINGTON_GAIL_KEYMAP: Record<string, KeyMapEntry> = {
   '/': { normal: 'ध्', shift: 'घ्' }
 };
 
-// InScript (Mangal Unicode Standard) mapping for standard US QWERTY physical keys
+// Verified Remington CBI (Mangal Unicode / Hindi Indic Input 3):
+// Identical key positions to Remington GAIL; differs in typing order (strictly logical: consonant then `ि`).
+export const REMINGTON_CBI_KEYMAP: Record<string, KeyMapEntry> = REMINGTON_GAIL_KEYMAP;
+
+// InScript (Mangal Unicode Standard / BIS IS 13194) mapping for standard US QWERTY physical keys
 export const INSCRIPT_KEYMAP: Record<string, KeyMapEntry> = {
   // Number row
   '`': { normal: '`', shift: '~' },
@@ -145,6 +245,11 @@ const SHIFTED_SYMBOL_TO_BASE: Record<string, string> = {
   '?': '/'
 };
 
+const DEVANAGARI_CONSONANT_RE = /^[\u0915-\u0939\u0958-\u095F]$/;
+const HALANT = '\u094D';
+const CHHOTI_I_MATRA = '\u093F';
+const REPH_SEQ = '\u0930\u094D';
+
 /**
  * Checks if a string contains Devanagari script characters
  */
@@ -153,8 +258,71 @@ export function isDevanagari(text: string): boolean {
 }
 
 /**
+ * Applies deterministic Remington GAIL visual-to-logical Unicode reordering at the caret:
+ * 1. Pre-base `ि` (f key): when the user types `f` before a consonant (`ि` + `क`),
+ *    reorders to logical Unicode order (`क` + `ि` = `कि`).
+ *    Also supports half-consonant clusters (e.g. `ि` + `क्` + `ष` -> `क्षि`).
+ *    Logical typing (`क` + `ि`) stays untouched as `कि`.
+ * 2. Post-syllable Reph `र्` (Shift+Z): when typed right after a consonant (optionally with matras/nukta),
+ *    moves `र्` before that base consonant (e.g. `ध` + `म` + `र्` -> `धर्म`).
+ */
+export function applyRemingtonGailInsertion(
+  beforeCaret: string,
+  inserted: string,
+  afterCaret: string
+): { text: string; caretPos: number } {
+  // Rule 1: Reph (`र्`) typed after a consonant / consonant+matra moves ahead of that consonant
+  if (inserted === REPH_SEQ && beforeCaret.length > 0) {
+    let idx = beforeCaret.length - 1;
+    // Skip trailing dependent vowel matras / nukta / anusvara (keep them with the consonant)
+    while (idx >= 0 && /[\u093C\u093E-\u094C\u0901-\u0903]/.test(beforeCaret[idx])) {
+      idx--;
+    }
+    if (idx >= 0 && DEVANAGARI_CONSONANT_RE.test(beforeCaret[idx])) {
+      const nextBefore = beforeCaret.slice(0, idx) + REPH_SEQ + beforeCaret.slice(idx);
+      return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+    }
+  }
+
+  // Rule 2: Pre-base short-i matra (`ि`) typed before a consonant (e.g., `f` + `d` -> `कि`)
+  if (
+    inserted.length > 0 &&
+    DEVANAGARI_CONSONANT_RE.test(inserted[0]) &&
+    !inserted.endsWith(HALANT) &&
+    beforeCaret.endsWith(CHHOTI_I_MATRA)
+  ) {
+    // Only reorder if the `ि` is standalone (at start, after whitespace, or after another non-consonant/non-nukta)
+    const idxBeforeMatra = beforeCaret.length - 2;
+    const charBeforeMatra = idxBeforeMatra >= 0 ? beforeCaret[idxBeforeMatra] : '';
+    const isStandalonePreI =
+      idxBeforeMatra < 0 ||
+      /\s/.test(charBeforeMatra) ||
+      (!DEVANAGARI_CONSONANT_RE.test(charBeforeMatra) && charBeforeMatra !== HALANT && charBeforeMatra !== '\u093C');
+
+    if (isStandalonePreI) {
+      const nextBefore = beforeCaret.slice(0, -1) + inserted + CHHOTI_I_MATRA;
+      return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+    }
+  }
+
+  const nextBefore = beforeCaret + inserted;
+  return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+}
+
+/**
+ * Resolves the verified keymap for a given Hindi layout.
+ * Unverified legacy ANSI layouts (`krutidev`) intentionally return null so wrong mappings are never emitted.
+ */
+function getVerifiedKeymap(layout: HindiKeyboardLayout): Record<string, KeyMapEntry> | null {
+  if (layout === 'remington_gail') return REMINGTON_GAIL_KEYMAP;
+  if (layout === 'remington_cbi') return REMINGTON_CBI_KEYMAP;
+  if (layout === 'inscript') return INSCRIPT_KEYMAP;
+  return null;
+}
+
+/**
  * Translate a physical key press into corresponding Hindi Devanagari character
- * based on selected layout (Remington GAIL or InScript).
+ * based on selected verified layout (Remington GAIL, Remington CBI, or InScript).
  */
 export function translatePhysicalKeyToHindi(
   key: string,
@@ -165,7 +333,10 @@ export function translatePhysicalKeyToHindi(
     return null;
   }
 
-  const map = layout === 'remington_gail' ? REMINGTON_GAIL_KEYMAP : INSCRIPT_KEYMAP;
+  const map = getVerifiedKeymap(layout);
+  if (!map) {
+    return null;
+  }
 
   // Handle shifted punctuation characters reported by browser KeyboardEvent.key
   if (SHIFTED_SYMBOL_TO_BASE[key]) {
@@ -188,6 +359,7 @@ export function translatePhysicalKeyToHindi(
 /**
  * Converts newly inserted ASCII characters in an input/textarea change event
  * into Hindi Devanagari characters (fallback for mobile/virtual keyboards where onKeyDown sends 'Unidentified').
+ * Applies Remington GAIL visual-order `ि`/`र्` reordering only for `remington_gail`.
  */
 export function transliterateNewInputToHindi(
   prevText: string,
@@ -195,6 +367,9 @@ export function transliterateNewInputToHindi(
   layout: HindiKeyboardLayout
 ): string {
   if (nextText.length <= prevText.length) {
+    return nextText;
+  }
+  if (!getVerifiedKeymap(layout)) {
     return nextText;
   }
 
@@ -213,18 +388,30 @@ export function transliterateNewInputToHindi(
   }
 
   const inserted = nextText.slice(prefixLen, nextText.length - suffixLen);
-  let converted = '';
+  let before = nextText.slice(0, prefixLen);
+  const after = nextText.slice(nextText.length - suffixLen);
 
   for (const ch of inserted) {
     if (ch === ' ' || ch === '\n' || ch === '\t' || isDevanagari(ch)) {
-      converted += ch;
+      if (layout === 'remington_gail' && isDevanagari(ch)) {
+        const applied = applyRemingtonGailInsertion(before, ch, '');
+        before = applied.text;
+      } else {
+        before += ch;
+      }
       continue;
     }
     const isUpperAlpha = ch >= 'A' && ch <= 'Z';
     const isShiftedSym = Boolean(SHIFTED_SYMBOL_TO_BASE[ch]);
     const mapped = translatePhysicalKeyToHindi(ch, isUpperAlpha || isShiftedSym, layout);
-    converted += mapped ?? ch;
+    const out = mapped ?? ch;
+    if (layout === 'remington_gail' && mapped) {
+      const applied = applyRemingtonGailInsertion(before, out, '');
+      before = applied.text;
+    } else {
+      before += out;
+    }
   }
 
-  return nextText.slice(0, prefixLen) + converted + nextText.slice(nextText.length - suffixLen);
+  return before + after;
 }

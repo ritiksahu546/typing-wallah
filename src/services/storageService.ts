@@ -1,4 +1,14 @@
-import { TestResultRecord, UserProfile, UserStatsSummary, LeaderboardItem, UserSubscription, Passage } from '../types';
+import {
+  TestResultRecord,
+  UserProfile,
+  UserStatsSummary,
+  LeaderboardItem,
+  UserSubscription,
+  Passage,
+  DailyChallengeEntry,
+  DailyChallengeState,
+  SessionDiagnostics
+} from '../types';
 import { getCachedAuth, getFirebaseDb, withFirestoreTimeout } from './firebase';
 import {
   verifyLeaderboardSubmissionPayload,
@@ -6,13 +16,23 @@ import {
   checkSubmissionRateLimit,
   KeystrokeTelemetry
 } from './resultValidationCore';
+import { isUserPastedPassageId } from '../utils/customPassage';
+import {
+  computeNextStreak,
+  getTodayDateString,
+  getYesterdayDateString
+} from '../utils/dailyChallenge';
 
 const STORAGE_KEYS = {
   PROFILE: 'typing_wallah_profile',
   HISTORY: 'typing_wallah_history',
   OFFLINE_QUEUE: 'typing_wallah_offline_queue',
   SETTINGS: 'typing_wallah_settings',
-  LEGACY_SUBSCRIPTION: 'typing_wallah_subscription'
+  LEGACY_SUBSCRIPTION: 'typing_wallah_subscription',
+  USER_PASTED_PASSAGE: 'typing_wallah_user_pasted_passage',
+  USER_PASTED_LIBRARY: 'typing_wallah_user_pasted_library_v1',
+  DAILY_CHALLENGE: 'typing_wallah_daily_challenge_v1',
+  DIAGNOSTICS: 'typing_wallah_recent_diagnostics_v1'
 };
 
 const DEFAULT_PROFILE: UserProfile = {
@@ -36,6 +56,7 @@ const MIN_SUBMISSION_INTERVAL_MS = 3000;
 
 // Server-verified subscription cache (never persisted to or trusted from localStorage)
 let verifiedCloudSubscription: UserSubscription | null = null;
+let inMemoryLatestDiagnostics: SessionDiagnostics | null = null;
 
 /**
  * Pure validation helper for typing test result records before cloud/leaderboard submission.
@@ -293,7 +314,11 @@ export const StorageService = {
     return [];
   },
 
-  saveTestResult(result: TestResultRecord, verificationContext?: KeystrokeTelemetry): void {
+  saveTestResult(
+    result: TestResultRecord,
+    verificationContext?: KeystrokeTelemetry,
+    options?: { localOnly?: boolean }
+  ): void {
     const validation = validateTestResultPayload(result);
     if (!validation.valid) {
       console.warn('Rejected invalid typing test result:', validation.reason);
@@ -312,6 +337,11 @@ export const StorageService = {
       console.warn('LocalStorage save failed:', e);
     }
 
+    // Privacy guard: never send user-pasted passage results to Firestore or leaderboard
+    if (options?.localOnly || isUserPastedPassageId(result.passageId)) {
+      return;
+    }
+
     // 2. If user is authenticated, sync to Firestore
     const currentUser = getCachedAuth()?.currentUser;
     if (currentUser) {
@@ -323,6 +353,7 @@ export const StorageService = {
   },
 
   enqueueOfflineResult(result: TestResultRecord): void {
+    if (isUserPastedPassageId(result.passageId)) return;
     if (!validateTestResultPayload(result).valid) return;
     try {
       const queueRaw = localStorage.getItem(STORAGE_KEYS.OFFLINE_QUEUE);
@@ -348,6 +379,7 @@ export const StorageService = {
 
       const remaining: TestResultRecord[] = [];
       for (const item of queue) {
+        if (isUserPastedPassageId(item.passageId)) continue;
         try {
           await this.syncResultToFirestore(item, { isRetry: true });
         } catch {
@@ -1061,6 +1093,214 @@ export const StorageService = {
     } catch (e) {
       console.warn('Error deleting custom passage:', e);
     }
+  },
+
+  // =========================================================================
+  // --- User Pasted Passages (Strictly Browser localStorage ONLY) ---
+  // =========================================================================
+
+  getUserPastedPassage(): Passage | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.USER_PASTED_PASSAGE);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as Passage;
+      if (parsed && typeof parsed.content === 'string' && parsed.content.trim().length > 0) {
+        return { ...parsed, isUserPasted: true };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  },
+
+  saveUserPastedPassage(passage: Passage): void {
+    // Strictly browser-local storage — never sync pasted text to Firestore or any backend.
+    try {
+      const localPassage: Passage = { ...passage, isUserPasted: true, isPro: false };
+      localStorage.setItem(STORAGE_KEYS.USER_PASTED_PASSAGE, JSON.stringify(localPassage));
+    } catch (e) {
+      console.warn('Error saving pasted passage locally:', e);
+    }
+  },
+
+  clearUserPastedPassage(): void {
+    try {
+      localStorage.removeItem(STORAGE_KEYS.USER_PASTED_PASSAGE);
+    } catch {
+      // ignore
+    }
+  },
+
+  /**
+   * Multi-passage local library for /custom-typing-test (Create / Edit / Delete).
+   * Strictly browser localStorage ONLY — never synced to Firestore or leaderboard.
+   */
+  getUserPastedLibrary(): Passage[] {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.USER_PASTED_LIBRARY);
+      const list: Passage[] = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(list)) {
+        const sanitized = list
+          .filter((p) => p && typeof p.id === 'string' && typeof p.content === 'string' && p.content.trim().length > 0)
+          .map((p) => ({ ...p, isUserPasted: true, isPro: false }));
+        if (sanitized.length > 0) return sanitized;
+      }
+      const single = this.getUserPastedPassage();
+      return single ? [single] : [];
+    } catch {
+      return [];
+    }
+  },
+
+  saveUserPastedToLibrary(passage: Passage): Passage[] {
+    // Strictly browser-local storage — never sync pasted text to Firestore or any backend.
+    const localPassage: Passage = { ...passage, isUserPasted: true, isPro: false };
+    try {
+      const existing = this.getUserPastedLibrary().filter((p) => p.id !== localPassage.id);
+      const updated = [localPassage, ...existing].slice(0, 20);
+      localStorage.setItem(STORAGE_KEYS.USER_PASTED_LIBRARY, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.USER_PASTED_PASSAGE, JSON.stringify(localPassage));
+      return updated;
+    } catch (e) {
+      console.warn('Error saving custom passage library locally:', e);
+      return [localPassage];
+    }
+  },
+
+  deleteUserPastedFromLibrary(passageId: string): Passage[] {
+    try {
+      const updated = this.getUserPastedLibrary().filter((p) => p.id !== passageId);
+      localStorage.setItem(STORAGE_KEYS.USER_PASTED_LIBRARY, JSON.stringify(updated));
+      const latestSingle = this.getUserPastedPassage();
+      if (latestSingle?.id === passageId) {
+        if (updated.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.USER_PASTED_PASSAGE, JSON.stringify(updated[0]));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.USER_PASTED_PASSAGE);
+        }
+      }
+      return updated;
+    } catch {
+      return [];
+    }
+  },
+
+  findUserPastedPassageById(passageId?: string): Passage | null {
+    if (!passageId) return null;
+    const fromLib = this.getUserPastedLibrary().find((p) => p.id === passageId);
+    if (fromLib) return fromLib;
+    const single = this.getUserPastedPassage();
+    return single?.id === passageId ? single : null;
+  },
+
+  // =========================================================================
+  // --- Daily Challenge & Streak Tracking (Browser LocalStorage Only) ---
+  // =========================================================================
+
+  getDailyChallengeState(): DailyChallengeState {
+    const defaultState: DailyChallengeState = {
+      currentStreak: 0,
+      bestStreak: 0,
+      lastCompletedDate: null,
+      history: []
+    };
+    if (typeof localStorage === 'undefined') return defaultState;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.DAILY_CHALLENGE);
+      if (!raw) return defaultState;
+      const parsed = JSON.parse(raw) as DailyChallengeState;
+      if (!parsed || typeof parsed !== 'object') return defaultState;
+
+      // Check if streak was broken (last completed was before yesterday)
+      const today = getTodayDateString();
+      const yesterday = getYesterdayDateString(today);
+      let streak = Number(parsed.currentStreak || 0);
+      if (
+        parsed.lastCompletedDate &&
+        parsed.lastCompletedDate !== today &&
+        parsed.lastCompletedDate !== yesterday
+      ) {
+        streak = 0;
+      }
+
+      return {
+        currentStreak: streak,
+        bestStreak: Math.max(Number(parsed.bestStreak || 0), streak),
+        lastCompletedDate: parsed.lastCompletedDate || null,
+        history: Array.isArray(parsed.history) ? parsed.history.slice(0, 100) : []
+      };
+    } catch {
+      return defaultState;
+    }
+  },
+
+  recordDailyChallengeCompletion(
+    entry: Omit<DailyChallengeEntry, 'completedAt'>
+  ): DailyChallengeState {
+    const current = this.getDailyChallengeState();
+    const completedAt = Date.now();
+    const fullEntry: DailyChallengeEntry = {
+      ...entry,
+      completedAt
+    };
+
+    const { newStreak } = computeNextStreak({
+      currentStreak: current.currentStreak,
+      lastCompletedDate: current.lastCompletedDate,
+      completionDate: entry.date
+    });
+
+    const bestStreak = Math.max(current.bestStreak, newStreak);
+    // Remove duplicate entry for the same date & language if retried
+    const filteredHistory = current.history.filter(
+      (h) => !(h.date === entry.date && h.language === entry.language)
+    );
+    const updatedHistory = [fullEntry, ...filteredHistory].slice(0, 100);
+
+    const nextState: DailyChallengeState = {
+      currentStreak: newStreak,
+      bestStreak,
+      lastCompletedDate: entry.date,
+      history: updatedHistory
+    };
+
+    if (typeof localStorage !== 'undefined') {
+      try {
+        localStorage.setItem(STORAGE_KEYS.DAILY_CHALLENGE, JSON.stringify(nextState));
+      } catch (e) {
+        console.warn('Failed to save daily challenge state locally:', e);
+      }
+    }
+    return nextState;
+  },
+
+  resetDailyChallengeStateForTesting(): void {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(STORAGE_KEYS.DAILY_CHALLENGE);
+    }
+  },
+
+  saveLatestDiagnostics(diagnostics: SessionDiagnostics): void {
+    inMemoryLatestDiagnostics = diagnostics;
+    if (typeof localStorage !== 'undefined') {
+      try {
+        localStorage.setItem(STORAGE_KEYS.DIAGNOSTICS, JSON.stringify(diagnostics));
+      } catch (e) {
+        console.warn('Failed to save latest diagnostics:', e);
+      }
+    }
+  },
+
+  getLatestDiagnostics(): SessionDiagnostics | null {
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.DIAGNOSTICS);
+        if (raw) return JSON.parse(raw);
+      } catch {
+        // Fall back to in-memory
+      }
+    }
+    return inMemoryLatestDiagnostics;
   }
 };
 

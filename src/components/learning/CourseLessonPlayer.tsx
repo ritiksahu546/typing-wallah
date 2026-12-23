@@ -9,7 +9,13 @@ import { LessonResultModal } from './LessonResultModal';
 import { LockedLessonNotice } from './LockedLessonNotice';
 import { LearningProgressService } from '../../services/learningProgressService';
 import { trackEvent } from '../../services/analytics';
-import { playTypingFeedbackSound } from '../../utils/soundEffects';
+import {
+  playTypingFeedbackSound,
+  playCadenceTick,
+  getStoredSoundTheme,
+  setStoredSoundTheme,
+  SoundTheme
+} from '../../utils/soundEffects';
 import {
   BookOpen,
   Target,
@@ -38,11 +44,6 @@ interface CourseLessonPlayerProps {
   onProgressUpdated: (updated: UserCourseProgress) => void;
 }
 
-const playTone = (type: 'key' | 'error' | 'success', soundEnabled: boolean) => {
-  if (!soundEnabled) return;
-  playTypingFeedbackSound(type === 'key' ? 'click' : type === 'success' ? 'complete' : 'error');
-};
-
 export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
   lesson,
   allLessons,
@@ -60,7 +61,46 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
     lesson.mode === 'test' ? 'test' : 'practice'
   );
 
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundTheme, setSoundTheme] = useState<SoundTheme>(() => getStoredSoundTheme());
+  const [metronomeActive, setMetronomeActive] = useState(false);
+
+  const playTone = useCallback((type: 'key' | 'error' | 'success') => {
+    if (soundTheme === 'off') return;
+    playTypingFeedbackSound(type === 'key' ? 'click' : type === 'success' ? 'complete' : 'error', soundTheme);
+  }, [soundTheme]);
+
+  const cycleSoundTheme = () => {
+    const sequence: SoundTheme[] = ['mechanical', 'typewriter', 'soft', 'off'];
+    const nextIdx = (sequence.indexOf(soundTheme) + 1) % sequence.length;
+    const nextTheme = sequence[nextIdx];
+    setSoundTheme(nextTheme);
+    setStoredSoundTheme(nextTheme);
+    if (nextTheme !== 'off') {
+      playTypingFeedbackSound('click', nextTheme);
+    }
+  };
+
+  const toggleMetronome = () => {
+    setMetronomeActive((prev) => {
+      const next = !prev;
+      if (next) playCadenceTick();
+      return next;
+    });
+  };
+
+  // Result modal state
+  const [showResultModal, setShowResultModal] = useState(false);
+  const [latestResult, setLatestResult] = useState<LessonAttemptResult | null>(null);
+  const [latestNextUnlocked, setLatestNextUnlocked] = useState(false);
+
+  useEffect(() => {
+    if (!metronomeActive || activeTab !== 'practice' || !isLessonUnlocked || showResultModal) return;
+    const intervalMs = Math.round(60000 / (Math.max(15, lesson.targetWpm) * 5));
+    const timer = setInterval(() => {
+      playCadenceTick();
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [metronomeActive, activeTab, isLessonUnlocked, showResultModal, lesson.targetWpm]);
 
   // Sequences setup
   const practiceSequence = useMemo(() => {
@@ -88,11 +128,6 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
   const [testWpm, setTestWpm] = useState(0);
   const [testAccuracy, setTestAccuracy] = useState(100);
   const [pasteBlockedWarning, setPasteBlockedWarning] = useState(false);
-
-  // Result modal state
-  const [showResultModal, setShowResultModal] = useState(false);
-  const [latestResult, setLatestResult] = useState<LessonAttemptResult | null>(null);
-  const [latestNextUnlocked, setLatestNextUnlocked] = useState(false);
 
   // Focus input ref
   const hiddenInputRef = useRef<HTMLInputElement>(null);
@@ -146,18 +181,18 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
         (targetChar === targetChar.toLowerCase() && typedChar.toLowerCase() === targetChar);
 
       if (isMatch) {
-        playTone('key', soundEnabled);
+        playTone('key');
         const nextIdx = currentIdx + 1;
         setPracticeIdx(nextIdx);
 
         if (nextIdx >= currentSequence.length) {
-          playTone('success', soundEnabled);
+          playTone('success');
           setTimeout(() => {
             setActiveTab('test');
           }, 250);
         }
       } else {
-        playTone('error', soundEnabled);
+        playTone('error');
         setMistakeShake(true);
         setTimeout(() => setMistakeShake(false), 300);
       }
@@ -167,7 +202,7 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
       showResultModal,
       practiceSequence,
       practiceIdx,
-      soundEnabled
+      playTone
     ]
   );
 
@@ -248,7 +283,7 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
     }
 
     setTestInput(val);
-    playTone('key', soundEnabled);
+    playTone('key');
 
     // Calculate real-time speed & accuracy using ref-backed start timestamp
     const startMs = testStartTimeRef.current ?? testStartTime ?? now;
@@ -328,9 +363,9 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
     });
 
     if (record.passed) {
-      playTone('success', soundEnabled);
+      playTone('success');
     } else {
-      playTone('error', soundEnabled);
+      playTone('error');
     }
   };
 
@@ -507,11 +542,30 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
 
           <button
             type="button"
-            onClick={() => setSoundEnabled(!soundEnabled)}
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-            title={soundEnabled ? 'Mute typing sounds' : 'Enable typing sounds'}
+            onClick={toggleMetronome}
+            className={`px-2 py-1 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+              metronomeActive
+                ? 'bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400 font-semibold'
+                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+            title={metronomeActive ? 'Turn off rhythm metronome' : `Rhythm metronome (${lesson.targetWpm} WPM cadence)`}
           >
-            {soundEnabled ? <Volume2 className="w-4 h-4 text-blue-500" /> : <VolumeX className="w-4 h-4" />}
+            <span className={`w-2 h-2 rounded-full ${metronomeActive ? 'bg-amber-500 animate-pulse' : 'bg-slate-400'}`} />
+            <span className="hidden sm:inline">Rhythm</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={cycleSoundTheme}
+            className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5 transition-colors cursor-pointer"
+            title={`Sound Theme: ${soundTheme.toUpperCase()} (Click to toggle Mechanical / Typewriter / Soft / Mute)`}
+          >
+            {soundTheme === 'off' ? (
+              <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+            ) : (
+              <Volume2 className="w-3.5 h-3.5 text-blue-500" />
+            )}
+            <span className="hidden sm:inline font-mono capitalize">{soundTheme}</span>
           </button>
         </div>
       </div>

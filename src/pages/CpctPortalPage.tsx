@@ -30,10 +30,29 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
   onStartTest,
   onNavigate
 }) => {
-  const [selectedSubTab, setSelectedSubTab] = useState<'overview' | 'hindi' | 'english' | 'practice' | 'mock'>('overview');
+  const [selectedSubTab, setSelectedSubTab] = useState<'overview' | 'hindi' | 'english' | 'practice' | 'mock'>(() => {
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (['overview', 'hindi', 'english', 'practice', 'mock'].includes(hash)) {
+        return hash as any;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab')?.toLowerCase();
+      if (tab && ['overview', 'hindi', 'english', 'practice', 'mock'].includes(tab)) {
+        return tab as any;
+      }
+    }
+    return 'overview';
+  });
   const [hindiLayout, setHindiLayout] = useState<HindiKeyboardLayout>('remington_gail');
   const [selectedDuration, setSelectedDuration] = useState<number>(900); // 15 mins default
   const [showKeyboardMap, setShowKeyboardMap] = useState(false);
+
+  // CPCT Score Calculator local state
+  const [calcLang, setCalcLang] = useState<'hindi' | 'english'>('hindi');
+  const [calcWordsTyped, setCalcWordsTyped] = useState<number>(360);
+  const [calcMistakes, setCalcMistakes] = useState<number>(12);
+  const [calcDurationMin, setCalcDurationMin] = useState<number>(15);
 
   const cpctInfo = EXAMS_DATA['cpct'];
   const cpctPassages = PASSAGES_DATA.filter(
@@ -218,11 +237,11 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
             <ExamScoringRulesCard examName={cpctInfo.name} rule={EXAM_SCORING_RULES.cpct} />
 
             {/* Pattern & Guidelines */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-              <h3 className="text-lg font-bold text-slate-900">
-                CPCT Exam Structure & Timing Sequence
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                CPCT Exam Structure &amp; Timing Sequence
               </h3>
-              <ul className="space-y-3 text-xs sm:text-sm text-slate-600">
+              <ul className="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 <li className="flex items-start space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span><strong>Section 1:</strong> Multiple Choice Computer Proficiency (75 Questions, 75 Minutes).</span>
@@ -237,6 +256,119 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                 </li>
               </ul>
             </div>
+
+            {/* Interactive MP CPCT Score Calculator */}
+            <div
+              id="cpct-score-calculator"
+              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xs"
+            >
+              <div className="space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                  MAP_IT Official Formula
+                </span>
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                  CPCT Typing Score &amp; Grade Calculator
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Calculate your official Net WPM, accuracy, and scorecard qualification status.
+                </p>
+              </div>
+
+              {/* Calculator Inputs */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div>
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                    Language Medium
+                  </label>
+                  <select
+                    value={calcLang}
+                    onChange={(e) => {
+                      const l = e.target.value as 'hindi' | 'english';
+                      setCalcLang(l);
+                      setCalcWordsTyped(l === 'hindi' ? 360 : 510);
+                    }}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white"
+                  >
+                    <option value="hindi">Hindi Mangal (20 WPM Cutoff)</option>
+                    <option value="english">English QWERTY (30 WPM Cutoff)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                    Total Words Typed
+                  </label>
+                  <input
+                    id="cpct-calc-words"
+                    type="number"
+                    min={0}
+                    max={1200}
+                    value={calcWordsTyped}
+                    onChange={(e) => setCalcWordsTyped(Math.max(0, Number(e.target.value)))}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-slate-900 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                    Total Mistakes
+                  </label>
+                  <input
+                    id="cpct-calc-mistakes"
+                    type="number"
+                    min={0}
+                    max={300}
+                    value={calcMistakes}
+                    onChange={(e) => setCalcMistakes(Math.max(0, Number(e.target.value)))}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-rose-600 dark:text-rose-400"
+                  />
+                </div>
+              </div>
+
+              {/* Calculator Results */}
+              {(() => {
+                const netWords = Math.max(0, calcWordsTyped - calcMistakes);
+                const netWpm = Math.round((netWords / calcDurationMin) * 10) / 10;
+                const grossWpm = Math.round((calcWordsTyped / calcDurationMin) * 10) / 10;
+                const accuracy = calcWordsTyped > 0 ? Math.round((netWords / calcWordsTyped) * 1000) / 10 : 100;
+                const qualifyingCutoff = calcLang === 'hindi' ? 20 : 30;
+                const isPassed = netWpm >= qualifyingCutoff;
+
+                let grade = 'Below Cutoff';
+                if (netWpm >= 50) grade = 'Grade A (≥50 WPM)';
+                else if (netWpm >= 40) grade = 'Grade B (40–49 WPM)';
+                else if (isPassed) grade = 'Grade C (Qualified)';
+
+                return (
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
+                      <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Net Speed</span>
+                        <strong className="text-lg font-black text-blue-700 dark:text-blue-400">{netWpm} WPM</strong>
+                      </div>
+                      <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Gross Speed</span>
+                        <strong className="text-lg font-bold text-slate-800 dark:text-slate-200">{grossWpm} WPM</strong>
+                      </div>
+                      <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Accuracy</span>
+                        <strong className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{accuracy}%</strong>
+                      </div>
+                      <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Status</span>
+                        <strong className={`text-xs font-black uppercase ${isPassed ? 'text-emerald-600' : 'text-rose-600'}`}>
+                          {isPassed ? 'QUALIFIED' : 'NOT QUALIFIED'}
+                        </strong>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-700">
+                      <span>Qualifying Cutoff: <strong>{qualifyingCutoff} Net WPM</strong></span>
+                      <span className="font-semibold text-indigo-600 dark:text-indigo-400">{grade}</span>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
           </div>
 
           {/* Sidebar Configurator */}
@@ -249,11 +381,11 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
 
               {/* Layout selection */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Hindi Keyboard Layout:
                 </label>
                 <div className="space-y-2">
-                  <label className="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                  <label className="flex items-center space-x-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
                     <input
                       type="radio"
                       name="cpct-layout"
@@ -261,9 +393,19 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                       onChange={() => setHindiLayout('remington_gail')}
                       className="text-blue-600"
                     />
-                    <span>Remington GAIL (Typewriter style)</span>
+                    <span>Remington GAIL (Visual order 'f + d = कि')</span>
                   </label>
-                  <label className="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                  <label className="flex items-center space-x-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="cpct-layout"
+                      checked={hindiLayout === 'remington_cbi'}
+                      onChange={() => setHindiLayout('remington_cbi')}
+                      className="text-blue-600"
+                    />
+                    <span>Remington CBI (Logical order 'd + f = कि')</span>
+                  </label>
+                  <label className="flex items-center space-x-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
                     <input
                       type="radio"
                       name="cpct-layout"
@@ -271,7 +413,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                       onChange={() => setHindiLayout('inscript')}
                       className="text-blue-600"
                     />
-                    <span>InScript (Govt of India standard)</span>
+                    <span>InScript (Govt of India BIS IS 13194 standard)</span>
                   </label>
                 </div>
               </div>

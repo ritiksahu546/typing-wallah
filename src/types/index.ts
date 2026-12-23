@@ -1,6 +1,8 @@
 export type Language = 'english' | 'hindi';
 
-export type HindiKeyboardLayout = 'remington_gail' | 'inscript' | 'krutidev';
+export type FontEncoding = 'unicode_mangal' | 'legacy_ansi_krutidev' | 'legacy_ansi_devlys';
+
+export type HindiKeyboardLayout = 'remington_gail' | 'remington_cbi' | 'inscript' | 'krutidev';
 
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'exam_level';
 
@@ -82,6 +84,7 @@ export interface Passage {
   wordCount: number;
   charCount: number;
   isPro?: boolean;
+  isUserPasted?: boolean;
 }
 
 export interface TypingMetrics {
@@ -116,6 +119,59 @@ export interface TypingMetrics {
   grade?: string;
   qualificationReason?: string;
   scoringFormulaName?: string;
+}
+
+export interface SpeedSnapshot {
+  elapsedSeconds: number;
+  grossWpm: number;
+  netWpm: number;
+  accuracy: number;
+}
+
+export interface WeakKeyStat {
+  key: string;
+  displayKey: string;
+  expectedCount: number;
+  errorCount: number;
+  missRate: number;
+}
+
+export type MistakeCategory =
+  | 'omitted'
+  | 'extra'
+  | 'capitalization'
+  | 'punctuation'
+  | 'spelling'
+  | 'substituted';
+
+export interface MistakeDetailEntry {
+  index: number;
+  targetWord: string;
+  typedWord: string;
+  category: MistakeCategory;
+  severity: 'full' | 'half';
+}
+
+export interface ExamTargetGap {
+  examName: string;
+  requiredWpm: number;
+  actualWpm: number;
+  wpmGap: number;
+  requiredAccuracy: number;
+  actualAccuracy: number;
+  accuracyGap: number;
+  kdphTarget?: number;
+  actualKdph?: number;
+  kdphGap?: number;
+}
+
+export interface SessionDiagnostics {
+  speedTimeline: SpeedSnapshot[];
+  weakKeys: WeakKeyStat[];
+  weakWords: string[];
+  mistakes: MistakeDetailEntry[];
+  examTargetGap?: ExamTargetGap;
+  recommendations: string[];
 }
 
 export interface TestResultRecord {
@@ -193,6 +249,8 @@ export interface LeaderboardItem {
   isCurrentUser?: boolean;
   avatarSeed?: string;
   userId?: string;
+  isVerified?: boolean;
+  timestamp?: number;
 }
 
 export interface BlogPost {
@@ -208,10 +266,30 @@ export interface BlogPost {
   tags: string[];
 }
 
+export interface DailyChallengeEntry {
+  date: string; // 'YYYY-MM-DD'
+  language: Language;
+  passageId: string;
+  netWpm: number;
+  accuracy: number;
+  completedAt: number;
+  passed: boolean;
+}
+
+export interface DailyChallengeState {
+  currentStreak: number;
+  bestStreak: number;
+  lastCompletedDate: string | null;
+  history: DailyChallengeEntry[];
+}
+
 export type ActivePage =
   | 'home'
   | 'typing-test'
+  | 'custom-typing-test'
   | 'efficiency-test'
+  | 'daily-challenge'
+  | 'passages'
   | 'touch-typing'
   | 'exams'
   | 'exam-detail'
@@ -234,7 +312,10 @@ export type ActivePage =
   | 'disclaimer'
   | 'privacy'
   | 'terms'
+  | 'font-converter'
+  | 'wpm-calculator'
   | 'seo-page'
   | '404';
+
 
 

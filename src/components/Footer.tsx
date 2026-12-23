@@ -99,11 +99,56 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  id="footer-nav-daily-challenge"
+                  {...makeLinkProps('daily-challenge')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Daily Challenge (5 Min)
+                </a>
+              </li>
+              <li>
+                <a
+                  id="footer-nav-passages"
+                  {...makeLinkProps('passages')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Passage Library (Curated)
+                </a>
+              </li>
+              <li>
+                <a
                   id="footer-nav-efficiency-test"
                   {...makeLinkProps('efficiency-test')}
                   className="hover:text-blue-400 transition-colors text-left"
                 >
                   Efficiency Test (MS Word &amp; Excel)
+                </a>
+              </li>
+              <li>
+                <a
+                  id="footer-nav-custom-typing"
+                  {...makeLinkProps('custom-typing-test')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Custom Typing Test (Paste / Upload)
+                </a>
+              </li>
+              <li>
+                <a
+                  id="footer-nav-font-converter"
+                  {...makeLinkProps('font-converter')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Hindi Font Converter (Kruti Dev ⇄ Mangal)
+                </a>
+              </li>
+              <li>
+                <a
+                  id="footer-nav-wpm-calculator"
+                  {...makeLinkProps('wpm-calculator')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  WPM &amp; KDPH Calculator
                 </a>
               </li>
               <li>

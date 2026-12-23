@@ -34,7 +34,7 @@ export const AnalyticsConsentBanner: React.FC<AnalyticsConsentBannerProps> = ({
     <aside
       role="region"
       aria-label="Analytics privacy preferences"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-40 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-4 text-xs text-slate-600 dark:text-slate-300"
+      className="fixed bottom-20 lg:bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-40 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-4 text-xs text-slate-600 dark:text-slate-300"
     >
       <div className="flex items-start gap-2.5">
         <div className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">

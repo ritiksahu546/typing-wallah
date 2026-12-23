@@ -155,6 +155,68 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
     );
   }
 
+  if (page === 'custom-typing-test') {
+    graph.push(
+      buildFaqSchema([
+        {
+          question: 'Are custom pasted passages uploaded to Typing Wallah servers?',
+          answer:
+            'No. Custom pasted passages and their scores remain strictly inside your browser localStorage and are never uploaded to Firebase or sent to the public leaderboard.'
+        },
+        {
+          question: 'Which verified Hindi keyboard layouts work on Custom Typing Test?',
+          answer:
+            'All three verified Mangal Unicode layouts are active: Remington GAIL (visual short-i ordering), Remington CBI (logical ordering), and InScript (BIS IS 13194).'
+        }
+      ])
+    );
+  }
+
+  if (page === 'daily-challenge') {
+    graph.push(
+      buildFaqSchema([
+        {
+          question: 'What is the Daily Typing Challenge on Typing Wallah?',
+          answer:
+            'A 5-minute timed typing challenge with fresh English and Hindi Mangal Unicode passages refreshed every day at midnight to build consistent speed and daily practice streaks.'
+        },
+        {
+          question: 'Are daily challenge scores and streaks stored on the server?',
+          answer:
+            'No. Your daily challenge streak, best streak, and completion history are stored strictly in your browser local storage with zero server upload.'
+        },
+        {
+          question: 'Which Hindi keyboard layouts are supported for the Daily Challenge?',
+          answer:
+            'All three verified layouts are supported: Remington GAIL, Remington CBI, and InScript.'
+        }
+      ])
+    );
+  }
+
+  if (page === 'passages') {
+    graph.push(
+      {
+        '@type': 'CollectionPage',
+        name: 'Government Exam Typing Passage Library',
+        url: canonicalUrl,
+        description
+      },
+      buildFaqSchema([
+        {
+          question: 'What types of exam typing passages are available in the library?',
+          answer:
+            'The Passage Library features curated Hindi (Mangal Unicode) and English passages covering editorial essays, legal court judgments, current affairs, and historical speeches.'
+        },
+        {
+          question: 'Can I launch timed typing tests directly from the Passage Library?',
+          answer:
+            'Yes. You can select any passage, choose your preferred timer (1 to 15 minutes) and keyboard layout, and practice in real time with instant Gross WPM, Net WPM, and mistake feedback.'
+        }
+      ])
+    );
+  }
+
   if (page === 'efficiency-test') {
     graph.push({
       '@type': 'CollectionPage',
@@ -162,6 +224,50 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
       url: canonicalUrl,
       description
     });
+  }
+
+  if (page === 'font-converter') {
+    graph.push(
+      buildFaqSchema([
+        {
+          question: 'What is the difference between Kruti Dev 010 and Mangal Unicode?',
+          answer:
+            'Kruti Dev 010 is a legacy 8-bit ANSI font that displays Devanagari glyphs over Latin key positions. Mangal is a standard Unicode font where every Devanagari character has a unique universal code point that renders consistently across web, mobile, and official exam software.'
+        },
+        {
+          question: 'Does this converter also support DevLys 010 text?',
+          answer:
+            'Yes. DevLys 010 shares the vast majority of legacy ANSI glyph mappings with Kruti Dev 010, so you can convert DevLys 010 passages to Mangal Unicode seamlessly using the same mode.'
+        },
+        {
+          question: 'Is my pasted Hindi text uploaded to any server?',
+          answer:
+            'No. All conversion happens 100% client-side inside your web browser. No text is transmitted to or stored on any server.'
+        }
+      ])
+    );
+  }
+
+  if (page === 'wpm-calculator') {
+    graph.push(
+      buildFaqSchema([
+        {
+          question: 'How is KDPH (Key Depressions Per Hour) calculated?',
+          answer:
+            'KDPH is calculated as (Total Key Depressions ÷ Test Duration in Minutes) × 60. Using the standard 5 keystrokes per word convention, 35 WPM corresponds to 10,500 KDPH and 27 WPM corresponds to approximately 8,000 KDPH.'
+        },
+        {
+          question: 'What is the difference between Full Mistakes and Half Mistakes?',
+          answer:
+            'Full mistakes (1.0 penalty each) include omitted words, added words, or substituted words. Half mistakes (0.5 penalty each) include minor spelling errors, capitalization mismatches, spacing errors, or punctuation slips in exams like SSC CHSL and High Courts.'
+        },
+        {
+          question: 'How does the RRB NTPC 5% mistake rebate work?',
+          answer:
+            'Mistakes up to 5% of total words typed are forgiven. Every mistake beyond that 5% rebate triggers a 10-word deduction before dividing by 10 minutes to calculate final Net WPM.'
+        }
+      ])
+    );
   }
 
   if (page === 'blog') {

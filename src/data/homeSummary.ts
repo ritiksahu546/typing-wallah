@@ -92,3 +92,49 @@ export const FEATURED_HOME_PASSAGES: HomePassagePreview[] = [
       'The proliferation of artificial intelligence and machine learning algorithms is restructuring workforce demands across industrial sectors. While repetitive administrative tasks undergo automated processing, emerging domains require skilled oversight.'
   }
 ];
+
+export const QUICK_TEST_SAMPLE_PREVIEWS: Record<'english' | 'hindi', string> = {
+  english:
+    'Typing speed is built through steady accuracy and calm rhythm. Keep your fingers on the home row, look at the passage instead of the keyboard, and maintain clean keystrokes under timed exam pressure.',
+  hindi:
+    'नियमित अभ्यास और शुद्धता से ही हिंदी टाइपिंग की गति बढ़ती है। अपनी उंगलियाँ होम रो पर रखें, मात्राओं और संयुक्त अक्षरों का सही अभ्यास करें और शांत मन से परीक्षा की तैयारी करें।'
+};
+
+export interface HomeGuidePreview {
+  slug: string;
+  title: string;
+  tag: string;
+  summary: string;
+}
+
+export const HOME_GUIDE_PREVIEWS: HomeGuidePreview[] = [
+  {
+    slug: 'inscript-vs-remington-gail-hindi-typing-guide',
+    title: 'InScript vs Remington GAIL: Which Hindi Layout Fits Your Exam?',
+    tag: 'Hindi Layouts',
+    summary:
+      'Clear comparison of InScript and Remington GAIL on Mangal Unicode for MP CPCT, UPSSSC, and High Court exams.'
+  },
+  {
+    slug: 'ssc-cgl-dest-2000-key-depressions-strategy',
+    title: 'SSC CGL DEST: 2,000 Key Depressions in 15 Minutes Strategy',
+    tag: 'SSC Exams',
+    summary:
+      'Understand KDPH pacing, error percentage limits, and calm accuracy habits for DEST qualification.'
+  },
+  {
+    slug: 'mp-cpct-typing-scorecard-validity-and-qualifying-speed',
+    title: 'MP CPCT Typing Test: Qualifying Speed & Preparation Guide',
+    tag: 'MP CPCT',
+    summary:
+      'English (30 WPM) and Hindi Mangal (20 WPM) benchmarks, section structure, and scorecard validity explained.'
+  },
+  {
+    slug: 'backspace-penalty-rules-in-government-typing-exams',
+    title: 'Backspace Rules in Indian Government Typing Exams',
+    tag: 'Exam Rules',
+    summary:
+      'Verified differences in backspace handling across SSC, RRB NTPC, MP CPCT, and High Court typing tests.'
+  }
+];
+

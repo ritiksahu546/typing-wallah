@@ -24,12 +24,15 @@ export type AnalyticsEventName =
   | 'lesson_complete'
   | 'sign_up'
   | 'login'
-  | 'exam_selected';
+  | 'exam_selected'
+  | 'daily_challenge_start'
+  | 'daily_challenge_complete'
+  | 'passage_selected';
 
 export interface AnalyticsEventParams {
   exam_type?: string;
   typing_language?: 'english' | 'hindi';
-  keyboard_layout?: 'standard' | 'remington_gail' | 'inscript' | 'krutidev';
+  keyboard_layout?: 'standard' | 'remington_gail' | 'remington_cbi' | 'inscript' | 'krutidev';
   test_duration?: number;
   wpm?: number;
   accuracy?: number;
@@ -37,6 +40,10 @@ export interface AnalyticsEventParams {
   passed?: boolean;
   method?: 'email';
   selection_source?: string;
+  challenge_date?: string;
+  streak_count?: number;
+  passage_id?: string;
+  passage_category?: string;
   [key: string]: unknown;
 }
 
@@ -86,6 +93,10 @@ const ALLOWED_EVENT_PARAM_KEYS = new Set<string>([
   'passed',
   'method',
   'selection_source',
+  'challenge_date',
+  'streak_count',
+  'passage_id',
+  'passage_category',
   'page_path',
   'page_title'
 ]);
@@ -252,6 +263,7 @@ export function sanitizeAnalyticsParams(
       if (
         value === 'standard' ||
         value === 'remington_gail' ||
+        value === 'remington_cbi' ||
         value === 'inscript' ||
         value === 'krutidev'
       ) {
@@ -294,6 +306,31 @@ export function sanitizeAnalyticsParams(
     if (key === 'page_path') {
       if (typeof value === 'string') {
         clean[key] = normalizePagePath(value);
+      }
+      continue;
+    }
+
+    if (key === 'streak_count') {
+      const n = Number(value);
+      if (Number.isFinite(n) && n >= 0 && n <= 3650) {
+        clean[key] = Math.round(n);
+      }
+      continue;
+    }
+
+    if (key === 'challenge_date') {
+      if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        clean[key] = value;
+      }
+      continue;
+    }
+
+    if (key === 'passage_id' || key === 'passage_category') {
+      if (typeof value === 'string') {
+        const trimmed = value.trim();
+        if (trimmed && !trimmed.includes('@')) {
+          clean[key] = trimmed.slice(0, 80);
+        }
       }
       continue;
     }

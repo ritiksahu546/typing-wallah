@@ -1,11 +1,12 @@
 import React, { useState, useMemo } from 'react';
-import { ExamId, Passage, TestResultRecord } from '../types';
+import { ExamId, Passage, SessionDiagnostics, TestResultRecord } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { getExamScoringRule } from '../data/examScoringRules';
 import { StorageService } from '../services/storageService';
 import { SITE_BASE_URL } from '../config/siteConfig';
 import { getPathForRoute } from '../utils/seo';
 import { formatDifficultyLabel, getUpNextPassage } from '../utils/passageRecommendations';
+import { isUserPastedPassageId } from '../utils/customPassage';
 import {
   Trophy,
   CheckCircle2,
@@ -22,12 +23,19 @@ import {
   TrendingUp,
   ArrowRight,
   ShieldCheck,
-  Info
+  Info,
+  Lock,
+  Download,
+  Lightbulb,
+  Crosshair,
+  Activity
 } from 'lucide-react';
 
 interface ResultModalProps {
   result: TestResultRecord;
   exam?: any;
+  diagnostics?: SessionDiagnostics | null;
+  onPracticeMistakes?: (weakWords: string[]) => void;
   onTryAgain?: () => void;
   onRestart?: () => void;
   onPracticeMore?: () => void;
@@ -40,6 +48,8 @@ interface ResultModalProps {
 export const ResultModal: React.FC<ResultModalProps> = ({
   result,
   exam: passedExam,
+  diagnostics,
+  onPracticeMistakes,
   onTryAgain,
   onRestart,
   onPracticeMore,
@@ -48,6 +58,10 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   onGoToDashboard
 }) => {
   const [copied, setCopied] = useState(false);
+  const [mistakeFilter, setMistakeFilter] = useState<'all' | 'full' | 'half'>('all');
+  const [includeDisplayName, setIncludeDisplayName] = useState(false);
+  const [shareDisplayName, setShareDisplayName] = useState('');
+  const [downloadedPng, setDownloadedPng] = useState(false);
   const { metrics, examId, examName, language, durationSeconds, passageTitle } = result;
 
   const exam = passedExam || (examId !== 'general' && EXAMS_DATA[examId as ExamId] ? EXAMS_DATA[examId as ExamId] : null);
@@ -106,7 +120,9 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   const handleShare = () => {
     const sharePath = exam ? getPathForRoute('exam-detail', exam.id) : '/typing-test';
     const shareUrl = `${SITE_BASE_URL}${sharePath}`;
-    const text = `I achieved ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah! Practice free here: ${shareUrl} #TypingWallah #GovtExams`;
+    const trimmedName = includeDisplayName ? shareDisplayName.trim() : '';
+    const prefix = trimmedName ? `${trimmedName} achieved` : 'I achieved';
+    const text = `${prefix} ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah! Practice free here: ${shareUrl} #TypingWallah #GovtExams`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopied(true);
@@ -114,9 +130,112 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     }
   };
 
+  const handleDownloadScorecardPng = () => {
+    if (typeof document === 'undefined') return;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Background gradient
+    const bg = ctx.createLinearGradient(0, 0, 1200, 630);
+    bg.addColorStop(0, '#0b1f3a');
+    bg.addColorStop(1, '#1d4ed8');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // Subtle card container
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fillRect(48, 48, 1104, 534);
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, 1104, 534);
+
+    // Header
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
+    ctx.fillText('TYPING WALLAH • OFFICIAL PRACTICE SCORECARD', 88, 118);
+
+    const safeName = includeDisplayName ? shareDisplayName.trim() : '';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 46px system-ui, -apple-system, sans-serif';
+    ctx.fillText(safeName ? `${safeName} — ${examName}` : `${examName} Typing Result`, 88, 178);
+
+    ctx.fillStyle = '#dbeafe';
+    ctx.font = '24px system-ui, -apple-system, sans-serif';
+    const subMeta = `${language.toUpperCase()} • Duration: ${formattedDuration} • ${isQualified ? 'QUALIFIED' : 'NEEDS PRACTICE'}`;
+    ctx.fillText(subMeta, 88, 222);
+
+    // Metric boxes
+    const cards = [
+      { label: 'NET SPEED', value: `${metrics.netWpm} WPM`, color: '#fbbf24' },
+      { label: 'GROSS SPEED', value: `${metrics.grossWpm} WPM`, color: '#93c5fd' },
+      { label: 'ACCURACY', value: `${metrics.accuracy}%`, color: '#6ee7b7' },
+      { label: showKdphBreakdown ? 'KDPH' : 'ERRORS', value: showKdphBreakdown ? String(metrics.kdph ?? 0) : String(metrics.incorrectChars ?? metrics.errors), color: '#f8fafc' }
+    ];
+    cards.forEach((card, idx) => {
+      const x = 88 + idx * 260;
+      const y = 278;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+      ctx.fillRect(x, y, 236, 170);
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.strokeRect(x, y, 236, 170);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 20px system-ui, -apple-system, sans-serif';
+      ctx.fillText(card.label, x + 22, y + 48);
+      ctx.fillStyle = card.color;
+      ctx.font = 'bold 44px system-ui, -apple-system, sans-serif';
+      ctx.fillText(card.value, x + 22, y + 118);
+    });
+
+    // Footer
+    ctx.fillStyle = '#bfdbfe';
+    ctx.font = '22px system-ui, -apple-system, sans-serif';
+    ctx.fillText(`Full Mistakes: ${metrics.fullMistakes ?? 0}   •   Half Mistakes: ${metrics.halfMistakes ?? 0}   •   Backspaces: ${metrics.backspaceCount}`, 88, 502);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.font = '20px system-ui, -apple-system, sans-serif';
+    ctx.fillText('www.typingwallah.co.in — Free Hindi & English Typing Practice', 88, 548);
+
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `typingwallah-${examId}-${metrics.netWpm}wpm.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setDownloadedPng(true);
+    setTimeout(() => setDownloadedPng(false), 2500);
+  };
+
   const handlePrint = () => {
     window.print();
   };
+
+  const filteredMistakes = useMemo(() => {
+    const all = diagnostics?.mistakes ?? [];
+    if (mistakeFilter === 'all') return all;
+    return all.filter((m) => m.severity === mistakeFilter);
+  }, [diagnostics, mistakeFilter]);
+
+  // Precompute inline SVG coordinates for Speed Over Time chart
+  const speedChart = useMemo(() => {
+    const points = diagnostics?.speedTimeline ?? [];
+    if (points.length === 0) return null;
+    const width = 640;
+    const height = 180;
+    const padX = 42;
+    const padY = 20;
+    const innerW = width - padX * 2;
+    const innerH = height - padY * 2;
+    const maxSec = Math.max(10, ...points.map((p) => p.elapsedSeconds));
+    const maxWpm = Math.max(20, ...points.map((p) => Math.max(p.grossWpm, p.netWpm)));
+    const scaleX = (sec: number) => (points.length === 1 ? padX + innerW / 2 : padX + (sec / maxSec) * innerW);
+    const scaleY = (wpm: number) => padY + innerH - (wpm / maxWpm) * innerH;
+    const netPath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${scaleX(p.elapsedSeconds).toFixed(1)},${scaleY(p.netWpm).toFixed(1)}`).join(' ');
+    const grossPath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${scaleX(p.elapsedSeconds).toFixed(1)},${scaleY(p.grossWpm).toFixed(1)}`).join(' ');
+    return { width, height, padX, padY, innerW, innerH, maxSec, maxWpm, points, scaleX, scaleY, netPath, grossPath };
+  }, [diagnostics]);
 
   const grade = metrics.grade || (isQualified ? 'A' : 'Unqualified');
 
@@ -177,6 +296,19 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Local Privacy Notice for User-Pasted Passages */}
+      {isUserPastedPassageId(result.passageId) && (
+        <div
+          id="result-local-only-notice"
+          className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-4 py-2.5 flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-200"
+        >
+          <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Private Custom Passage:</strong> Yeh passage aur result sirf aapke browser (localStorage) me save hai — server ya leaderboard par nahi bheja gaya.
+          </span>
+        </div>
+      )}
 
       {/* Primary Key Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -462,6 +594,384 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             </p>
           </div>
         )}
+      </div>
+
+      {/* Sprint 2: Exam Target Gap & Speed Over Time Graph */}
+      {(diagnostics?.examTargetGap || speedChart) && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {diagnostics?.examTargetGap && (
+            <div
+              id="result-exam-target-gap"
+              className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3"
+            >
+              <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
+                <Crosshair className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                <span>Exam Target Gap</span>
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Actual score vs {diagnostics.examTargetGap.examName} qualifying benchmark.
+              </p>
+              <div className="space-y-2.5 text-xs tabular-nums">
+                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                  <span className="text-slate-600 dark:text-slate-300 font-semibold">
+                    Speed ({diagnostics.examTargetGap.actualWpm} / {diagnostics.examTargetGap.requiredWpm} WPM)
+                  </span>
+                  <span
+                    className={`font-black ${
+                      diagnostics.examTargetGap.wpmGap <= 0
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-rose-600 dark:text-rose-400'
+                    }`}
+                  >
+                    {diagnostics.examTargetGap.wpmGap <= 0
+                      ? `+${Math.abs(diagnostics.examTargetGap.wpmGap)} Ahead`
+                      : `-${diagnostics.examTargetGap.wpmGap} Gap`}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                  <span className="text-slate-600 dark:text-slate-300 font-semibold">
+                    Accuracy ({diagnostics.examTargetGap.actualAccuracy}% / {diagnostics.examTargetGap.requiredAccuracy}%)
+                  </span>
+                  <span
+                    className={`font-black ${
+                      diagnostics.examTargetGap.accuracyGap <= 0
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-rose-600 dark:text-rose-400'
+                    }`}
+                  >
+                    {diagnostics.examTargetGap.accuracyGap <= 0
+                      ? `+${Math.abs(diagnostics.examTargetGap.accuracyGap)}% Ahead`
+                      : `-${diagnostics.examTargetGap.accuracyGap}% Gap`}
+                  </span>
+                </div>
+                {diagnostics.examTargetGap.kdphTarget && (
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <span className="text-slate-600 dark:text-slate-300 font-semibold">
+                      KDPH ({diagnostics.examTargetGap.actualKdph ?? 0} / {diagnostics.examTargetGap.kdphTarget})
+                    </span>
+                    <span
+                      className={`font-black ${
+                        (diagnostics.examTargetGap.kdphGap ?? 0) <= 0
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    >
+                      {(diagnostics.examTargetGap.kdphGap ?? 0) <= 0
+                        ? `+${Math.abs(diagnostics.examTargetGap.kdphGap ?? 0)} Ahead`
+                        : `-${diagnostics.examTargetGap.kdphGap} Gap`}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {speedChart && (
+            <div
+              id="result-speed-graph"
+              className={`${diagnostics?.examTargetGap ? 'lg:col-span-7' : 'lg:col-span-12'} bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                  <span>Speed Over Time</span>
+                </h3>
+                <div className="flex items-center gap-3 text-[11px] font-semibold">
+                  <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400">
+                    <span className="w-3 h-0.5 bg-blue-600 inline-block" /> Net WPM
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-indigo-500 dark:text-indigo-300">
+                    <span className="w-3 h-0.5 border-t border-dashed border-indigo-500 inline-block" /> Gross WPM
+                  </span>
+                </div>
+              </div>
+              <svg
+                viewBox={`0 0 ${speedChart.width} ${speedChart.height}`}
+                className="w-full h-auto overflow-visible"
+                role="img"
+                aria-label="Speed over time graph plotting net and gross WPM"
+              >
+                {[0, 0.5, 1].map((t) => {
+                  const y = speedChart.padY + speedChart.innerH * (1 - t);
+                  const val = Math.round(speedChart.maxWpm * t);
+                  return (
+                    <g key={t}>
+                      <line
+                        x1={speedChart.padX}
+                        y1={y}
+                        x2={speedChart.padX + speedChart.innerW}
+                        y2={y}
+                        stroke="currentColor"
+                        className="text-slate-200 dark:text-slate-700"
+                        strokeWidth={1}
+                      />
+                      <text
+                        x={speedChart.padX - 6}
+                        y={y + 4}
+                        textAnchor="end"
+                        className="fill-slate-400 text-[10px]"
+                      >
+                        {val}
+                      </text>
+                    </g>
+                  );
+                })}
+                <path
+                  d={speedChart.grossPath}
+                  fill="none"
+                  stroke="#6366f1"
+                  strokeWidth={2}
+                  strokeDasharray="5 4"
+                />
+                <path
+                  d={speedChart.netPath}
+                  fill="none"
+                  stroke="#2563eb"
+                  strokeWidth={2.5}
+                />
+                {speedChart.points.map((p, idx) => (
+                  <circle
+                    key={idx}
+                    cx={speedChart.scaleX(p.elapsedSeconds)}
+                    cy={speedChart.scaleY(p.netWpm)}
+                    r={3.5}
+                    fill="#2563eb"
+                  />
+                ))}
+                <text
+                  x={speedChart.padX}
+                  y={speedChart.height - 2}
+                  className="fill-slate-400 text-[10px]"
+                >
+                  0s
+                </text>
+                <text
+                  x={speedChart.padX + speedChart.innerW}
+                  y={speedChart.height - 2}
+                  textAnchor="end"
+                  className="fill-slate-400 text-[10px]"
+                >
+                  {speedChart.maxSec}s
+                </text>
+              </svg>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Sprint 2: Weak Keys, Weak Words & One-Click Mistake Drill */}
+      {diagnostics && (diagnostics.weakKeys.length > 0 || diagnostics.weakWords.length > 0) && (
+        <div
+          id="result-weak-keys-section"
+          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                Weak Keys &amp; Missed Words
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Extracted strictly from your current completed attempt.
+              </p>
+            </div>
+            {diagnostics.weakWords.length > 0 && onPracticeMistakes && (
+              <button
+                id="result-practice-mistakes-btn"
+                type="button"
+                onClick={() => onPracticeMistakes(diagnostics.weakWords)}
+                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Practice Mistakes</span>
+              </button>
+            )}
+          </div>
+
+          {diagnostics.weakKeys.length > 0 && (
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Top Missed Keys / Characters
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {diagnostics.weakKeys.map((wk) => (
+                  <div
+                    key={wk.key}
+                    className="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs flex items-center gap-2 tabular-nums"
+                  >
+                    <span className={`font-black text-rose-700 dark:text-rose-300 ${language === 'hindi' ? 'font-hindi text-sm' : 'font-mono'}`}>
+                      {wk.displayKey}
+                    </span>
+                    <span className="text-[10px] text-slate-600 dark:text-slate-300">
+                      {wk.errorCount} miss ({wk.missRate}%)
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {diagnostics.weakWords.length > 0 && (
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Missed Target Words
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {diagnostics.weakWords.map((w, idx) => (
+                  <span
+                    key={`${w}-${idx}`}
+                    className={`px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 ${
+                      language === 'hindi' ? 'font-hindi' : 'font-mono'
+                    }`}
+                  >
+                    {w}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Sprint 2: Filterable Detailed Mistake Breakdown */}
+      {diagnostics && diagnostics.mistakes.length > 0 && (
+        <div
+          id="result-mistake-breakdown"
+          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+              Detailed Mistake Breakdown ({filteredMistakes.length})
+            </h3>
+            <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-[11px] font-bold">
+              {(['all', 'full', 'half'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  id={`mistake-filter-${tab}`}
+                  type="button"
+                  onClick={() => setMistakeFilter(tab)}
+                  className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+                    mistakeFilter === tab
+                      ? 'bg-blue-700 text-white'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {tab === 'all' ? 'All' : tab === 'full' ? 'Full Mistakes' : 'Half Mistakes'}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase text-[10px] sticky top-0">
+                <tr>
+                  <th className="px-3 py-2">#</th>
+                  <th className="px-3 py-2">Expected</th>
+                  <th className="px-3 py-2">Typed</th>
+                  <th className="px-3 py-2">Type</th>
+                  <th className="px-3 py-2">Severity</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {filteredMistakes.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="px-3 py-4 text-center text-slate-500">
+                      No mistakes in this category.
+                    </td>
+                  </tr>
+                ) : (
+                  filteredMistakes.slice(0, 60).map((m, idx) => (
+                    <tr key={`${m.index}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                      <td className="px-3 py-2 tabular-nums text-slate-500">{m.index}</td>
+                      <td className={`px-3 py-2 font-semibold text-emerald-700 dark:text-emerald-400 ${language === 'hindi' ? 'font-hindi' : 'font-mono'}`}>
+                        {m.targetWord}
+                      </td>
+                      <td className={`px-3 py-2 font-semibold text-rose-600 dark:text-rose-400 ${language === 'hindi' ? 'font-hindi' : 'font-mono'}`}>
+                        {m.typedWord}
+                      </td>
+                      <td className="px-3 py-2 capitalize text-slate-600 dark:text-slate-300">{m.category}</td>
+                      <td className="px-3 py-2">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                            m.severity === 'full'
+                              ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                              : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                          }`}
+                        >
+                          {m.severity}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Sprint 2: Rule-Based Improvement Recommendations */}
+      {diagnostics && diagnostics.recommendations.length > 0 && (
+        <div
+          id="result-recommendations"
+          className="bg-blue-50/60 dark:bg-blue-950/25 rounded-2xl border border-blue-200 dark:border-blue-900/60 p-5 space-y-2.5"
+        >
+          <h3 className="font-bold text-[#0b1f3a] dark:text-blue-200 text-sm sm:text-base flex items-center gap-2">
+            <Lightbulb className="w-4 h-4 text-amber-500" aria-hidden="true" />
+            <span>Actionable Practice Recommendations</span>
+          </h3>
+          <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
+            {diagnostics.recommendations.map((tip, idx) => (
+              <li key={idx}>{tip}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Sprint 2: Shareable Result Card Controls (Name Toggle Defaults OFF for Privacy) */}
+      <div
+        id="result-share-card-panel"
+        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3 print:hidden"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm">Shareable Scorecard</h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Generated locally in your browser. Display name is excluded by default.
+            </p>
+          </div>
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+            <input
+              id="result-share-name-toggle"
+              type="checkbox"
+              checked={includeDisplayName}
+              onChange={(e) => setIncludeDisplayName(e.target.checked)}
+              className="rounded text-blue-600"
+            />
+            <span>Include display name</span>
+          </label>
+        </div>
+        {includeDisplayName && (
+          <input
+            type="text"
+            value={shareDisplayName}
+            onChange={(e) => setShareDisplayName(e.target.value)}
+            maxLength={40}
+            placeholder="Optional name for your scorecard PNG"
+            className="w-full sm:max-w-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+          />
+        )}
+        <div className="flex flex-wrap gap-2">
+          <button
+            id="result-download-png-btn"
+            type="button"
+            onClick={handleDownloadScorecardPng}
+            className="px-4 py-2 rounded-xl bg-[#0b1f3a] hover:bg-slate-800 dark:bg-blue-700 dark:hover:bg-blue-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{downloadedPng ? 'Downloaded PNG!' : 'Download Scorecard PNG'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Up Next — Topic & Difficulty Passage Recommendation */}

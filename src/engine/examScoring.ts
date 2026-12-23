@@ -159,9 +159,9 @@ export function analyzeMistakes(typedText: string, targetText: string, includeIn
       continue;
     }
 
-    // 5. Check if difference is punctuation (Half mistake, including Hindi Purna Viram '।')
-    const cleanTgt = tgt.replace(/[.,/#!$%^&*;:{}=\-_`~()?"'।]/g, '');
-    const cleanTyp = typ.replace(/[.,/#!$%^&*;:{}=\-_`~()?"'।]/g, '');
+    // 5. Check if difference is punctuation (Half mistake, including Hindi Purna Viram '।' & '॥')
+    const cleanTgt = tgt.replace(/[.,/#!$%^&*;:{}=\-_`~()?"'‘’“”–—।॥]/g, '');
+    const cleanTyp = typ.replace(/[.,/#!$%^&*;:{}=\-_`~()?"'‘’“”–—।॥]/g, '');
     if (cleanTgt.length > 0 && cleanTgt.toLowerCase() === cleanTyp.toLowerCase()) {
       halfMistakes += 1;
       punctuationErrors += 1;

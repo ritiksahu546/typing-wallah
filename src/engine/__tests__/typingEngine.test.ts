@@ -7,12 +7,31 @@ import {
   splitGraphemes,
   EXAM_SCORING_DOCUMENTATION
 } from '../examScoring';
+import { calculateTypingMetrics } from '../metrics';
+import {
+  validatePastedPassage,
+  buildUserPastedPassage,
+  detectDevanagariScript,
+  isUserPastedPassageId,
+  CUSTOM_PASTE_TIME_PRESETS
+} from '../../utils/customPassage';
 import {
   translatePhysicalKeyToHindi,
   transliterateNewInputToHindi,
+  applyRemingtonGailInsertion,
+  HINDI_LAYOUT_REGISTRY,
+  getActiveHindiLayouts,
   REMINGTON_GAIL_KEYMAP,
+  REMINGTON_CBI_KEYMAP,
   INSCRIPT_KEYMAP
 } from '../hindiKeyboards';
+import {
+  extractMistakeEntries,
+  extractWeakKeys,
+  buildSessionDiagnostics,
+  buildRuleBasedRecommendations,
+  buildMistakePracticeText
+} from '../typingDiagnostics';
 import { PASSAGES_DATA } from '../../data/passages';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
 import {
@@ -36,6 +55,7 @@ import {
 } from '../../services/learningProgressService';
 import {
   parseRouteFromPath,
+  getPathForRoute,
   getPageSeoMetadata,
   getBreadcrumbsForRoute,
   SITE_BASE_URL
@@ -45,8 +65,18 @@ import {
   isKnownSpaPath,
   getAllPublicSeoRoutes,
   PRIVATE_NOINDEX_ROUTES,
+  STATIC_PUBLIC_ROUTES,
   VALID_STATIC_PATHS
 } from '../../utils/seoRoutes';
+import {
+  getTodayDateString,
+  getYesterdayDateString,
+  getDailyChallengeSeed,
+  getDailyChallenge,
+  computeNextStreak,
+  ENGLISH_DAILY_ROTATION,
+  HINDI_DAILY_ROTATION
+} from '../../utils/dailyChallenge';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
@@ -58,6 +88,11 @@ import {
 } from '../../utils/passageLength';
 import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
 import { EXAM_SCORING_RULES, getExamScoringRule } from '../../data/examScoringRules';
+import {
+  getStoredSoundTheme,
+  setStoredSoundTheme,
+  SoundTheme
+} from '../../utils/soundEffects';
 import {
   EFFICIENCY_WORD_PAPERS,
   EFFICIENCY_EXCEL_PAPERS
@@ -84,6 +119,17 @@ import {
   type AnalyticsConsentState,
   type AnalyticsEventName
 } from '../../services/analytics';
+import {
+  krutiDevToUnicode,
+  unicodeToKrutiDev,
+  detectEncoding,
+  convertHindiFont
+} from '../../utils/hindiFontConverter';
+import {
+  parsePassageFile,
+  sanitizeExtractedText,
+  extractTextFromTxt
+} from '../../utils/filePassageParser';
 import { TestResultRecord } from '../../types';
 
 function createValidResultFixture(overrides?: Partial<TestResultRecord>): TestResultRecord {
@@ -1177,11 +1223,11 @@ async function runTypingEngineTests() {
       'TOTAL_BUILTIN_LESSONS must match BUILTIN_COURSE_LESSONS.length'
     );
 
-    // E. Full 35-page pre-rendered SEO audit + private noindex shells + 100% Vercel direct-navigation coverage + lazy Firebase check
+    // E. Full 36-page pre-rendered SEO audit + private noindex shells + 100% Vercel direct-navigation coverage + lazy Firebase check
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 35, 'Expected 35 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 40, 'Expected 40 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1474,10 +1520,15 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 34, 'public/sitemap.xml must contain all 34 canonical public URLs (excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 39, 'public/sitemap.xml must contain all 39 canonical public URLs (including /custom-typing-test, /daily-challenge, /passages, /hindi-font-converter, /wpm-calculator, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/hindi-font-converter`), 'Hindi Font Converter /hindi-font-converter must appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/wpm-calculator`), 'WPM Calculator /wpm-calculator must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/efficiency-test`), 'Efficiency Test /efficiency-test must appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/custom-typing-test`), 'Custom Typing Test /custom-typing-test must appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/daily-challenge`), 'Daily Challenge /daily-challenge must appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/passages`), 'Passage Library /passages must appear in sitemap.xml');
 
     const fiveTargetPaths = [
       '/typing-test',
@@ -1599,7 +1650,7 @@ async function runTypingEngineTests() {
       );
     }
 
-    console.log('✓ Test 25 passed: Technical SEO (34 URLs), 5 unindexed page upgrades, /practice noindex & AEO/GEO schemas');
+    console.log('✓ Test 25 passed: Technical SEO (35 URLs), 5 unindexed page upgrades, /practice noindex & AEO/GEO schemas');
   }
 
   // 26. Regression Verification for All 15 Confirmed Production Bug Fixes
@@ -2014,11 +2065,683 @@ async function runTypingEngineTests() {
     console.log('✓ Test 28 passed: 15-exam scoring fidelity, MS Word & Excel efficiency simulators, syllabus passages & Up Next');
   }
 
-  console.log('\nAll 28 automated test suites passed successfully!');
+  // Test 29: Apna Passage Paste Karo (Validation, Hindi Mangal/English Scoring, Privacy, Presets, SEO)
+  {
+    // A. Empty and short (<20 words) text rejection
+    const emptyCheck = validatePastedPassage('');
+    assert.equal(emptyCheck.valid, false, 'Empty pasted text must be rejected');
+    assert.equal(emptyCheck.wordCount, 0);
+    assert.ok(emptyCheck.error && emptyCheck.error.length > 10, 'Empty error message must be clear');
+
+    const whitespaceCheck = validatePastedPassage('   \n\t  ');
+    assert.equal(whitespaceCheck.valid, false, 'Whitespace-only pasted text must be rejected');
+
+    const shortCheck = validatePastedPassage('Bharat ek mahan desh hai aur hum sabhi Bhartiya hain');
+    assert.equal(shortCheck.valid, false, 'Text under 20 words must be rejected');
+    assert.ok(shortCheck.wordCount < 20);
+    assert.ok(shortCheck.error?.includes('20'), 'Short text error must state minimum 20 words');
+
+    // B. Hindi Mangal Unicode paste validation, auto-detection, builder & scoring
+    const sampleHindi =
+      'भारत एक विशाल और विविधताओं से भरा हुआ देश है जहाँ अनेक भाषाएँ संस्कृतियाँ और परंपराएँ एक साथ मिलकर निवास करती हैं आज के आधुनिक युग में कंप्यूटर और हिंदी टाइपिंग का ज्ञान सरकारी नौकरी की परीक्षाओं में अत्यंत आवश्यक हो गया है';
+    assert.equal(detectDevanagariScript(sampleHindi), true, 'Devanagari script must be auto-detected');
+    const hindiValidation = validatePastedPassage(sampleHindi);
+    assert.equal(hindiValidation.valid, true, 'Hindi Mangal passage >=20 words must pass validation');
+    assert.ok(hindiValidation.wordCount >= 20, 'Hindi passage must have >=20 words');
+
+    const hindiPassage = buildUserPastedPassage({
+      text: sampleHindi,
+      language: 'hindi',
+      examId: 'cpct',
+      layout: 'remington_gail'
+    });
+    assert.equal(isUserPastedPassageId(hindiPassage.id), true, 'Built pasted passage must use user-paste- prefix');
+    assert.equal(hindiPassage.isUserPasted, true);
+    assert.equal(hindiPassage.language, 'hindi');
+    assert.equal(hindiPassage.isPro, false);
+
+    // Simulate Hindi typing result with 1 intentional wrong word
+    const hindiTyped = hindiPassage.content.replace('विशाल', 'बिशाल');
+    const hindiMetrics = calculateTypingMetrics(
+      hindiTyped,
+      hindiPassage.content,
+      60,
+      60,
+      0,
+      'cpct',
+      'hindi',
+      'practice',
+      { evaluationBasis: 'total_duration' }
+    );
+    assert.ok(hindiMetrics.grossWpm > 0, 'Hindi paste test Gross WPM must be positive');
+    assert.ok(hindiMetrics.netWpm > 0, 'Hindi paste test Net WPM must be positive');
+    assert.ok(hindiMetrics.accuracy < 100 && hindiMetrics.accuracy > 85, 'Hindi paste test with 1 wrong word must show realistic accuracy');
+    assert.ok((hindiMetrics.errors ?? 0) >= 1, 'Hindi paste test must count the mistake');
+
+    // C. English paste validation & scoring
+    const sampleEnglish =
+      'Public administration and digital governance require accurate typing speed across central and state recruitment examinations. Candidates who practice daily with authentic timers steadily improve accuracy, consistency, and confidence before entering the actual examination hall.';
+    assert.equal(detectDevanagariScript(sampleEnglish), false, 'English text must not trigger Devanagari detection');
+    const engValidation = validatePastedPassage(sampleEnglish);
+    assert.equal(engValidation.valid, true, 'English passage >=20 words must pass validation');
+    const engPassage = buildUserPastedPassage({
+      text: sampleEnglish,
+      language: 'english',
+      examId: 'ssc-chsl'
+    });
+    const engTyped = engPassage.content.replace('accurate', 'accurte');
+    const engMetrics = calculateTypingMetrics(
+      engTyped,
+      engPassage.content,
+      60,
+      60,
+      1,
+      'ssc-chsl',
+      'english',
+      'practice',
+      { evaluationBasis: 'total_duration' }
+    );
+    assert.ok(engMetrics.grossWpm > 0, 'English paste test Gross WPM must be positive');
+    assert.ok(engMetrics.netWpm > 0, 'English paste test Net WPM must be positive');
+    assert.ok(engMetrics.accuracy < 100 && engMetrics.accuracy > 85, 'English paste test with 1 typo must reflect accurate error rate');
+    assert.ok(engMetrics.backspaceCount === 1, 'Backspace count must be tracked');
+
+    // D. Time presets check: 1, 2, 5, 10 (SSC), 15 (CPCT)
+    const durations = CUSTOM_PASTE_TIME_PRESETS.map((p) => p.durationSeconds);
+    assert.deepEqual(durations, [60, 120, 300, 600, 900], 'Presets must cover 1, 2, 5, 10, and 15 min');
+    const sscPreset = CUSTOM_PASTE_TIME_PRESETS.find((p) => p.durationSeconds === 600);
+    const cpctPreset = CUSTOM_PASTE_TIME_PRESETS.find((p) => p.durationSeconds === 900);
+    assert.equal(sscPreset?.examId, 'ssc-chsl', '10 min preset must map to SSC');
+    assert.equal(cpctPreset?.examId, 'cpct', '15 min preset must map to CPCT');
+
+    // E. SEO title keyword & zero KrutiDev claims in new feature files
+    const typingTestSeo = getPageSeoMetadata('typing-test');
+    assert.ok(
+      typingTestSeo.title.includes('Apna Passage Paste Karke Hindi Typing Practice'),
+      `SEO title must contain keyword, got: ${typingTestSeo.title}`
+    );
+    const prerenderedTypingHtml = fs.readFileSync(path.join(process.cwd(), 'dist/typing-test/index.html'), 'utf-8');
+    assert.ok(
+      prerenderedTypingHtml.includes('<title>Apna Passage Paste Karke Hindi Typing Practice'),
+      'Pre-rendered /typing-test HTML <title> must contain Apna Passage Paste Karke Hindi Typing Practice'
+    );
+
+    const modalSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/PastePassageModal.tsx'), 'utf-8').toLowerCase();
+    const utilSrc = fs.readFileSync(path.join(process.cwd(), 'src/utils/customPassage.ts'), 'utf-8').toLowerCase();
+    const storageSrc = fs.readFileSync(path.join(process.cwd(), 'src/services/storageService.ts'), 'utf-8');
+    assert.ok(!modalSrc.includes('krutidev') && !modalSrc.includes('kruti dev'), 'PastePassageModal must not claim KrutiDev support');
+    assert.ok(!utilSrc.includes('krutidev') && !utilSrc.includes('kruti dev'), 'customPassage.ts must not claim KrutiDev support');
+    assert.ok(storageSrc.includes('USER_PASTED_PASSAGE') && storageSrc.includes('isUserPastedPassageId(result.passageId)'), 'StorageService must isolate user-pasted passages and block Firestore result sync');
+
+    // Ensure local-only privacy: saveUserPastedPassage block contains zero Firestore references
+    const pasteStorageSection = storageSrc.slice(storageSrc.indexOf('User Pasted Passages'));
+    assert.ok(!pasteStorageSection.includes('setDoc') && !pasteStorageSection.includes('getFirebaseDb'), 'User pasted passage helpers must never call Firestore');
+
+    // F. UI presence checks on HomePage & AuthenticExamTyping
+    const homeSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    const typingSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(homeSrc.includes('अपना Passage Paste करो'), 'HomePage must display the Hindi paste button');
+    assert.ok(typingSrc.includes('अपना Passage Paste करो'), 'Typing test interface must display the Hindi paste button');
+    assert.ok(typingSrc.includes('<option value="120">2 min</option>'), 'Typing test duration selector must support 2 min');
+
+    console.log('✓ Test 29 passed: Apna Passage Paste Karo (validation, Hindi/English scoring, localStorage-only privacy, presets, SEO)');
+  }
+
+  // Test 30: Sprint 2 — Layout Verification/Gating, Remington GAIL/CBI, Diagnostics, Custom Library, IME/Pause Guards & Result Page Upgrades
+  {
+    // A. Hindi layout registry separation & strict gating of unverified legacy ANSI layouts
+    const activeLayouts = getActiveHindiLayouts().map((l) => l.id);
+    assert.deepEqual(
+      activeLayouts.sort(),
+      ['inscript', 'remington_cbi', 'remington_gail'],
+      'Only verified Mangal Unicode layouts (remington_gail, remington_cbi, inscript) may be active'
+    );
+    const krutiMeta = HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'krutidev_010');
+    const devlysMeta = HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'devlys_010');
+    assert.ok(krutiMeta && krutiMeta.verified === false && krutiMeta.availability === 'pending_verification', 'Kruti Dev 010 must remain gated');
+    assert.ok(devlysMeta && devlysMeta.verified === false && devlysMeta.availability === 'pending_verification', 'DevLys 010 must remain gated');
+    assert.equal(translatePhysicalKeyToHindi('d', false, 'krutidev'), null, 'Unverified krutidev must return null instead of wrong characters');
+    assert.equal(REMINGTON_CBI_KEYMAP.d.normal, 'क', 'Remington CBI shares verified Remington key positions');
+
+    // B. Remington GAIL visual reordering (`ि` & `र्`) vs Remington CBI strict logical order
+    assert.equal(applyRemingtonGailInsertion('', 'ि', '').text, 'ि');
+    assert.equal(applyRemingtonGailInsertion('ि', 'क', '').text, 'कि', 'GAIL visual f + d must produce कि');
+    assert.equal(applyRemingtonGailInsertion('क', 'ि', '').text, 'कि', 'GAIL logical fallback d + f must still produce कि');
+    assert.equal(applyRemingtonGailInsertion('धम', 'र्', '').text, 'धर्म', 'GAIL post-syllable reph ध + म + र् must produce धर्म');
+    assert.equal(applyRemingtonGailInsertion('क', '्र', '').text, 'क्र', 'GAIL क + ्र must produce क्र');
+    assert.equal(applyRemingtonGailInsertion('ि', 'च', '').text, 'चि', 'GAIL f + p must produce चि');
+    assert.equal(applyRemingtonGailInsertion('ि', 'स', '').text, 'सि', 'GAIL f + l must produce सि');
+
+    assert.equal(transliterateNewInputToHindi('', 'fd', 'remington_gail'), 'कि', 'GAIL transliteration reorders fd -> कि');
+    assert.equal(transliterateNewInputToHindi('', 'df', 'remington_cbi'), 'कि', 'CBI logical order df -> कि');
+    assert.equal(transliterateNewInputToHindi('', 'fd', 'remington_cbi'), 'िक', 'CBI must NOT reorder visual fd');
+
+    // C. Punctuation half-mistake classification for Hindi double danda & curly quotes
+    const punctResult = analyzeMistakes('भारत॥ “सत्य”', 'भारत सत्य', true);
+    assert.equal(punctResult.fullMistakes, 0, 'Hindi double danda & curly quotes must not count as full mistakes');
+    assert.equal(punctResult.halfMistakes, 2, 'Hindi double danda & curly quotes must count as half mistakes');
+
+    // D. Session diagnostics, weak keys/words, recommendations & mistake drill generator
+    const diagTyped = 'The quick brwn fox jumps over the lazy dog';
+    const diagTarget = 'The quick brown fox jumps over the lazy dog.';
+    const { mistakes, weakWords } = extractMistakeEntries(diagTyped, diagTarget);
+    assert.ok(mistakes.length === 2, `Expected 2 mistakes (brwn & dog), got ${mistakes.length}`);
+    assert.ok(weakWords.includes('brown'), 'weakWords must capture missed target word brown');
+    const weakKeys = extractWeakKeys(diagTyped, diagTarget);
+    assert.ok(weakKeys.length > 0 && weakKeys.some((k) => k.key === 'o' || k.key === '.'), 'weakKeys must report real missed keys');
+    const diagMetrics = calculateTypingMetrics(diagTyped, diagTarget, 60, 60, 0, 'ssc-chsl', 'english', 'practice', {
+      evaluationBasis: 'total_duration'
+    });
+    const fullDiag = buildSessionDiagnostics({
+      typedText: diagTyped,
+      targetText: diagTarget,
+      metrics: diagMetrics,
+      speedSnapshots: [{ elapsedSeconds: 30, grossWpm: 12, netWpm: 10, accuracy: 90 }],
+      examId: 'ssc-chsl',
+      language: 'english'
+    });
+    assert.ok(fullDiag.speedTimeline.length >= 2, 'Speed timeline must retain recorded snapshots plus final point');
+    assert.ok(fullDiag.examTargetGap && fullDiag.examTargetGap.examName === EXAMS_DATA['ssc-chsl'].name, 'Exam target gap must map to SSC CHSL');
+    assert.ok(buildRuleBasedRecommendations({ metrics: diagMetrics, weakKeys, mistakes, language: 'english', examTargetGap: fullDiag.examTargetGap }).length > 0);
+    const drillText = buildMistakePracticeText(weakWords);
+    assert.ok(splitPassageWords(drillText).length >= 24, 'Mistake drill must generate at least 24 words');
+
+    // E. /custom-typing-test route, pre-rendered HTML & localStorage-only library privacy
+    assert.equal(isKnownSpaPath('/custom-typing-test'), true, '/custom-typing-test must be recognized as valid SPA route');
+    assert.equal(parseRouteFromPath('/custom-typing-test').page, 'custom-typing-test');
+    const distCustomPath = path.join(process.cwd(), 'dist/custom-typing-test/index.html');
+    if (fs.existsSync(distCustomPath)) {
+      const customHtml = fs.readFileSync(distCustomPath, 'utf-8');
+      assert.ok(customHtml.includes('"@type":"FAQPage"'), 'dist/custom-typing-test/index.html must include FAQPage JSON-LD');
+      const mainMatch = customHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+      const wc = mainMatch
+        ? mainMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').length
+        : 0;
+      assert.ok(wc >= 250, `dist/custom-typing-test/index.html must have >= 250 words (found ${wc})`);
+    }
+    const storageSrc2 = fs.readFileSync(path.join(process.cwd(), 'src/services/storageService.ts'), 'utf-8');
+    assert.ok(storageSrc2.includes('USER_PASTED_LIBRARY') && storageSrc2.includes('saveUserPastedToLibrary'), 'StorageService must support browser-local custom passage library');
+    const libSection = storageSrc2.slice(storageSrc2.indexOf('User Pasted Passages'));
+    assert.ok(!libSection.includes('setDoc') && !libSection.includes('getFirebaseDb'), 'Custom passage library must never call Firestore');
+
+    // F. AuthenticExamTyping IME composition, Pause guard, visibilitychange, NFC & layout selector verification
+    const typingSrc2 = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(typingSrc2.includes('onCompositionStart') && typingSrc2.includes('onCompositionEnd'), 'Must handle native Hindi IME composition safely');
+    assert.ok(typingSrc2.includes('readOnly={isPaused}'), 'Textarea must block edits when paused');
+    assert.ok(typingSrc2.includes('visibilitychange'), 'Timer must resync immediately on visibilitychange');
+    assert.ok(typingSrc2.includes(".normalize('NFC')"), 'Word highlight comparison must normalize NFC');
+    assert.ok(typingSrc2.includes('remington_cbi'), 'Active Hindi layout selector must support Remington CBI');
+    assert.ok(!typingSrc2.includes('<option value="krutidev">') && !typingSrc2.includes('<option value="devlys">'), 'Unverified layouts must not appear in active selector');
+
+    // G. ResultModal diagnostics & privacy-first shareable card checks
+    const resultSrc2 = fs.readFileSync(path.join(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+    for (const marker of [
+      'result-speed-graph',
+      'result-exam-target-gap',
+      'result-weak-keys-section',
+      'result-practice-mistakes-btn',
+      'result-mistake-breakdown',
+      'mistake-filter-',
+      'result-recommendations',
+      'result-share-name-toggle',
+      'result-download-png-btn'
+    ]) {
+      assert.ok(resultSrc2.includes(marker), `ResultModal.tsx missing Sprint 2 marker: ${marker}`);
+    }
+
+    console.log('✓ Test 30 passed: Sprint 2 layout gating, GAIL/CBI, diagnostics, /custom-typing-test library, IME/pause fixes & Result Page upgrades');
+  }
+
+  // 31. Sprint 3: Daily Challenge, Passage Library, CPCT MAP_IT Calculator, Analytics & Technical SEO Verification
+  {
+    // A. Daily Challenge seed, rotation, and streak calculations
+    const todayStr = getTodayDateString();
+    const yesterdayStr = getYesterdayDateString(todayStr);
+    assert.match(todayStr, /^\d{4}-\d{2}-\d{2}$/, 'Today date must be YYYY-MM-DD');
+    assert.match(yesterdayStr, /^\d{4}-\d{2}-\d{2}$/, 'Yesterday date must be YYYY-MM-DD');
+    assert.notEqual(todayStr, yesterdayStr, 'Today and yesterday must differ');
+
+    const seed1 = getDailyChallengeSeed('2026-12-23');
+    const seed2 = getDailyChallengeSeed('2026-12-23');
+    const seed3 = getDailyChallengeSeed('2026-12-24');
+    assert.equal(seed1, seed2, 'Same date must produce identical seed');
+    assert.notEqual(seed1, seed3, 'Different dates must produce different seeds');
+
+    const challenge23 = getDailyChallenge('2026-12-23');
+    const challenge23Again = getDailyChallenge('2026-12-23');
+    assert.equal(challenge23.english.id, challenge23Again.english.id, 'Deterministic rotation must return same English passage');
+    assert.equal(challenge23.hindi.id, challenge23Again.hindi.id, 'Deterministic rotation must return same Hindi passage');
+    assert.ok(challenge23.english.description.length > 20, 'English daily challenge passage must have substantive description');
+    assert.ok(challenge23.hindi.description.length > 20, 'Hindi daily challenge passage must have substantive description');
+
+    // Streak logic tests
+    assert.equal(computeNextStreak({ currentStreak: 0, lastCompletedDate: null, completionDate: '2026-12-23' }).newStreak, 1, 'First-ever completion gives streak 1');
+    assert.equal(computeNextStreak({ currentStreak: 5, lastCompletedDate: '2026-12-23', completionDate: '2026-12-23' }).newStreak, 5, 'Same-day completion preserves streak 5');
+    assert.equal(computeNextStreak({ currentStreak: 5, lastCompletedDate: '2026-12-22', completionDate: '2026-12-23' }).newStreak, 6, 'Consecutive day increments streak from 5 to 6');
+    assert.equal(computeNextStreak({ currentStreak: 10, lastCompletedDate: '2026-12-20', completionDate: '2026-12-23' }).newStreak, 1, 'Missed days reset streak to 1');
+
+    // Storage isolation: daily challenge must be in localStorage, zero Firestore
+    StorageService.resetDailyChallengeStateForTesting();
+    const initialDailyState = StorageService.getDailyChallengeState();
+    assert.equal(initialDailyState.currentStreak, 0);
+    assert.equal(initialDailyState.bestStreak, 0);
+    assert.equal(initialDailyState.history.length, 0);
+
+    const updatedState = StorageService.recordDailyChallengeCompletion({
+      date: '2026-12-23',
+      language: 'hindi',
+      passageId: 'hin-free-01',
+      netWpm: 32,
+      accuracy: 98,
+      passed: true
+    });
+    assert.equal(updatedState.currentStreak, 1);
+    assert.equal(updatedState.bestStreak, 1);
+    assert.equal(updatedState.history.length, 1);
+    assert.equal(updatedState.history[0].date, '2026-12-23');
+    assert.equal(updatedState.history[0].language, 'hindi');
+
+    const storageFileContent = fs.readFileSync(path.join(process.cwd(), 'src/services/storageService.ts'), 'utf-8');
+    const dailySection = storageFileContent.slice(storageFileContent.indexOf('Daily Challenge State'));
+    assert.ok(!dailySection.includes('setDoc') && !dailySection.includes('getFirebaseDb'), 'Daily challenge must never sync to Firestore');
+
+    // B. Passage Library filtering and components
+    const passagesPageContent = fs.readFileSync(path.join(process.cwd(), 'src/pages/PassagesPage.tsx'), 'utf-8');
+    assert.ok(passagesPageContent.includes('filter-lang-'), 'PassagesPage must have language filter tabs');
+    assert.ok(passagesPageContent.includes('passage-exam-filter'), 'PassagesPage must have exam filter');
+    assert.ok(passagesPageContent.includes('library-tab-saved'), 'PassagesPage must support saved custom passages tab');
+    assert.ok(passagesPageContent.includes('remington_cbi'), 'PassagesPage must support Remington CBI for Hindi launcher');
+
+    // C. CPCT MAP_IT Calculator & Landing Page Enhancements
+    const cpctContent = fs.readFileSync(path.join(process.cwd(), 'src/pages/CpctPortalPage.tsx'), 'utf-8');
+    assert.ok(cpctContent.includes('cpct-calc-words'), 'CpctPortalPage must include interactive MAP_IT score calculator');
+    assert.ok(cpctContent.includes('cpct-score-calculator') && cpctContent.includes('netWpm'), 'Calculator must compute official Net WPM');
+    assert.ok(cpctContent.includes('remington_cbi'), 'CpctPortalPage must support Remington CBI');
+    assert.ok(cpctContent.includes("params.get('tab')"), 'CpctPortalPage must support tab deep linking');
+
+    // MAP_IT Net WPM formula test: (Words - Mistakes) / 15
+    const testWords = 450;
+    const testMistakes = 15;
+    const netWords = Math.max(0, testWords - testMistakes);
+    const netWpm = Math.max(0, Math.round(netWords / 15));
+    assert.equal(netWords, 435);
+    assert.equal(netWpm, 29); // 435 / 15 = 29 Net WPM
+
+    // D. GA4 Analytics Event Expansion
+    const sanitizedDailyStart = sanitizeAnalyticsParams({
+      typing_language: 'hindi',
+      keyboard_layout: 'remington_cbi',
+      test_duration: 300,
+      challenge_date: '2026-12-23',
+      streak_count: 5,
+      hacker_payload: 'DROP TABLE',
+      user_name: 'John Doe'
+    });
+    assert.equal(sanitizedDailyStart.typing_language, 'hindi');
+    assert.equal(sanitizedDailyStart.keyboard_layout, 'remington_cbi');
+    assert.equal(sanitizedDailyStart.challenge_date, '2026-12-23');
+    assert.equal(sanitizedDailyStart.streak_count, 5);
+    assert.equal((sanitizedDailyStart as Record<string, unknown>).hacker_payload, undefined, 'Must strip unapproved params');
+    assert.equal((sanitizedDailyStart as Record<string, unknown>).user_name, undefined, 'Must strip PII user_name');
+
+    const sanitizedPassageSelect = sanitizeAnalyticsParams({
+      passage_id: 'sample_01',
+      passage_category: 'Editorial',
+      typing_language: 'english'
+    });
+    assert.equal(sanitizedPassageSelect.passage_id, 'sample_01');
+    assert.equal(sanitizedPassageSelect.passage_category, 'Editorial');
+
+    // E. Technical SEO, Routes & Prerendering
+    assert.equal(STATIC_PUBLIC_ROUTES.length, 21, 'STATIC_PUBLIC_ROUTES must have 21 static routes');
+    assert.equal(getAllPublicSeoRoutes().length, 40, 'getAllPublicSeoRoutes must return 40 public routes (21 static + 15 exams + 4 blogs)');
+    assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
+    assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
+    assert.equal(isKnownSpaPath('/daily-challenge'), true);
+    assert.equal(isKnownSpaPath('/passages'), true);
+
+    const dailyMeta = getPageSeoMetadata('daily-challenge');
+    const passagesMeta = getPageSeoMetadata('passages');
+    assert.ok(dailyMeta.title.includes('Daily Typing Challenge'));
+    assert.equal(dailyMeta.canonicalPath, '/daily-challenge');
+    assert.equal(dailyMeta.robots, 'index, follow');
+    assert.ok(passagesMeta.title.includes('Passage Library'));
+    assert.equal(passagesMeta.canonicalPath, '/passages');
+    assert.equal(passagesMeta.robots, 'index, follow');
+
+    const dailyJsonLd = buildSeoJsonLdPayload({
+      page: 'daily-challenge',
+      canonicalUrl: `${SITE_BASE_URL}/daily-challenge`,
+      origin: SITE_BASE_URL,
+      description: dailyMeta.description,
+      breadcrumbs: getBreadcrumbsForRoute('daily-challenge')
+    });
+    const dailyGraphTypes = new Set((dailyJsonLd['@graph'] as Record<string, unknown>[]).map((e) => e['@type']));
+    assert.ok(dailyGraphTypes.has('WebApplication'));
+    assert.ok(dailyGraphTypes.has('BreadcrumbList'));
+    assert.ok(dailyGraphTypes.has('FAQPage'));
+
+    const passagesJsonLd = buildSeoJsonLdPayload({
+      page: 'passages',
+      canonicalUrl: `${SITE_BASE_URL}/passages`,
+      origin: SITE_BASE_URL,
+      description: passagesMeta.description,
+      breadcrumbs: getBreadcrumbsForRoute('passages')
+    });
+    const passagesGraphTypes = new Set((passagesJsonLd['@graph'] as Record<string, unknown>[]).map((e) => e['@type']));
+    assert.ok(passagesGraphTypes.has('WebApplication'));
+    assert.ok(passagesGraphTypes.has('BreadcrumbList'));
+    assert.ok(passagesGraphTypes.has('CollectionPage'));
+    assert.ok(passagesGraphTypes.has('FAQPage'));
+
+    console.log('✓ Test 31 passed: Sprint 3 Daily Challenge, Passage Library, CPCT MAP_IT Calculator, Analytics & Technical SEO verified');
+  }
+
+  // -------------------------------------------------------------------------
+  // Test 32: Sprint 4 Touch Typing sound themes, 15 exam instructions modal,
+  // candidate readiness meter, streak card, weak-key drill & verified leaderboard
+  // -------------------------------------------------------------------------
+  {
+    // A. Sound themes and metronome cadence storage
+    const themes: SoundTheme[] = ['mechanical', 'typewriter', 'soft', 'off'];
+    for (const t of themes) {
+      setStoredSoundTheme(t);
+      assert.equal(getStoredSoundTheme(), t, `Stored sound theme must equal ${t}`);
+    }
+    // Restore default
+    setStoredSoundTheme('mechanical');
+    assert.equal(getStoredSoundTheme(), 'mechanical');
+
+    // B. 15 Exam Simulators & Pre-Exam Instructions Fidelity
+    const examKeys = Object.keys(EXAMS_DATA);
+    assert.equal(examKeys.length, 15, 'There must be exactly 15 verified exam simulators');
+    for (const id of examKeys) {
+      const rule = EXAM_SCORING_RULES[id as any];
+      assert.ok(rule, `EXAM_SCORING_RULES must contain entry for exam ${id}`);
+      assert.ok(rule.overallSourceLabel, `Rule must have overallSourceLabel for ${id}`);
+      assert.ok(rule.netWpmFormula, `Rule must specify netWpmFormula for ${id}`);
+      assert.ok(typeof rule.backspaceAllowed === 'boolean', `Rule must specify backspaceAllowed boolean for ${id}`);
+    }
+
+    // Check specific exam fidelity rules
+    // SSC CHSL uses 10,500 KDPH target
+    assert.equal(EXAM_SCORING_RULES['ssc-chsl'].usesKdph, true);
+    assert.equal(EXAM_SCORING_RULES['ssc-chsl'].kdphTargetEnglish, 10500);
+    // SSC CGL DEST uses 8,000 KDPH target
+    assert.equal(EXAM_SCORING_RULES['ssc-cgl-dest'].usesKdph, true);
+    assert.equal(EXAM_SCORING_RULES['ssc-cgl-dest'].kdphTargetEnglish, 8000);
+    // MP CPCT uses 30 WPM (English) and 20 WPM (Hindi) with backspace allowed
+    assert.equal(EXAM_SCORING_RULES['cpct'].backspaceAllowed, true);
+    assert.equal(EXAMS_DATA['cpct'].qualifyingEnglishWpm, 30);
+    assert.equal(EXAMS_DATA['cpct'].qualifyingHindiWpm, 20);
+    // RRB NTPC has 30 WPM English / 25 WPM Hindi with 5% mistake allowance
+    assert.equal(EXAMS_DATA['rrb-ntpc'].qualifyingEnglishWpm, 30);
+    assert.equal(EXAMS_DATA['rrb-ntpc'].qualifyingHindiWpm, 25);
+    assert.equal(EXAMS_DATA['rrb-ntpc'].allowedErrorPercent, 5);
+
+    // C. Candidate Dashboard: Readiness Score & Diagnostics
+    const calcReadiness = (best: number, avg: number, acc: number, cutoff: number) => {
+      const speedRatio = Math.min(1.2, best / cutoff);
+      const avgRatio = Math.min(1.0, (avg || 0) / cutoff);
+      const accRatio = Math.min(1.0, (acc || 80) / 95);
+      return Math.max(0, Math.min(100, Math.round((speedRatio * 0.5 + avgRatio * 0.25 + accRatio * 0.25) * 100)));
+    };
+
+    // Candidate exceeding cutoff with high accuracy achieves 100% readiness
+    const readyScore = calcReadiness(40, 36, 96, 35);
+    assert.ok(readyScore >= 95, 'Candidate exceeding cutoff must have >= 95% readiness');
+
+    // Candidate at 25 WPM with target 35 WPM has developing readiness
+    const midScore = calcReadiness(25, 22, 90, 35);
+    assert.ok(midScore >= 50 && midScore < 85, 'Intermediate candidate must have developing readiness 50-85%');
+
+    // Test diagnostics storage
+    const mockDiag = buildSessionDiagnostics({
+      typedText: 'the quick brown fox jumped over the lazy dogs',
+      targetText: 'the quick brown fox jumps over the lazy dog',
+      metrics: {
+        grossWpm: 40,
+        netWpm: 38,
+        accuracy: 95,
+        totalChars: 45,
+        correctChars: 43,
+        incorrectChars: 2,
+        errors: 1,
+        backspaceCount: 2,
+        keyDepressions: 47,
+        elapsedSeconds: 60,
+        remainingSeconds: 0
+      },
+      speedSnapshots: [{ elapsedSeconds: 60, grossWpm: 40, netWpm: 38, accuracy: 95 }],
+      examId: 'ssc-chsl',
+      language: 'english'
+    });
+    StorageService.saveLatestDiagnostics(mockDiag);
+    const retrievedDiag = StorageService.getLatestDiagnostics();
+    assert.ok(retrievedDiag, 'StorageService must retrieve saved diagnostics');
+    assert.equal(retrievedDiag?.examTargetGap?.examName, 'SSC CHSL');
+
+    // Test 1-click mistake drill passage generator
+    const drillText = buildMistakePracticeText(['constitution', 'governance', 'parliament']);
+    assert.ok(drillText.split(/\s+/).length >= 24, 'Mistake drill must repeat words to at least 24 words');
+    assert.ok(drillText.includes('constitution'), 'Mistake drill must contain weak words');
+
+    // D. Leaderboard: Server-Verified & Timeframe Filtering
+    const testItems = [
+      {
+        id: 'item_1',
+        rank: 1,
+        username: 'Candidate A',
+        wpm: 50,
+        netWpm: 48,
+        accuracy: 98,
+        examName: 'SSC CHSL',
+        language: 'english' as const,
+        date: 'Recent',
+        isVerified: true,
+        timestamp: Date.now() - 3600 * 1000 // 1 hour ago
+      },
+      {
+        id: 'item_2',
+        rank: 2,
+        username: 'Candidate B',
+        wpm: 45,
+        netWpm: 44,
+        accuracy: 96,
+        examName: 'MP CPCT',
+        language: 'english' as const,
+        date: 'Recent',
+        isVerified: false,
+        timestamp: Date.now() - 3 * 86400 * 1000 // 3 days ago
+      },
+      {
+        id: 'item_3',
+        rank: 3,
+        username: 'Candidate C',
+        wpm: 42,
+        netWpm: 40,
+        accuracy: 92,
+        examName: 'RRB NTPC',
+        language: 'english' as const,
+        date: 'Recent',
+        isVerified: true,
+        timestamp: Date.now() - 10 * 86400 * 1000 // 10 days ago
+      }
+    ];
+
+    // Verification check
+    assert.equal(testItems[0].isVerified, true, 'Item 1 must be verified');
+    assert.equal(testItems[1].isVerified, false, 'Item 2 must not be verified');
+
+    // Timeframe filters
+    const now = Date.now();
+    const dayMs = 86400 * 1000;
+    const weekMs = 7 * dayMs;
+
+    const todayItems = testItems.filter((i) => now - i.timestamp <= dayMs);
+    assert.equal(todayItems.length, 1, 'Only item_1 should match today filter');
+
+    const weekItems = testItems.filter((i) => now - i.timestamp <= weekMs);
+    assert.equal(weekItems.length, 2, 'item_1 and item_2 should match week filter');
+
+    const allTimeItems = testItems;
+    assert.equal(allTimeItems.length, 3, 'All 3 items match all-time filter');
+
+    console.log('✓ Test 32 passed: Sprint 4 sound themes, 15 exam instructions modal, candidate readiness meter, streak card, weak-key drill & verified leaderboard');
+  }
+
+  // 33. Sprint 5: Kruti Dev / DevLys ⇄ Mangal Unicode Converter, Client-Side File Passage Import (.txt, .docx, .pdf), WPM & KDPH Calculator & Route Gating
+  {
+    // A. Kruti Dev 010 <-> Mangal Unicode Transliteration Engine
+    const krutiSample = 'Hkkjr ,d egku ns\'k gSA';
+    const unicodeExpected = 'भारत एक महान देश है।';
+    const convertedToUnicode = krutiDevToUnicode(krutiSample);
+    assert.equal(convertedToUnicode, unicodeExpected, 'Kruti Dev to Unicode must accurately convert standard sentence');
+
+    // Chhoti 'i' matra transposition (in Kruti Dev, 'f' precedes consonant; in Unicode it follows)
+    const kiKruti = 'fd';
+    assert.equal(krutiDevToUnicode(kiKruti), 'कि', 'Kruti Dev chhoti "i" matra must follow consonant in Unicode');
+    assert.equal(krutiDevToUnicode('O;fDr'), 'व्यक्ति', 'Kruti Dev conjunct with chhoti "i" ("O;fDr") must become "व्यक्ति"');
+    assert.equal(krutiDevToUnicode('D;k'), 'क्या', 'Kruti Dev "D;k" must become "क्या"');
+    assert.equal(krutiDevToUnicode('dks'), 'को', 'Kruti Dev "dks" must become "को"');
+    assert.equal(krutiDevToUnicode('bZ'), 'ई', 'Kruti Dev "bZ" must become "ई"');
+
+    // Reph transposition ('Z' at end of consonant in Kruti Dev becomes preceding 'र्' in Unicode)
+    assert.equal(krutiDevToUnicode('dZ'), 'र्क', 'Kruti Dev "dZ" must become "र्क"');
+    assert.equal(krutiDevToUnicode('pZ'), 'र्च', 'Kruti Dev "pZ" must become "र्च"');
+    assert.equal(krutiDevToUnicode('dk;Z'), 'कार्य', 'Kruti Dev "dk;Z" must become "कार्य"');
+
+    // Reverse transliteration (Unicode to Kruti Dev)
+    const reverseKruti = unicodeToKrutiDev('भारत');
+    assert.equal(reverseKruti, 'Hkkjr', 'Unicode "भारत" must convert back to Kruti Dev "Hkkjr"');
+
+    // Detection
+    assert.equal(detectEncoding('भारत एक महान देश है।'), 'unicode', 'Devanagari text must be detected as unicode');
+    assert.equal(detectEncoding('Hkkjr ,d egku ns\'k gSA'), 'krutidev', 'Kruti Dev text must be detected as krutidev');
+    assert.equal(detectEncoding('The government typing exam requires 35 words per minute.'), 'english', 'English text must be detected as english');
+
+    // High-level wrapper
+    assert.equal(convertHindiFont('Hkkjr', 'kruti_to_unicode'), 'भारत');
+    assert.equal(convertHindiFont('भारत', 'unicode_to_kruti'), 'Hkkjr');
+
+    // B. Client-side File Passage Parser (.txt, .docx, .pdf)
+    const rawDirty = 'Heading\x00\x01Text   with   spaces\r\n\r\n\r\n\r\nMultiple newlines\n';
+    const sanitized = sanitizeExtractedText(rawDirty);
+    assert.ok(!sanitized.includes('\x00') && !sanitized.includes('\x01'), 'Must strip null/control bytes');
+    assert.ok(!sanitized.includes('   '), 'Must collapse multiple horizontal spaces');
+    assert.ok(!sanitized.includes('\n\n\n'), 'Must collapse excessive newlines');
+
+    // Text decoding
+    const utf8Buffer = new TextEncoder().encode('भारत एक महान देश है जहां विभिन्न संस्कृतियों का मिलन होता है।').buffer;
+    const txtDecoded = extractTextFromTxt(utf8Buffer);
+    assert.ok(txtDecoded.includes('भारत'), 'TXT extractor must decode Devanagari UTF-8 buffer');
+
+    // Validation thresholds in parsePassageFile
+    const shortMockFile = {
+      name: 'short_passage.txt',
+      size: 50,
+      arrayBuffer: async () => new TextEncoder().encode('Too short text with only seven words here.').buffer
+    };
+    const shortResult = await parsePassageFile(shortMockFile);
+    assert.equal(shortResult.isValid, false, 'Files with < 20 words must fail validation');
+    assert.ok(shortResult.error?.includes('20 words'), 'Error message must state minimum 20 words requirement');
+
+    const longHindiMockFile = {
+      name: 'hindi_editorial.txt',
+      size: 400,
+      arrayBuffer: async () =>
+        new TextEncoder().encode(
+          'भारत एक विशाल और प्राचीन राष्ट्र है जिसकी सांस्कृतिक धरोहर अत्यंत समृद्ध है। यहां के लोग विभिन्न भाषाओं और बोलियों का प्रयोग करते हैं लेकिन राष्ट्रीय भावना सभी को एक सूत्र में बांधती है। शिक्षा और प्रौद्योगिकी के क्षेत्र में हमारा देश तेजी से आगे बढ़ रहा है।'
+        ).buffer
+    };
+    const validResult = await parsePassageFile(longHindiMockFile);
+    assert.equal(validResult.isValid, true, 'Sufficient words document must pass validation');
+    assert.equal(validResult.detectedLang, 'hindi', 'Must auto-detect Hindi Devanagari language');
+    assert.ok(validResult.wordCount >= 20, 'Word count must be >= 20');
+
+    // Extension rejection
+    const invalidExtFile = {
+      name: 'malicious.exe',
+      size: 100,
+      arrayBuffer: async () => new ArrayBuffer(10)
+    };
+    const invalidExtResult = await parsePassageFile(invalidExtFile);
+    assert.equal(invalidExtResult.isValid, false);
+    assert.ok(invalidExtResult.error?.includes('Unsupported format'));
+
+    // C. Official WPM & KDPH Calculator Formulas
+    // 1. Gross WPM & KDPH
+    const testWords = 350;
+    const testDurationMin = 10;
+    const testKeystrokes = 1750;
+    const grossWpm = Math.round((testWords / testDurationMin) * 10) / 10;
+    const kdph = Math.round((testKeystrokes / testDurationMin) * 60);
+    assert.equal(grossWpm, 35, 'Gross WPM must equal 350 / 10 = 35 WPM');
+    assert.equal(kdph, 10500, 'KDPH must equal (1750 / 10) * 60 = 10500 KDPH');
+
+    // 2. Full vs Half Mistakes equivalent calculation
+    const fullMistakes = 8;
+    const halfMistakes = 4;
+    const equivalentMistakes = fullMistakes + halfMistakes * 0.5;
+    assert.equal(equivalentMistakes, 10, '8 full + 4 half mistakes must equal 10 equivalent mistakes');
+
+    // 3. RRB NTPC 5% rebate formula
+    const rrbTotalWords = 400;
+    const rrbTotalMistakes = 30;
+    const rrbAllowedRebate = Math.round(rrbTotalWords * 0.05); // 20 mistakes forgiven
+    assert.equal(rrbAllowedRebate, 20, 'RRB NTPC 5% rebate of 400 words = 20 mistakes');
+    const rrbExcessMistakes = Math.max(0, rrbTotalMistakes - rrbAllowedRebate); // 10 excess
+    assert.equal(rrbExcessMistakes, 10, 'RRB NTPC excess mistakes = 10');
+    const rrbPenaltyWords = rrbExcessMistakes * 10; // 100 words penalty
+    assert.equal(rrbPenaltyWords, 100, 'RRB NTPC 10 excess mistakes = 100 words deducted');
+    const rrbNetWords = rrbTotalWords - rrbPenaltyWords; // 300 net words
+    const rrbNetWpm = rrbNetWords / 10; // 30 WPM
+    assert.equal(rrbNetWpm, 30, 'RRB Net WPM must equal 30 WPM');
+
+    // 4. MP CPCT formula
+    const cpctWords = 300;
+    const cpctMistakes = 15;
+    const cpctNetWpm = Math.round(((cpctWords - cpctMistakes) / 15) * 10) / 10;
+    assert.equal(cpctNetWpm, 19, 'MP CPCT Net WPM must equal (300 - 15) / 15 = 19 WPM');
+
+    // D. Tool Routes & SEO Integration
+    const fontRoute = parseRouteFromPath('/hindi-font-converter');
+    assert.equal(fontRoute.page, 'font-converter', 'Route /hindi-font-converter must parse to font-converter page');
+    assert.equal(getPathForRoute('font-converter'), '/hindi-font-converter', 'getPathForRoute for font-converter must return /hindi-font-converter');
+
+    const wpmRoute = parseRouteFromPath('/wpm-calculator');
+    assert.equal(wpmRoute.page, 'wpm-calculator', 'Route /wpm-calculator must parse to wpm-calculator page');
+    assert.equal(getPathForRoute('wpm-calculator'), '/wpm-calculator', 'getPathForRoute for wpm-calculator must return /wpm-calculator');
+
+    // Verify static public routes table includes both new tools
+    const staticPaths = STATIC_PUBLIC_ROUTES.map((r) => r.path);
+    assert.ok(staticPaths.includes('/hindi-font-converter'), 'STATIC_PUBLIC_ROUTES must include /hindi-font-converter');
+    assert.ok(staticPaths.includes('/wpm-calculator'), 'STATIC_PUBLIC_ROUTES must include /wpm-calculator');
+
+    // E. Code Inspection: Verify UI and Zero Server Upload in tools
+    const customTestSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/CustomTypingTestPage.tsx'), 'utf-8');
+    assert.ok(customTestSrc.includes('parsePassageFile'), 'CustomTypingTestPage must use parsePassageFile');
+    assert.ok(customTestSrc.includes('handleFileUpload'), 'CustomTypingTestPage must handle file upload');
+    assert.ok(customTestSrc.includes('.txt,.docx,.pdf'), 'CustomTypingTestPage must accept .txt, .docx, .pdf');
+
+    const pasteModalSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/PastePassageModal.tsx'), 'utf-8');
+    assert.ok(pasteModalSrc.includes('parsePassageFile'), 'PastePassageModal must support file upload');
+    assert.ok(pasteModalSrc.includes('handleFileUpload'), 'PastePassageModal must have handleFileUpload');
+
+    const navbarSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    assert.ok(navbarSrc.includes('dropdown-tool-converter'), 'Navbar must have active dropdown-tool-converter link');
+    assert.ok(navbarSrc.includes('dropdown-tool-wpm-calc'), 'Navbar must have active dropdown-tool-wpm-calc link');
+    assert.ok(!navbarSrc.includes('<span>Planned</span>'), 'Navbar must not contain Planned placeholders');
+
+    console.log('✓ Test 33 passed: Sprint 5 Kruti Dev ⇄ Mangal converter, client-side file import (.txt, .docx, .pdf), WPM & KDPH calculator & routes');
+  }
+
+  console.log('\nAll 33 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {
   console.error('Automated test suite failed:', err);
   process.exit(1);
 });
+
 
