@@ -3,6 +3,8 @@ import { EXAMS_DATA } from '../data/exams';
 import { BLOG_POSTS } from '../data/blogs';
 import { SITE_NAME, SITE_DEFAULT_DESCRIPTION } from '../config/siteConfig';
 
+export const TITLE_BRAND = 'TypingWallah';
+
 export interface BreadcrumbNode {
   label: string;
   path: string;
@@ -34,7 +36,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/',
     page: 'home',
-    title: `${SITE_NAME} — Free Hindi & English Exam Typing Practice`,
+    title: `Free Hindi & English Typing Test for Govt Exams | ${TITLE_BRAND}`,
     description: SITE_DEFAULT_DESCRIPTION,
     h1: 'Free Online Typing Test. Prepare for Your Exam.',
     summary:
@@ -46,7 +48,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/typing-test',
     page: 'typing-test',
-    title: `Apna Passage Paste Karke Hindi Typing Practice & Test | ${SITE_NAME}`,
+    title: `Apna Passage Paste Karke Hindi Typing Practice & Test | ${TITLE_BRAND}`,
     description:
       'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.',
     h1: 'Online Government Exam Typing Test Simulator',
@@ -62,7 +64,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/custom-typing-test',
     page: 'custom-typing-test',
-    title: `Custom Typing Test — Paste Your Own Hindi & English Passage | ${SITE_NAME}`,
+    title: `Custom Typing Test — Paste Your Own Hindi & English Passage | ${TITLE_BRAND}`,
     description:
       'Practice typing on your own Hindi (Mangal Unicode — Remington GAIL, Remington CBI & InScript) or English text. Save up to 20 private passages in your browser with zero server upload.',
     h1: 'Custom Typing Test — Practice With Your Own Passage',
@@ -78,7 +80,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/daily-challenge',
     page: 'daily-challenge',
-    title: `Daily Typing Challenge — Hindi & English Streak Practice | ${SITE_NAME}`,
+    title: `Daily Typing Challenge — Hindi & English Streak Practice | ${TITLE_BRAND}`,
     description:
       'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.',
     h1: 'Daily Typing Challenge — 5-Minute Daily Speed Drill',
@@ -94,7 +96,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/passages',
     page: 'passages',
-    title: `Exam Typing Passage Library — Curated Hindi & English Papers | ${SITE_NAME}`,
+    title: `Exam Typing Passage Library — Curated Hindi & English Papers | ${TITLE_BRAND}`,
     description:
       'Browse and practice curated Hindi (Mangal Unicode) and English typing passages for SSC, MP CPCT, RRB, and High Court exams with 1 to 15-minute timers.',
     h1: 'Exam Typing Passage Library',
@@ -110,11 +112,11 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/mp-cpct-typing-test',
     page: 'cpct',
-    title: `MP CPCT Typing Test (English 30 & Hindi 20 WPM) | ${SITE_NAME}`,
+    title: `MP CPCT Typing Test January 2027 | ${TITLE_BRAND}`,
     description:
-      'Authentic 15-minute MP CPCT typing test simulator for English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency.',
-    h1: 'MP CPCT Typing Test Portal',
-    summary: 'Complete MP CPCT exam simulation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency benchmarks.',
+      'MP CPCT January 2027 (8-10 January 2027) typing test preparation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) practice and rules.',
+    h1: 'MP CPCT Typing Test January 2027',
+    summary: 'Complete MP CPCT January 2027 (8-10 January 2027) preparation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) typing rules, practice sections, and FAQs.',
     changefreq: 'daily',
     priority: '0.95',
     breadcrumbs: [
@@ -126,7 +128,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/english-typing-test',
     page: 'english-typing',
-    title: `English Typing Test (SSC DEST & Exam Pattern) | ${SITE_NAME}`,
+    title: `English Typing Test (SSC DEST & Exam Pattern) | ${TITLE_BRAND}`,
     description:
       'Free online English typing test with 1 to 15-minute timers, real-time Gross & Net WPM, KDPH, and SSC CHSL/CGL DEST mistake evaluation.',
     h1: 'English Typing Master Hub',
@@ -141,7 +143,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/hindi-typing-test',
     page: 'hindi-typing',
-    title: `Hindi Typing Test — Mangal InScript & Remington GAIL | ${SITE_NAME}`,
+    title: `Hindi Typing Test — Mangal InScript & Remington GAIL | ${TITLE_BRAND}`,
     description:
       'Free online Hindi Unicode typing test in Mangal font supporting Remington GAIL and InScript layouts for MP CPCT, UPSSSC, High Court, and BSSC.',
     h1: 'Hindi Typing Master Hub',
@@ -156,7 +158,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/remington-gail-hindi-typing',
     page: 'remington-gail-typing',
-    title: `Remington GAIL Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`,
+    title: `Remington GAIL Hindi Typing Test (Mangal Unicode) | ${TITLE_BRAND}`,
     description:
       'Practice verified Mangal Unicode Remington GAIL Hindi typing with visual pre-consonant chhoti-i (f + consonant) order for MP CPCT, SSC, BSSC, and High Court exams.',
     h1: 'Remington GAIL Hindi Typing Test (Mangal Unicode)',
@@ -173,7 +175,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/remington-cbi-hindi-typing',
     page: 'remington-cbi-typing',
-    title: `Remington CBI Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`,
+    title: `Remington CBI Hindi Typing Test (Mangal Unicode) | ${TITLE_BRAND}`,
     description:
       'Practice verified Mangal Unicode Remington CBI Hindi typing with strict logical order (consonant then ि) for UPSSSC, SSC, and Central/State typing exams.',
     h1: 'Remington CBI Hindi Typing Test (Mangal Unicode)',
@@ -190,7 +192,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/inscript-hindi-typing',
     page: 'inscript-typing',
-    title: `InScript Hindi Typing Test (BIS IS 13194 Mangal) | ${SITE_NAME}`,
+    title: `InScript Hindi Typing Test (BIS IS 13194 Mangal) | ${TITLE_BRAND}`,
     description:
       'Practice the official BIS IS 13194 InScript Hindi keyboard layout in Mangal Unicode directly in your browser for MP CPCT, RRB NTPC, SSC, and UPSSSC exams.',
     h1: 'InScript Hindi Typing Test (BIS IS 13194 Mangal Unicode)',
@@ -207,7 +209,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/learn-touch-typing',
     page: 'touch-typing',
-    title: `Learn Touch Typing Course (92 Free Lessons) | ${SITE_NAME}`,
+    title: `Learn Touch Typing Course (92 Guided Lessons) | ${TITLE_BRAND}`,
     description:
       'Step-by-step 10-finger touch typing course across 11 levels and 92 lessons with home-row drills, visual hand guides, and Hindi/English practice.',
     h1: 'Learn Touch Typing — Free 92-Lesson 10-Finger Course',
@@ -220,9 +222,24 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     ]
   },
   {
+    path: '/lessons',
+    page: 'lessons',
+    title: `92 Touch Typing Lessons by Level (Complete Curriculum) | ${TITLE_BRAND}`,
+    description:
+      'Browse all 92 touch typing lessons organized across 11 progressive levels from Home Row (Lessons 1-14 free) to 50 WPM government exam preparation.',
+    h1: 'All 92 Touch Typing Lessons by Level',
+    summary: 'Complete directory of all 92 structured touch typing lessons grouped across 11 progressive levels — from tactile Home Row anchors through speed training and government exam mocks.',
+    changefreq: 'weekly',
+    priority: '0.90',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Typing Lessons', path: '/lessons' }
+    ]
+  },
+  {
     path: '/efficiency-test',
     page: 'efficiency-test',
-    title: `MS Word & MS Excel Efficiency Test Simulator | ${SITE_NAME}`,
+    title: `MS Word & MS Excel Efficiency Test Simulator | ${TITLE_BRAND}`,
     description:
       'Practice government exam MS Word formatting and MS Excel formula efficiency papers in Practice and Exam modes with task-wise automated marking.',
     h1: 'MS Word & MS Excel Efficiency Test Simulator',
@@ -238,7 +255,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/hindi-font-converter',
     page: 'font-converter',
-    title: `Kruti Dev 010 to Mangal Unicode Font Converter | ${SITE_NAME}`,
+    title: `Kruti Dev 010 to Mangal Unicode Font Converter | ${TITLE_BRAND}`,
     description:
       'Free online bidirectional Hindi font converter between Kruti Dev 010 / DevLys 010 and Mangal Unicode. 100% private in browser with zero server upload.',
     h1: 'Kruti Dev 010 & DevLys ⇄ Mangal Unicode Converter',
@@ -254,7 +271,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/wpm-calculator',
     page: 'wpm-calculator',
-    title: `Typing Speed (WPM) & KDPH Calculator — Official Exam Scoring | ${SITE_NAME}`,
+    title: `Typing Speed (WPM) & KDPH Calculator — Official Exam Scoring | ${TITLE_BRAND}`,
     description:
       'Calculate Gross WPM, Net WPM, Key Depressions Per Hour (KDPH), and error percentage for SSC CHSL, CGL DEST, MP CPCT, and RRB NTPC with full/half mistake deductions.',
     h1: 'Typing Speed (WPM) & KDPH Calculator',
@@ -270,7 +287,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (15 Exam Simulators) | ${SITE_NAME}`,
+    title: `Government Exam Typing Tests (15 Exam Simulators) | ${TITLE_BRAND}`,
     description:
       'Practice official typing speed cutoffs and error rules for 15 Indian government exams including MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and Courts.',
     h1: 'Government Typing Exam Simulators',
@@ -285,7 +302,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/leaderboard',
     page: 'leaderboard',
-    title: `Aspirant Typing Leaderboard | ${SITE_NAME}`,
+    title: `Aspirant Typing Leaderboard | ${TITLE_BRAND}`,
     description:
       'Track your completed Net WPM and accuracy scores across English and Hindi government exam typing tests on Typing Wallah.',
     h1: 'Aspirants Leaderboard',
@@ -300,7 +317,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/pricing',
     page: 'pricing',
-    title: `Practice Plans & Free Access | ${SITE_NAME}`,
+    title: `Practice Plans & Free Access | ${TITLE_BRAND}`,
     description:
       'Access free English and Hindi typing tests, 15 government exam simulators, and 92 touch-typing lessons on Typing Wallah with no payment required.',
     h1: 'Practice Plans for Every Aspirant',
@@ -315,7 +332,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/blog',
     page: 'blog',
-    title: `Typing Exam Preparation Guides & Articles | ${SITE_NAME}`,
+    title: `Typing Exam Preparation Guides & Articles | ${TITLE_BRAND}`,
     description:
       'Actionable guides on SSC CGL DEST 2,000 key depressions, Mangal Remington GAIL vs. InScript Hindi layouts, MP CPCT scoring, and backspace rules.',
     h1: 'Typing Wallah Blog & Exam Guides',
@@ -330,7 +347,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/about',
     page: 'about',
-    title: `About ${SITE_NAME} — Exam Typing Preparation Platform`,
+    title: `About Our Exam Typing Preparation Platform | ${TITLE_BRAND}`,
     description:
       'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB NTPC, MP CPCT, High Court, and state clerical typing tests.',
     h1: 'About Typing Wallah',
@@ -345,7 +362,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/contact',
     page: 'contact',
-    title: `Contact ${SITE_NAME} Support & Passage Requests`,
+    title: `Support & Passage Requests Contact | ${TITLE_BRAND}`,
     description:
       'Reach the Typing Wallah team for government exam passage suggestions, Hindi/English keyboard bug reports, and platform support inquiries.',
     h1: 'Contact Typing Wallah',
@@ -360,7 +377,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/privacy-policy',
     page: 'privacy',
-    title: `Privacy Policy & Data Protection | ${SITE_NAME}`,
+    title: `Privacy Policy & Data Protection | ${TITLE_BRAND}`,
     description:
       'Read how Typing Wallah keeps keystrokes inside browser memory, protects Firebase account data, and handles opt-in analytics consent.',
     h1: 'Privacy Policy',
@@ -375,7 +392,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/terms-and-conditions',
     page: 'terms',
-    title: `Terms & Conditions of Use | ${SITE_NAME}`,
+    title: `Terms & Conditions of Use | ${TITLE_BRAND}`,
     description:
       'Review the Typing Wallah terms of service, fair leaderboard verification rules, acceptable use guidelines, and educational content policies.',
     h1: 'Terms of Service',
@@ -390,7 +407,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/disclaimer',
     page: 'disclaimer',
-    title: `Legal Disclaimer & Non-Affiliation Notice | ${SITE_NAME}`,
+    title: `Legal Disclaimer & Non-Affiliation Notice | ${TITLE_BRAND}`,
     description:
       'Typing Wallah is an independent educational typing practice platform not affiliated with SSC, RRB, MAP_IT, High Courts, or any government body.',
     h1: 'Legal Disclaimer & Non-Affiliation Notice',
@@ -414,37 +431,37 @@ export interface PrivateNoindexRoute {
 export const PRIVATE_NOINDEX_ROUTES: PrivateNoindexRoute[] = [
   {
     path: '/admin',
-    title: `Admin Control Plane | ${SITE_NAME}`,
+    title: `Admin Control Plane | ${TITLE_BRAND}`,
     description: 'Restricted platform administration area for verified Typing Wallah administrators.',
     h1: 'Admin Authorization Required'
   },
   {
     path: '/dashboard',
-    title: `Candidate Dashboard | ${SITE_NAME}`,
+    title: `Candidate Dashboard | ${TITLE_BRAND}`,
     description: 'Personal typing performance analytics and exam readiness dashboard.',
     h1: 'Candidate Dashboard'
   },
   {
     path: '/referrals',
-    title: `Invite Fellow Exam Aspirants | ${SITE_NAME}`,
+    title: `Invite Fellow Exam Aspirants | ${TITLE_BRAND}`,
     description: 'Manage your personal Typing Wallah invite code and referral links.',
     h1: 'Invite Fellow Exam Aspirants'
   },
   {
     path: '/practice',
-    title: `Practice Mode Typing Session | ${SITE_NAME}`,
+    title: `Practice Mode Typing Session | ${TITLE_BRAND}`,
     description: 'Interactive English and Hindi typing practice session on Typing Wallah.',
     h1: 'Typing Practice Session'
   },
   {
     path: '/mock-tests',
-    title: `Exam Mode Mock Test Session | ${SITE_NAME}`,
+    title: `Exam Mode Mock Test Session | ${TITLE_BRAND}`,
     description: 'Timed government exam typing simulation session on Typing Wallah.',
     h1: 'Official Exam Mock Test Session'
   },
   {
     path: '/login',
-    title: `Sign In to Your Account | ${SITE_NAME}`,
+    title: `Sign In to Your Account | ${TITLE_BRAND}`,
     description: 'Sign in or create a free Typing Wallah aspirant account to sync your typing history and exam progress.',
     h1: 'Sign In to Typing Wallah'
   }
@@ -453,9 +470,9 @@ export const PRIVATE_NOINDEX_ROUTES: PrivateNoindexRoute[] = [
 export function buildExamSeoTitle(examId: ExamId): string {
   const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
   if (exam.id === 'cpct') {
-    return `MP CPCT Exam Pattern, Qualifying Speed & Scoring Rules | ${SITE_NAME}`;
+    return `MP CPCT Exam Pattern, Qualifying Speed & Scoring Rules | ${TITLE_BRAND}`;
   }
-  return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${SITE_NAME}`;
+  return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
 }
 
 export function buildExamSeoDescription(examId: ExamId): string {
@@ -496,7 +513,7 @@ export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
     path: `/blog/${post.slug}`,
     page: 'blog-post',
     blogSlug: post.slug,
-    title: `${post.title} | ${SITE_NAME}`,
+    title: `${post.title} | ${TITLE_BRAND}`,
     description: post.summary,
     h1: post.title,
     summary: post.summary,
@@ -535,6 +552,7 @@ export const VALID_STATIC_PATHS = new Set<string>([
   '/wpm-calculator',
   '/learn-touch-typing',
   '/touch-typing',
+  '/lessons',
   '/efficiency-test',
   '/mp-cpct-typing-test',
   '/cpct',

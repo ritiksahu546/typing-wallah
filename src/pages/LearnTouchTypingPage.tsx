@@ -104,8 +104,17 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
       const userProg = await LearningProgressService.getUserCourseProgress(currentUser?.uid);
       setProgress(userProg);
 
-      // Default active lesson: user's highest unlocked or current
+      // Default active lesson: honor explicit ?lesson=N link if valid, else user's resume lesson
+      let requestedLesson: TouchTypingCourseLesson | undefined;
+      if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        const lessonNumParam = Number(params.get('lesson'));
+        if (Number.isInteger(lessonNumParam) && lessonNumParam >= 1) {
+          requestedLesson = combined.find((l) => l.lessonNumber === lessonNumParam);
+        }
+      }
       const resumeLesson =
+        requestedLesson ||
         combined.find((l) => l.lessonNumber === userProg.currentLessonNumber) ||
         combined.find((l) => l.lessonNumber === userProg.highestUnlockedLessonNumber) ||
         combined[0];
@@ -844,6 +853,19 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
             className="text-blue-700 dark:text-blue-400 hover:underline"
           >
             All 15 Government Exam Simulators
+          </a>
+          <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">•</span>
+          <a
+            href="/lessons"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onNavigate('lessons');
+              }
+            }}
+            className="text-blue-700 dark:text-blue-400 hover:underline"
+          >
+            Browse All 92 Lessons by Level
           </a>
         </nav>
       </section>

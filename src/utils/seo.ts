@@ -11,7 +11,7 @@ import {
   SITE_OG_IMAGE_PATH,
   SITE_OG_IMAGE_WIDTH
 } from '../config/siteConfig';
-import { BreadcrumbNode, buildExamSeoDescription, buildExamSeoTitle } from './seoRoutes';
+import { BreadcrumbNode, buildExamSeoDescription, buildExamSeoTitle, TITLE_BRAND } from './seoRoutes';
 import { buildSeoJsonLdPayload } from './seoSchema';
 
 export { SITE_BASE_URL };
@@ -70,6 +70,8 @@ export function getPathForRoute(
       return '/inscript-hindi-typing';
     case 'touch-typing':
       return '/learn-touch-typing';
+    case 'lessons':
+      return '/lessons';
     case 'efficiency-test':
       return '/efficiency-test';
     case 'font-converter':
@@ -134,6 +136,7 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   if (clean === '/remington-cbi-hindi-typing') return { page: 'remington-cbi-typing' };
   if (clean === '/inscript-hindi-typing') return { page: 'inscript-typing' };
   if (clean === '/learn-touch-typing' || clean === '/touch-typing') return { page: 'touch-typing' };
+  if (clean === '/lessons') return { page: 'lessons' };
   if (clean === '/efficiency-test') return { page: 'efficiency-test' };
   if (clean === '/hindi-font-converter' || clean === '/font-converter') return { page: 'font-converter' };
   if (clean === '/wpm-calculator' || clean === '/typing-calculator') return { page: 'wpm-calculator' };
@@ -222,6 +225,8 @@ export function getBreadcrumbsForRoute(
       return [home, { label: 'Hindi Typing Test', path: '/hindi-typing-test' }, { label: 'InScript', path: '/inscript-hindi-typing' }];
     case 'touch-typing':
       return [home, { label: 'Learn Touch Typing', path: '/learn-touch-typing' }];
+    case 'lessons':
+      return [home, { label: 'Typing Lessons', path: '/lessons' }];
     case 'efficiency-test':
       return [home, { label: 'Efficiency Test', path: '/efficiency-test' }];
     case 'font-converter':
@@ -264,92 +269,97 @@ export function getPageSeoMetadata(
   examId?: ExamId,
   blogPost?: BlogPost | null
 ): PageSeoMetadata {
-  let title = `${SITE_NAME} — Free Hindi & English Exam Typing Practice`;
+  let title = `Free Hindi & English Typing Test for Govt Exams | ${TITLE_BRAND}`;
   let description = SITE_DEFAULT_DESCRIPTION;
 
   switch (page) {
     case 'typing-test':
-      title = `Apna Passage Paste Karke Hindi Typing Practice & Test | ${SITE_NAME}`;
+      title = `Apna Passage Paste Karke Hindi Typing Practice & Test | ${TITLE_BRAND}`;
       description =
         'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.';
       break;
     case 'custom-typing-test':
-      title = `Custom Typing Test — Paste Your Own Hindi & English Passage | ${SITE_NAME}`;
+      title = `Custom Typing Test — Paste Your Own Hindi & English Passage | ${TITLE_BRAND}`;
       description =
         'Practice typing on your own Hindi (Mangal Unicode — Remington GAIL, Remington CBI & InScript) or English text. Save up to 20 private passages in your browser with zero server upload.';
       break;
     case 'daily-challenge':
-      title = `Daily Typing Challenge — Hindi & English Streak Practice | ${SITE_NAME}`;
+      title = `Daily Typing Challenge — Hindi & English Streak Practice | ${TITLE_BRAND}`;
       description =
         'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.';
       break;
     case 'passages':
-      title = `Exam Typing Passage Library — Curated Hindi & English Papers | ${SITE_NAME}`;
+      title = `Exam Typing Passage Library — Curated Hindi & English Papers | ${TITLE_BRAND}`;
       description =
         'Browse and practice curated Hindi (Mangal Unicode) and English typing passages for SSC, MP CPCT, RRB, and High Court exams with 1 to 15-minute timers.';
       break;
     case 'practice':
-      title = `Practice Mode Typing Session | ${SITE_NAME}`;
+      title = `Practice Mode Typing Session | ${TITLE_BRAND}`;
       description = 'Interactive English and Hindi typing practice session on Typing Wallah.';
       break;
     case 'mock-tests':
-      title = `Exam Mode Mock Test Session | ${SITE_NAME}`;
+      title = `Exam Mode Mock Test Session | ${TITLE_BRAND}`;
       description = 'Timed government exam typing simulation session on Typing Wallah.';
       break;
     case 'english-typing':
-      title = `English Typing Test (SSC DEST & Exam Pattern) | ${SITE_NAME}`;
+      title = `English Typing Test (SSC DEST & Exam Pattern) | ${TITLE_BRAND}`;
       description =
         'Free online English typing test with 1 to 15-minute timers, real-time Gross & Net WPM, KDPH, and SSC CHSL/CGL DEST mistake evaluation.';
       break;
     case 'hindi-typing':
-      title = `Hindi Typing Test — Mangal InScript & Remington GAIL | ${SITE_NAME}`;
+      title = `Hindi Typing Test — Mangal InScript & Remington GAIL | ${TITLE_BRAND}`;
       description =
         'Free online Hindi Unicode typing test in Mangal font supporting Remington GAIL and InScript layouts for MP CPCT, UPSSSC, High Court, and BSSC.';
       break;
     case 'remington-gail-typing':
-      title = `Remington GAIL Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`;
+      title = `Remington GAIL Hindi Typing Test (Mangal Unicode) | ${TITLE_BRAND}`;
       description =
         'Practice verified Mangal Unicode Remington GAIL Hindi typing with visual pre-consonant chhoti-i (f + consonant) order for MP CPCT, SSC, BSSC, and High Court exams.';
       break;
     case 'remington-cbi-typing':
-      title = `Remington CBI Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`;
+      title = `Remington CBI Hindi Typing Test (Mangal Unicode) | ${TITLE_BRAND}`;
       description =
         'Practice verified Mangal Unicode Remington CBI Hindi typing with strict logical order (consonant then ि) for UPSSSC, SSC, and Central/State typing exams.';
       break;
     case 'inscript-typing':
-      title = `InScript Hindi Typing Test (BIS IS 13194 Mangal) | ${SITE_NAME}`;
+      title = `InScript Hindi Typing Test (BIS IS 13194 Mangal) | ${TITLE_BRAND}`;
       description =
         'Practice the official BIS IS 13194 InScript Hindi keyboard layout in Mangal Unicode directly in your browser for MP CPCT, RRB NTPC, SSC, and UPSSSC exams.';
       break;
     case 'touch-typing':
-      title = `Learn Touch Typing Course (92 Free Lessons) | ${SITE_NAME}`;
+      title = `Learn Touch Typing Course (92 Guided Lessons) | ${TITLE_BRAND}`;
       description =
         'Step-by-step 10-finger touch typing course across 11 levels and 92 lessons with home-row drills, visual hand guides, and Hindi/English practice.';
       break;
+    case 'lessons':
+      title = `92 Touch Typing Lessons by Level (Complete Curriculum) | ${TITLE_BRAND}`;
+      description =
+        'Browse all 92 touch typing lessons organized across 11 progressive levels from Home Row (Lessons 1-14 free) to 50 WPM government exam preparation.';
+      break;
     case 'efficiency-test':
-      title = `MS Word & MS Excel Efficiency Test Simulator | ${SITE_NAME}`;
+      title = `MS Word & MS Excel Efficiency Test Simulator | ${TITLE_BRAND}`;
       description =
         'Practice government exam MS Word formatting and MS Excel formula efficiency papers in Practice and Exam modes with task-wise automated marking.';
       break;
     case 'font-converter':
-      title = `Kruti Dev 010 to Mangal Unicode Font Converter | ${SITE_NAME}`;
+      title = `Kruti Dev 010 to Mangal Unicode Font Converter | ${TITLE_BRAND}`;
       description =
         'Free online bidirectional Hindi font converter between Kruti Dev 010 / DevLys 010 and Mangal Unicode. 100% private in browser with zero server upload.';
       break;
     case 'wpm-calculator':
-      title = `Typing Speed (WPM) & KDPH Calculator — Official Exam Scoring | ${SITE_NAME}`;
+      title = `Typing Speed (WPM) & KDPH Calculator — Official Exam Scoring | ${TITLE_BRAND}`;
       description =
         'Calculate Gross WPM, Net WPM, Key Depressions Per Hour (KDPH), and error percentage for SSC CHSL, CGL DEST, MP CPCT, and RRB NTPC with full/half mistake deductions.';
       break;
     case 'cpct':
     case 'cpct-portal':
-      title = `MP CPCT Typing Test (English 30 & Hindi 20 WPM) | ${SITE_NAME}`;
+      title = `MP CPCT Typing Test January 2027 | ${TITLE_BRAND}`;
       description =
-        'Authentic 15-minute MP CPCT typing test simulator for English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) proficiency.';
+        'MP CPCT January 2027 (8-10 January 2027) typing test preparation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) practice and rules.';
       break;
     case 'exams':
     case 'seo-page':
-      title = `Government Exam Typing Tests (15 Exam Simulators) | ${SITE_NAME}`;
+      title = `Government Exam Typing Tests (15 Exam Simulators) | ${TITLE_BRAND}`;
       description =
         'Practice official typing speed cutoffs and error rules for 15 Indian government exams including MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and Courts.';
       break;
@@ -360,65 +370,65 @@ export function getPageSeoMetadata(
       break;
     }
     case 'dashboard':
-      title = `Candidate Dashboard | ${SITE_NAME}`;
+      title = `Candidate Dashboard | ${TITLE_BRAND}`;
       description = 'Personal typing performance analytics and exam readiness dashboard.';
       break;
     case 'leaderboard':
-      title = `Aspirant Typing Leaderboard | ${SITE_NAME}`;
+      title = `Aspirant Typing Leaderboard | ${TITLE_BRAND}`;
       description =
         'Track your completed Net WPM and accuracy scores across English and Hindi government exam typing tests on Typing Wallah.';
       break;
     case 'pricing':
-      title = `Practice Plans & Free Access | ${SITE_NAME}`;
+      title = `Practice Plans & Free Access | ${TITLE_BRAND}`;
       description =
         'Access free English and Hindi typing tests, 15 government exam simulators, and 92 touch-typing lessons on Typing Wallah with no payment required.';
       break;
     case 'referrals':
-      title = `Invite Fellow Exam Aspirants | ${SITE_NAME}`;
+      title = `Invite Fellow Exam Aspirants | ${TITLE_BRAND}`;
       description = 'Manage your personal Typing Wallah invite code and referral links.';
       break;
     case 'blog':
-      title = `Typing Exam Preparation Guides & Articles | ${SITE_NAME}`;
+      title = `Typing Exam Preparation Guides & Articles | ${TITLE_BRAND}`;
       description =
         'Actionable guides on SSC CGL DEST 2,000 key depressions, Mangal Remington GAIL vs. InScript Hindi layouts, MP CPCT scoring, and backspace rules.';
       break;
     case 'blog-post':
       if (blogPost) {
-        title = `${blogPost.title} | ${SITE_NAME}`;
+        title = `${blogPost.title} | ${TITLE_BRAND}`;
         description = blogPost.summary;
       }
       break;
     case 'admin':
-      title = `Admin Control Plane | ${SITE_NAME}`;
+      title = `Admin Control Plane | ${TITLE_BRAND}`;
       description = 'Restricted platform administration area for verified Typing Wallah administrators.';
       break;
     case 'about':
-      title = `About ${SITE_NAME} — Exam Typing Preparation Platform`;
+      title = `About Our Exam Typing Preparation Platform | ${TITLE_BRAND}`;
       description =
         'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB NTPC, MP CPCT, High Court, and state clerical typing tests.';
       break;
     case 'contact':
-      title = `Contact ${SITE_NAME} Support & Passage Requests`;
+      title = `Support & Passage Requests Contact | ${TITLE_BRAND}`;
       description =
         'Reach the Typing Wallah team for government exam passage suggestions, Hindi/English keyboard bug reports, and platform support inquiries.';
       break;
     case 'privacy':
-      title = `Privacy Policy & Data Protection | ${SITE_NAME}`;
+      title = `Privacy Policy & Data Protection | ${TITLE_BRAND}`;
       description =
         'Read how Typing Wallah keeps keystrokes inside browser memory, protects Firebase account data, and handles opt-in analytics consent.';
       break;
     case 'terms':
-      title = `Terms & Conditions of Use | ${SITE_NAME}`;
+      title = `Terms & Conditions of Use | ${TITLE_BRAND}`;
       description =
         'Review the Typing Wallah terms of service, fair leaderboard verification rules, acceptable use guidelines, and educational content policies.';
       break;
     case 'disclaimer':
-      title = `Legal Disclaimer & Non-Affiliation Notice | ${SITE_NAME}`;
+      title = `Legal Disclaimer & Non-Affiliation Notice | ${TITLE_BRAND}`;
       description =
         'Typing Wallah is an independent educational typing practice platform not affiliated with SSC, RRB, MAP_IT, High Courts, or any government body.';
       break;
     case '404':
-      title = `Page Not Found (404) | ${SITE_NAME}`;
+      title = `Page Not Found (404) | ${TITLE_BRAND}`;
       description = 'The requested page could not be found on Typing Wallah.';
       break;
     default:

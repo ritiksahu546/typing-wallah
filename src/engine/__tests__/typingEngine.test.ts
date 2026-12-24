@@ -1240,7 +1240,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 43, 'Expected 43 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 44, 'Expected 44 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1533,9 +1533,10 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 42, 'public/sitemap.xml must contain all 42 canonical public URLs (including 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 43, 'public/sitemap.xml must contain all 43 canonical public URLs (including /lessons and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
+    assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/lessons`), 'Lessons Hub /lessons must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/hindi-font-converter`), 'Hindi Font Converter /hindi-font-converter must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/wpm-calculator`), 'WPM Calculator /wpm-calculator must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/efficiency-test`), 'Efficiency Test /efficiency-test must appear in sitemap.xml');
@@ -2412,12 +2413,14 @@ async function runTypingEngineTests() {
     assert.equal(sanitizedPassageSelect.passage_category, 'Editorial');
 
     // E. Technical SEO, Routes & Prerendering
-    assert.equal(STATIC_PUBLIC_ROUTES.length, 24, 'STATIC_PUBLIC_ROUTES must have 24 static routes');
-    assert.equal(getAllPublicSeoRoutes().length, 43, 'getAllPublicSeoRoutes must return 43 public routes (24 static + 15 exams + 4 blogs)');
+    assert.equal(STATIC_PUBLIC_ROUTES.length, 25, 'STATIC_PUBLIC_ROUTES must have 25 static routes (including /lessons)');
+    assert.equal(getAllPublicSeoRoutes().length, 44, 'getAllPublicSeoRoutes must return 44 public routes (25 static + 15 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
+    assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
     assert.equal(isKnownSpaPath('/daily-challenge'), true);
     assert.equal(isKnownSpaPath('/passages'), true);
+    assert.equal(isKnownSpaPath('/lessons'), true);
 
     const dailyMeta = getPageSeoMetadata('daily-challenge');
     const passagesMeta = getPageSeoMetadata('passages');
@@ -3210,7 +3213,145 @@ async function runTypingEngineTests() {
     console.log('✓ Test 36 passed: V17 lazy document parsers, draft isolation, Hindi semicolon/name/numeral fixes, loadingTask.destroy() & challenge retry/next-passage isolation');
   }
 
-  console.log('\nAll 36 automated test suites passed successfully!');
+  // Test 37: Preview SEO Upgrade — Prerendered Internal Links, Breadcrumbs, MP CPCT Jan 2027, /lessons 92-Lesson Hub, Sitemap 43 & Title Format
+  {
+    const decodeEntities = (str: string): string =>
+      str
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'");
+
+    const rootDir = process.cwd();
+    const distDir = path.join(rootDir, 'dist');
+    const publicRoutes = getAllPublicSeoRoutes();
+    const sitemapDistXml = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf-8');
+    const sitemapPublicXml = fs.readFileSync(path.join(rootDir, 'public', 'sitemap.xml'), 'utf-8');
+    const distUrls = Array.from(sitemapDistXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+    const publicUrls = Array.from(sitemapPublicXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+
+    assert.equal(distUrls.length, 43, 'dist/sitemap.xml must contain exactly 43 canonical URLs');
+    assert.equal(publicUrls.length, 43, 'public/sitemap.xml must contain exactly 43 canonical URLs');
+    assert.ok(distUrls.includes(`${SITE_BASE_URL}/lessons`), 'dist/sitemap.xml must include /lessons');
+    assert.deepEqual(distUrls, publicUrls, 'dist/sitemap.xml and public/sitemap.xml must match identically');
+
+    // Audit every prerendered indexable page
+    for (const route of publicRoutes) {
+      const htmlPath =
+        route.path === '/'
+          ? path.join(distDir, 'index.html')
+          : path.join(distDir, route.path.replace(/^\/+/, ''), 'index.html');
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+
+      // Title format: keyword-first, ending with "| TypingWallah"
+      const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+      assert.ok(titleMatch, `${route.path} missing <title>`);
+      const decodedTitle = decodeEntities(titleMatch[1].trim());
+      assert.ok(
+        decodedTitle.endsWith(' | TypingWallah'),
+        `${route.path} title must end with " | TypingWallah", got "${decodedTitle}"`
+      );
+      assert.ok(
+        !/^Typing\s*Wallah/i.test(decodedTitle),
+        `${route.path} title must be keyword-first (not start with TypingWallah), got "${decodedTitle}"`
+      );
+
+      // Runtime title matches prerendered title
+      const runtimeMeta = getPageSeoMetadata(route.page, route.examId, undefined);
+      if (route.page !== 'blog-post') {
+        assert.equal(
+          runtimeMeta.title,
+          decodedTitle,
+          `${route.path} runtime title must match prerendered HTML title`
+        );
+      }
+
+      // Header, footer, and contextual related links exist in prerendered HTML
+      const headerMatch = html.match(/<header[\s\S]*?<\/header>/i);
+      const footerMatch = html.match(/<footer[\s\S]*?<\/footer>/i);
+      const relatedMatch = html.match(/<section aria-label="Related Typing Resources"[\s\S]*?<\/section>/i);
+      assert.ok(headerMatch && /<a href="https:\/\//i.test(headerMatch[0]), `${route.path} missing prerendered <header> internal links`);
+      assert.ok(footerMatch && /<a href="https:\/\//i.test(footerMatch[0]), `${route.path} missing prerendered <footer> internal links`);
+      assert.ok(relatedMatch && (relatedMatch[0].match(/<a href="https:\/\//gi)?.length || 0) >= 5, `${route.path} missing >=5 contextual related internal links`);
+
+      // Visible breadcrumb matches BreadcrumbList JSON-LD verbatim
+      const bcNavMatch = html.match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/i);
+      assert.ok(bcNavMatch, `${route.path} missing visible breadcrumb nav`);
+      const bcLinks = Array.from(bcNavMatch[0].matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/gi)).map((m) => ({
+        url: decodeEntities(m[1]),
+        name: decodeEntities(m[2].replace(/<[^>]+>/g, '').trim())
+      }));
+
+      const ldMatch = html.match(/<script id="typing-wallah-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+      assert.ok(ldMatch, `${route.path} missing JSON-LD`);
+      const parsedLd = JSON.parse(ldMatch[1]) as { '@graph': Array<Record<string, unknown>> };
+      const bcSchema = parsedLd['@graph'].find((n) => n['@type'] === 'BreadcrumbList') as
+        | { itemListElement: Array<{ position: number; name: string; item: string }> }
+        | undefined;
+      assert.ok(bcSchema, `${route.path} missing BreadcrumbList JSON-LD`);
+      assert.equal(bcLinks.length, bcSchema.itemListElement.length, `${route.path} visible breadcrumb count must match BreadcrumbList schema`);
+      for (let i = 0; i < bcLinks.length; i++) {
+        assert.equal(bcSchema.itemListElement[i].position, i + 1, `${route.path} BreadcrumbList position mismatch`);
+        assert.equal(bcSchema.itemListElement[i].name, bcLinks[i].name, `${route.path} BreadcrumbList name mismatch at ${i}`);
+        assert.equal(bcSchema.itemListElement[i].item, bcLinks[i].url, `${route.path} BreadcrumbList URL mismatch at ${i}`);
+      }
+    }
+
+    // MP CPCT January 2027 checks
+    const cpctHtml = fs.readFileSync(path.join(distDir, 'mp-cpct-typing-test', 'index.html'), 'utf-8');
+    assert.ok(
+      cpctHtml.includes('<title>MP CPCT Typing Test January 2027 | TypingWallah</title>'),
+      'MP CPCT title must be exact'
+    );
+    assert.ok(cpctHtml.includes('id="cpct-jan-2027-banner"') && cpctHtml.includes('8-10 January 2027'), 'MP CPCT must show Jan 2027 banner with 8-10 January 2027');
+    assert.ok(cpctHtml.includes('id="cpct-official-rules-table"') && cpctHtml.includes('30 WPM') && cpctHtml.includes('20 WPM'), 'MP CPCT must include official rules table with 30 WPM and 20 WPM');
+    const cpctHindiSec = cpctHtml.match(/<section id="cpct-hindi-practice-section">[\s\S]*?<\/section>/i);
+    const cpctEngSec = cpctHtml.match(/<section id="cpct-english-practice-section">[\s\S]*?<\/section>/i);
+    assert.ok(cpctHindiSec && (cpctHindiSec[0].match(/<a href="/gi)?.length || 0) >= 3, 'MP CPCT must have Hindi practice section with internal links');
+    assert.ok(cpctEngSec && (cpctEngSec[0].match(/<a href="/gi)?.length || 0) >= 3, 'MP CPCT must have English practice section with internal links');
+
+    const cpctLdMatch = cpctHtml.match(/<script id="typing-wallah-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    const cpctLd = JSON.parse(cpctLdMatch![1]) as { '@graph': Array<Record<string, unknown>> };
+    const cpctFaqNode = cpctLd['@graph'].find((n) => n['@type'] === 'FAQPage') as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    assert.equal(cpctFaqNode.mainEntity.length, 8, 'MP CPCT FAQPage schema must have exactly 8 FAQs');
+    for (const q of cpctFaqNode.mainEntity) {
+      assert.ok(cpctHtml.includes(escapeRegExpCheck(q.name)) || cpctHtml.includes(q.name.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `MP CPCT HTML missing FAQ question: ${q.name}`);
+      assert.ok(cpctHtml.includes(q.acceptedAnswer.text.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `MP CPCT HTML missing FAQ answer for: ${q.name}`);
+    }
+
+    // /lessons hub checks
+    const lessonsHtml = fs.readFileSync(path.join(distDir, 'lessons', 'index.html'), 'utf-8');
+    assert.ok(lessonsHtml.includes('<meta name="robots" content="index, follow" />'), '/lessons must be indexable');
+    const lessonLinkNums = Array.from(lessonsHtml.matchAll(/href="[^"]*\/learn-touch-typing\?lesson=(\d+)"/gi)).map((m) => Number(m[1]));
+    const uniqueLessonNums = new Set(lessonLinkNums);
+    assert.equal(lessonLinkNums.length, 92, '/lessons must link exactly 92 lessons with zero duplicates');
+    assert.equal(uniqueLessonNums.size, 92, '/lessons must contain 92 unique lesson numbers');
+    for (let n = 1; n <= 92; n++) {
+      assert.ok(uniqueLessonNums.has(n), `/lessons missing link for lesson ${n}`);
+    }
+    const lessonsLdMatch = lessonsHtml.match(/<script id="typing-wallah-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    const lessonsLd = JSON.parse(lessonsLdMatch![1]) as { '@graph': Array<Record<string, unknown>> };
+    const courseNode = lessonsLd['@graph'].find((n) => n['@type'] === 'Course') as {
+      hasPart: Array<{ hasPart: Array<{ isAccessibleForFree: boolean; url: string }> }>;
+    };
+    assert.ok(courseNode, '/lessons must include Course JSON-LD');
+    const allSchemaLessons = courseNode.hasPart.flatMap((lvl) => lvl.hasPart);
+    assert.equal(courseNode.hasPart.length, 11, '/lessons Course JSON-LD must have 11 levels');
+    assert.equal(allSchemaLessons.length, 92, '/lessons Course JSON-LD must list all 92 LearningResource items');
+    assert.equal(allSchemaLessons.filter((l) => l.isAccessibleForFree).length, 14, '/lessons Course JSON-LD must mark 14 lessons free');
+    assert.equal(allSchemaLessons.filter((l) => !l.isAccessibleForFree).length, 78, '/lessons Course JSON-LD must mark 78 lessons Pro');
+
+    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 43 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
+  }
+
+  console.log('\nAll 37 automated test suites passed successfully!');
+}
+
+function escapeRegExpCheck(s: string): string {
+  return s;
 }
 
 runTypingEngineTests().catch((err) => {

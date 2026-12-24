@@ -50,16 +50,36 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     ],
     faqs: [
       {
+        question: 'When is the MP CPCT January 2027 exam scheduled?',
+        answer: 'The MP CPCT January 2027 examination is scheduled for 8-10 January 2027. Always verify final shift timings, admit card instructions, and schedule updates on the official MAP_IT portal at cpct.mp.gov.in.'
+      },
+      {
         question: 'What is the qualifying typing speed for MP CPCT?',
-        answer: 'Candidates must achieve a minimum of 30 Net WPM in English typing and 20 Net WPM in Hindi typing to qualify respective sections.'
+        answer: 'Candidates must achieve a minimum of 30 Net WPM in English typing and 20 Net WPM in Hindi typing (Mangal Unicode) in their respective 15-minute typing sections.'
       },
       {
-        question: 'Which Hindi keyboard layout is used in CPCT exam?',
-        answer: 'CPCT officially supports both Remington GAIL and InScript layouts on Mangal font. Candidates choose their preferred layout during the mock test phase.'
+        question: 'Which Hindi keyboard layouts are supported in MP CPCT?',
+        answer: 'MP CPCT officially supports both Remington GAIL and InScript layouts on Mangal Unicode font. Candidates select their preferred layout during the mock trial phase.'
       },
       {
-        question: 'Is backspace allowed in the actual CPCT typing test?',
-        answer: 'Yes, backspace is allowed in official CPCT software to correct keystrokes within the current text.'
+        question: 'Is backspace allowed in the actual MP CPCT typing test?',
+        answer: 'Yes, backspace is allowed in official MP CPCT software to edit and correct keystrokes within the current typed text.'
+      },
+      {
+        question: 'What is the exam structure and section duration for MP CPCT?',
+        answer: 'The test consists of Section 1 (75 Multiple Choice Computer Proficiency questions in 75 minutes), Section 2 (English 5-minute mock trial followed by a 15-minute typing test), and Section 3 (Hindi 10-minute mock trial followed by a 15-minute typing test).'
+      },
+      {
+        question: 'How are MP CPCT typing speed grades categorized?',
+        answer: 'Speed grades referenced from CPCT scoring norms are: 50+ WPM (A+ Grade), 40-49 WPM (A Grade), 30-39 WPM (B Grade), and 20-29 WPM (C Grade).'
+      },
+      {
+        question: 'Which Madhya Pradesh government posts require a CPCT scorecard?',
+        answer: 'CPCT is required for posts including Assistant Grade-3 (AG-3), Data Entry Operator (DEO), Steno Typist, Computer Operator, Revenue Inspector Clerk, and District Collectorate Ministerial Cadre roles.'
+      },
+      {
+        question: 'Where should candidates verify official MP CPCT rules and notifications?',
+        answer: 'Typing Wallah is an independent mock simulator not affiliated with MAP_IT or the Government of Madhya Pradesh. Candidates must always verify official notifications, passing criteria, and scorecard validity circulars at cpct.mp.gov.in.'
       }
     ],
     relatedExams: ['high-court', 'state-gov', 'ssc-chsl']

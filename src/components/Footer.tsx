@@ -99,6 +99,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  id="footer-nav-lessons"
+                  {...makeLinkProps('lessons')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  All 92 Touch Typing Lessons
+                </a>
+              </li>
+              <li>
+                <a
                   id="footer-nav-daily-challenge"
                   {...makeLinkProps('daily-challenge')}
                   className="hover:text-blue-400 transition-colors text-left"

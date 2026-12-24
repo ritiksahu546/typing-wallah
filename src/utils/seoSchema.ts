@@ -19,6 +19,22 @@ import {
 import { BreadcrumbNode } from './seoRoutes';
 import { COURSE_LEVEL_SUMMARY_LABELS, TOTAL_BUILTIN_LESSONS } from '../data/homeSummary';
 
+export interface CourseLessonSchemaInput {
+  level: number;
+  lessonNumber: number;
+  titleEnglish?: string;
+  title?: string;
+  description: string;
+  isPro?: boolean;
+}
+
+export interface CourseLevelSchemaInput {
+  level: number;
+  name: string;
+  title: string;
+  description: string;
+}
+
 export interface StructuredDataInput {
   page: ActivePage;
   canonicalUrl: string;
@@ -27,6 +43,8 @@ export interface StructuredDataInput {
   breadcrumbs: BreadcrumbNode[];
   examId?: ExamId;
   blogPost?: BlogPost | null;
+  courseLessons?: CourseLessonSchemaInput[];
+  courseLevels?: CourseLevelSchemaInput[];
 }
 
 function toIsoDate(dateStr?: string): string | undefined {
@@ -56,7 +74,7 @@ function buildFaqSchema(faqs: SeoFaqItem[]): Record<string, unknown> {
  * Every entity strictly reflects visible on-page content — no fabricated ratings or reviews.
  */
 export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string, unknown> {
-  const { page, canonicalUrl, origin, description, breadcrumbs, blogPost } = input;
+  const { page, canonicalUrl, origin, description, breadcrumbs, blogPost, courseLessons, courseLevels } = input;
   const siteRoot = `${origin}/`;
 
   const graph: Record<string, unknown>[] = [
@@ -153,6 +171,59 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
       },
       buildFaqSchema(TOUCH_TYPING_FAQS)
     );
+  }
+
+  if (page === 'lessons') {
+    const hasFullCurriculum =
+      Array.isArray(courseLevels) &&
+      courseLevels.length > 0 &&
+      Array.isArray(courseLessons) &&
+      courseLessons.length > 0;
+
+    graph.push({
+      '@type': 'Course',
+      name: `All ${hasFullCurriculum ? courseLessons.length : TOTAL_BUILTIN_LESSONS} Touch Typing Lessons by Level`,
+      description,
+      url: canonicalUrl,
+      inLanguage: ['en', 'hi'],
+      educationalLevel: 'Beginner to Government Exam Ready',
+      numberOfCredits: 0,
+      teaches: hasFullCurriculum
+        ? courseLevels.map((lvl) => `${lvl.name} — ${lvl.title}`)
+        : [...COURSE_LEVEL_SUMMARY_LABELS],
+      provider: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        sameAs: siteRoot
+      },
+      hasCourseInstance: {
+        '@type': 'CourseInstance',
+        courseMode: 'online',
+        courseWorkload: 'PT15H'
+      },
+      ...(hasFullCurriculum
+        ? {
+            hasPart: courseLevels.map((lvl) => {
+              const levelLessons = courseLessons
+                .filter((l) => l.level === lvl.level)
+                .sort((a, b) => a.lessonNumber - b.lessonNumber);
+              return {
+                '@type': 'Course',
+                name: `${lvl.name}: ${lvl.title}`,
+                description: lvl.description,
+                url: `${origin}/lessons#level-${lvl.level}`,
+                hasPart: levelLessons.map((lesson) => ({
+                  '@type': 'LearningResource',
+                  name: `Lesson ${lesson.lessonNumber}: ${lesson.titleEnglish || lesson.title || `Lesson ${lesson.lessonNumber}`}`,
+                  description: lesson.description,
+                  url: `${origin}/learn-touch-typing?lesson=${lesson.lessonNumber}`,
+                  isAccessibleForFree: !lesson.isPro
+                }))
+              };
+            })
+          }
+        : {})
+    });
   }
 
   if (page === 'custom-typing-test') {

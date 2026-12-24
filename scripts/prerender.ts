@@ -13,7 +13,8 @@ import {
   getAllPublicSeoRoutes,
   PRIVATE_NOINDEX_ROUTES,
   PrivateNoindexRoute,
-  PublicSeoRoute
+  PublicSeoRoute,
+  TITLE_BRAND
 } from '../src/utils/seoRoutes';
 import { buildSeoJsonLdPayload } from '../src/utils/seoSchema';
 import { EXAMS_DATA } from '../src/data/exams';
@@ -136,10 +137,112 @@ function buildJsonLd(route: PublicSeoRoute, baseUrl: string): string {
     description: route.description,
     breadcrumbs: route.breadcrumbs,
     examId: route.examId,
-    blogPost
+    blogPost,
+    ...(route.page === 'lessons'
+      ? { courseLessons: BUILTIN_COURSE_LESSONS, courseLevels: COURSE_LEVELS }
+      : {})
   });
 
   return JSON.stringify(payload);
+}
+
+interface RelatedLinkItem {
+  href: string;
+  anchor: string;
+}
+
+function buildRelatedLinksHtml(route: PublicSeoRoute, baseUrl: string): string {
+  const cpctLinks: RelatedLinkItem[] = [
+    { href: '/mp-cpct-typing-test', anchor: 'MP CPCT Typing Test January 2027' },
+    { href: '/remington-gail-hindi-typing', anchor: 'Remington GAIL Hindi Typing Test' },
+    { href: '/inscript-hindi-typing', anchor: 'InScript Hindi Typing Test (BIS IS 13194)' },
+    { href: '/english-typing-test', anchor: 'English Typing Test (30 WPM & SSC DEST)' },
+    { href: '/hindi-font-converter', anchor: 'Kruti Dev 010 to Mangal Unicode Converter' },
+    { href: '/wpm-calculator', anchor: 'Official WPM & KDPH Score Calculator' },
+    { href: '/lessons', anchor: 'All 92 Touch Typing Lessons by Level' }
+  ];
+
+  const hindiLinks: RelatedLinkItem[] = [
+    { href: '/hindi-typing-test', anchor: 'Hindi Typing Test (Mangal Unicode)' },
+    { href: '/remington-gail-hindi-typing', anchor: 'Remington GAIL Hindi Typing Practice' },
+    { href: '/remington-cbi-hindi-typing', anchor: 'Remington CBI Hindi Typing Practice' },
+    { href: '/inscript-hindi-typing', anchor: 'InScript (BIS IS 13194) Hindi Typing' },
+    { href: '/hindi-font-converter', anchor: 'Kruti Dev 010 & DevLys to Mangal Converter' },
+    { href: '/mp-cpct-typing-test', anchor: 'MP CPCT 20 WPM Hindi Typing Test (Jan 2027)' },
+    { href: '/lessons', anchor: 'Browse All 92 Touch Typing Lessons' }
+  ];
+
+  const englishLinks: RelatedLinkItem[] = [
+    { href: '/english-typing-test', anchor: 'English Typing Test (SSC CHSL & CGL DEST)' },
+    { href: '/typing-test', anchor: 'Free Online Typing Test Simulator' },
+    { href: '/custom-typing-test', anchor: 'Custom Typing Test — Paste Your Passage' },
+    { href: '/mp-cpct-typing-test', anchor: 'MP CPCT 30 WPM English Typing Test' },
+    { href: '/daily-challenge', anchor: '5-Minute Daily Typing Challenge' },
+    { href: '/passages', anchor: 'Curated Government Exam Passage Library' },
+    { href: '/lessons', anchor: 'All 92 Touch Typing Lessons by Level' }
+  ];
+
+  const courseLinks: RelatedLinkItem[] = [
+    { href: '/lessons', anchor: 'All 92 Touch Typing Lessons (11 Levels)' },
+    { href: '/learn-touch-typing', anchor: 'Interactive Touch Typing Course Player' },
+    { href: '/typing-test', anchor: 'Timed Online Typing Test (1–15 Min)' },
+    { href: '/hindi-typing-test', anchor: 'Hindi Mangal Unicode Typing Practice' },
+    { href: '/english-typing-test', anchor: 'English Typing Test (SSC DEST Pattern)' },
+    { href: '/mp-cpct-typing-test', anchor: 'MP CPCT Typing Test January 2027' },
+    { href: '/daily-challenge', anchor: 'Daily Typing Challenge Streak Practice' }
+  ];
+
+  const generalLinks: RelatedLinkItem[] = [
+    { href: '/typing-test', anchor: 'Online Government Exam Typing Test' },
+    { href: '/mp-cpct-typing-test', anchor: 'MP CPCT Typing Test January 2027' },
+    { href: '/hindi-typing-test', anchor: 'Hindi Typing Test (Remington GAIL & InScript)' },
+    { href: '/english-typing-test', anchor: 'English Typing Test (SSC CHSL & CGL DEST)' },
+    { href: '/lessons', anchor: 'All 92 Touch Typing Lessons by Level' },
+    { href: '/passages', anchor: 'Government Exam Passage Library' },
+    { href: '/wpm-calculator', anchor: 'Typing Speed WPM & KDPH Calculator' },
+    { href: '/exams', anchor: 'All 15 Government Exam Typing Simulators' }
+  ];
+
+  let pool: RelatedLinkItem[] = generalLinks;
+  if (route.page === 'cpct' || route.examId === 'cpct') {
+    pool = cpctLinks;
+  } else if (
+    route.page === 'hindi-typing' ||
+    route.page === 'remington-gail-typing' ||
+    route.page === 'remington-cbi-typing' ||
+    route.page === 'inscript-typing' ||
+    route.page === 'font-converter'
+  ) {
+    pool = hindiLinks;
+  } else if (
+    route.page === 'english-typing' ||
+    route.page === 'custom-typing-test' ||
+    route.page === 'passages'
+  ) {
+    pool = englishLinks;
+  } else if (route.page === 'touch-typing' || route.page === 'lessons') {
+    pool = courseLinks;
+  }
+
+  const currentPath = route.canonicalPath || route.path;
+  const filtered = pool.filter((item) => item.href !== currentPath);
+  if (filtered.length < 5) {
+    for (const fallback of generalLinks) {
+      if (fallback.href !== currentPath && !filtered.some((f) => f.href === fallback.href)) {
+        filtered.push(fallback);
+      }
+      if (filtered.length >= 6) break;
+    }
+  }
+
+  const listHtml = filtered
+    .map(
+      (item) =>
+        `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, item.href))}">${escapeHtml(item.anchor)}</a></li>`
+    )
+    .join('');
+
+  return `<section aria-label="Related Typing Resources" style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0"><h2>Related Typing Tests &amp; Preparation Resources</h2><ul>${listHtml}</ul></section>`;
 }
 
 function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
@@ -525,8 +628,8 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     ).join('');
     return `
       <section>
-        <h2>Complete ${COURSE_LEVELS.length}-Level Touch Typing Roadmap (${BUILTIN_COURSE_LESSONS.length} Free Lessons)</h2>
-        <p>Master 10-finger touch typing from home row anchors (A S D F J K L ;) through top row, bottom row, Shift capitalization, top-row numbers, punctuation, speed ladders (20 to 50 WPM), and official Indian government exam passages. Switch anytime between the 92-lesson English course and the Free Layout &amp; Hindi Guide (Remington GAIL and InScript).</p>
+        <h2>Complete ${COURSE_LEVELS.length}-Level Touch Typing Roadmap (${BUILTIN_COURSE_LESSONS.length} Guided Lessons: 14 Free + 78 Pro)</h2>
+        <p>Master 10-finger touch typing from home row anchors (A S D F J K L ;) through top row, bottom row, Shift capitalization, top-row numbers, punctuation, speed ladders (20 to 50 WPM), and official Indian government exam passages. Level 1 (Lessons 1–14) is free; Levels 2–11 (Lessons 15–92) unlock progressively as you advance. Browse the complete index on the <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/lessons'))}">All 92 Touch Typing Lessons hub</a>.</p>
         <ol>${levelList}</ol>
       </section>
       <section>
@@ -688,22 +791,91 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       </section>`;
   }
 
+  if (route.page === 'lessons') {
+    const totalLessons = BUILTIN_COURSE_LESSONS.length;
+    const freeCount = BUILTIN_COURSE_LESSONS.filter((l) => !l.isPro).length;
+    const proCount = totalLessons - freeCount;
+
+    const jumpNav = COURSE_LEVELS.map(
+      (lvl) => `<a href="#level-${lvl.level}">L${lvl.level}: ${escapeHtml(lvl.title)}</a>`
+    ).join(' | ');
+
+    const groupedSections = COURSE_LEVELS.map((lvl) => {
+      const levelLessons = BUILTIN_COURSE_LESSONS.filter((l) => l.level === lvl.level).sort(
+        (a, b) => a.lessonNumber - b.lessonNumber
+      );
+      const itemsHtml = levelLessons
+        .map((lesson) => {
+          const lessonUrl = toCanonicalUrl(baseUrl, `/learn-touch-typing?lesson=${lesson.lessonNumber}`);
+          const accessLabel = lesson.isPro ? 'Pro' : 'Free';
+          return `<li><a href="${escapeHtml(lessonUrl)}">Lesson ${lesson.lessonNumber}: ${escapeHtml(lesson.titleEnglish)}</a> (${accessLabel} — ${lesson.targetWpm} WPM, ${lesson.minAccuracy}% accuracy, ${lesson.durationSeconds}s) — ${escapeHtml(lesson.description)}</li>`;
+        })
+        .join('');
+      return `
+        <section id="level-${lvl.level}">
+          <h2>${escapeHtml(lvl.name)} — ${escapeHtml(lvl.title)} (Lessons ${lvl.startLesson}–${lvl.endLesson}, ${levelLessons.length} lessons)</h2>
+          <p>${escapeHtml(lvl.description)}</p>
+          <ul>${itemsHtml}</ul>
+        </section>`;
+    }).join('');
+
+    return `
+      <section>
+        <h2>Curriculum Overview (${totalLessons} Lessons Across ${COURSE_LEVELS.length} Levels)</h2>
+        <p>Total Lessons: <strong>${totalLessons}</strong> | Levels: <strong>${COURSE_LEVELS.length}</strong> | Free Starter (Level 1): <strong>${freeCount}</strong> | Sequential Pro (Levels 2–${COURSE_LEVELS.length}): <strong>${proCount}</strong>.</p>
+        <nav aria-label="Course Levels">${jumpNav}</nav>
+      </section>
+      ${groupedSections}`;
+  }
+
   if (route.page === 'cpct') {
     const cpct = EXAMS_DATA.cpct;
     const cpctGuideHtml = renderGuideSectionsHtml(EXAM_DETAILED_GUIDES.cpct?.sections);
     return `
-      <section>
-        <h2>MP CPCT Qualifying Criteria (MAP_IT Standard)</h2>
+      <section id="cpct-jan-2027-banner" style="padding:16px;border:1px solid #f59e0b;border-radius:12px;background:#fffbeb;margin-bottom:20px">
+        <p><strong>MP CPCT January 2027 Exam Dates: 8-10 January 2027</strong></p>
+        <p>Practice for the 8-10 January 2027 MP CPCT examination with 15-minute English (30 WPM) and Hindi Mangal (20 WPM) timed mock tests. Always verify final schedule and admit card details on the official portal (cpct.mp.gov.in).</p>
+      </section>
+      <section id="cpct-official-rules-table">
+        <h2>MP CPCT Official Exam Rules &amp; Qualifying Speeds</h2>
         <p>${escapeHtml(cpct.overview)}</p>
+        <table>
+          <thead><tr><th>Parameter</th><th>Verified Rule Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Conducted By</td><td>${escapeHtml(cpct.conductedBy)}</td></tr>
+            <tr><td>January 2027 Exam Dates</td><td>8-10 January 2027</td></tr>
+            <tr><td>English Qualifying Speed</td><td><strong>${cpct.qualifyingEnglishWpm} WPM</strong> (15 minutes actual test + 5-minute mock trial)</td></tr>
+            <tr><td>Hindi Qualifying Speed</td><td><strong>${cpct.qualifyingHindiWpm} WPM</strong> (15 minutes Mangal Unicode actual test + 10-minute mock trial)</td></tr>
+            <tr><td>MCQ Written Section</td><td>75 Multiple-Choice Questions (75 minutes) covering IT, MS Office &amp; reasoning</td></tr>
+            <tr><td>Supported Hindi Layouts</td><td>${escapeHtml(cpct.supportedKeyboards.join(', '))}</td></tr>
+            <tr><td>Backspace &amp; Editing</td><td>Backspace is permitted without penalty; Net WPM deducts uncorrected errors</td></tr>
+            <tr><td>Scoring Formula</td><td>${escapeHtml(cpct.scoringMethod || cpct.accuracyRequirement)}</td></tr>
+            <tr><td>Scorecard Grade Brackets</td><td>50+ WPM (A+), 40–49 WPM (A), 30–39 WPM (B), 20–29 WPM (C)</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="cpct-hindi-practice-section">
+        <h2>MP CPCT Hindi Typing Practice (20 WPM, Mangal Unicode)</h2>
+        <p>Prepare for the mandatory 15-minute Hindi section using verified Mangal Unicode keyboard layouts supported in MP CPCT.</p>
         <ul>
-          <li>English Typing: ${cpct.qualifyingEnglishWpm} Net WPM (15 Minutes)</li>
-          <li>Hindi Typing: ${cpct.qualifyingHindiWpm} Net WPM (15 Minutes, Mangal Remington GAIL &amp; InScript)</li>
-          <li>Accuracy &amp; Evaluation: ${escapeHtml(cpct.scoringMethod || cpct.accuracyRequirement)}</li>
-          <li>Scorecard Grades: 50+ WPM (A+), 40–49 WPM (A), 30–39 WPM (B), 20–29 WPM (C)</li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/remington-gail-hindi-typing'))}">Remington GAIL Hindi Typing Practice (Visual Order)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/inscript-hindi-typing'))}">InScript (BIS IS 13194) Hindi Typing Practice</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-typing-test'))}">Hindi Typing Test Hub (Mangal Unicode Mock Tests)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-font-converter'))}">Kruti Dev 010 to Mangal Unicode Passage Converter</a></li>
+        </ul>
+      </section>
+      <section id="cpct-english-practice-section">
+        <h2>MP CPCT English Typing Practice (30 WPM, QWERTY)</h2>
+        <p>Build steady speed and accuracy above the 30 WPM English qualifying threshold using 15-minute timed passages and progressive drills.</p>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/english-typing-test'))}">English Typing Test Simulator (Timed Mock Tests)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">Full Exam Mode Typing Simulator (1–15 Min)</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/custom-typing-test'))}">Custom Typing Test — Paste Your Own Passage</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/lessons'))}">All 92 Touch Typing Lessons by Level</a></li>
         </ul>
       </section>
       ${cpctGuideHtml}
-      ${renderFaqSectionHtml('MP CPCT Frequently Asked Questions', cpct.faqs)}`;
+      ${renderFaqSectionHtml('MP CPCT Typing Test Frequently Asked Questions', cpct.faqs)}`;
   }
 
   if (route.page === 'leaderboard') {
@@ -909,43 +1081,112 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
   );
 
   // Inject rich crawlable semantic HTML inside #root matching React page content (replaced seamlessly on React mount)
-  const navLinks = [
+  const headerLinks = [
     { href: '/', label: 'Home' },
     { href: '/typing-test', label: 'Typing Test' },
     { href: '/mp-cpct-typing-test', label: 'MP CPCT' },
     { href: '/english-typing-test', label: 'English Typing' },
     { href: '/hindi-typing-test', label: 'Hindi Typing' },
-    { href: '/remington-gail-hindi-typing', label: 'Remington GAIL' },
-    { href: '/remington-cbi-hindi-typing', label: 'Remington CBI' },
-    { href: '/inscript-hindi-typing', label: 'InScript' },
-    { href: '/learn-touch-typing', label: 'Learn Touch Typing' },
-    { href: '/efficiency-test', label: 'Efficiency Test' },
-    { href: '/hindi-font-converter', label: 'Hindi Font Converter' },
-    { href: '/wpm-calculator', label: 'WPM Calculator' },
+    { href: '/lessons', label: '92 Lessons' },
+    { href: '/learn-touch-typing', label: 'Touch Typing' },
     { href: '/daily-challenge', label: 'Daily Challenge' },
     { href: '/passages', label: 'Passage Library' },
     { href: '/exams', label: 'Govt Exams' },
-    { href: '/leaderboard', label: 'Leaderboard' },
-    { href: '/pricing', label: 'Pricing' },
-    { href: '/blog', label: 'Preparation Guides' },
-    { href: '/about', label: 'About' }
+    { href: '/blog', label: 'Blog' }
   ]
     .map((link) => `<a href="${escapeHtml(toCanonicalUrl(baseUrl, link.href))}">${escapeHtml(link.label)}</a>`)
     .join(' | ');
 
-  const breadcrumbHtml = route.breadcrumbs
-    .map((crumb) => `<a href="${escapeHtml(toCanonicalUrl(baseUrl, crumb.path))}">${escapeHtml(crumb.label)}</a>`)
-    .join(' / ');
+  const footerGroups: Array<{ heading: string; links: Array<{ href: string; label: string }> }> = [
+    {
+      heading: 'Government Exams',
+      links: [
+        { href: '/mp-cpct-typing-test', label: 'MP CPCT Typing Test January 2027' },
+        { href: '/exam/ssc-chsl', label: 'SSC CHSL Typing Test' },
+        { href: '/exam/ssc-cgl-dest', label: 'SSC CGL DEST Typing Test' },
+        { href: '/exam/rrb-ntpc', label: 'RRB NTPC Typing Test' },
+        { href: '/exam/patna-hc', label: 'Patna High Court Typing Test' },
+        { href: '/exams', label: 'All 15 Govt Exam Simulators' }
+      ]
+    },
+    {
+      heading: 'Typing Practice & Tools',
+      links: [
+        { href: '/typing-test', label: 'Online Typing Test Simulator' },
+        { href: '/english-typing-test', label: 'English Typing Test' },
+        { href: '/hindi-typing-test', label: 'Hindi Typing Test (Mangal)' },
+        { href: '/remington-gail-hindi-typing', label: 'Remington GAIL Hindi Typing' },
+        { href: '/remington-cbi-hindi-typing', label: 'Remington CBI Hindi Typing' },
+        { href: '/inscript-hindi-typing', label: 'InScript Hindi Typing' },
+        { href: '/lessons', label: 'All 92 Touch Typing Lessons' },
+        { href: '/learn-touch-typing', label: 'Interactive Touch Typing Course' },
+        { href: '/efficiency-test', label: 'MS Word & Excel Efficiency Test' },
+        { href: '/hindi-font-converter', label: 'Hindi Font Converter' },
+        { href: '/wpm-calculator', label: 'WPM & KDPH Calculator' },
+        { href: '/custom-typing-test', label: 'Custom Typing Test' },
+        { href: '/daily-challenge', label: 'Daily Typing Challenge' },
+        { href: '/passages', label: 'Exam Passage Library' }
+      ]
+    },
+    {
+      heading: 'Platform & Legal',
+      links: [
+        { href: '/', label: 'Home' },
+        { href: '/leaderboard', label: 'Leaderboard' },
+        { href: '/pricing', label: 'Pricing & Plans' },
+        { href: '/blog', label: 'Preparation Guides' },
+        { href: '/about', label: 'About TypingWallah' },
+        { href: '/contact', label: 'Contact Support' },
+        { href: '/privacy-policy', label: 'Privacy Policy' },
+        { href: '/terms-and-conditions', label: 'Terms & Conditions' },
+        { href: '/disclaimer', label: 'Disclaimer' }
+      ]
+    }
+  ];
+
+  const footerNavHtml = footerGroups
+    .map(
+      (group) =>
+        `<div><h3>${escapeHtml(group.heading)}</h3><ul>${group.links
+          .map(
+            (link) =>
+              `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, link.href))}">${escapeHtml(link.label)}</a></li>`
+          )
+          .join('')}</ul></div>`
+    )
+    .join('');
+
+  const breadcrumbItemsHtml = route.breadcrumbs
+    .map((crumb, idx) => {
+      const isLast = idx === route.breadcrumbs.length - 1;
+      const href = escapeHtml(toCanonicalUrl(baseUrl, crumb.path));
+      const label = escapeHtml(crumb.label);
+      return isLast
+        ? `<li aria-current="page"><a href="${href}">${label}</a></li>`
+        : `<li><a href="${href}">${label}</a></li>`;
+    })
+    .join('');
 
   const richBody = buildRichRouteContent(route, baseUrl);
+  const relatedLinksHtml = buildRelatedLinksHtml(route, baseUrl);
 
-  const prerenderBody = `<main style="max-width:960px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
-      <nav aria-label="Breadcrumb" style="font-size:13px;color:#475569;margin-bottom:12px">${breadcrumbHtml}</nav>
-      <h1 style="font-size:28px;font-weight:800;color:#0f172a;margin:0 0 12px">${escapeHtml(route.h1)}</h1>
-      <p style="font-size:15px;line-height:1.6;color:#334155;margin:0 0 16px">${escapeHtml(route.summary)}</p>
-      ${richBody}
-      <nav aria-label="Primary Navigation" style="font-size:13px;color:#2563eb;margin-top:20px">${navLinks}</nav>
-    </main>`;
+  const prerenderBody = `<div style="max-width:960px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
+      <header style="padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #e2e8f0">
+        <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/'))}" style="font-weight:800;font-size:18px;color:#0f172a;text-decoration:none">${escapeHtml(SITE_NAME)}</a>
+        <nav aria-label="Header Navigation" style="font-size:13px;color:#2563eb;margin-top:8px">${headerLinks}</nav>
+      </header>
+      <main>
+        <nav aria-label="Breadcrumb" style="font-size:13px;color:#475569;margin-bottom:12px"><ol style="display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0">${breadcrumbItemsHtml}</ol></nav>
+        <h1 style="font-size:28px;font-weight:800;color:#0f172a;margin:0 0 12px">${escapeHtml(route.h1)}</h1>
+        <p style="font-size:15px;line-height:1.6;color:#334155;margin:0 0 16px">${escapeHtml(route.summary)}</p>
+        ${richBody}
+        ${relatedLinksHtml}
+      </main>
+      <footer style="margin-top:28px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:13px;color:#334155">
+        <nav aria-label="Footer Navigation">${footerNavHtml}</nav>
+        <p style="margin-top:12px;font-size:12px;color:#64748b">${escapeHtml(SITE_NAME)} — Independent exam typing preparation platform.</p>
+      </footer>
+    </div>`;
 
   html = html.replace(/<div id="root"><\/div>/i, `<div id="root">${prerenderBody}</div>`);
   return html;
@@ -1008,7 +1249,7 @@ function buildNoindexShellHtml(templateHtml: string, route: PrivateNoindexRoute,
 }
 
 function build404Html(templateHtml: string, baseUrl: string): string {
-  const title = `Page Not Found (404) | ${SITE_NAME}`;
+  const title = `Page Not Found (404) | ${TITLE_BRAND}`;
   const desc = 'The requested page could not be found on Typing Wallah.';
   const notFoundUrl = `${baseUrl}/404`;
   let html = templateHtml;
@@ -1139,7 +1380,7 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf-8');
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
 
-  // 3. Pre-render static HTML pages for all 34 public SEO routes + dedicated noindex shells + 404.html
+  // 3. Pre-render static HTML pages for all public SEO routes + dedicated noindex shells + 404.html
   const rawTemplatePath = path.join(DIST_DIR, 'index.html');
   const rawTemplate = fs.readFileSync(rawTemplatePath, 'utf-8');
 

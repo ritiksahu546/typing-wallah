@@ -7,6 +7,7 @@ import { PASSAGES_DATA } from '../data/passages';
 import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
+import { getPathForRoute } from '../utils/seo';
 import {
   Keyboard,
   Clock,
@@ -18,7 +19,9 @@ import {
   Award,
   Globe,
   Settings,
-  ChevronDown
+  ChevronDown,
+  Calendar,
+  ArrowRight
 } from 'lucide-react';
 
 interface CpctPortalPageProps {
@@ -68,14 +71,43 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
       <Breadcrumbs
         items={[
           { label: 'Home', page: 'home' },
-          { label: 'All Exams', page: 'exams' },
-          { label: 'MP CPCT Typing Portal' }
+          { label: 'Govt Exams', page: 'exams' },
+          { label: 'MP CPCT Typing Test' }
         ]}
         onNavigate={onNavigate}
       />
+      {/* January 2027 Schedule Banner */}
+      <div
+        id="cpct-jan-2027-banner"
+        className="bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-slate-950 rounded-2xl p-4 sm:p-5 shadow-md border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      >
+        <div className="flex items-start space-x-3">
+          <div className="w-10 h-10 rounded-xl bg-slate-950/10 flex items-center justify-center shrink-0">
+            <Calendar className="w-5 h-5 text-slate-950" aria-hidden="true" />
+          </div>
+          <div className="space-y-0.5">
+            <p className="text-[11px] font-black uppercase tracking-wider text-slate-900">
+              Upcoming Exam Cycle • Madhya Pradesh
+            </p>
+            <p className="text-sm sm:text-base font-black text-slate-950">
+              MP CPCT January 2027 Exam Dates: 8-10 January 2027
+            </p>
+            <p className="text-xs text-slate-900/80">
+              Verify final shift timings, admit card instructions, and official notifications directly at <strong>cpct.mp.gov.in</strong>.
+            </p>
+          </div>
+        </div>
+        <a
+          href="#cpct-official-rules-table"
+          className="px-4 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold whitespace-nowrap hover:bg-slate-800 transition-colors self-start sm:self-center"
+        >
+          View Rules Table
+        </a>
+      </div>
+
       {/* Official CPCT Banner Notice */}
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start space-x-3 text-amber-900 text-xs sm:text-sm">
-        <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-1">
           <p className="font-bold text-amber-800">
             Official CPCT Rule Verification Reminder:
@@ -89,16 +121,16 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
       {/* Hero Header */}
       <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">
-          <Award className="w-3.5 h-3.5 text-amber-400" />
-          <span>Special Exam Hub • Madhya Pradesh</span>
+          <Award className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+          <span>Special Exam Hub • 8-10 January 2027</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          MP CPCT Typing Test Portal
+          MP CPCT Typing Test January 2027
         </h1>
 
         <p className="text-sm sm:text-base text-blue-100 max-w-3xl leading-relaxed">
-          The comprehensive preparation suite for the Madhya Pradesh Computer Proficiency Certification Test. Practice English (30 WPM minimum) and Hindi (20 WPM minimum on Mangal font with Remington GAIL or InScript) in realistic exam mock sessions.
+          The comprehensive preparation suite for the Madhya Pradesh Computer Proficiency Certification Test scheduled for <strong>8-10 January 2027</strong>. Practice English (30 WPM minimum) and Hindi (20 WPM minimum on Mangal font with Remington GAIL or InScript) in realistic 15-minute exam mock sessions.
         </p>
 
         {/* Quick Launch Buttons */}
@@ -626,6 +658,246 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
         </div>
       )}
 
+      {/* Official CPCT Rules Table (Always Visible) */}
+      <section
+        id="cpct-official-rules-table"
+        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xs"
+      >
+        <div className="space-y-1">
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+            MP CPCT Official Rules &amp; Qualifying Speed Table
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Verified MP CPCT rule summary referenced from MAP_IT guidelines (cpct.mp.gov.in). Always confirm updates on the official portal.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+                <th className="py-3 px-4 font-bold text-slate-900 dark:text-white">Rule / Component</th>
+                <th className="py-3 px-4 font-bold text-slate-900 dark:text-white">Official Specification</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              <tr>
+                <td className="py-3 px-4 font-semibold">Conducting Body</td>
+                <td className="py-3 px-4">MAP_IT, Government of Madhya Pradesh (cpct.mp.gov.in)</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">January 2027 Exam Dates</td>
+                <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">8-10 January 2027</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">English Typing Qualifying Speed</td>
+                <td className="py-3 px-4 font-bold text-blue-700 dark:text-blue-400">30 WPM (Net Speed) — 15 Minutes (5-min mock trial + 15-min test)</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">Hindi Typing Qualifying Speed</td>
+                <td className="py-3 px-4 font-bold text-amber-700 dark:text-amber-400">20 WPM (Net Speed) — 15 Minutes on Mangal Unicode (10-min mock trial + 15-min test)</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">Supported Hindi Layouts</td>
+                <td className="py-3 px-4">Remington GAIL and InScript (Mangal Unicode font)</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">MCQ Section (Section 1)</td>
+                <td className="py-3 px-4">75 Multiple Choice Computer Proficiency Questions (75 Minutes)</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">Backspace Rule</td>
+                <td className="py-3 px-4">Allowed — Backspace works in official MP CPCT typing software to edit typed text</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">Speed Formula (App Standard)</td>
+                <td className="py-3 px-4">Net WPM = (Total Gross Words − Penalty Deduction) / Duration in Minutes</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold">Score Grades</td>
+                <td className="py-3 px-4">50+ WPM (A+ Grade), 40–49 WPM (A Grade), 30–39 WPM (B Grade), 20–29 WPM (C Grade)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Distinct Hindi & English Practice Sections (Always Visible with Real Internal Links) */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          id="cpct-hindi-practice-section"
+          className="bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/60 p-6 space-y-4 shadow-xs"
+        >
+          <div className="space-y-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              Section 3 • 20 WPM Target
+            </span>
+            <h2 className="text-xl font-black text-slate-900 dark:text-white">
+              MP CPCT Hindi Typing Practice (Mangal)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Prepare for the 15-minute MP CPCT Hindi typing section (20 Net WPM minimum) using verified Mangal Unicode keyboard layouts right in your browser.
+            </p>
+          </div>
+          <ul className="space-y-2 text-xs sm:text-sm font-semibold">
+            <li>
+              <a
+                href={getPathForRoute('remington-gail-typing')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('remington-gail-typing');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                Remington GAIL Hindi Typing Practice (Mangal Unicode)
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={getPathForRoute('inscript-typing')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('inscript-typing');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                InScript (BIS IS 13194) Hindi Typing Practice
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={getPathForRoute('hindi-typing')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('hindi-typing');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                Hindi Typing Test Hub (All Verified Layouts)
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={getPathForRoute('font-converter')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('font-converter');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                Kruti Dev 010 to Mangal Unicode Converter
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+          <button
+            type="button"
+            onClick={() => onStartTest('cpct', 'hindi', 900, hindiLayout)}
+            className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+          >
+            <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+            <span>Start 15-Min CPCT Hindi Test</span>
+          </button>
+        </div>
+
+        <div
+          id="cpct-english-practice-section"
+          className="bg-white dark:bg-slate-900 rounded-2xl border border-blue-200 dark:border-blue-800/60 p-6 space-y-4 shadow-xs"
+        >
+          <div className="space-y-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              Section 2 • 30 WPM Target
+            </span>
+            <h2 className="text-xl font-black text-slate-900 dark:text-white">
+              MP CPCT English Typing Practice (QWERTY)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Build steady rhythm for the 15-minute MP CPCT English typing section (30 Net WPM minimum) with realistic paragraphs, WPM/accuracy scoring, and custom passage practice.
+            </p>
+          </div>
+          <ul className="space-y-2 text-xs sm:text-sm font-semibold">
+            <li>
+              <a
+                href={getPathForRoute('english-typing')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('english-typing');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                English Typing Test Hub (1–15 Min Timers)
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={getPathForRoute('typing-test')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('typing-test');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                Online Typing Test Simulator (Practice &amp; Exam Mode)
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={getPathForRoute('custom-typing-test')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('custom-typing-test');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                Custom Typing Test (Paste Your Own Passage)
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={getPathForRoute('lessons')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('lessons');
+                  }
+                }}
+                className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              >
+                All 92 Touch Typing Lessons by Level
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+          <button
+            type="button"
+            onClick={() => onStartTest('cpct', 'english', 900)}
+            className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+          >
+            <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+            <span>Start 15-Min CPCT English Test</span>
+          </button>
+        </div>
+      </section>
+
       {/* Detailed MP CPCT Rules, Scoring Breakdown & Frequently Asked Questions */}
       {EXAM_DETAILED_GUIDES.cpct && (
         <section className="space-y-4 pt-2">
@@ -641,7 +913,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                 <ul className="space-y-2 pt-1">
                   {sec.bullets.map((b, bIdx) => (
                     <li key={bIdx} className="flex items-start space-x-2 text-xs sm:text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -657,7 +929,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
           <h2 className="text-lg sm:text-xl font-black text-slate-900">
             MP CPCT Typing Test Frequently Asked Questions
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {cpctInfo.faqs.map((faq, idx) => (
               <article
                 key={idx}

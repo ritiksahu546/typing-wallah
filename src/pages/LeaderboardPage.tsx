@@ -4,6 +4,7 @@ import { StorageService } from '../services/storageService';
 import { getFirebaseDb, withFirestoreTimeout } from '../services/firebase';
 import { LEADERBOARD_SCORING_GUIDE } from '../data/examSeoGuides';
 import { EXAM_SPEED_BENCHMARKS } from '../data/seoContent';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Trophy,
   Info,
@@ -24,7 +25,8 @@ interface LeaderboardPageProps {
 
 export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   user,
-  onStartTest
+  onStartTest,
+  onNavigate
 }) => {
   const [languageFilter, setLanguageFilter] = useState<'all' | 'english' | 'hindi'>('all');
   const [examFilter, setExamFilter] = useState<string>('all');
@@ -179,6 +181,13 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
 
   return (
     <div id="leaderboard-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Leaderboard' }
+        ]}
+        onNavigate={onNavigate}
+      />
       {/* Hero Header */}
       <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4 border border-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-3">

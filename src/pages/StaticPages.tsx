@@ -75,7 +75,7 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   );
 };
 
-export const ContactPage: React.FC<StaticPageProps> = () => {
+export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
@@ -86,6 +86,13 @@ export const ContactPage: React.FC<StaticPageProps> = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Contact' }
+        ]}
+        onNavigate={onNavigate}
+      />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">Contact Typing Wallah</h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
@@ -148,9 +155,16 @@ export const ContactPage: React.FC<StaticPageProps> = () => {
   );
 };
 
-export const DisclaimerPage: React.FC<StaticPageProps> = () => {
+export const DisclaimerPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Disclaimer' }
+        ]}
+        onNavigate={onNavigate}
+      />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-800/60 p-6 sm:p-10 shadow-xs space-y-6">
         <div className="flex items-center space-x-3 text-amber-700 dark:text-amber-400">
           <AlertTriangle className="w-8 h-8" />
@@ -192,7 +206,7 @@ export const DisclaimerPage: React.FC<StaticPageProps> = () => {
   );
 };
 
-export const PrivacyPolicyPage: React.FC<StaticPageProps> = () => {
+export const PrivacyPolicyPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   const [analyticsConsent, setConsentState] = useState<AnalyticsConsentState>(() =>
     getAnalyticsConsent()
   );
@@ -203,6 +217,13 @@ export const PrivacyPolicyPage: React.FC<StaticPageProps> = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Privacy Policy' }
+        ]}
+        onNavigate={onNavigate}
+      />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">Privacy Policy</h1>
         <p className="text-xs text-slate-400">Last Updated: November 2026</p>
@@ -278,9 +299,16 @@ export const PrivacyPolicyPage: React.FC<StaticPageProps> = () => {
   );
 };
 
-export const TermsPage: React.FC<StaticPageProps> = () => {
+export const TermsPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Terms & Conditions' }
+        ]}
+        onNavigate={onNavigate}
+      />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">Terms of Service</h1>
         <p className="text-xs text-slate-400">Effective Date: October 2026</p>

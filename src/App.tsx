@@ -30,6 +30,9 @@ const CustomTypingTestPage = lazy(() =>
 const LearnTouchTypingPage = lazy(() =>
   import('./pages/LearnTouchTypingPage').then((m) => ({ default: m.LearnTouchTypingPage }))
 );
+const LessonsHubPage = lazy(() =>
+  import('./pages/LessonsHubPage').then((m) => ({ default: m.LessonsHubPage }))
+);
 const EfficiencyTestPage = lazy(() =>
   import('./pages/EfficiencyTestPage').then((m) => ({ default: m.EfficiencyTestPage }))
 );
@@ -293,7 +296,11 @@ function AppContent() {
             />
           )}
 
-          {activePage === 'efficiency-test' && <EfficiencyTestPage />}
+          {activePage === 'lessons' && (
+            <LessonsHubPage onNavigate={handleNavigate} />
+          )}
+
+          {activePage === 'efficiency-test' && <EfficiencyTestPage onNavigate={handleNavigate} />}
 
           {(activePage === 'cpct' || activePage === 'cpct-portal') && (
             <CpctPortalPage

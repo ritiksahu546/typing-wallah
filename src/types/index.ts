@@ -331,6 +331,7 @@ export type ActivePage =
   | 'daily-challenge'
   | 'passages'
   | 'touch-typing'
+  | 'lessons'
   | 'exams'
   | 'exam-detail'
   | 'cpct'

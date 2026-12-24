@@ -22,8 +22,14 @@ import { WordSimulator } from '../components/efficiency/WordSimulator';
 import { ExcelSimulator } from '../components/efficiency/ExcelSimulator';
 import { EfficiencyResultSummary } from '../components/efficiency/EfficiencyResultSummary';
 import { SubscriptionModal } from '../components/SubscriptionModal';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { ActivePage } from '../types';
 
-export const EfficiencyTestPage: React.FC = () => {
+interface EfficiencyTestPageProps {
+  onNavigate?: (page: ActivePage) => void;
+}
+
+export const EfficiencyTestPage: React.FC<EfficiencyTestPageProps> = ({ onNavigate }) => {
   const [selectedKind, setSelectedKind] = useState<'all' | EfficiencyPaperKind>('all');
   const [defaultMode, setDefaultMode] = useState<EfficiencyMode>('practice');
   const [activePaper, setActivePaper] = useState<EfficiencyPaper | null>(null);
@@ -127,6 +133,15 @@ export const EfficiencyTestPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#121316] text-slate-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        {onNavigate && (
+          <Breadcrumbs
+            items={[
+              { label: 'Home', page: 'home' },
+              { label: 'Efficiency Test' }
+            ]}
+            onNavigate={onNavigate}
+          />
+        )}
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-800">
           <div className="max-w-2xl">
