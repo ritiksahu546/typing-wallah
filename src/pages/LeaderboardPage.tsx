@@ -51,12 +51,9 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         if (netWpm <= 0 || netWpm > 250 || accuracy < 0 || accuracy > 100) return;
 
         const isMe = Boolean(user.id && data.userId === user.id);
-        const isVerified = Boolean(
-          data.isVerified ||
-          data.ruleVerification === 'official' ||
-          data.serverVerified ||
-          data.verified === true
-        );
+        // Req 11: Only accept explicitly server-verified leaderboard scores as global rankings.
+        const isVerified = Boolean(data.serverVerified === true || data.verified === true);
+        if (!isVerified) return;
         const timestamp = Number(data.timestamp) || (data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now());
 
         onlineItems.push({
@@ -92,61 +89,76 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   // Validated local user test records
   const userHistory = useMemo(() => StorageService.getTestHistory(), [user.id]);
 
-  const combined = useMemo(() => {
-    const userLeaderboardItems: LeaderboardItem[] = userHistory
-      .filter((t) => t.metrics.netWpm > 0 && t.metrics.netWpm <= 250)
-      .map((t) => ({
-        id: 'local_' + t.id,
-        userId: user.id,
-        rank: 0,
-        username: `${user.name} (You)`,
-        wpm: t.metrics.grossWpm,
-        netWpm: t.metrics.netWpm,
-        accuracy: t.metrics.accuracy,
-        examName: t.examName,
-        language: t.language,
-        date: new Date(t.timestamp).toLocaleDateString('en-IN', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric'
-        }),
-        isCurrentUser: true,
-        avatarSeed: user.avatarSeed || 'GA',
-        isVerified: false,
-        timestamp: t.timestamp
-      }));
-
-    // Deduplicate by keeping highest score per (userId/username + examName + language)
-    const bestMap = new Map<string, LeaderboardItem>();
-    [...firestoreLeaderboard, ...userLeaderboardItems].forEach((item) => {
-      const key = `${item.userId || item.username}_${item.examName}_${item.language}`;
-      const existing = bestMap.get(key);
-      if (!existing || item.netWpm > existing.netWpm) {
-        bestMap.set(key, item);
-      }
-    });
-
+  const filterMatches = (item: LeaderboardItem) => {
     const now = Date.now();
     const oneDayMs = 24 * 60 * 60 * 1000;
     const oneWeekMs = 7 * oneDayMs;
+    if (languageFilter !== 'all' && item.language !== languageFilter) return false;
+    if (examFilter !== 'all' && !item.examName.toLowerCase().includes(examFilter.toLowerCase())) return false;
+    if (timeframeFilter === 'today' && item.timestamp && now - item.timestamp > oneDayMs) return false;
+    if (timeframeFilter === 'week' && item.timestamp && now - item.timestamp > oneWeekMs) return false;
+    return true;
+  };
+
+  // Verified global rankings ONLY (never include local or unverified records)
+  const combined = useMemo(() => {
+    const bestMap = new Map<string, LeaderboardItem>();
+    firestoreLeaderboard
+      .filter((item) => item.isVerified)
+      .forEach((item) => {
+        const key = `${item.userId || item.username}_${item.examName}_${item.language}`;
+        const existing = bestMap.get(key);
+        if (!existing || item.netWpm > existing.netWpm) {
+          bestMap.set(key, item);
+        }
+      });
 
     return Array.from(bestMap.values())
-      .filter((item) => {
-        if (languageFilter !== 'all' && item.language !== languageFilter) return false;
-        if (examFilter !== 'all' && !item.examName.toLowerCase().includes(examFilter.toLowerCase())) return false;
-        if (timeframeFilter === 'today') {
-          if (item.timestamp && now - item.timestamp > oneDayMs) return false;
-        } else if (timeframeFilter === 'week') {
-          if (item.timestamp && now - item.timestamp > oneWeekMs) return false;
-        }
-        return true;
-      })
+      .filter(filterMatches)
       .sort((a, b) => b.netWpm - a.netWpm || b.accuracy - a.accuracy)
       .map((item, index) => ({
         ...item,
         rank: index + 1
       }));
-  }, [firestoreLeaderboard, userHistory, user.id, user.name, user.avatarSeed, languageFilter, examFilter, timeframeFilter]);
+  }, [firestoreLeaderboard, languageFilter, examFilter, timeframeFilter]);
+
+  // Separate unverified device-local personal bests (NOT globally ranked)
+  const localPracticeEntries = useMemo(() => {
+    const bestMap = new Map<string, LeaderboardItem>();
+    userHistory
+      .filter((t) => t.metrics.netWpm > 0 && t.metrics.netWpm <= 250)
+      .forEach((t) => {
+        const item: LeaderboardItem = {
+          id: 'local_' + t.id,
+          userId: user.id,
+          rank: 0,
+          username: `${user.name} (You)`,
+          wpm: t.metrics.grossWpm,
+          netWpm: t.metrics.netWpm,
+          accuracy: t.metrics.accuracy,
+          examName: t.examName,
+          language: t.language,
+          date: new Date(t.timestamp).toLocaleDateString('en-IN', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          }),
+          isCurrentUser: true,
+          avatarSeed: user.avatarSeed || 'GA',
+          isVerified: false,
+          timestamp: t.timestamp
+        };
+        const key = `${item.examName}_${item.language}`;
+        const existing = bestMap.get(key);
+        if (!existing || item.netWpm > existing.netWpm) {
+          bestMap.set(key, item);
+        }
+      });
+
+    return Array.from(bestMap.values())
+      .filter(filterMatches)
+      .sort((a, b) => b.netWpm - a.netWpm || b.accuracy - a.accuracy);
+  }, [userHistory, user.id, user.name, user.avatarSeed, languageFilter, examFilter, timeframeFilter]);
 
   const userBestRecord = useMemo(() => {
     const list = userHistory.filter((t) => t.metrics.netWpm > 0);
@@ -161,7 +173,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   }, [userHistory]);
 
   const userRank = useMemo(() => {
-    const found = combined.find((i) => i.isCurrentUser);
+    const found = combined.find((i) => i.isCurrentUser && i.isVerified);
     return found ? found.rank : 0;
   }, [combined]);
 
@@ -197,7 +209,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         <div className="bg-white/5 border border-white/15 rounded-2xl p-3.5 text-xs text-white/90 flex items-start space-x-2.5 max-w-2xl">
           <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
           <p>
-            <strong>Score Storage Policy:</strong> Your completed typing test scores are saved locally on this device and synced to your personal Candidate Dashboard when signed in. Local entries are clearly labeled as <strong>Saved Locally</strong> and are visible only on your device.
+            <strong>Verification Policy:</strong> Global rankings display <strong>only server-verified scores</strong> validated through Typing Wallah&apos;s backend telemetry endpoint. Unverified local device attempts are never mixed into global rankings and appear separately below for your personal tracking.
           </p>
         </div>
       </div>
@@ -307,10 +319,10 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             </div>
             <div className="space-y-1 max-w-md mx-auto">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                No Scores Recorded Yet for This Filter
+                No Server-Verified Global Entries Yet
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Complete a typing test to record your Net WPM and accuracy locally on this device (or sign in to sync to your personal dashboard).
+                Unverified and local practice attempts are intentionally excluded from global rankings. Sign in and complete an official-duration test when server verification is active to compete globally.
               </p>
             </div>
             <div className="pt-1 flex items-center justify-center gap-3">
@@ -422,6 +434,53 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           </div>
         )}
       </div>
+
+      {/* Separated Device-Local Practice Bests (Never Ranked Globally) */}
+      {localPracticeEntries.length > 0 && (
+        <section
+          id="leaderboard-local-practice-section"
+          className="bg-slate-50 dark:bg-slate-900/70 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+                Your Local Practice Bests (Device Only)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Unverified practice attempts stored privately in your browser — excluded from global rankings.
+              </p>
+            </div>
+            <span className="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold uppercase tracking-wider">
+              Not Globally Ranked
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-bold uppercase text-[11px]">
+                  <th className="pb-2.5">Exam Category</th>
+                  <th className="pb-2.5">Medium</th>
+                  <th className="pb-2.5">Best Net WPM</th>
+                  <th className="pb-2.5">Accuracy</th>
+                  <th className="pb-2.5 text-right">Date</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
+                {localPracticeEntries.map((item) => (
+                  <tr key={item.id}>
+                    <td className="py-3 font-semibold text-slate-900 dark:text-white">{item.examName}</td>
+                    <td className="py-3 capitalize text-slate-600 dark:text-slate-400">{item.language}</td>
+                    <td className="py-3 font-bold text-blue-600 dark:text-blue-400 tabular-nums">{item.netWpm} WPM</td>
+                    <td className="py-3 font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{item.accuracy}%</td>
+                    <td className="py-3 text-right text-slate-400 text-xs">{item.date}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       {/* Scoring Formulas & Official Qualifying Speed Benchmarks */}
       <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs space-y-6">
         <div className="space-y-2">

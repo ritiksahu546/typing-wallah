@@ -408,6 +408,67 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       ])}`;
   }
 
+  if (
+    route.page === 'remington-gail-typing' ||
+    route.page === 'remington-cbi-typing' ||
+    route.page === 'inscript-typing'
+  ) {
+    const layoutInfo =
+      route.page === 'remington-gail-typing'
+        ? {
+            name: 'Remington GAIL (Mangal Unicode)',
+            order: 'Visual typewriter order: type chhoti-i matra (f) before the consonant (f + d -> कि) and reph (Z) after the syllable.',
+            exams: 'MP CPCT (20 WPM / 15 Min), SSC CHSL (30 WPM / 10 Min), BSSC Inter Level, and select High Court clerical exams.',
+            faqQ: 'Is Remington GAIL the same as Kruti Dev 010?',
+            faqA: 'They share almost the same key locations, but Remington GAIL outputs standard NFC Mangal Unicode while Kruti Dev 010 is a legacy ANSI font. Legacy Kruti Dev 010 / DevLys 010 live typing stays gated until legally licensed fonts and full Alt-code verification are completed.'
+          }
+        : route.page === 'remington-cbi-typing'
+          ? {
+              name: 'Remington CBI (Mangal Unicode)',
+              order: 'Strict logical Unicode order: type the consonant first and the matra second (d + f -> कि) while keeping familiar typewriter key locations.',
+              exams: 'UPSSSC Junior Assistant (25 WPM / 5 Min), SSC CHSL Hindi (30 WPM / 10 Min), and Indic Input 3 central/state skill tests.',
+              faqQ: 'How does Remington CBI differ from Remington GAIL?',
+              faqA: 'Both share typewriter key positions and output Mangal Unicode. Remington CBI requires strict logical order (consonant then ि) while Remington GAIL supports visual order (ि then consonant).'
+            }
+          : {
+              name: 'InScript (BIS IS 13194 Mangal Unicode)',
+              order: 'Phonetic BIS IS 13194 arrangement: vowel matras and full vowels sit on the left hand while consonants and aspirated pairs sit logically on the right hand.',
+              exams: 'MP CPCT (20 WPM / 15 Min), RRB NTPC Hindi (25 WPM / 10 Min), UPSSSC Junior Assistant, and SSC CHSL Hindi.',
+              faqQ: 'Why choose InScript for government exam Hindi typing?',
+              faqA: 'InScript is the official Government of India standard (BIS IS 13194), pre-installed across operating systems, and accepted consistently across MP CPCT, RRB, SSC, and state commissions.'
+            };
+    return `
+      <section>
+        <h2>${escapeHtml(layoutInfo.name)} — Verified Practice Guide</h2>
+        <p>${escapeHtml(route.summary)}</p>
+        <ul>
+          <li><strong>Key Ordering Rule:</strong> ${escapeHtml(layoutInfo.order)}</li>
+          <li><strong>Accepted Government Exams:</strong> ${escapeHtml(layoutInfo.exams)}</li>
+          <li><strong>Zero Install Required:</strong> Built-in browser QWERTY-to-Devanagari mapper outputs standard NFC Mangal Unicode directly inside timed practice and mock test sessions.</li>
+          <li><strong>Legacy Font Transparency:</strong> Live Kruti Dev 010 and DevLys 010 typing remain gated until verified font assets are available; use the Hindi Font Converter to convert legacy passages to Mangal Unicode safely.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Related Verified Hindi Typing Resources</h2>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-typing-test'))}">Hindi Typing Master Hub</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/remington-gail-hindi-typing'))}">Remington GAIL Hindi Typing</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/remington-cbi-hindi-typing'))}">Remington CBI Hindi Typing</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/inscript-hindi-typing'))}">InScript (BIS IS 13194) Hindi Typing</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-font-converter'))}">Kruti Dev 010 / DevLys to Mangal Converter</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Typing Test Portal</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml(`${layoutInfo.name} Frequently Asked Questions`, [
+        { question: layoutInfo.faqQ, answer: layoutInfo.faqA },
+        {
+          question: 'Can I paste my own Hindi passage to practice this layout?',
+          answer:
+            'Yes. Open Custom Typing Test or Apna Passage Paste Karo, select Hindi Mangal Unicode, choose this verified keyboard layout, and practice privately inside your browser.'
+        }
+      ])}`;
+  }
+
   if (route.page === 'hindi-typing') {
     const hindiPassages = PASSAGES_DATA.filter((p) => p.language === 'hindi')
       .map((p) => `<li><strong>${escapeHtml(p.title)}</strong> (${p.wordCount} words, ${escapeHtml(p.category)})</li>`)
@@ -854,6 +915,9 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
     { href: '/mp-cpct-typing-test', label: 'MP CPCT' },
     { href: '/english-typing-test', label: 'English Typing' },
     { href: '/hindi-typing-test', label: 'Hindi Typing' },
+    { href: '/remington-gail-hindi-typing', label: 'Remington GAIL' },
+    { href: '/remington-cbi-hindi-typing', label: 'Remington CBI' },
+    { href: '/inscript-hindi-typing', label: 'InScript' },
     { href: '/learn-touch-typing', label: 'Learn Touch Typing' },
     { href: '/efficiency-test', label: 'Efficiency Test' },
     { href: '/hindi-font-converter', label: 'Hindi Font Converter' },

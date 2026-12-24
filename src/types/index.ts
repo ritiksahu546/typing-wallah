@@ -266,12 +266,27 @@ export interface BlogPost {
   tags: string[];
 }
 
+export interface DailyChallengeContext {
+  challengeId: string;
+  date: string; // 'YYYY-MM-DD'
+  language: Language;
+  passageId: string;
+  examId: ExamId;
+  durationSeconds: number;
+  targetWpm: number;
+}
+
 export interface DailyChallengeEntry {
+  challengeId?: string;
   date: string; // 'YYYY-MM-DD'
   language: Language;
   passageId: string;
   netWpm: number;
   accuracy: number;
+  bestNetWpm?: number;
+  bestAccuracy?: number;
+  attempts?: number;
+  targetWpm?: number;
   completedAt: number;
   passed: boolean;
 }
@@ -281,6 +296,31 @@ export interface DailyChallengeState {
   bestStreak: number;
   lastCompletedDate: string | null;
   history: DailyChallengeEntry[];
+}
+
+export interface ResumePracticeDraft {
+  examId: ExamId;
+  language: Language;
+  durationSeconds: number;
+  layout: HindiKeyboardLayout;
+  passageId: string;
+  passageTitle: string;
+  typedText: string;
+  elapsedSeconds: number;
+  scoringMode: 'exam' | 'practice';
+  wordLimit?: '100' | '200' | '300' | '420' | 'all';
+  backspaceCount?: number;
+  keystrokesCount?: number;
+  savedAt: number;
+}
+
+export interface CoachPreferences {
+  dailyGoalMinutes: number;
+  dailyGoalTests: number;
+  targetWpm: number;
+  targetAccuracy: number;
+  completedPlanDays: number[];
+  planStartedDate: string;
 }
 
 export type ActivePage =
@@ -297,6 +337,9 @@ export type ActivePage =
   | 'cpct-portal'
   | 'hindi-typing'
   | 'english-typing'
+  | 'remington-gail-typing'
+  | 'remington-cbi-typing'
+  | 'inscript-typing'
   | 'practice'
   | 'mock-tests'
   | 'result'

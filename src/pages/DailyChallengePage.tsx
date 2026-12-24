@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ActivePage, DailyChallengeContext, ExamId, HindiKeyboardLayout } from '../types';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
@@ -29,7 +29,8 @@ interface DailyChallengePageProps {
     lang?: 'english' | 'hindi',
     duration?: number,
     layout?: HindiKeyboardLayout,
-    passageId?: string
+    passageId?: string,
+    challengeContext?: DailyChallengeContext
   ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
@@ -42,13 +43,33 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
     useState<HindiKeyboardLayout>('remington_gail');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  const todayStr = useMemo(() => getTodayDateString(), []);
+  const [todayStr, setTodayStr] = useState<string>(() => getTodayDateString());
   const todayChallenge = useMemo(() => getDailyChallenge(todayStr), [todayStr]);
 
-  const challengeState = useMemo(
-    () => StorageService.getDailyChallengeState(),
-    []
+  const [challengeState, setChallengeState] = useState(() =>
+    StorageService.getDailyChallengeState()
   );
+
+  useEffect(() => {
+    const refresh = () => {
+      const currentDay = getTodayDateString();
+      setTodayStr((prev) => (prev !== currentDay ? currentDay : prev));
+      setChallengeState(StorageService.getDailyChallengeState());
+    };
+    refresh();
+    const interval = window.setInterval(refresh, 60_000);
+    window.addEventListener('focus', refresh);
+    window.addEventListener('visibilitychange', refresh);
+    window.addEventListener('storage', refresh);
+    window.addEventListener('tw:daily-challenge-updated', refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('storage', refresh);
+      window.removeEventListener('tw:daily-challenge-updated', refresh);
+    };
+  }, []);
 
   const todayEnglishCompleted = useMemo(() => {
     return challengeState.history.find(
@@ -96,7 +117,16 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
       language,
       item.durationSeconds,
       language === 'hindi' ? selectedHindiLayout : undefined,
-      item.passageId
+      item.passageId,
+      {
+        challengeId: item.id,
+        date: todayStr,
+        language,
+        passageId: item.passageId,
+        examId: item.examId,
+        durationSeconds: item.durationSeconds,
+        targetWpm: item.targetWpm
+      }
     );
   };
 

@@ -1,5 +1,7 @@
 import { Passage } from '../types';
 import { splitPassageWords } from '../utils/passageLength';
+import { EXPANDED_PASSAGES_BATCH_1 } from './expandedPassages';
+import { LONG_EXAM_PASSAGES_BATCH } from './longExamPassages';
 
 const RAW_PASSAGES_DATA: Passage[] = [
   // =========================================================================
@@ -737,7 +739,11 @@ const RAW_PASSAGES_DATA: Passage[] = [
   }
 ];
 
-export const PASSAGES_DATA: Passage[] = RAW_PASSAGES_DATA.map((passage) => ({
+export const PASSAGES_DATA: Passage[] = [
+  ...RAW_PASSAGES_DATA,
+  ...EXPANDED_PASSAGES_BATCH_1,
+  ...LONG_EXAM_PASSAGES_BATCH
+].map((passage) => ({
   ...passage,
   wordCount: splitPassageWords(passage.content).length,
   charCount: passage.content.trim().length

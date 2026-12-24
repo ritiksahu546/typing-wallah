@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { ActivePage, BlogPost, ExamId, HindiKeyboardLayout } from './types';
+import { ActivePage, BlogPost, DailyChallengeContext, ExamId, HindiKeyboardLayout } from './types';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BLOG_POSTS } from './data/blogs';
 import { StorageService } from './services/storageService';
@@ -12,6 +12,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { AnalyticsConsentBanner } from './components/AnalyticsConsentBanner';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 // Eager HomePage for instant initial paint; lazy-load secondary routes and modals to minimize main bundle
 import { HomePage } from './pages/HomePage';
@@ -49,6 +50,9 @@ const ExamsListPage = lazy(() =>
 );
 const HindiTypingPage = lazy(() =>
   import('./pages/HindiTypingPage').then((m) => ({ default: m.HindiTypingPage }))
+);
+const HindiLayoutLandingPage = lazy(() =>
+  import('./pages/HindiLayoutLandingPage').then((m) => ({ default: m.HindiLayoutLandingPage }))
 );
 const EnglishTypingPage = lazy(() =>
   import('./pages/EnglishTypingPage').then((m) => ({ default: m.EnglishTypingPage }))
@@ -118,6 +122,7 @@ function AppContent() {
   const [testDuration, setTestDuration] = useState<number>(300);
   const [hindiLayout, setHindiLayout] = useState<HindiKeyboardLayout>('remington_gail');
   const [selectedPassageId, setSelectedPassageId] = useState<string | undefined>(undefined);
+  const [dailyChallengeContext, setDailyChallengeContext] = useState<DailyChallengeContext | null>(null);
   const [testMode, setTestMode] = useState<'practice' | 'exam'>('practice');
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(() => {
     if (initialRoute.blogSlug) {
@@ -181,6 +186,9 @@ function AppContent() {
       setActivePage('exams');
       return;
     }
+    if (page !== 'typing-test') {
+      setDailyChallengeContext(null);
+    }
     setActivePage(page);
   };
 
@@ -189,9 +197,11 @@ function AppContent() {
     lang?: 'english' | 'hindi',
     duration?: number,
     layout?: HindiKeyboardLayout,
-    passageId?: string
+    passageId?: string,
+    challengeContext?: DailyChallengeContext
   ) => {
     const isCustomPasted = isUserPastedPassageId(passageId);
+    setDailyChallengeContext(challengeContext || null);
     if (examId) {
       setSelectedExamId(examId);
       setTestMode(isCustomPasted ? 'practice' : 'exam');
@@ -200,7 +210,7 @@ function AppContent() {
         typing_language: lang,
         keyboard_layout: lang === 'hindi' ? layout : lang ? 'standard' : undefined,
         test_duration: duration,
-        selection_source: 'start_test'
+        selection_source: challengeContext ? 'daily_challenge' : 'start_test'
       });
     } else {
       setTestMode('practice');
@@ -261,6 +271,8 @@ function AppContent() {
               initialLayout={hindiLayout}
               initialMode={testMode}
               initialPassageId={selectedPassageId}
+              dailyChallengeContext={dailyChallengeContext}
+              onClearDailyChallengeContext={() => setDailyChallengeContext(null)}
               showGuideSection={true}
               user={profile}
               onNavigate={handleNavigate}
@@ -334,6 +346,30 @@ function AppContent() {
 
           {activePage === 'hindi-typing' && (
             <HindiTypingPage
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'remington-gail-typing' && (
+            <HindiLayoutLandingPage
+              layout="remington_gail"
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'remington-cbi-typing' && (
+            <HindiLayoutLandingPage
+              layout="remington_cbi"
+              onStartTest={handleStartTest}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'inscript-typing' && (
+            <HindiLayoutLandingPage
+              layout="inscript"
               onStartTest={handleStartTest}
               onNavigate={handleNavigate}
             />
@@ -433,6 +469,9 @@ function AppContent() {
 
       {/* Opt-in GA4 Consent Banner (production domain only, hidden during active typing sessions) */}
       <AnalyticsConsentBanner onNavigate={handleNavigate} hidden={isTypingSession} />
+
+      {/* Offline Practice Connectivity Notice */}
+      <OfflineIndicator />
 
       {/* Lazy-loaded Auth Modal */}
       {isAuthModalOpen && (

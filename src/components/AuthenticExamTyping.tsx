@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   ActivePage,
+  DailyChallengeContext,
   ExamId,
   HindiKeyboardLayout,
+  Language,
   Passage,
   SessionDiagnostics,
   SpeedSnapshot,
@@ -64,6 +66,8 @@ interface AuthenticExamTypingProps {
   initialLayout?: HindiKeyboardLayout;
   initialMode?: 'exam' | 'practice';
   initialPassageId?: string;
+  dailyChallengeContext?: DailyChallengeContext | null;
+  onClearDailyChallengeContext?: () => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
   onOpenSubscriptionModal: () => void;
   isUserPro: boolean;
@@ -77,6 +81,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   initialLayout = 'remington_gail',
   initialMode = 'practice',
   initialPassageId,
+  dailyChallengeContext = null,
+  onClearDailyChallengeContext,
   onNavigate,
   onOpenSubscriptionModal,
   isUserPro
@@ -126,6 +132,16 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [showEarlySubmitModal, setShowEarlySubmitModal] = useState<boolean>(false);
   const [activeResult, setActiveResult] = useState<TestResultRecord | null>(null);
   const [activeDiagnostics, setActiveDiagnostics] = useState<SessionDiagnostics | null>(null);
+  const [dailyChallengeOutcome, setDailyChallengeOutcome] = useState<{
+    streak: number;
+    streakIncremented: boolean;
+    isNewPersonalBest: boolean;
+    passed: boolean;
+    targetWpm: number;
+    recorded?: boolean;
+    reason?: string;
+  } | null>(null);
+  const isDailyChallengeLocked = Boolean(dailyChallengeContext);
 
   // User Settings (Virtual Hindi QWERTY->Devanagari converter enabled by default)
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'xlarge'>('large');
@@ -161,6 +177,22 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const speedSnapshotsRef = useRef<SpeedSnapshot[]>([]);
   const lastSnapshotSecRef = useRef<number>(0);
   const liveMetricsRef = useRef<ReturnType<typeof calculateTypingMetrics> | null>(null);
+  const draftSnapshotRef = useRef<{
+    examId: ExamId;
+    language: Language;
+    durationSeconds: number;
+    layout: HindiKeyboardLayout;
+    passageId: string;
+    passageTitle: string;
+    typedText: string;
+    elapsedSeconds: number;
+    scoringMode: 'exam' | 'practice';
+    wordLimit: WordLimitOption;
+    backspaceCount: number;
+    keystrokesCount: number;
+    canSave: boolean;
+  } | null>(null);
+  const lastDraftSavedAtRef = useRef<number>(0);
 
   // Sync props when navigating with new initial language/exam/layout/passage
   useEffect(() => {
@@ -200,6 +232,55 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       setSelectedPassageId(firstForLang.id);
     }
   }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode, initialPassageId]);
+
+  // Restore saved Resume Practice draft when triggered from Dashboard/Coach (separate from Daily Challenge)
+  useEffect(() => {
+    if (typeof window === 'undefined' || dailyChallengeContext) return;
+    try {
+      const shouldResume = window.sessionStorage.getItem('tw_resume_draft') === '1';
+      if (!shouldResume) return;
+      const draft = StorageService.getResumeDraft();
+      window.sessionStorage.removeItem('tw_resume_draft');
+      if (!draft) return;
+
+      if (draft.passageId === selectedPassageId || isUserPastedPassageId(draft.passageId)) {
+        if (isUserPastedPassageId(draft.passageId)) {
+          const savedPasted =
+            StorageService.findUserPastedPassageById(draft.passageId) ||
+            StorageService.getUserPastedPassage();
+          if (savedPasted) {
+            setUserPastedPassage(savedPasted);
+            setSelectedPassageId(savedPasted.id);
+          }
+        }
+        setSelectedExamId(draft.examId);
+        setLanguage(draft.language);
+        setDurationSeconds(draft.durationSeconds);
+        setKeyboardLayout(draft.layout);
+        setScoringMode(draft.scoringMode);
+        setWordLimit(
+          draft.wordLimit ||
+            (isUserPastedPassageId(draft.passageId)
+              ? 'all'
+              : getRecommendedWordLimitForDuration(draft.durationSeconds))
+        );
+        setTypedText(draft.typedText);
+        setElapsedSeconds(draft.elapsedSeconds);
+        accumulatedElapsedRef.current = draft.elapsedSeconds;
+        startTimeRef.current = null;
+        setBackspaceCount(draft.backspaceCount || 0);
+        setKeystrokesCount(draft.keystrokesCount ?? draft.typedText.length);
+        // MUST be both active and paused so the Resume button is visible and functional
+        setIsActive(true);
+        setIsPaused(true);
+        if (inputRef.current) {
+          inputRef.current.value = draft.typedText;
+        }
+      }
+    } catch {
+      // Non-fatal
+    }
+  }, [selectedPassageId, dailyChallengeContext]);
 
   // Candidate Name (never hardcode a personal name for guests)
   const candidateName =
@@ -427,6 +508,79 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       wpm: metrics.netWpm,
       accuracy: metrics.accuracy
     });
+    // Clear only the matching in-progress resume draft on legitimate non-challenge completion
+    // so finishing a Daily Challenge or unrelated passage never deletes a saved practice draft.
+    if (!dailyChallengeContext) {
+      StorageService.clearResumeDraftIfMatches(activePassage.id);
+    }
+
+    // Legitimate Daily Challenge integration:
+    // Require locked matching passage/language, zero paste events, meaningful input, AND
+    // either full timer duration completion OR full passage completion (never a 5s early submit).
+    if (dailyChallengeContext) {
+      const completedFullTimer = finalElapsed >= Math.max(15, safeDurationSeconds - 1);
+      const completedFullPassage =
+        finalElapsed >= 15 &&
+        totalWordsCount > 0 &&
+        typedWords.length >= totalWordsCount &&
+        (typedText.endsWith(' ') || typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1]);
+      const validDailyAttempt =
+        activePassage.id === dailyChallengeContext.passageId &&
+        language === dailyChallengeContext.language &&
+        typedText.trim().length >= 20 &&
+        pasteEventsRef.current === 0 &&
+        (completedFullTimer || completedFullPassage);
+
+      if (validDailyAttempt) {
+        const passedTarget = metrics.netWpm >= dailyChallengeContext.targetWpm && metrics.accuracy >= 85;
+        const outcome = StorageService.recordDailyChallengeCompletion({
+          challengeId: dailyChallengeContext.challengeId,
+          date: dailyChallengeContext.date,
+          language: dailyChallengeContext.language,
+          passageId: activePassage.id,
+          netWpm: metrics.netWpm,
+          accuracy: metrics.accuracy,
+          targetWpm: dailyChallengeContext.targetWpm,
+          passed: passedTarget
+        });
+        setDailyChallengeOutcome({
+          streak: outcome.state.currentStreak,
+          streakIncremented: outcome.streakIncremented,
+          isNewPersonalBest: outcome.isNewPersonalBest,
+          passed: passedTarget,
+          targetWpm: dailyChallengeContext.targetWpm,
+          recorded: true
+        });
+        trackEvent('daily_challenge_complete', {
+          exam_type: dailyChallengeContext.examId,
+          typing_language: dailyChallengeContext.language,
+          keyboard_layout: language === 'hindi' ? keyboardLayout : 'standard',
+          test_duration: safeDurationSeconds,
+          wpm: metrics.netWpm,
+          accuracy: metrics.accuracy,
+          passed: passedTarget,
+          challenge_date: dailyChallengeContext.date,
+          streak_count: outcome.state.currentStreak,
+          passage_id: activePassage.id
+        });
+      } else {
+        setDailyChallengeOutcome({
+          streak: StorageService.getDailyChallengeState().currentStreak,
+          streakIncremented: false,
+          isNewPersonalBest: false,
+          passed: false,
+          targetWpm: dailyChallengeContext.targetWpm,
+          recorded: false,
+          reason:
+            pasteEventsRef.current > 0
+              ? 'Paste activity was detected, so this attempt was not counted toward today’s Daily Challenge streak.'
+              : 'Early submission does not count as a completed Daily Challenge. Complete the full timer or type the entire passage.'
+        });
+      }
+    } else {
+      setDailyChallengeOutcome(null);
+    }
+
     const diagnostics = buildSessionDiagnostics({
       typedText,
       targetText,
@@ -452,7 +606,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     activePassage.id,
     scoringMode,
     wordLimit,
-    effectiveKeystrokes
+    effectiveKeystrokes,
+    dailyChallengeContext,
+    totalWordsCount,
+    typedWords,
+    targetWords
   ]);
 
   // High-precision wall-clock timer tick with visibilitychange snap & speed timeline snapshots
@@ -518,24 +676,50 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
   }, [isActive, isFinished, elapsedSeconds, durationSeconds, totalWordsCount, typedWords, targetWords, typedText, finishTest]);
 
+  // Helper to flush in-progress practice draft immediately (safe on pause/hide/exit)
+  const flushDraftSnapshot = useCallback((overrideElapsed?: number) => {
+    const snap = draftSnapshotRef.current;
+    if (!snap || !snap.canSave) return;
+    StorageService.saveResumeDraft({
+      examId: snap.examId,
+      language: snap.language,
+      durationSeconds: snap.durationSeconds,
+      layout: snap.layout,
+      passageId: snap.passageId,
+      passageTitle: snap.passageTitle,
+      typedText: snap.typedText,
+      elapsedSeconds: Math.floor(overrideElapsed ?? snap.elapsedSeconds),
+      scoringMode: snap.scoringMode,
+      wordLimit: snap.wordLimit,
+      backspaceCount: snap.backspaceCount,
+      keystrokesCount: snap.keystrokesCount,
+      savedAt: Date.now()
+    });
+    lastDraftSavedAtRef.current = Date.now();
+  }, []);
+
   // Pause / Resume toggle
   const handleTogglePause = useCallback(() => {
     if (!isActive || isFinished) return;
     if (!isPaused) {
+      let nextElapsed = accumulatedElapsedRef.current;
       if (startTimeRef.current) {
-        accumulatedElapsedRef.current += (Date.now() - startTimeRef.current) / 1000;
+        nextElapsed += (Date.now() - startTimeRef.current) / 1000;
+        accumulatedElapsedRef.current = nextElapsed;
         startTimeRef.current = null;
       }
+      setElapsedSeconds(nextElapsed);
+      flushDraftSnapshot(nextElapsed);
       setIsPaused(true);
     } else {
       startTimeRef.current = Date.now();
       setIsPaused(false);
       setTimeout(() => inputRef.current?.focus(), 30);
     }
-  }, [isActive, isFinished, isPaused]);
+  }, [isActive, isFinished, isPaused, flushDraftSnapshot]);
 
-  // Reset Session
-  const handleReset = useCallback(() => {
+  // Reset Session (only clear a matching non-challenge draft on explicit user Reset)
+  const handleReset = useCallback((clearMatchingDraft: boolean = false) => {
     if (timerRef.current) clearInterval(timerRef.current);
     startTimeRef.current = null;
     accumulatedElapsedRef.current = 0;
@@ -556,12 +740,87 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     setKeystrokesCount(0);
     setActiveResult(null);
     setActiveDiagnostics(null);
+    setDailyChallengeOutcome(null);
     setShowEarlySubmitModal(false);
+    if (clearMatchingDraft === true && !dailyChallengeContext) {
+      StorageService.clearResumeDraftIfMatches(activePassage.id);
+    }
     if (inputRef.current) {
       inputRef.current.value = '';
       inputRef.current.focus();
     }
-  }, []);
+  }, [dailyChallengeContext, activePassage.id]);
+
+  // Keep latest draft snapshot ref updated WITHOUT restarting save timers on 250ms clock ticks
+  useEffect(() => {
+    const canSave =
+      !isFinished &&
+      !activeResult &&
+      !dailyChallengeContext &&
+      typedText.trim().length >= 3;
+    draftSnapshotRef.current = {
+      examId: selectedExamId,
+      language,
+      durationSeconds,
+      layout: keyboardLayout,
+      passageId: activePassage.id,
+      passageTitle: activePassage.title,
+      typedText,
+      elapsedSeconds,
+      scoringMode,
+      wordLimit,
+      backspaceCount,
+      keystrokesCount,
+      canSave
+    };
+  }, [
+    typedText,
+    elapsedSeconds,
+    isFinished,
+    activeResult,
+    dailyChallengeContext,
+    selectedExamId,
+    language,
+    durationSeconds,
+    keyboardLayout,
+    activePassage.id,
+    activePassage.title,
+    scoringMode,
+    wordLimit,
+    backspaceCount,
+    keystrokesCount
+  ]);
+
+  // Throttled autosave (never canceled by the 250ms timer) + immediate flush on tab hide / page exit
+  useEffect(() => {
+    if (isFinished || activeResult || dailyChallengeContext || typedText.trim().length < 3) return;
+    const now = Date.now();
+    if (now - lastDraftSavedAtRef.current >= 2500) {
+      flushDraftSnapshot();
+    }
+    const interval = window.setInterval(() => {
+      flushDraftSnapshot();
+    }, 3000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushDraftSnapshot();
+    };
+    const onPageHide = () => flushDraftSnapshot();
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('beforeunload', onPageHide);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('beforeunload', onPageHide);
+    };
+  }, [
+    isFinished,
+    activeResult,
+    dailyChallengeContext,
+    typedText.trim().length >= 3,
+    flushDraftSnapshot
+  ]);
 
   // Apply a user-pasted passage right inside the active typing test interface
   const handleStartPastedPassage = useCallback(
@@ -577,9 +836,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       setSelectedCategory('All');
       setWordLimit('all');
       setSelectedPassageId(payload.passage.id);
-      handleReset();
+      onClearDailyChallengeContext?.();
+      handleReset(false);
     },
-    [handleReset]
+    [handleReset, onClearDailyChallengeContext]
   );
 
   // Build an instant local-only mistake drill from weak words (never touches Firestore)
@@ -810,7 +1070,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           {/* Exam Selector */}
           <select
             value={selectedExamId}
+            disabled={isDailyChallengeLocked}
             onChange={(e) => {
+              if (isDailyChallengeLocked) return;
               const newExam = e.target.value as ExamId;
               setSelectedExamId(newExam);
               trackEvent('exam_selected', {
@@ -821,7 +1083,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               });
               handleReset();
             }}
-            className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer"
+            title={isDailyChallengeLocked ? 'Locked during Daily Challenge' : 'Select exam'}
+            className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {Object.values(EXAMS_DATA).map((ex) => (
               <option key={ex.id} value={ex.id} className="bg-[#18191d] text-white">
@@ -834,8 +1097,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
-              onClick={() => setIsPassageDropdownOpen(!isPassageDropdownOpen)}
-              className="px-3 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-medium text-slate-200 flex items-center gap-1.5 max-w-[200px] sm:max-w-[280px] truncate transition-colors"
+              disabled={isDailyChallengeLocked}
+              onClick={() => {
+                if (!isDailyChallengeLocked) setIsPassageDropdownOpen(!isPassageDropdownOpen);
+              }}
+              title={isDailyChallengeLocked ? 'Passage locked for Daily Challenge' : 'Change passage'}
+              className="px-3 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-medium text-slate-200 flex items-center gap-1.5 max-w-[200px] sm:max-w-[280px] truncate transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span className="truncate">
                 {activePassage.passageNumber ? `${activePassage.passageNumber}. ` : ''}
@@ -960,9 +1227,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           <button
             id="typing-test-paste-passage-btn"
             type="button"
-            onClick={() => setIsPasteModalOpen(true)}
-            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-colors font-hindi"
-            title="Paste your own Hindi Mangal Unicode or English text"
+            disabled={isDailyChallengeLocked}
+            onClick={() => {
+              if (!isDailyChallengeLocked) setIsPasteModalOpen(true);
+            }}
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-colors font-hindi disabled:opacity-45 disabled:cursor-not-allowed"
+            title={isDailyChallengeLocked ? 'Locked during Daily Challenge' : 'Paste your own Hindi Mangal Unicode or English text'}
           >
             <ClipboardPaste className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>अपना Passage Paste करो</span>
@@ -976,11 +1246,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           {/* Word Limit Dropdown (e.g. 100w, 200w, 300w, 420w, All) */}
           <select
             value={wordLimit}
+            disabled={isDailyChallengeLocked}
             onChange={(e) => {
+              if (isDailyChallengeLocked) return;
               setWordLimit(e.target.value as any);
               handleReset();
             }}
-            className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer"
+            title={isDailyChallengeLocked ? 'Word limit locked for Daily Challenge' : 'Word limit'}
+            className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <option value="100">100w</option>
             <option value="200">200w</option>
@@ -1030,7 +1303,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           {/* Reset / Reload Button */}
           <button
             type="button"
-            onClick={handleReset}
+            onClick={() => handleReset(true)}
             className="p-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-slate-300 transition-colors"
             title="Reset Typing Test"
           >
@@ -1056,14 +1329,16 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           <div className="flex rounded-md bg-[#242730] p-0.5 text-xs font-bold">
             <button
               type="button"
+              disabled={isDailyChallengeLocked}
               onClick={() => {
+                if (isDailyChallengeLocked) return;
                 setLanguage('english');
                 setSelectedCategory('All');
                 const firstEng = PASSAGES_DATA.find((p) => p.language === 'english');
                 if (firstEng) setSelectedPassageId(firstEng.id);
                 handleReset();
               }}
-              className={`px-3 py-1 rounded transition-colors ${
+              className={`px-3 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
                 language === 'english' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -1071,14 +1346,16 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             </button>
             <button
               type="button"
+              disabled={isDailyChallengeLocked}
               onClick={() => {
+                if (isDailyChallengeLocked) return;
                 setLanguage('hindi');
                 setSelectedCategory('All');
                 const firstHin = PASSAGES_DATA.find((p) => p.language === 'hindi');
                 if (firstHin) setSelectedPassageId(firstHin.id);
                 handleReset();
               }}
-              className={`px-3 py-1 rounded transition-colors ${
+              className={`px-3 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
                 language === 'hindi' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -1148,31 +1425,35 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           <div className="flex rounded-md bg-[#242730] p-0.5 text-[11px] font-bold border border-[#374151]">
             <button
               type="button"
+              disabled={isDailyChallengeLocked}
               onClick={() => {
+                if (isDailyChallengeLocked) return;
                 setScoringMode('practice');
                 handleReset();
               }}
-              className={`px-2.5 py-0.5 rounded transition-colors ${
+              className={`px-2.5 py-0.5 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
                 scoringMode === 'practice'
                   ? 'bg-emerald-600 text-white'
                   : 'text-slate-300 hover:text-white'
               }`}
-              title="Practice Mode: Standard Net WPM scoring without harsh exam penalties"
+              title={isDailyChallengeLocked ? 'Scoring mode locked during Daily Challenge' : 'Practice Mode: Standard Net WPM scoring without harsh exam penalties'}
             >
               Practice Mode
             </button>
             <button
               type="button"
+              disabled={isDailyChallengeLocked}
               onClick={() => {
+                if (isDailyChallengeLocked) return;
                 setScoringMode('exam');
                 handleReset();
               }}
-              className={`px-2.5 py-0.5 rounded transition-colors ${
+              className={`px-2.5 py-0.5 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
                 scoringMode === 'exam'
                   ? 'bg-rose-600 text-white'
                   : 'text-slate-300 hover:text-white'
               }`}
-              title="Official Exam Mode: Applies official exam penalty rules (RRB 10x, SSC KDPH, CPCT MAP_IT)"
+              title={isDailyChallengeLocked ? 'Scoring mode locked during Daily Challenge' : 'Official Exam Mode: Applies official exam penalty rules (RRB 10x, SSC KDPH, CPCT MAP_IT)'}
             >
               Official Exam
             </button>
@@ -1185,7 +1466,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <span>Duration:</span>
             <select
               value={durationSeconds}
+              disabled={isDailyChallengeLocked}
               onChange={(e) => {
+                if (isDailyChallengeLocked) return;
                 const nextDuration = Number(e.target.value);
                 setDurationSeconds(nextDuration);
                 if (!isUserPastedPassageId(activePassage.id)) {
@@ -1193,7 +1476,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 }
                 handleReset();
               }}
-              className="px-2 py-1 rounded bg-[#242730] border border-[#374151] text-xs font-bold text-white cursor-pointer"
+              title={isDailyChallengeLocked ? 'Duration locked during Daily Challenge' : 'Test duration'}
+              className="px-2 py-1 rounded bg-[#242730] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <option value="60">1 min</option>
               <option value="120">2 min</option>
@@ -1223,8 +1507,18 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       <div className="h-[3px] bg-blue-600 w-full" />
 
       {/* 3. QUESTION TYPE BAR */}
-      <div className="bg-[#18191d] px-4 py-1.5 border-b border-[#2c2e35] flex items-center justify-between text-xs text-slate-400">
-        <span className="font-semibold text-slate-300">Question Type: Typing</span>
+      <div className="bg-[#18191d] px-4 py-1.5 border-b border-[#2c2e35] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div className="flex items-center gap-2">
+          <span className="font-semibold text-slate-300">Question Type: Typing</span>
+          {isDailyChallengeLocked && dailyChallengeContext && (
+            <span
+              id="daily-challenge-locked-badge"
+              className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-[11px]"
+            >
+              Daily Challenge Locked ({dailyChallengeContext.date} • Target {dailyChallengeContext.targetWpm} WPM)
+            </span>
+          )}
+        </div>
         <span className="font-mono text-slate-300">{targetWords.length} words</span>
       </div>
 
@@ -1677,19 +1971,22 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               result={activeResult}
               exam={currentExam}
               diagnostics={activeDiagnostics}
+              dailyChallengeOutcome={dailyChallengeOutcome}
               onPracticeMistakes={handlePracticeMistakes}
-              onRestart={handleReset}
+              onRestart={() => handleReset(false)}
               onSelectNextPassage={(nextPass) => {
+                onClearDailyChallengeContext?.();
                 setSelectedPassageId(nextPass.id);
-                handleReset();
+                handleReset(false);
               }}
               onNextTest={() => {
-                handleReset();
                 const currIdx = availablePassages.findIndex((p) => p.id === selectedPassageId);
                 const nextPass = availablePassages[(currIdx + 1) % availablePassages.length];
+                onClearDailyChallengeContext?.();
                 if (nextPass) {
                   setSelectedPassageId(nextPass.id);
                 }
+                handleReset(false);
               }}
               onGoToDashboard={() => onNavigate('dashboard')}
               onNavigateHome={() => onNavigate('home')}

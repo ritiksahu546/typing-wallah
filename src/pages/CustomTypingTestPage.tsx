@@ -28,7 +28,6 @@ import {
   Upload,
   Info
 } from 'lucide-react';
-import { parsePassageFile } from '../utils/filePassageParser';
 
 interface CustomTypingTestPageProps {
   onStartTest: (
@@ -123,6 +122,7 @@ export const CustomTypingTestPage: React.FC<CustomTypingTestPageProps> = ({
     setErrorMsg(null);
 
     try {
+      const { parsePassageFile } = await import('../utils/filePassageParser');
       const parsed = await parsePassageFile(file);
       if (!parsed.isValid) {
         setErrorMsg(parsed.error || 'Failed to extract text from file.');

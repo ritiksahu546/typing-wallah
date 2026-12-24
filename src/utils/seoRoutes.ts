@@ -154,6 +154,57 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     ]
   },
   {
+    path: '/remington-gail-hindi-typing',
+    page: 'remington-gail-typing',
+    title: `Remington GAIL Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`,
+    description:
+      'Practice verified Mangal Unicode Remington GAIL Hindi typing with visual pre-consonant chhoti-i (f + consonant) order for MP CPCT, SSC, BSSC, and High Court exams.',
+    h1: 'Remington GAIL Hindi Typing Test (Mangal Unicode)',
+    summary:
+      'Verified Remington GAIL keyboard layout outputting NFC Mangal Unicode with visual chhoti-i and reph ordering for MP CPCT, BSSC, SSC, and state clerical typing tests.',
+    changefreq: 'weekly',
+    priority: '0.88',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Hindi Typing Test', path: '/hindi-typing-test' },
+      { label: 'Remington GAIL', path: '/remington-gail-hindi-typing' }
+    ]
+  },
+  {
+    path: '/remington-cbi-hindi-typing',
+    page: 'remington-cbi-typing',
+    title: `Remington CBI Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`,
+    description:
+      'Practice verified Mangal Unicode Remington CBI Hindi typing with strict logical order (consonant then ि) for UPSSSC, SSC, and Central/State typing exams.',
+    h1: 'Remington CBI Hindi Typing Test (Mangal Unicode)',
+    summary:
+      'Verified Remington CBI layout with typewriter key positions and strict Unicode logical ordering for UPSSSC, SSC CHSL, and Indic Input 3 Hindi typing tests.',
+    changefreq: 'weekly',
+    priority: '0.86',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Hindi Typing Test', path: '/hindi-typing-test' },
+      { label: 'Remington CBI', path: '/remington-cbi-hindi-typing' }
+    ]
+  },
+  {
+    path: '/inscript-hindi-typing',
+    page: 'inscript-typing',
+    title: `InScript Hindi Typing Test (BIS IS 13194 Mangal) | ${SITE_NAME}`,
+    description:
+      'Practice the official BIS IS 13194 InScript Hindi keyboard layout in Mangal Unicode directly in your browser for MP CPCT, RRB NTPC, SSC, and UPSSSC exams.',
+    h1: 'InScript Hindi Typing Test (BIS IS 13194 Mangal Unicode)',
+    summary:
+      'Official Government of India BIS IS 13194 phonetic InScript layout with left-hand vowels and right-hand consonants for MP CPCT, RRB NTPC, UPSSSC, and SSC typing tests.',
+    changefreq: 'weekly',
+    priority: '0.88',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Hindi Typing Test', path: '/hindi-typing-test' },
+      { label: 'InScript', path: '/inscript-hindi-typing' }
+    ]
+  },
+  {
     path: '/learn-touch-typing',
     page: 'touch-typing',
     title: `Learn Touch Typing Course (92 Free Lessons) | ${SITE_NAME}`,
@@ -477,6 +528,11 @@ export const VALID_STATIC_PATHS = new Set<string>([
   '/english-typing',
   '/hindi-typing-test',
   '/hindi-typing',
+  '/remington-gail-hindi-typing',
+  '/remington-cbi-hindi-typing',
+  '/inscript-hindi-typing',
+  '/hindi-font-converter',
+  '/wpm-calculator',
   '/learn-touch-typing',
   '/touch-typing',
   '/efficiency-test',

@@ -23,7 +23,6 @@ import {
   Upload,
   FileText
 } from 'lucide-react';
-import { parsePassageFile } from '../utils/filePassageParser';
 
 export interface StartPastedPassagePayload {
   passage: Passage;
@@ -69,6 +68,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
     setErrorMessage(null);
 
     try {
+      const { parsePassageFile } = await import('../utils/filePassageParser');
       const parsed = await parsePassageFile(file);
       if (!parsed.isValid) {
         setErrorMessage(parsed.error || 'Failed to extract text from document.');

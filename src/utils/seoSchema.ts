@@ -270,6 +270,47 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
     );
   }
 
+  if (page === 'remington-gail-typing') {
+    graph.push(
+      buildFaqSchema([
+        {
+          question: 'Is Remington GAIL the same as Kruti Dev 010?',
+          answer:
+            'Remington GAIL shares almost identical key positions with Kruti Dev 010, making transition smooth, but outputs standard Mangal Unicode (UTF-8) instead of legacy ANSI glyphs.'
+        },
+        {
+          question: 'Which government exams accept Remington GAIL Mangal?',
+          answer:
+            'MP CPCT (MAP_IT), BSSC, and several state clerical and high court exams accept Mangal Unicode with Remington GAIL visual ordering.'
+        }
+      ])
+    );
+  }
+
+  if (page === 'remington-cbi-typing') {
+    graph.push(
+      buildFaqSchema([
+        {
+          question: 'What is the difference between Remington CBI and Remington GAIL?',
+          answer:
+            'Both output Mangal Unicode using typewriter key locations, but Remington CBI uses strict logical Unicode order (consonant before ि) while GAIL uses visual order (ि before consonant).'
+        }
+      ])
+    );
+  }
+
+  if (page === 'inscript-typing') {
+    graph.push(
+      buildFaqSchema([
+        {
+          question: 'What is the BIS IS 13194 InScript keyboard layout?',
+          answer:
+            'InScript is the official Government of India standard Devanagari keyboard layout placing vowel matras on the left hand and consonants on the right hand, supported natively across MP CPCT, RRB NTPC, SSC, and UPSSSC.'
+        }
+      ])
+    );
+  }
+
   if (page === 'blog') {
     graph.push(
       {

@@ -14,6 +14,8 @@ import { SITE_BASE_URL } from '../config/siteConfig';
 import { getTodayDateString } from '../utils/dailyChallenge';
 import { buildMistakePracticeText } from '../engine/typingDiagnostics';
 import { buildUserPastedPassage } from '../utils/customPassage';
+import { TypingCoachPanel } from '../components/TypingCoachPanel';
+import { ResumePracticeDraft } from '../types';
 import {
   Trophy,
   Zap,
@@ -125,9 +127,11 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   const targetExamInfo = EXAMS_DATA[user.targetExam];
 
   const [latestDiagnostics, setLatestDiagnostics] = useState<SessionDiagnostics | null>(null);
+  const [resumeDraft, setResumeDraft] = useState<ResumePracticeDraft | null>(null);
 
   useEffect(() => {
     setLatestDiagnostics(StorageService.getLatestDiagnostics());
+    setResumeDraft(StorageService.getResumeDraft());
   }, []);
 
   const challengeState = useMemo(() => StorageService.getDailyChallengeState(), []);
@@ -281,6 +285,26 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
           </button>
         </div>
       </div>
+
+      {/* V15 Personalized Typing Coach, Error Heatmap, Daily Goals, 30-Day Plan & Resume Practice */}
+      <TypingCoachPanel
+        history={stats.recentTests}
+        latestDiagnostics={latestDiagnostics}
+        resumeDraft={resumeDraft}
+        onResumeDraft={(draft) => {
+          try {
+            window.sessionStorage.setItem('tw_resume_draft', '1');
+          } catch {
+            // Non-fatal
+          }
+          onStartTest(draft.examId, draft.language, draft.durationSeconds, draft.layout, draft.passageId);
+        }}
+        onDiscardDraft={() => {
+          StorageService.clearResumeDraft();
+          setResumeDraft(null);
+        }}
+        onStartMistakeDrill={handleStartMistakeDrill}
+      />
 
       {/* Primary KPI Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">

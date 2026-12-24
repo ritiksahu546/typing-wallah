@@ -18,13 +18,16 @@
     "@vitejs/plugin-react": "^5.0.4",
     "dotenv": "^17.2.3",
     "express": "^4.22.3",
+    "fflate": "^0.8.4",
     "firebase": "^12.19.0",
     "firebase-admin": "^14.5.1",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "vite-plugin-pwa": "^2.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
@@ -42,6 +45,24 @@
     "qs": "^6.17.1",
     "@grpc/grpc-js": "^1.14.7",
     "re2js": "^2.10.0",
-    "source-map-js": "^1.2.4"
+    "source-map-js": "^1.2.4",
+    "websocket-driver": ">=0.8.3",
+    "ws": ">=8.23.4",
+    "glob": "^15.0.10",
+    "@babel/core": {
+      "semver": "^6.3.2"
+    },
+    "@babel/helper-compilation-targets": {
+      "semver": "^6.3.2"
+    },
+    "@babel/helper-create-class-features-plugin": {
+      "semver": "^6.3.2"
+    },
+    "@babel/helper-create-regexp-features-plugin": {
+      "semver": "^6.3.2"
+    },
+    "babel-plugin-polyfill-corejs2": {
+      "semver": "^6.3.2"
+    }
   }
 }

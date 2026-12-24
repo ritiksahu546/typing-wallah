@@ -62,6 +62,12 @@ export function getPathForRoute(
       return '/english-typing-test';
     case 'hindi-typing':
       return '/hindi-typing-test';
+    case 'remington-gail-typing':
+      return '/remington-gail-hindi-typing';
+    case 'remington-cbi-typing':
+      return '/remington-cbi-hindi-typing';
+    case 'inscript-typing':
+      return '/inscript-hindi-typing';
     case 'touch-typing':
       return '/learn-touch-typing';
     case 'efficiency-test':
@@ -124,6 +130,9 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   if (clean === '/mock-tests') return { page: 'mock-tests' };
   if (clean === '/english-typing-test' || clean === '/english-typing') return { page: 'english-typing' };
   if (clean === '/hindi-typing-test' || clean === '/hindi-typing') return { page: 'hindi-typing' };
+  if (clean === '/remington-gail-hindi-typing') return { page: 'remington-gail-typing' };
+  if (clean === '/remington-cbi-hindi-typing') return { page: 'remington-cbi-typing' };
+  if (clean === '/inscript-hindi-typing') return { page: 'inscript-typing' };
   if (clean === '/learn-touch-typing' || clean === '/touch-typing') return { page: 'touch-typing' };
   if (clean === '/efficiency-test') return { page: 'efficiency-test' };
   if (clean === '/hindi-font-converter' || clean === '/font-converter') return { page: 'font-converter' };
@@ -205,6 +214,12 @@ export function getBreadcrumbsForRoute(
       return [home, { label: 'English Typing Test', path: '/english-typing-test' }];
     case 'hindi-typing':
       return [home, { label: 'Hindi Typing Test', path: '/hindi-typing-test' }];
+    case 'remington-gail-typing':
+      return [home, { label: 'Hindi Typing Test', path: '/hindi-typing-test' }, { label: 'Remington GAIL', path: '/remington-gail-hindi-typing' }];
+    case 'remington-cbi-typing':
+      return [home, { label: 'Hindi Typing Test', path: '/hindi-typing-test' }, { label: 'Remington CBI', path: '/remington-cbi-hindi-typing' }];
+    case 'inscript-typing':
+      return [home, { label: 'Hindi Typing Test', path: '/hindi-typing-test' }, { label: 'InScript', path: '/inscript-hindi-typing' }];
     case 'touch-typing':
       return [home, { label: 'Learn Touch Typing', path: '/learn-touch-typing' }];
     case 'efficiency-test':
@@ -290,6 +305,21 @@ export function getPageSeoMetadata(
       title = `Hindi Typing Test — Mangal InScript & Remington GAIL | ${SITE_NAME}`;
       description =
         'Free online Hindi Unicode typing test in Mangal font supporting Remington GAIL and InScript layouts for MP CPCT, UPSSSC, High Court, and BSSC.';
+      break;
+    case 'remington-gail-typing':
+      title = `Remington GAIL Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`;
+      description =
+        'Practice verified Mangal Unicode Remington GAIL Hindi typing with visual pre-consonant chhoti-i (f + consonant) order for MP CPCT, SSC, BSSC, and High Court exams.';
+      break;
+    case 'remington-cbi-typing':
+      title = `Remington CBI Hindi Typing Test (Mangal Unicode) | ${SITE_NAME}`;
+      description =
+        'Practice verified Mangal Unicode Remington CBI Hindi typing with strict logical order (consonant then ि) for UPSSSC, SSC, and Central/State typing exams.';
+      break;
+    case 'inscript-typing':
+      title = `InScript Hindi Typing Test (BIS IS 13194 Mangal) | ${SITE_NAME}`;
+      description =
+        'Practice the official BIS IS 13194 InScript Hindi keyboard layout in Mangal Unicode directly in your browser for MP CPCT, RRB NTPC, SSC, and UPSSSC exams.';
       break;
     case 'touch-typing':
       title = `Learn Touch Typing Course (92 Free Lessons) | ${SITE_NAME}`;

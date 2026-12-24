@@ -35,6 +35,15 @@ interface ResultModalProps {
   result: TestResultRecord;
   exam?: any;
   diagnostics?: SessionDiagnostics | null;
+  dailyChallengeOutcome?: {
+    streak: number;
+    streakIncremented: boolean;
+    isNewPersonalBest: boolean;
+    passed: boolean;
+    targetWpm: number;
+    recorded?: boolean;
+    reason?: string;
+  } | null;
   onPracticeMistakes?: (weakWords: string[]) => void;
   onTryAgain?: () => void;
   onRestart?: () => void;
@@ -49,6 +58,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   result,
   exam: passedExam,
   diagnostics,
+  dailyChallengeOutcome = null,
   onPracticeMistakes,
   onTryAgain,
   onRestart,
@@ -296,6 +306,48 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           </div>
         </div>
       </div>
+
+      {dailyChallengeOutcome && (
+        <div
+          id="daily-challenge-result-banner"
+          className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            dailyChallengeOutcome.recorded === false
+              ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-700 text-rose-950 dark:text-rose-100'
+              : dailyChallengeOutcome.passed
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-950 dark:text-emerald-100'
+                : 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-100'
+          }`}
+        >
+          <div className="space-y-0.5">
+            {dailyChallengeOutcome.recorded === false ? (
+              <>
+                <p className="text-xs font-black uppercase tracking-wider">
+                  Daily Challenge Not Counted (Early Submit)
+                </p>
+                <p className="text-xs opacity-90">
+                  {dailyChallengeOutcome.reason ||
+                    'Complete the full timer duration or finish the entire challenge passage without pasting to record today’s streak.'}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-xs font-black uppercase tracking-wider">
+                  Daily Challenge Recorded • {dailyChallengeOutcome.streak} Day Streak
+                  {dailyChallengeOutcome.streakIncremented ? ' (+1 Today)' : ' (Already counted today)'}
+                </p>
+                <p className="text-xs opacity-90">
+                  Target: {dailyChallengeOutcome.targetWpm} WPM &amp; 85%+ accuracy —{' '}
+                  <strong>{dailyChallengeOutcome.passed ? 'Qualified!' : 'Practiced & saved locally.'}</strong>
+                  {dailyChallengeOutcome.isNewPersonalBest ? ' New personal best for today!' : ''}
+                </p>
+              </>
+            )}
+          </div>
+          <span className="px-3 py-1 rounded-lg bg-white/80 dark:bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider shrink-0">
+            {dailyChallengeOutcome.recorded === false ? 'Not Recorded' : 'Local Streak Updated'}
+          </span>
+        </div>
+      )}
 
       {/* Local Privacy Notice for User-Pasted Passages */}
       {isUserPastedPassageId(result.passageId) && (

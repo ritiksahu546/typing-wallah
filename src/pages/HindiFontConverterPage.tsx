@@ -14,9 +14,9 @@ import {
   Zap
 } from 'lucide-react';
 import {
-  convertHindiFont,
+  convertHindiFontDetailed,
   ConversionDirection,
-  detectEncoding
+  SourceEncodingOption
 } from '../utils/hindiFontConverter';
 import { StorageService } from '../services/storageService';
 import { buildUserPastedPassage } from '../utils/customPassage';
@@ -62,19 +62,24 @@ export const HindiFontConverterPage: React.FC<HindiFontConverterPageProps> = ({
   onStartTest
 }) => {
   const [direction, setDirection] = useState<ConversionDirection>('kruti_to_unicode');
+  const [sourceEncoding, setSourceEncoding] = useState<SourceEncodingOption>('auto');
+  const [preserveEnglish, setPreserveEnglish] = useState<boolean>(true);
+  const [convertNumbersToDevanagari, setConvertNumbersToDevanagari] = useState<boolean>(false);
   const [inputText, setInputText] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
   const [practiceError, setPracticeError] = useState<string | null>(null);
 
-  // Live conversion output
-  const convertedText = useMemo(() => {
-    if (!inputText.trim()) return '';
-    return convertHindiFont(inputText, direction);
-  }, [inputText, direction]);
+  // Live conversion result with confidence & warnings
+  const conversionResult = useMemo(() => {
+    return convertHindiFontDetailed(inputText, direction, {
+      sourceEncoding,
+      preserveEnglish,
+      convertNumbersToDevanagari
+    });
+  }, [inputText, direction, sourceEncoding, preserveEnglish, convertNumbersToDevanagari]);
 
-  const inputEncoding = useMemo(() => {
-    return detectEncoding(inputText);
-  }, [inputText]);
+  const convertedText = conversionResult.output;
+  const inputEncoding = conversionResult.detectedSource;
 
   const inputWordCount = useMemo(
     () => (inputText.trim() ? inputText.trim().split(/\s+/).length : 0),
@@ -219,7 +224,77 @@ export const HindiFontConverterPage: React.FC<HindiFontConverterPageProps> = ({
             <span>Load Sample Text</span>
           </button>
         </div>
+
+        {/* Explicit Source Encoding & Safety Options */}
+        <div className="pt-2 border-t border-white/10 flex flex-wrap items-center gap-3 text-xs">
+          <label className="flex items-center gap-2 text-blue-100 font-semibold">
+            <span>Source Encoding:</span>
+            <select
+              id="converter-source-encoding"
+              value={sourceEncoding}
+              onChange={(e) => setSourceEncoding(e.target.value as SourceEncodingOption)}
+              className="rounded-lg bg-slate-900/80 border border-white/25 px-2.5 py-1 text-xs font-bold text-white focus:outline-hidden focus:border-amber-400"
+            >
+              <option value="auto">Auto-Detect (Safe)</option>
+              <option value="krutidev_010">Kruti Dev 010</option>
+              <option value="devlys_010">DevLys 010</option>
+              <option value="unicode_mangal">Mangal Unicode</option>
+              <option value="mixed">Mixed Hindi-English</option>
+            </select>
+          </label>
+
+          {direction === 'kruti_to_unicode' && (
+            <>
+              <label className="inline-flex items-center gap-1.5 text-blue-100 cursor-pointer">
+                <input
+                  id="converter-preserve-english"
+                  type="checkbox"
+                  checked={preserveEnglish}
+                  onChange={(e) => setPreserveEnglish(e.target.checked)}
+                  className="rounded border-white/30 accent-amber-400"
+                />
+                <span>Preserve English words/URLs</span>
+              </label>
+
+              <label className="inline-flex items-center gap-1.5 text-blue-100 cursor-pointer">
+                <input
+                  id="converter-dev-numerals"
+                  type="checkbox"
+                  checked={convertNumbersToDevanagari}
+                  onChange={(e) => setConvertNumbersToDevanagari(e.target.checked)}
+                  className="rounded border-white/30 accent-amber-400"
+                />
+                <span>Convert 0–9 to ०–९</span>
+              </label>
+            </>
+          )}
+        </div>
       </header>
+
+      {/* Conversion Warning / Uncertainty Banner */}
+      {inputText.trim().length > 0 && conversionResult.warnings.length > 0 && (
+        <div
+          id="converter-warnings-banner"
+          role="status"
+          className="rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-xs sm:text-sm text-amber-950 dark:text-amber-100 space-y-1.5"
+        >
+          <div className="flex items-center gap-2 font-bold">
+            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
+            <span>
+              Conversion Advisory (Confidence: {conversionResult.confidence.toUpperCase()}
+              {conversionResult.preservedEnglishTokens > 0
+                ? ` • ${conversionResult.preservedEnglishTokens} English token(s) preserved`
+                : ''}
+              )
+            </span>
+          </div>
+          <ul className="list-disc pl-5 space-y-0.5 text-xs">
+            {conversionResult.warnings.map((w, i) => (
+              <li key={i}>{w}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Main Conversion Workspace */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">

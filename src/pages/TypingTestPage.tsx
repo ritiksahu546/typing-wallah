@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivePage, ExamId, HindiKeyboardLayout, UserProfile } from '../types';
+import { ActivePage, DailyChallengeContext, ExamId, HindiKeyboardLayout, UserProfile } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { EXAM_SPEED_BENCHMARKS, TYPING_TEST_FAQS } from '../data/seoContent';
 import { getPathForRoute } from '../utils/seo';
@@ -14,6 +14,8 @@ interface TypingTestPageProps {
   initialLayout?: HindiKeyboardLayout;
   initialMode?: 'exam' | 'practice';
   initialPassageId?: string;
+  dailyChallengeContext?: DailyChallengeContext | null;
+  onClearDailyChallengeContext?: () => void;
   showGuideSection?: boolean;
   user: UserProfile;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
@@ -26,6 +28,8 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
   initialLayout = 'remington_gail',
   initialMode = 'practice',
   initialPassageId,
+  dailyChallengeContext = null,
+  onClearDailyChallengeContext,
   showGuideSection = false,
   user,
   onNavigate
@@ -56,6 +60,8 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
         initialLayout={initialLayout}
         initialMode={initialMode}
         initialPassageId={initialPassageId}
+        dailyChallengeContext={dailyChallengeContext}
+        onClearDailyChallengeContext={onClearDailyChallengeContext}
         onNavigate={onNavigate}
         onOpenSubscriptionModal={() => setShowSubModal(true)}
         isUserPro={isPro}

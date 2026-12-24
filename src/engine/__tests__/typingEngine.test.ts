@@ -103,6 +103,19 @@ import {
   evaluateWordPaper,
   evaluateExcelPaper
 } from '../efficiencyEvaluator';
+import {
+  detectEncodingDetailed,
+  convertHindiFontDetailed
+} from '../../utils/hindiFontConverter';
+import {
+  decodeXmlEntities,
+  parseDocxDocumentXml,
+  hasPdfMagicBytes,
+  hasZipMagicBytes
+} from '../../utils/filePassageParser';
+import { shouldBypassPwaCache } from '../../utils/pwaScope';
+import { THIRTY_DAY_TRAINING_PLAN } from '../../data/trainingPlan';
+import { zipSync } from 'fflate';
 import { getUpNextPassage, formatDifficultyLabel } from '../../utils/passageRecommendations';
 import { ExamId } from '../../types';
 import {
@@ -1227,7 +1240,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 40, 'Expected 40 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 43, 'Expected 43 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1520,7 +1533,7 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 39, 'public/sitemap.xml must contain all 39 canonical public URLs (including /custom-typing-test, /daily-challenge, /passages, /hindi-font-converter, /wpm-calculator, excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 42, 'public/sitemap.xml must contain all 42 canonical public URLs (including 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/hindi-font-converter`), 'Hindi Font Converter /hindi-font-converter must appear in sitemap.xml');
@@ -1720,9 +1733,10 @@ async function runTypingEngineTests() {
     }).toLowerCase();
     assert.ok(!combinedPublicText.includes('krutidev') && !combinedPublicText.includes('kruti dev'), 'Public data must not claim unsupported KrutiDev layout');
 
-    // Bug #7: Leaderboard copy accurately reflects local saves without claiming server-verified for local entries
+    // Bug #7: Leaderboard strictly separates local unverified entries from server-validated global rankings
     const leaderboardSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
-    assert.ok(!leaderboardSrc.toLowerCase().includes('server-verified'), 'LeaderboardPage must not claim server-verified over local entries');
+    assert.ok(leaderboardSrc.includes('leaderboard-local-practice-section'), 'LeaderboardPage must isolate local unverified entries from global rankings');
+    assert.ok(leaderboardSrc.includes('isVerified: false'), 'Local entries must always have isVerified: false');
     assert.ok(leaderboardSrc.includes('Saved Locally'), 'LeaderboardPage must clearly label local entries Saved Locally');
 
     // Bug #8: Pricing Free tier lists all 15 exam simulators and keeps Pro plans Coming Soon
@@ -1779,7 +1793,7 @@ async function runTypingEngineTests() {
 
     // 2. index.html contains favicon links, apple-touch-icon, theme-color, og:image, and twitter:image
     const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
-    assert.ok(indexHtml.includes('<meta name="theme-color" content="#2563eb" />'), 'index.html must include theme-color meta tag');
+    assert.ok(indexHtml.includes('<meta name="theme-color" content="#0b1f3a" />'), 'index.html must include theme-color meta tag');
     assert.ok(indexHtml.includes('rel="icon" href="/favicon.ico"'), 'index.html must link /favicon.ico');
     assert.ok(indexHtml.includes('rel="apple-touch-icon"'), 'index.html must link apple-touch-icon');
     assert.ok(indexHtml.includes(`property="og:image" content="${SITE_BASE_URL}/og-image.png"`), 'index.html must set og:image');
@@ -2327,19 +2341,24 @@ async function runTypingEngineTests() {
     assert.equal(initialDailyState.bestStreak, 0);
     assert.equal(initialDailyState.history.length, 0);
 
-    const updatedState = StorageService.recordDailyChallengeCompletion({
+    const firstOutcome = StorageService.recordDailyChallengeCompletion({
+      challengeId: 'dc-hin-1',
       date: '2026-12-23',
       language: 'hindi',
       passageId: 'hin-free-01',
       netWpm: 32,
       accuracy: 98,
+      targetWpm: 20,
       passed: true
     });
-    assert.equal(updatedState.currentStreak, 1);
-    assert.equal(updatedState.bestStreak, 1);
-    assert.equal(updatedState.history.length, 1);
-    assert.equal(updatedState.history[0].date, '2026-12-23');
-    assert.equal(updatedState.history[0].language, 'hindi');
+    assert.equal(firstOutcome.streakIncremented, true);
+    assert.equal(firstOutcome.isNewPersonalBest, true);
+    assert.equal(firstOutcome.state.currentStreak, 1);
+    assert.equal(firstOutcome.state.bestStreak, 1);
+    assert.equal(firstOutcome.state.history.length, 1);
+    assert.equal(firstOutcome.state.history[0].date, '2026-12-23');
+    assert.equal(firstOutcome.state.history[0].language, 'hindi');
+    assert.equal(firstOutcome.state.history[0].challengeId, 'dc-hin-1');
 
     const storageFileContent = fs.readFileSync(path.join(process.cwd(), 'src/services/storageService.ts'), 'utf-8');
     const dailySection = storageFileContent.slice(storageFileContent.indexOf('Daily Challenge State'));
@@ -2393,8 +2412,8 @@ async function runTypingEngineTests() {
     assert.equal(sanitizedPassageSelect.passage_category, 'Editorial');
 
     // E. Technical SEO, Routes & Prerendering
-    assert.equal(STATIC_PUBLIC_ROUTES.length, 21, 'STATIC_PUBLIC_ROUTES must have 21 static routes');
-    assert.equal(getAllPublicSeoRoutes().length, 40, 'getAllPublicSeoRoutes must return 40 public routes (21 static + 15 exams + 4 blogs)');
+    assert.equal(STATIC_PUBLIC_ROUTES.length, 24, 'STATIC_PUBLIC_ROUTES must have 24 static routes');
+    assert.equal(getAllPublicSeoRoutes().length, 43, 'getAllPublicSeoRoutes must return 43 public routes (24 static + 15 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.equal(isKnownSpaPath('/daily-challenge'), true);
@@ -2736,7 +2755,462 @@ async function runTypingEngineTests() {
     console.log('✓ Test 33 passed: Sprint 5 Kruti Dev ⇄ Mangal converter, client-side file import (.txt, .docx, .pdf), WPM & KDPH calculator & routes');
   }
 
-  console.log('\nAll 33 automated test suites passed successfully!');
+  // 34. V15 End-to-End Integration, Security & Regression Suite
+  {
+    const prevLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
+    const memStore = new Map<string, string>();
+    const shimStorage: Storage = {
+      get length() {
+        return memStore.size;
+      },
+      clear() {
+        memStore.clear();
+      },
+      getItem(k: string) {
+        return memStore.has(k) ? memStore.get(k)! : null;
+      },
+      key(i: number) {
+        return Array.from(memStore.keys())[i] ?? null;
+      },
+      removeItem(k: string) {
+        memStore.delete(k);
+      },
+      setItem(k: string, v: string) {
+        memStore.set(k, String(v));
+      }
+    };
+    (globalThis as { localStorage?: Storage }).localStorage = shimStorage;
+    try {
+    // A. Daily Challenge duplicate-streak guard & personal best retention
+    StorageService.resetDailyChallengeStateForTesting();
+    const dc1 = StorageService.recordDailyChallengeCompletion({
+      challengeId: 'dc-eng-1',
+      date: '2026-12-23',
+      language: 'english',
+      passageId: 'eng-free-01',
+      netWpm: 38,
+      accuracy: 94,
+      targetWpm: 30,
+      passed: true
+    });
+    assert.equal(dc1.state.currentStreak, 1);
+    assert.equal(dc1.streakIncremented, true);
+
+    // Same-day retry with LOWER score keeps personal best & does NOT increment streak twice
+    const dcRetryLower = StorageService.recordDailyChallengeCompletion({
+      challengeId: 'dc-eng-1',
+      date: '2026-12-23',
+      language: 'english',
+      passageId: 'eng-free-01',
+      netWpm: 29,
+      accuracy: 88,
+      targetWpm: 30,
+      passed: false
+    });
+    assert.equal(dcRetryLower.streakIncremented, false, 'Same-day retry must NOT increment streak');
+    assert.equal(dcRetryLower.state.currentStreak, 1, 'Streak must remain 1');
+    assert.equal(dcRetryLower.isNewPersonalBest, false, 'Lower retry must NOT overwrite personal best');
+    assert.equal(dcRetryLower.state.history[0].bestNetWpm, 38, 'Personal best WPM must remain 38');
+    assert.equal(dcRetryLower.state.history[0].attempts, 2, 'Attempts must increment to 2');
+
+    // Same-day Hindi challenge also must NOT double-increment streak
+    const dcHindiSameDay = StorageService.recordDailyChallengeCompletion({
+      challengeId: 'dc-hin-1',
+      date: '2026-12-23',
+      language: 'hindi',
+      passageId: 'hin-free-01',
+      netWpm: 25,
+      accuracy: 96,
+      targetWpm: 20,
+      passed: true
+    });
+    assert.equal(dcHindiSameDay.streakIncremented, false, 'Second language same day must NOT double-count streak');
+    assert.equal(dcHindiSameDay.state.currentStreak, 1);
+
+    // Next calendar day increments streak to 2
+    const dcNextDay = StorageService.recordDailyChallengeCompletion({
+      challengeId: 'dc-eng-2',
+      date: '2026-12-24',
+      language: 'english',
+      passageId: 'eng-free-02',
+      netWpm: 42,
+      accuracy: 97,
+      targetWpm: 40,
+      passed: true
+    });
+    assert.equal(dcNextDay.streakIncremented, true);
+    assert.equal(dcNextDay.state.currentStreak, 2);
+
+    // Verify DailyChallengePage passes context & AuthenticExamTyping tracks daily_challenge_complete
+    const dailyPageSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/DailyChallengePage.tsx'), 'utf-8');
+    assert.ok(dailyPageSrc.includes('challengeId: item.id'), 'DailyChallengePage must pass challengeId');
+    const engineSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(engineSrc.includes("trackEvent('daily_challenge_complete'"), 'AuthenticExamTyping must track daily_challenge_complete');
+    assert.ok(engineSrc.includes('StorageService.recordDailyChallengeCompletion'), 'AuthenticExamTyping must record completion');
+
+    // B. Hindi Font Converter V15 Round-Trip (ऐनक, अङ्ग, ॐ, mixed Hindi-English, English safety)
+    const ainakKruti = unicodeToKrutiDev('ऐनक');
+    assert.equal(ainakKruti, ',sud', 'ऐनक must encode to ,sud in Kruti Dev 010');
+    assert.equal(krutiDevToUnicode(ainakKruti), 'ऐनक', 'ऐनक must round-trip losslessly');
+
+    const angaKruti = unicodeToKrutiDev('अङ्ग');
+    assert.equal(krutiDevToUnicode(angaKruti), 'अङ्ग', 'अङ्ग must round-trip losslessly');
+
+    const omDetail = convertHindiFontDetailed('ॐ भारत', 'unicode_to_kruti');
+    assert.ok(omDetail.warnings.length > 0, 'ॐ conversion must emit an explicit advisory warning');
+    assert.equal(krutiDevToUnicode(omDetail.output), 'ॐ भारत', 'ॐ must round-trip verbatim without turning into ओँम');
+
+    // Mixed Hindi-English preservation
+    const mixedInput = 'Hkkjr MP CPCT exam 2026 gSA';
+    const mixedOut = convertHindiFontDetailed(mixedInput, 'kruti_to_unicode', {
+      sourceEncoding: 'mixed',
+      preserveEnglish: true
+    });
+    assert.ok(mixedOut.output.includes('भारत'), 'Mixed conversion must convert Kruti Dev Hindi words');
+    assert.ok(mixedOut.output.includes('CPCT') && mixedOut.output.includes('exam'), 'Mixed conversion must preserve English words & acronyms');
+
+    // Normal English must NEVER be misclassified as Kruti Dev
+    const normalEnglishSamples = [
+      'Hello World',
+      'Computer Science Fundamentals',
+      'Quick brown fox jumps over the lazy dog.',
+      'Government Exam Typing Preparation 2026'
+    ];
+    for (const sample of normalEnglishSamples) {
+      const det = detectEncodingDetailed(sample);
+      assert.equal(det.encoding, 'english', `Normal English "${sample}" must NEVER be classified as Kruti Dev`);
+    }
+    const autoEnglish = convertHindiFontDetailed('Hello World', 'kruti_to_unicode', { sourceEncoding: 'auto' });
+    assert.equal(autoEnglish.output, 'Hello World', 'Auto Kruti Dev converter must NOT scramble normal English');
+
+    // C. Honest Hindi layout gating (Kruti Dev / DevLys remain strictly gated)
+    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'remington_gail')?.verified, true);
+    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'remington_cbi')?.verified, true);
+    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'inscript')?.verified, true);
+    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'krutidev_010')?.verified, false, 'Kruti Dev 010 live typing must stay gated without verified fonts');
+    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'devlys_010')?.verified, false, 'DevLys 010 live typing must stay gated without verified fonts');
+
+    // D. Hardened DOCX & PDF Parser Tests (magic bytes, XML entities, zip archive extraction, encrypted PDF)
+    assert.equal(decodeXmlEntities('A &amp; B &lt;C&gt; &quot;D&quot; &apos;E&apos; &#x0915; &#65;'), 'A & B <C> "D" \'E\' क A');
+    assert.equal(hasPdfMagicBytes(new TextEncoder().encode('%PDF-1.7')), true);
+    assert.equal(hasPdfMagicBytes(new TextEncoder().encode('NOTAPDF')), false);
+    assert.equal(hasZipMagicBytes(new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0x00])), true);
+    assert.equal(hasZipMagicBytes(new TextEncoder().encode('NOTAZIP')), false);
+
+    // Build a real in-memory DOCX ZIP using fflate and verify entity decoding & Hindi Unicode
+    const docXml =
+      '<w:document><w:body>' +
+      '<w:p><w:r><w:t>SSC &amp; CPCT typing test requires accuracy &gt; 95% with &quot;clean&quot; spacing across every single paragraph.</w:t></w:r></w:p>' +
+      '<w:p><w:r><w:t>भारत &#x0915; &#x0916; एक महान राष्ट्र है और नियमित अभ्यास से गति बढ़ती है।</w:t></w:r></w:p>' +
+      '</w:body></w:document>';
+    const zippedDocx = zipSync({
+      'word/document.xml': new TextEncoder().encode(docXml)
+    });
+    const parsedDocx = await parsePassageFile({
+      name: 'verified_exam.docx',
+      size: zippedDocx.byteLength,
+      arrayBuffer: async () => zippedDocx.buffer.slice(zippedDocx.byteOffset, zippedDocx.byteOffset + zippedDocx.byteLength)
+    });
+    assert.equal(parsedDocx.isValid, true, 'Real zipped DOCX must parse cleanly');
+    assert.ok(parsedDocx.text.includes('SSC & CPCT'), 'DOCX must decode &amp; entity');
+    assert.ok(parsedDocx.text.includes('> 95%'), 'DOCX must decode &gt; entity');
+    assert.ok(parsedDocx.text.includes('"clean"'), 'DOCX must decode &quot; entities');
+    assert.ok(parsedDocx.text.includes('भारत क ख'), 'DOCX must decode Devanagari hex XML entities');
+
+    // Spoofed PDF magic-byte rejection
+    const spoofedPdf = await parsePassageFile({
+      name: 'fake.pdf',
+      size: 40,
+      arrayBuffer: async () => new TextEncoder().encode('This is plain text pretending to be PDF').buffer
+    });
+    assert.equal(spoofedPdf.isValid, false);
+    assert.ok(spoofedPdf.error?.includes('Invalid PDF file signature'));
+
+    // Encrypted PDF clear error message
+    const encPdf = await parsePassageFile({
+      name: 'locked.pdf',
+      size: 80,
+      arrayBuffer: async () => new TextEncoder().encode('%PDF-1.7\n1 0 obj << /Encrypt 2 0 R >> endobj').buffer
+    });
+    assert.equal(encPdf.isValid, false);
+    assert.ok(encPdf.error?.toLowerCase().includes('encrypted') || encPdf.error?.toLowerCase().includes('password'));
+
+    // Direct parseDocxDocumentXml deleted-revision exclusion
+    assert.equal(
+      parseDocxDocumentXml('<w:p><w:r><w:t>Keep</w:t></w:r><w:del><w:r><w:t>Remove</w:t></w:r></w:del></w:p>'),
+      'Keep'
+    );
+
+    // E. Expanded original passage library integrity (85 passages, zero duplicate IDs)
+    assert.equal(PASSAGES_DATA.length, 85, 'Expanded library must have 85 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 85, 'All passage IDs must be unique');
+    assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
+    assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
+
+    // F. Coach Preferences, 30-Day Training Plan & Resume Draft
+    assert.equal(THIRTY_DAY_TRAINING_PLAN.length, 30, '30-day training plan must contain 30 days');
+    StorageService.saveCoachPreferences({
+      dailyGoalMinutes: 25,
+      dailyGoalTests: 3,
+      targetWpm: 40,
+      targetAccuracy: 96,
+      completedPlanDays: [1, 2, 3],
+      planStartedDate: '2026-12-23'
+    });
+    const loadedPrefs = StorageService.getCoachPreferences();
+    assert.equal(loadedPrefs.dailyGoalMinutes, 25);
+    assert.equal(loadedPrefs.completedPlanDays.length, 3);
+
+    StorageService.saveResumeDraft({
+      examId: 'cpct',
+      language: 'english',
+      durationSeconds: 900,
+      layout: 'remington_gail',
+      passageId: 'eng-free-01',
+      passageTitle: 'Welcome to Typing Wallah',
+      typedText: 'Typing speed is not',
+      elapsedSeconds: 42,
+      scoringMode: 'practice',
+      savedAt: Date.now()
+    });
+    const draft = StorageService.getResumeDraft();
+    assert.ok(draft && draft.typedText === 'Typing speed is not' && draft.elapsedSeconds === 42);
+    StorageService.clearResumeDraft();
+    assert.equal(StorageService.getResumeDraft(), null);
+
+    // G. Scoped PWA cache exclusions (Auth, Firebase, API, Analytics MUST bypass cache)
+    assert.equal(shouldBypassPwaCache('/api/results/verify'), true);
+    assert.equal(shouldBypassPwaCache('https://firestore.googleapis.com/v1/projects/test'), true);
+    assert.equal(shouldBypassPwaCache('https://identitytoolkit.googleapis.com/v1/accounts'), true);
+    assert.equal(shouldBypassPwaCache('https://securetoken.googleapis.com/v1/token'), true);
+    assert.equal(shouldBypassPwaCache('https://www.google-analytics.com/g/collect'), true);
+    assert.equal(shouldBypassPwaCache('/assets/index.js'), false);
+
+    // H. Verified Hindi layout SEO routes
+    assert.equal(parseRouteFromPath('/remington-gail-hindi-typing').page, 'remington-gail-typing');
+    assert.equal(parseRouteFromPath('/remington-cbi-hindi-typing').page, 'remington-cbi-typing');
+    assert.equal(parseRouteFromPath('/inscript-hindi-typing').page, 'inscript-typing');
+
+    // I. Leaderboard separation verification
+    const lbSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
+    assert.ok(lbSrc.includes('serverVerified === true'), 'LeaderboardPage must gate global ranks strictly to server-verified scores');
+    assert.ok(lbSrc.includes('leaderboard-local-practice-section'), 'LeaderboardPage must separate local practice records');
+
+    console.log('✓ Test 34 passed: V15 end-to-end daily challenge, font round-trip, hardened DOCX/PDF, expanded passages, coach/resume, PWA scope & verified SEO routes');
+    } finally {
+      if (prevLocalStorage === undefined) {
+        delete (globalThis as { localStorage?: Storage }).localStorage;
+      } else {
+        (globalThis as { localStorage?: Storage }).localStorage = prevLocalStorage;
+      }
+    }
+  }
+
+  // 35. V16 Stability, Security & Regression Suite
+  {
+    // A. Security overrides present in package.json
+    const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf-8')) as {
+      overrides?: Record<string, unknown>;
+    };
+    assert.ok(pkg.overrides?.['websocket-driver'], 'websocket-driver patched override required');
+    assert.ok(pkg.overrides?.['ws'], 'ws patched override required');
+    assert.ok(pkg.overrides?.['glob'], 'glob patched override required');
+    assert.ok(pkg.overrides?.['@babel/core'], 'babel semver@6 patched override required');
+
+    // B. Hindi Font Converter V16 regressions: comma round-trip & English auto-convert safety
+    const bharatCommaKruti = unicodeToKrutiDev('भारत,');
+    assert.equal(bharatCommaKruti, 'Hkkjr]', 'भारत, must encode comma as authentic Kruti Dev ]');
+    assert.equal(krutiDevToUnicode(bharatCommaKruti), 'भारत,', 'भारत, must NEVER round-trip to भारतए');
+    const sentenceComma = 'राम, श्याम और मोहन।';
+    assert.equal(krutiDevToUnicode(unicodeToKrutiDev(sentenceComma)), sentenceComma, 'Multi-word Hindi comma sentence must round-trip losslessly');
+
+    for (const sample of ['fiscal', 'fifteen', "O'Connor", "don't", 'final report']) {
+      const det = detectEncodingDetailed(sample);
+      assert.equal(det.encoding, 'english', `"${sample}" must be classified as english, got ${det.encoding}`);
+      const autoRes = convertHindiFontDetailed(sample, 'kruti_to_unicode', { sourceEncoding: 'auto' });
+      assert.equal(autoRes.output, sample, `Auto converter must NEVER scramble "${sample}"`);
+    }
+
+    // Also verify low-confidence ambiguous string is NOT auto-converted
+    const lowConfAmbig = convertHindiFontDetailed('zzqZ', 'kruti_to_unicode', { sourceEncoding: 'auto' });
+    if (lowConfAmbig.confidence === 'low') {
+      assert.equal(lowConfAmbig.output, 'zzqZ', 'Low-confidence auto-detection must refuse auto-conversion');
+    }
+
+    // Verified Hindi conjuncts, matras, nukta & numerals
+    for (const word of ['क्यों', 'प्रक्रिया', 'शिक्षा', 'ऐनक', 'अङ्ग', 'ॐ', 'अभ्यास']) {
+      assert.equal(krutiDevToUnicode(unicodeToKrutiDev(word)), word, `Round-trip failed for "${word}"`);
+    }
+
+    // C. DOCX tab & word-boundary preservation regression
+    const tabXml =
+      '<w:p><w:r><w:t>hello</w:t></w:r><w:r><w:tab/></w:r><w:r><w:t>world</w:t></w:r></w:p>';
+    assert.equal(parseDocxDocumentXml(tabXml), 'hello world', 'DOCX <w:tab/> must preserve word boundary');
+    const attrTabXml =
+      '<w:p><w:r><w:t>SSC</w:t></w:r><w:r><w:tab w:val="left"/></w:r><w:r><w:t>CHSL</w:t></w:r><w:r><w:br/></w:r><w:r><w:t>CPCT</w:t></w:r></w:p>';
+    assert.equal(parseDocxDocumentXml(attrTabXml), 'SSC CHSL\nCPCT', 'DOCX attributed tab and line break must be preserved');
+
+    // D. Resume Practice autosave & restore + Daily Challenge locking/completion invariants
+    const engineSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(engineSrc.includes('draftSnapshotRef'), 'Autosave must use ref snapshot to avoid 250ms timer cancellation');
+    assert.ok(engineSrc.includes("window.addEventListener('pagehide'"), 'Autosave must flush on pagehide');
+    assert.ok(engineSrc.includes('setIsActive(true);\n        setIsPaused(true);'), 'Restored draft must be active AND paused so Resume button appears');
+    assert.ok(engineSrc.includes('isDailyChallengeLocked'), 'Daily Challenge controls must be locked');
+    assert.ok(engineSrc.includes('completedFullTimer || completedFullPassage'), 'Daily Challenge must reject 5s early submit');
+
+    const dailySrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/DailyChallengePage.tsx'), 'utf-8');
+    assert.ok(dailySrc.includes('setTodayStr'), 'DailyChallengePage must handle midnight rollover');
+
+    // E. PDF resource cleanup & PWA precache exclusions
+    const parserSrc = fs.readFileSync(path.join(process.cwd(), 'src/utils/filePassageParser.ts'), 'utf-8');
+    assert.ok(parserSrc.includes('finally') && parserSrc.includes('destroyableTask.destroy'), 'PDF.js must destroy loadingTask in finally block');
+    assert.ok(parserSrc.includes('cleanupPage.cleanup?.()'), 'PDF.js must clean up pages after extraction');
+
+    const viteCfg = fs.readFileSync(path.join(process.cwd(), 'vite.config.ts'), 'utf-8');
+    assert.ok(viteCfg.includes("cacheId: 'typingwallah-v16'"), 'PWA must set versioned cacheId');
+    assert.ok(viteCfg.includes('**/pdf.worker*.mjs') && viteCfg.includes('**/vendor-pdfjs*.js'), 'PWA precache must exclude large optional PDF assets');
+
+    // F. Long exam-sized passage coverage (10/15-min English & Hindi)
+    const longEng = PASSAGES_DATA.filter((p) => p.language === 'english' && p.wordCount >= 300);
+    const longHin = PASSAGES_DATA.filter((p) => p.language === 'hindi' && p.wordCount >= 200);
+    assert.ok(longEng.length >= 8, `Expected >= 8 long English passages (300+ words), got ${longEng.length}`);
+    assert.ok(longHin.length >= 12, `Expected >= 12 long Hindi passages (200+ words), got ${longHin.length}`);
+
+    console.log('✓ Test 35 passed: V16 security overrides, resume autosave/restore, daily challenge lock/completion, Hindi comma/English safety, DOCX tabs, PDF cleanup & PWA precache rules');
+  }
+
+  // ==========================================
+  // Test 36: V17 Final Stability Patch Regressions
+  // ==========================================
+  {
+    // A. Lazy document parser imports (offline typing without PDF.js / fflate)
+    const pasteModalSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/PastePassageModal.tsx'), 'utf-8');
+    const customPageSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/CustomTypingTestPage.tsx'), 'utf-8');
+    const parserSrc = fs.readFileSync(path.join(process.cwd(), 'src/utils/filePassageParser.ts'), 'utf-8');
+
+    assert.ok(!/^import\s+.*from\s+['"]\.\.\/utils\/filePassageParser['"]/m.test(pasteModalSrc), 'PastePassageModal must not statically import filePassageParser');
+    assert.ok(pasteModalSrc.includes("await import('../utils/filePassageParser')"), 'PastePassageModal must dynamically import filePassageParser');
+    assert.ok(!/^import\s+.*from\s+['"]\.\.\/utils\/filePassageParser['"]/m.test(customPageSrc), 'CustomTypingTestPage must not statically import filePassageParser');
+    assert.ok(customPageSrc.includes("await import('../utils/filePassageParser')"), 'CustomTypingTestPage must dynamically import filePassageParser');
+    assert.ok(!/^import\s+.*from\s+['"]fflate['"]/m.test(parserSrc), 'filePassageParser must not statically import fflate');
+    assert.ok(parserSrc.includes("await import('fflate')"), 'extractTextFromDocx must dynamically import fflate');
+
+    // B. Saved practice draft protection (clearResumeDraftIfMatches)
+    const prevLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
+    const memStore = new Map<string, string>();
+    const shimStorage = {
+      getItem: (k: string) => memStore.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        memStore.set(k, String(v));
+      },
+      removeItem: (k: string) => {
+        memStore.delete(k);
+      },
+      clear: () => {
+        memStore.clear();
+      },
+      key: (i: number) => Array.from(memStore.keys())[i] ?? null,
+      get length() {
+        return memStore.size;
+      }
+    } as Storage;
+    (globalThis as { localStorage?: Storage }).localStorage = shimStorage;
+    try {
+      StorageService.clearResumeDraft();
+      StorageService.saveResumeDraft({
+        examId: 'cpct',
+        language: 'english',
+        durationSeconds: 300,
+        layout: 'remington_gail',
+        passageId: 'saved-draft-passage-1',
+        passageTitle: 'Saved Draft',
+        typedText: 'hello world draft text',
+        elapsedSeconds: 42,
+        scoringMode: 'practice',
+        wordLimit: 'all',
+        backspaceCount: 1,
+        keystrokesCount: 22,
+        savedAt: Date.now()
+      });
+      StorageService.clearResumeDraftIfMatches('unrelated-daily-challenge-passage');
+      assert.ok(StorageService.getResumeDraft()?.passageId === 'saved-draft-passage-1', 'Unrelated completion/reset must NOT delete saved practice draft');
+      StorageService.clearResumeDraftIfMatches('saved-draft-passage-1');
+      assert.equal(StorageService.getResumeDraft(), null, 'Matching passage completion/reset must clear its own saved draft');
+    } finally {
+      if (prevLocalStorage === undefined) {
+        delete (globalThis as { localStorage?: Storage }).localStorage;
+      } else {
+        (globalThis as { localStorage?: Storage }).localStorage = prevLocalStorage;
+      }
+    }
+
+    // C. Hindi converter V17 regressions: semicolons, mixed proper names, numerals
+    const semiSentence = 'अंग्रेजी; हिंदी';
+    const semiKruti = unicodeToKrutiDev(semiSentence);
+    assert.equal(krutiDevToUnicode(semiKruti), semiSentence, '"अंग्रेजी; हिंदी" must round-trip without becoming "अंग्रेजीय हिंदी"');
+    const semiAutoDetail = convertHindiFontDetailed(semiSentence, 'kruti_to_unicode', { sourceEncoding: 'auto' });
+    assert.equal(semiAutoDetail.output, semiSentence, '"अंग्रेजी; हिंदी" in auto mode must remain untouched');
+    const semiExportDetail = convertHindiFontDetailed(semiSentence, 'unicode_to_kruti');
+    assert.ok(semiExportDetail.warnings.some((w) => w.toLowerCase().includes('semicolon')), 'Semicolon export must include honest collision warning');
+
+    const semiNum = 'अंग्रेजी; 2026';
+    assert.equal(
+      krutiDevToUnicode(unicodeToKrutiDev(semiNum), { convertNumbersToDevanagari: true }),
+      'अंग्रेजी; २०२६',
+      'Semicolon + convertNumbersToDevanagari must produce "अंग्रेजी; २०२६"'
+    );
+    assert.equal(
+      krutiDevToUnicode(unicodeToKrutiDev('भारत 2026'), { convertNumbersToDevanagari: true }),
+      'भारत २०२६',
+      '"भारत 2026" with convertNumbersToDevanagari must produce "भारत २०२६"'
+    );
+    assert.equal(
+      krutiDevToUnicode(unicodeToKrutiDev('भारत 2026'), { convertNumbersToDevanagari: false }),
+      'भारत 2026',
+      '"भारत 2026" with convertNumbersToDevanagari=false must preserve ASCII 2026'
+    );
+
+    const mixedName = 'मेरा नाम Ritik है।';
+    assert.equal(
+      krutiDevToUnicode(unicodeToKrutiDev(mixedName)),
+      mixedName,
+      '"मेरा नाम Ritik है।" must preserve English proper noun Ritik on round-trip'
+    );
+    // Ensure authentic Kruti Dev tokens starting with capitals still convert properly
+    assert.equal(krutiDevToUnicode('Hkkjr'), 'भारत');
+    assert.equal(krutiDevToUnicode('O;fDr'), 'व्यक्ति');
+    assert.equal(krutiDevToUnicode('D;k'), 'क्या');
+    assert.equal(krutiDevToUnicode('VkbZfix'), 'टाईपिग');
+    assert.equal(krutiDevToUnicode('Vkbfiax'), 'टाइपिंग');
+    assert.equal(krutiDevToUnicode('LFkku'), 'स्थान');
+
+    // Verify authentic Kruti Dev semicolon-as-य is NOT broken
+    assert.equal(krutiDevToUnicode('Hkkjrh;'), 'भारतीय');
+    assert.equal(krutiDevToUnicode('le;'), 'समय');
+    assert.equal(krutiDevToUnicode('dk;Z'), 'कार्य');
+
+    // D. PDF.js loadingTask.destroy() lifecycle cleanup
+    const awaitPromiseIdx = parserSrc.indexOf('await loadingTask.promise');
+    const finallyIdx = parserSrc.indexOf('destroyableTask.destroy', awaitPromiseIdx);
+    const tryBeforePromiseIdx = parserSrc.lastIndexOf('try {', awaitPromiseIdx);
+    assert.ok(tryBeforePromiseIdx !== -1 && awaitPromiseIdx > tryBeforePromiseIdx && finallyIdx > awaitPromiseIdx, 'loadingTask.destroy() must wrap await loadingTask.promise in try/finally');
+
+    // E. Daily challenge retry preserves context; next-passage clears it; draft cleared only for non-challenge matching passage
+    const engineSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    const typingPageSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/TypingTestPage.tsx'), 'utf-8');
+    const appSrc = fs.readFileSync(path.join(process.cwd(), 'src/App.tsx'), 'utf-8');
+
+    assert.ok(engineSrc.includes('if (!dailyChallengeContext) {\n      StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'finishTest must only clear matching non-challenge draft');
+    assert.ok(engineSrc.includes('if (clearMatchingDraft === true && !dailyChallengeContext) {\n      StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'handleReset must only clear matching non-challenge draft on explicit reset');
+    assert.ok(engineSrc.includes('onRestart={() => handleReset(false)}'), 'ResultModal restart must preserve dailyChallengeContext and drafts');
+    assert.ok(engineSrc.includes('onClearDailyChallengeContext?.();'), 'Next/custom passage actions must clear dailyChallengeContext');
+    assert.ok(typingPageSrc.includes('onClearDailyChallengeContext={onClearDailyChallengeContext}'), 'TypingTestPage must forward onClearDailyChallengeContext');
+    assert.ok(appSrc.includes('onClearDailyChallengeContext={() => setDailyChallengeContext(null)}'), 'App must wire onClearDailyChallengeContext');
+
+    console.log('✓ Test 36 passed: V17 lazy document parsers, draft isolation, Hindi semicolon/name/numeral fixes, loadingTask.destroy() & challenge retry/next-passage isolation');
+  }
+
+  console.log('\nAll 36 automated test suites passed successfully!');
 }
 
 runTypingEngineTests().catch((err) => {

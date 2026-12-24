@@ -7,7 +7,9 @@ import {
   Passage,
   DailyChallengeEntry,
   DailyChallengeState,
-  SessionDiagnostics
+  SessionDiagnostics,
+  ResumePracticeDraft,
+  CoachPreferences
 } from '../types';
 import { getCachedAuth, getFirebaseDb, withFirestoreTimeout } from './firebase';
 import {
@@ -32,7 +34,9 @@ const STORAGE_KEYS = {
   USER_PASTED_PASSAGE: 'typing_wallah_user_pasted_passage',
   USER_PASTED_LIBRARY: 'typing_wallah_user_pasted_library_v1',
   DAILY_CHALLENGE: 'typing_wallah_daily_challenge_v1',
-  DIAGNOSTICS: 'typing_wallah_recent_diagnostics_v1'
+  DIAGNOSTICS: 'typing_wallah_recent_diagnostics_v1',
+  RESUME_DRAFT: 'typing_wallah_resume_draft_v1',
+  COACH_PREFS: 'typing_wallah_coach_prefs_v1'
 };
 
 const DEFAULT_PROFILE: UserProfile = {
@@ -1236,31 +1240,71 @@ export const StorageService = {
 
   recordDailyChallengeCompletion(
     entry: Omit<DailyChallengeEntry, 'completedAt'>
-  ): DailyChallengeState {
+  ): { state: DailyChallengeState; streakIncremented: boolean; isNewPersonalBest: boolean } {
     const current = this.getDailyChallengeState();
     const completedAt = Date.now();
-    const fullEntry: DailyChallengeEntry = {
-      ...entry,
-      completedAt
-    };
 
-    const { newStreak } = computeNextStreak({
+    // Check existing entry for same date + language so retries preserve personal best & increment attempts
+    const existingSameDay = current.history.find(
+      (h) => h.date === entry.date && h.language === entry.language
+    );
+    const hasAnyCompletedOnDate = current.history.some((h) => h.date === entry.date);
+
+    const effectiveLastDate =
+      hasAnyCompletedOnDate && current.lastCompletedDate === entry.date
+        ? entry.date
+        : current.lastCompletedDate;
+
+    const { newStreak, streakIncremented } = computeNextStreak({
       currentStreak: current.currentStreak,
-      lastCompletedDate: current.lastCompletedDate,
+      lastCompletedDate: effectiveLastDate,
       completionDate: entry.date
     });
 
-    const bestStreak = Math.max(current.bestStreak, newStreak);
-    // Remove duplicate entry for the same date & language if retried
+    // Guard against duplicate streak increments if the same date already appears anywhere in history
+    const safeStreakIncremented = hasAnyCompletedOnDate ? false : streakIncremented;
+    const safeNewStreak = hasAnyCompletedOnDate
+      ? Math.max(1, current.currentStreak)
+      : newStreak;
+
+    const prevBestWpm = existingSameDay
+      ? Math.max(existingSameDay.bestNetWpm ?? existingSameDay.netWpm, existingSameDay.netWpm)
+      : 0;
+    const prevBestAcc = existingSameDay
+      ? Math.max(existingSameDay.bestAccuracy ?? existingSameDay.accuracy, existingSameDay.accuracy)
+      : 0;
+    const isNewPersonalBest =
+      !existingSameDay ||
+      entry.netWpm > prevBestWpm ||
+      (entry.netWpm === prevBestWpm && entry.accuracy > prevBestAcc);
+
+    const bestNetWpm = isNewPersonalBest ? entry.netWpm : prevBestWpm;
+    const bestAccuracy = isNewPersonalBest ? entry.accuracy : prevBestAcc;
+
+    const fullEntry: DailyChallengeEntry = {
+      ...entry,
+      bestNetWpm,
+      bestAccuracy,
+      netWpm: bestNetWpm,
+      accuracy: bestAccuracy,
+      passed: Boolean(entry.passed || existingSameDay?.passed),
+      attempts: (existingSameDay?.attempts || 0) + 1,
+      completedAt
+    };
+
+    const bestStreak = Math.max(current.bestStreak, safeNewStreak);
     const filteredHistory = current.history.filter(
       (h) => !(h.date === entry.date && h.language === entry.language)
     );
     const updatedHistory = [fullEntry, ...filteredHistory].slice(0, 100);
 
     const nextState: DailyChallengeState = {
-      currentStreak: newStreak,
+      currentStreak: safeNewStreak,
       bestStreak,
-      lastCompletedDate: entry.date,
+      lastCompletedDate:
+        !current.lastCompletedDate || entry.date >= current.lastCompletedDate
+          ? entry.date
+          : current.lastCompletedDate,
       history: updatedHistory
     };
 
@@ -1271,12 +1315,109 @@ export const StorageService = {
         console.warn('Failed to save daily challenge state locally:', e);
       }
     }
-    return nextState;
+    if (typeof window !== 'undefined') {
+      try {
+        window.dispatchEvent(new CustomEvent('tw:daily-challenge-updated'));
+      } catch {
+        // Ignore in non-DOM test environments
+      }
+    }
+    return { state: nextState, streakIncremented: safeStreakIncremented, isNewPersonalBest };
   },
 
   resetDailyChallengeStateForTesting(): void {
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(STORAGE_KEYS.DAILY_CHALLENGE);
+    }
+  },
+
+  // --- Resume Practice Draft (Strictly Browser-Local) ---
+  saveResumeDraft(draft: ResumePracticeDraft): void {
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(STORAGE_KEYS.RESUME_DRAFT, JSON.stringify(draft));
+    } catch {
+      // Non-fatal storage quota error
+    }
+  },
+
+  getResumeDraft(): ResumePracticeDraft | null {
+    if (typeof localStorage === 'undefined') return null;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.RESUME_DRAFT);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as ResumePracticeDraft;
+      if (!parsed || !parsed.passageId || !parsed.typedText) return null;
+      // Expire stale drafts older than 7 days
+      if (Date.now() - (parsed.savedAt || 0) > 7 * 24 * 60 * 60 * 1000) {
+        localStorage.removeItem(STORAGE_KEYS.RESUME_DRAFT);
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
+  },
+
+  clearResumeDraft(): void {
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.removeItem(STORAGE_KEYS.RESUME_DRAFT);
+    } catch {
+      // Non-fatal
+    }
+  },
+
+  clearResumeDraftIfMatches(passageId: string): void {
+    if (typeof localStorage === 'undefined' || !passageId) return;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.RESUME_DRAFT);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<ResumePracticeDraft> | null;
+      if (parsed?.passageId === passageId) {
+        localStorage.removeItem(STORAGE_KEYS.RESUME_DRAFT);
+      }
+    } catch {
+      // Leave existing draft intact on unexpected parse errors
+    }
+  },
+
+  // --- Typing Coach Preferences & 30-Day Plan (Strictly Browser-Local) ---
+  getCoachPreferences(): CoachPreferences {
+    const defaults: CoachPreferences = {
+      dailyGoalMinutes: 15,
+      dailyGoalTests: 2,
+      targetWpm: 35,
+      targetAccuracy: 95,
+      completedPlanDays: [],
+      planStartedDate: getTodayDateString()
+    };
+    if (typeof localStorage === 'undefined') return defaults;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.COACH_PREFS);
+      if (!raw) return defaults;
+      const parsed = JSON.parse(raw) as Partial<CoachPreferences>;
+      return {
+        dailyGoalMinutes: Math.max(5, Math.min(180, Number(parsed.dailyGoalMinutes) || defaults.dailyGoalMinutes)),
+        dailyGoalTests: Math.max(1, Math.min(20, Number(parsed.dailyGoalTests) || defaults.dailyGoalTests)),
+        targetWpm: Math.max(15, Math.min(120, Number(parsed.targetWpm) || defaults.targetWpm)),
+        targetAccuracy: Math.max(80, Math.min(100, Number(parsed.targetAccuracy) || defaults.targetAccuracy)),
+        completedPlanDays: Array.isArray(parsed.completedPlanDays)
+          ? Array.from(new Set(parsed.completedPlanDays.filter((d) => Number.isInteger(d) && d >= 1 && d <= 30))).sort((a, b) => a - b)
+          : [],
+        planStartedDate: typeof parsed.planStartedDate === 'string' ? parsed.planStartedDate : defaults.planStartedDate
+      };
+    } catch {
+      return defaults;
+    }
+  },
+
+  saveCoachPreferences(prefs: CoachPreferences): void {
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(STORAGE_KEYS.COACH_PREFS, JSON.stringify(prefs));
+    } catch {
+      // Non-fatal
     }
   },
 

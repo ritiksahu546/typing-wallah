@@ -162,6 +162,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  id="footer-nav-remington-gail"
+                  {...makeLinkProps('remington-gail-typing')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Remington GAIL Hindi Typing
+                </a>
+              </li>
+              <li>
+                <a
+                  id="footer-nav-remington-cbi"
+                  {...makeLinkProps('remington-cbi-typing')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Remington CBI Hindi Typing
+                </a>
+              </li>
+              <li>
+                <a
+                  id="footer-nav-inscript"
+                  {...makeLinkProps('inscript-typing')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  InScript (BIS IS 13194) Typing
+                </a>
+              </li>
+              <li>
+                <a
                   id="footer-nav-english"
                   {...makeLinkProps('english-typing')}
                   className="hover:text-blue-400 transition-colors text-left"

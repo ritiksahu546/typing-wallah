@@ -1,4 +1,5 @@
 import express from 'express';
+import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -78,6 +79,7 @@ function sendStaticTextFile(res: express.Response, filePath: string, contentType
 async function startServer() {
   const serverLib = await loadServerLib();
   const app = express();
+  const httpServer = http.createServer(app);
 
   app.disable('x-powered-by');
 
@@ -352,7 +354,10 @@ async function startServer() {
     // Development mode: mount Vite middleware inside Express
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer }
+      },
       appType: 'custom'
     });
 
@@ -435,7 +440,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`[typing-wallah] Express server running in ${IS_PROD ? 'production' : 'development'} mode on http://0.0.0.0:${PORT}`);
   });
 }
