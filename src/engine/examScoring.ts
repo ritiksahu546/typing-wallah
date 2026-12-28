@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 59 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 61 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -78,7 +78,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'brazil-concurso-administrativo': 'Brazil Concurso Administrativo (Edital-Set): no single national typing minimum, each edital sets duration, toques líquidos formula and error cost, FGV format about 1,800 characters in 11 minutes marked out of 10; practice benchmark 120 toques líquidos a minute (24 WPM equivalent) Portuguese at 95 percent accuracy',
   'brazil-escrivao-policia-civil': 'Brazil Escrivão Polícia Civil (Edital-Set): published examples 100-140 toques líquidos a minute with 2-3 toques deducted per error, no single national figure; practice benchmark 140 toques líquidos a minute (28 WPM equivalent) Portuguese at 97 percent accuracy',
   'thailand-clerical-officer': 'Thailand Clerical Officer เจ้าพนักงานธุรการ (Announcement-Set): no single national cutoff, published examples Thai 25 / English 25 net words a minute and government-employee clerical Thai 20 / English 15; old OCSC formula 4 Thai keystrokes = 1 word minus 10 words per wrong word, practice benchmark Thai 25 net words a minute, spaced-word passages, Kedmanee',
-  'thailand-meeting-report-officer': 'Thailand Meeting Report Officer เจ้าพนักงานจัดทำรายงานการประชุม (Announcement-Set): published example Thai 35 / English 25 net words a minute, no single national cutoff; old OCSC formula 4 Thai keystrokes = 1 word minus 10 words per wrong word, practice benchmark Thai 35 net words a minute, spaced-word passages, Kedmanee'
+  'thailand-meeting-report-officer': 'Thailand Meeting Report Officer เจ้าพนักงานจัดทำรายงานการประชุม (Announcement-Set): published example Thai 35 / English 25 net words a minute, no single national cutoff; old OCSC formula 4 Thai keystrokes = 1 word minus 10 words per wrong word, practice benchmark Thai 35 net words a minute, spaced-word passages, Kedmanee',
+  'vietnam-van-thu-hanh-chinh': 'Vietnam Văn Thư / Hành Chính Văn Phòng (No Verified National Cutoff): the công chức exam has no standard typing stage (vòng 1 MCQ, vòng 2 written professional paper) and no official speed figure is published; practice benchmark 40 WPM Vietnamese at 95 percent accuracy, Telex input',
+  'vietnam-thu-ky-y-khoa': 'Vietnam Thư Ký / Thư Ký Y Khoa (Employer-Set): thư ký văn phòng textbook standard 60-70 chữ a minute, hospital hành chính / thư ký y khoa advert evidence 50 từ a minute ten-finger; practice benchmark 50 WPM Vietnamese at 95 percent accuracy, Telex input'
 };
 
 export interface DetailedMistakes {
@@ -1422,6 +1424,34 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Announcement-example pace met! OCSC-style net speed ${netWpm} Thai words a minute reaches the Thailand ${isMeeting ? 'meeting-report officer' : 'clerical officer'} published example (${reqSpeed} net words a minute). Verify your exact announcement; Thailand has no single national cutoff.`
         : `OCSC-style net speed ${netWpm} Thai words a minute is below the published example of ${reqSpeed} net words a minute. Remember one wrong word deducts ten words, so protect accuracy, train full 5-minute Thai passages on a Kedmanee keyboard and verify your exact announcement.`;
+      break;
+    }
+
+    case 'vietnam-van-thu-hanh-chinh':
+    case 'vietnam-thu-ky-y-khoa': {
+      // Vietnam: no verified national typing cutoff.
+      // The công chức exam has no standard typing
+      // stage; employer evidence runs 50-60 từ a
+      // minute for thư ký roles. Practice benchmarks
+      // are site standards, disclosed as such.
+      const isThuKy = examId === 'vietnam-thu-ky-y-khoa';
+      const reqSpeed = isThuKy ? 50 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isThuKy
+        ? 'Vietnam Thư Ký / Thư Ký Y Khoa (50 WPM Vietnamese Practice Benchmark, 95 Percent Accuracy, 5-Minute Telex Copy Practice, Employer-Set Standard)'
+        : 'Vietnam Văn Thư / Hành Chính Văn Phòng (40 WPM Vietnamese Practice Benchmark, 95 Percent Accuracy, 5-Minute Telex Copy Practice, No Verified National Cutoff)';
+      targetSpeed = reqSpeed;
+      // Vietnamese từ are short syllables, so count
+      // actual typed words, not chars/5, to match the
+      // từ a minute employer figures.
+      const typedWordsVietnam = normTyped.trim() ? normTyped.trim().split(/\s+/).length : 0;
+      const netWordsVietnam = Math.max(0, typedWordsVietnam - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsVietnam / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Vietnam ${isThuKy ? 'Thư Ký / Thư Ký Y Khoa' : 'Văn Thư / Hành Chính Văn Phòng'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact recruitment notice; Vietnam has no verified national typing cutoff.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute Vietnamese passages with Telex input, protect tone marks, and verify your exact recruitment notice.`;
       break;
     }
 

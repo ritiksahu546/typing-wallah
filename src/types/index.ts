@@ -78,7 +78,9 @@ export type ExamId =
   | 'brazil-concurso-administrativo'
   | 'brazil-escrivao-policia-civil'
   | 'thailand-clerical-officer'
-  | 'thailand-meeting-report-officer';
+  | 'thailand-meeting-report-officer'
+  | 'vietnam-van-thu-hanh-chinh'
+  | 'vietnam-thu-ky-y-khoa';
 
 export interface ExamInfo {
   id: ExamId;

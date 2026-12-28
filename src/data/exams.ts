@@ -2921,6 +2921,94 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with OCSC or any Thai agency?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official announcement.' }
     ],
     relatedExams: ['thailand-clerical-officer', 'indonesia-court-transcriber', 'korea-word-processor']
+  },
+  'vietnam-van-thu-hanh-chinh': {
+    id: 'vietnam-van-thu-hanh-chinh',
+    name: 'Vietnam Văn Thư / Hành Chính',
+    fullName: 'Vietnam Văn Thư / Hành Chính Văn Phòng Vietnamese Typing Test (No Verified National Cutoff)',
+    shortTag: 'Vietnam Văn Thư',
+    slug: 'vietnam-van-thu-hanh-chinh',
+    conductedBy: 'Each Vietnamese agency or employer through its own recruitment notice; Bộ Nội vụ (Ministry of Home Affairs) công chức framework',
+    category: 'international',
+    state: 'Vietnam',
+    posts: ['Nhân viên văn thư', 'Chuyên viên hành chính văn phòng', 'Nhân viên lưu trữ'],
+    typingRequired: true,
+    skillTestType: 'No Verified National Cutoff; Công Chức Exam Has No Standard Typing Stage, Practice Benchmark 40 WPM Vietnamese at 95 Percent Accuracy (5-Minute Telex Practice Format)',
+    overview:
+      'Twenty-sixth international country on TypingWallah. Honest pattern first: Vietnam has no verified national typing cutoff. The công chức civil service exam has no standard typing stage; vòng một is multiple choice kiến thức chung and ngoại ngữ, vòng hai is a written professional paper, and văn thư and lưu trữ posts test professional content without publishing a speed figure. Competitor claims of a statutory thirty five WPM were not verified against an official source and are not repeated here. Real office work still needs speed: văn thư staff register, draft and archive công văn all day, and names, dates and document numbers must be exact. Practice here uses a five minute Vietnamese format with Telex input against a forty WPM benchmark at ninety five percent accuracy, with original passages about văn thư, công văn thể thức and lưu trữ số hóa. Tone marks are the real skill, especially dấu hỏi against dấu ngã. Always verify requirements in your exact recruitment notice.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No verified national cutoff; công chức exam has no standard typing stage. Practice benchmark here is 40 WPM Vietnamese at 95 percent accuracy with Telex input',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact recruitment notice)',
+    passageType: 'Văn Thư, Công Văn Thể Thức and Lưu Trữ in Vietnamese with full diacritics (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.moha.gov.vn',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No verified national typing cutoff; the công chức exam has no standard typing stage',
+      'Vòng 1 MCQ kiến thức chung + ngoại ngữ, vòng 2 written professional paper; no speed figure published',
+      'Employer office work still needs fast, exact Vietnamese typing with Telex or VNI input',
+      'Vietnamese 5-minute practice at the 40 WPM / 95 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean Vietnamese words with tone marks exact.',
+      'Use Telex or VNI input (UniKey) and protect dấu hỏi against dấu ngã.',
+      'Names, dates and document numbers count strictly in văn thư work.',
+      'Verify requirements in your exact recruitment notice before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Vietnam văn thư post need?', answer: 'No official national figure is published. The công chức exam has no standard typing stage, so any speed requirement comes from your exact recruitment notice or employer. Practice here benchmarks 40 WPM Vietnamese at 95 percent accuracy.' },
+      { question: 'Is there a statutory 35 WPM rule for Vietnamese civil servants?', answer: 'That competitor claim was not verified against an official source. The published công chức format is vòng 1 multiple choice and vòng 2 a written professional paper, with no typing speed figure.' },
+      { question: 'Is TypingWallah affiliated with Bộ Nội vụ or any Vietnamese agency?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official recruitment notice.' }
+    ],
+    relatedExams: ['vietnam-thu-ky-y-khoa', 'thailand-clerical-officer', 'malaysia-spa-pembantu-tadbir']
+  },
+  'vietnam-thu-ky-y-khoa': {
+    id: 'vietnam-thu-ky-y-khoa',
+    name: 'Vietnam Thư Ký / Thư Ký Y Khoa',
+    fullName: 'Vietnam Thư Ký Văn Phòng / Thư Ký Y Khoa Vietnamese Typing Test (Employer-Set)',
+    shortTag: 'Vietnam Thư Ký',
+    slug: 'vietnam-thu-ky-y-khoa',
+    conductedBy: 'Each Vietnamese hospital, clinic or employer through its own recruitment notice',
+    category: 'international',
+    state: 'Vietnam',
+    posts: ['Thư ký văn phòng', 'Thư ký y khoa', 'Nhân viên hành chính bệnh viện'],
+    typingRequired: true,
+    skillTestType: 'Employer-Set Standard; Hospital Advert Evidence 50 Từ a Minute Ten-Finger, Practice Benchmark 50 WPM Vietnamese at 95 Percent Accuracy (5-Minute Telex Practice Format)',
+    overview:
+      'Twenty-sixth international country on TypingWallah, second Vietnam profile. Thư ký work is where Vietnamese typing speed is really tested by employers: thư ký văn phòng textbook standard runs sixty to seventy chữ a minute, job-spec examples ask about sixty từ a minute, and a hospital hành chính and thư ký y khoa advert asked fifty từ a minute ten-finger because reception desks process hundreds of patients with names, birth dates and bảo hiểm y tế card numbers that must be exact. There is still no verified national cutoff; each hospital or employer sets its own figure in its recruitment notice. Practice here uses a five minute Vietnamese format with Telex input against a fifty WPM benchmark at ninety five percent accuracy, with original passages about thư ký lịch họp, hồ sơ bệnh án điện tử and luyện tập kỷ luật. Protect tone marks and numbers first; one wrong digit in a card number causes real trouble at payment. Always verify the figure in your exact recruitment notice.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'Employer-set standard; hospital advert evidence 50 từ a minute ten-finger, textbook thư ký standard 60-70 chữ a minute. Practice benchmark here is 50 WPM Vietnamese at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact recruitment notice)',
+    passageType: 'Thư Ký Văn Phòng, Hồ Sơ Bệnh Án and Luyện Tập in Vietnamese with full diacritics (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.moha.gov.vn',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Employer-set standard; no verified national typing cutoff',
+      'Hospital thư ký y khoa advert evidence: 50 từ a minute, ten-finger typing',
+      'Thư ký văn phòng textbook standard 60-70 chữ a minute; job specs around 60 từ a minute',
+      'Vietnamese 5-minute practice at the 50 WPM / 95 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean Vietnamese words with tone marks exact.',
+      'Use Telex or VNI input (UniKey); train names, birth dates and card numbers strictly.',
+      'Accuracy beats raw speed in hồ sơ bệnh án work; one wrong digit blocks payment.',
+      'Verify the speed figure in your exact hospital or employer recruitment notice.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a thư ký y khoa need?', answer: 'It is employer-set. A hospital hành chính / thư ký y khoa advert asked 50 từ a minute ten-finger, and thư ký văn phòng textbooks put the professional standard at 60-70 chữ a minute. Verify your exact recruitment notice.' },
+      { question: 'Why is the thư ký benchmark higher than văn thư?', answer: 'Reception and biên bản work happens live: patients queue at peak hours and meeting minutes must be finished the same day, so employers test speed directly.' },
+      { question: 'Is TypingWallah affiliated with any Vietnamese hospital or agency?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official recruitment notice.' }
+    ],
+    relatedExams: ['vietnam-van-thu-hanh-chinh', 'indonesia-court-transcriber', 'thailand-meeting-report-officer']
   }
 };
 

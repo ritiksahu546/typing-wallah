@@ -3653,5 +3653,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 229,
     "isPro": false
+  },
+  {
+    "id": "vietnam-vanthu-vie-01",
+    "title": "Công tác văn thư và quản lý hồ sơ",
+    "language": "english",
+    "examId": "vietnam-van-thu-hanh-chinh",
+    "targetExams": [
+      "vietnam-van-thu-hanh-chinh"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 276,
+    "isPro": false
+  },
+  {
+    "id": "vietnam-vanthu-vie-02",
+    "title": "Soạn thảo công văn và trình ký đúng thể thức",
+    "language": "english",
+    "examId": "vietnam-van-thu-hanh-chinh",
+    "targetExams": [
+      "vietnam-van-thu-hanh-chinh"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 279,
+    "isPro": false
+  },
+  {
+    "id": "vietnam-vanthu-vie-03",
+    "title": "Lưu trữ hồ sơ và số hóa tài liệu",
+    "language": "english",
+    "examId": "vietnam-van-thu-hanh-chinh",
+    "targetExams": [
+      "vietnam-van-thu-hanh-chinh"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Office Administration",
+    "wordCount": 296,
+    "isPro": false
+  },
+  {
+    "id": "vietnam-thuky-vie-04",
+    "title": "Thư ký văn phòng và lịch làm việc của lãnh đạo",
+    "language": "english",
+    "examId": "vietnam-thu-ky-y-khoa",
+    "targetExams": [
+      "vietnam-thu-ky-y-khoa"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 318,
+    "isPro": false
+  },
+  {
+    "id": "vietnam-thuky-vie-05",
+    "title": "Thư ký y khoa và hồ sơ bệnh án điện tử",
+    "language": "english",
+    "examId": "vietnam-thu-ky-y-khoa",
+    "targetExams": [
+      "vietnam-thu-ky-y-khoa"
+    ],
+    "category": "Syllabus",
+    "domain": "Healthcare Administration",
+    "wordCount": 314,
+    "isPro": false
+  },
+  {
+    "id": "vietnam-thuky-vie-06",
+    "title": "Năm phút năm mươi từ và kỷ luật luyện tập",
+    "language": "english",
+    "examId": "vietnam-thu-ky-y-khoa",
+    "targetExams": [
+      "vietnam-thu-ky-y-khoa"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Office Administration",
+    "wordCount": 319,
+    "isPro": false
   }
 ];

@@ -1083,6 +1083,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Announcement-set standard; published meeting-report example Thai 35 / English 25 net words a minute, verify your exact announcement.',
     qualifyingSource: 'site_standard'
+  },
+  'vietnam-van-thu-hanh-chinh': {
+    examId: 'vietnam-van-thu-hanh-chinh',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact recruitment notice — verify before applying; Bộ Nội vụ công chức framework at moha.gov.vn',
+    sourceReference: 'Vietnam has no verified national typing cutoff; the công chức exam has no standard typing stage (vòng 1 MCQ kiến thức chung + ngoại ngữ, vòng 2 written professional paper) and văn thư / lưu trữ posts publish no speed figure. Competitor statutory 35 WPM claims were not verified officially',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules written in your exact recruitment notice.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; tone-mark errors count as mistakes, names, dates and document numbers strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word; dấu hỏi against dấu ngã is the classic Vietnamese trap.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 40 WPM Vietnamese at 95 percent accuracy over 5 minutes, Telex input.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No verified national cutoff; 40 WPM / 95 percent is a practice benchmark, verify your exact recruitment notice.',
+    qualifyingSource: 'site_standard'
+  },
+  'vietnam-thu-ky-y-khoa': {
+    examId: 'vietnam-thu-ky-y-khoa',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact hospital or employer recruitment notice — verify before applying',
+    sourceReference: 'Employer-set standard: thư ký văn phòng textbook standard 60-70 chữ a minute (English 50 từ a minute), hospital hành chính / thư ký y khoa advert evidence 50 từ a minute ten-finger, job-spec examples around 60 từ a minute; no verified national cutoff',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules written in your exact recruitment notice.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; card numbers, birth dates and medical terms count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word; tone marks must be exact in hồ sơ bệnh án.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 50 WPM Vietnamese at 95 percent accuracy over 5 minutes, Telex input.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-set standard; hospital advert evidence 50 từ a minute, verify your exact recruitment notice.',
+    qualifyingSource: 'site_standard'
   }
 };
 
