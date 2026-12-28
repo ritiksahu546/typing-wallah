@@ -37,7 +37,7 @@ import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLa
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
 import { GlobalCountriesSection } from '../components/GlobalCountriesSection';
-import { GLOBAL_COUNTRIES, filterExamsByCountryAndSearch } from '../data/globalCountries';
+import { GLOBAL_COUNTRIES, filterExamsByCountryAndSearch, popularHomeExams } from '../data/globalCountries';
 
 const PastePassageModal = lazy(() =>
   import('../components/PastePassageModal').then((m) => ({ default: m.PastePassageModal }))
@@ -82,6 +82,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
   const [examSearch, setExamSearch] = useState<string>('');
   const [examCategory, setExamCategory] = useState<'all' | ExamCategory>('all');
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
+  const [showAllHomeExams, setShowAllHomeExams] = useState<boolean>(false);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState<boolean>(false);
 
   const todayChallenge = useMemo(() => getDailyChallenge(getTodayDateString(), DAILY_PASSAGE_INDEX), []);
@@ -96,6 +97,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
       (exam) => examCategory === 'all' || exam.category === examCategory
     );
   }, [allExams, examSearch, examCategory, selectedCountry]);
+
+  // Kuch select na ho to sirf popular 12 exam — saare cards ek saath
+  // page ko bahut lamba kar dete the. Country/search/category chunte
+  // hi usi ke poore results dikhte hain; "View All" se sab khulta hai.
+  const isDefaultExamView =
+    selectedCountry === 'all' && !examSearch.trim() && examCategory === 'all';
+  const visibleExams = useMemo(() => {
+    if (isDefaultExamView && !showAllHomeExams) return popularHomeExams(allExams);
+    return filteredExams;
+  }, [isDefaultExamView, showAllHomeExams, allExams, filteredExams]);
 
   const handleAnchorNav = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -692,13 +703,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             </div>
           </div>
 
-          {filteredExams.length === 0 ? (
+          {isDefaultExamView && !showAllHomeExams && (
+            <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              Popular exams — select a country or search to see yours, or view all {allExams.length}.
+            </p>
+          )}
+
+          {visibleExams.length === 0 ? (
             <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
               No exams matched &ldquo;{examSearch}&rdquo;. Try clearing your search filter.
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredExams.map((exam) => {
+              {visibleExams.map((exam) => {
                 const langs: string[] = [];
                 const nativeLabels = getExamNativeLabels(exam);
                 if (exam.qualifyingEnglishWpm) langs.push(nativeLabels.primaryLanguage);
@@ -752,6 +769,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                   </article>
                 );
               })}
+            </div>
+          )}
+
+          {isDefaultExamView && (
+            <div className="text-center">
+              <button
+                type="button"
+                id="home-view-all-exams"
+                onClick={() => setShowAllHomeExams((prev) => !prev)}
+                className="px-6 py-3 rounded-full bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 text-sm font-bold text-indigo-700 dark:text-indigo-300 hover:border-indigo-400 cursor-pointer inline-flex items-center gap-2"
+              >
+                <span>
+                  {showAllHomeExams
+                    ? 'Show Popular Exams Only'
+                    : `View All ${allExams.length} Exams`}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${showAllHomeExams ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
             </div>
           )}
         </section>

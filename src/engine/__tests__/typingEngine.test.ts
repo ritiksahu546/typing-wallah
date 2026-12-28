@@ -88,7 +88,7 @@ import {
 import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
-import { ALL_COUNTRIES, GLOBAL_COUNTRIES, INDIA_COUNTRY, countryBySlug, countryPath, countrySlug, examsForCountry, examsForCountryAll, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam } from '../../data/globalCountries';
+import { ALL_COUNTRIES, GLOBAL_COUNTRIES, INDIA_COUNTRY, countryBySlug, countryPath, countrySlug, examsForCountry, examsForCountryAll, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam, POPULAR_HOME_EXAM_IDS, popularHomeExams } from '../../data/globalCountries';
 import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
 import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START, DAILY_SCHEDULE_DAYS } from '../../data/dailyPassageSchedule';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
@@ -5375,7 +5375,21 @@ async function runTypingEngineTests() {
     assert.ok(cpct96.includes('Aaj Ka Free Hindi Passage'), 'CPCT (India) page par Hindi text bana rahe');
     console.log('Test 96 passed: Global English text, India exam Hindi retained');
   }
-  console.log('\nAll 96 automated test suites passed successfully!');
+  // Test 97: Homepage default sirf popular 12, baki View All se
+  {
+    assert.equal(POPULAR_HOME_EXAM_IDS.length, 12, 'Popular home exams 12 hon');
+    const popular97 = popularHomeExams(Object.values(EXAMS_DATA));
+    assert.equal(popular97.length, 12, 'Popular 12 ke 12 exam data me hon');
+    assert.deepEqual(popular97.map((e) => e.id), POPULAR_HOME_EXAM_IDS, 'Popular order fixed rahe');
+    assert.ok(popular97.some((e) => e.category !== 'international'), 'Popular me India exam hon');
+    assert.ok(popular97.some((e) => e.category === 'international'), 'Popular me international exam hon');
+    const home97 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(home97.includes('popularHomeExams(allExams)'), 'Homepage default popular 12 dikhaye');
+    assert.ok(home97.includes('home-view-all-exams'), 'View All button ho');
+    assert.ok(home97.includes('isDefaultExamView'), 'Country/search select par poore results dikhen');
+    console.log('Test 97 passed: Homepage popular 12 default, View All se baki');
+  }
+  console.log('\nAll 97 automated test suites passed successfully!');
 
 
 }

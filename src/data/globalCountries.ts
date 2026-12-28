@@ -201,3 +201,32 @@ export function filterExamsByCountryAndSearch(
   if (!query.trim()) return inCountry;
   return inCountry.filter((exam) => matchesExamSearch(exam, query));
 }
+
+/**
+ * Homepage default (no country/search/category selected): sirf ye
+ * 12 popular exam dikhte hain, warna 142 cards se page bahut lamba
+ * ho jata tha (Ritik, 29 Dec). Baki "View All" se khulte hain.
+ * Mix: India ke sabse zyada search hone wale + bade international.
+ */
+export const POPULAR_HOME_EXAM_IDS: string[] = [
+  'cpct',
+  'ssc-chsl',
+  'rrb-ntpc',
+  'delhi-police-hcm',
+  'high-court',
+  'upsssc',
+  'nepal-lok-sewa',
+  'pakistan-fpsc',
+  'bangladesh-bpsc',
+  'usa-federal-clerk',
+  'uk-nhs-medical-secretary',
+  'philippines-bpo'
+];
+
+/** Popular exams in the fixed order above; missing ids are skipped. */
+export function popularHomeExams(exams: ExamInfo[]): ExamInfo[] {
+  const byId = new Map<string, ExamInfo>(exams.map((exam) => [exam.id, exam]));
+  return POPULAR_HOME_EXAM_IDS.map((id) => byId.get(id)).filter(
+    (exam): exam is ExamInfo => Boolean(exam)
+  );
+}
