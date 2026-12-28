@@ -575,6 +575,10 @@ export function buildExamSeoDescription(examId: ExamId): string {
           ? '350 keystrokes a minute (타수) Korean practice benchmark, no published official cutoff'
           : exam.id === 'korea-itq-hangul'
             ? '400 keystrokes a minute (타수) Korean practice benchmark, no published official cutoff'
+            : exam.id === 'indonesia-cpns-admin'
+              ? '35 WPM Bahasa Indonesia practice benchmark, no single national typing exam'
+              : exam.id === 'indonesia-court-transcriber'
+                ? '350 characters a minute evidence (about 70 WPM) Bahasa Indonesia practice benchmark'
         : speedParts.length > 0
           ? speedParts.join(' & ')
           : `${exam.durationMinutes}-minute skill test`;
