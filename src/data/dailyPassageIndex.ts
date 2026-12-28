@@ -4487,5 +4487,455 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "सामान्य गद्य",
     "wordCount": 146,
     "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-eng-01",
+    "title": "Administration in Uttar Pradesh",
+    "language": "english",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "high-court"
+    ],
+    "category": "Syllabus",
+    "domain": "Uttar Pradesh",
+    "wordCount": 169,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-eng-02",
+    "title": "Village Panchayats and Rural Development",
+    "language": "english",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "Rural Development",
+    "wordCount": 164,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-eng-03",
+    "title": "Public Health Services in the State",
+    "language": "english",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Health",
+    "wordCount": 160,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-eng-04",
+    "title": "Roads, Expressways and Connectivity",
+    "language": "english",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "Infrastructure",
+    "wordCount": 164,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-eng-05",
+    "title": "Preparing for the Bilingual Typing Test",
+    "language": "english",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "Typing Fundamentals",
+    "wordCount": 161,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-hin-01",
+    "title": "उत्तर प्रदेश का प्रशासन",
+    "language": "hindi",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "high-court"
+    ],
+    "category": "Syllabus",
+    "domain": "उत्तर प्रदेश",
+    "wordCount": 157,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-hin-02",
+    "title": "ग्राम पंचायत और ग्रामीण विकास",
+    "language": "hindi",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "ग्रामीण विकास",
+    "wordCount": 153,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-hin-03",
+    "title": "जन स्वास्थ्य सेवाएँ",
+    "language": "hindi",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "जन स्वास्थ्य",
+    "wordCount": 162,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-hin-04",
+    "title": "शिक्षा का प्रसार",
+    "language": "hindi",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Daily",
+    "domain": "शिक्षा",
+    "wordCount": 149,
+    "isPro": false
+  },
+  {
+    "id": "depth2-upsssc-hin-05",
+    "title": "द्विभाषी टंकण परीक्षा की तैयारी",
+    "language": "hindi",
+    "examId": "upsssc",
+    "targetExams": [
+      "upsssc",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "टंकण मूलभूत",
+    "wordCount": 159,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-eng-01",
+    "title": "Ministerial Work in Delhi Police",
+    "language": "english",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "dsssb",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Police Administration",
+    "wordCount": 168,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-eng-02",
+    "title": "Cyber Crime Awareness",
+    "language": "english",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "ssc-chsl",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "Cyber Safety",
+    "wordCount": 169,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-eng-03",
+    "title": "Law, Order and Public Safety",
+    "language": "english",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "dsssb",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Police Administration",
+    "wordCount": 163,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-eng-04",
+    "title": "Police Records and Registers",
+    "language": "english",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "high-court",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Police Administration",
+    "wordCount": 161,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-eng-05",
+    "title": "Traffic Discipline in the Capital",
+    "language": "english",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "dsssb",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "Traffic",
+    "wordCount": 172,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-hin-01",
+    "title": "दिल्ली पुलिस में लिपिकीय कार्य",
+    "language": "hindi",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "dsssb",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "पुलिस प्रशासन",
+    "wordCount": 157,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-hin-02",
+    "title": "साइबर अपराध से सावधानी",
+    "language": "hindi",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "ssc-chsl",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "साइबर सुरक्षा",
+    "wordCount": 168,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-hin-03",
+    "title": "कानून व्यवस्था और जन सुरक्षा",
+    "language": "hindi",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "dsssb",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "पुलिस प्रशासन",
+    "wordCount": 158,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-hin-04",
+    "title": "पुलिस अभिलेख और पंजिकाएँ",
+    "language": "hindi",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "high-court",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "पुलिस प्रशासन",
+    "wordCount": 160,
+    "isPro": false
+  },
+  {
+    "id": "depth2-delhi-police-hin-05",
+    "title": "राजधानी में यातायात अनुशासन",
+    "language": "hindi",
+    "examId": "delhi-police-hcm",
+    "targetExams": [
+      "delhi-police-hcm",
+      "dsssb",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "यातायात",
+    "wordCount": 173,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-eng-01",
+    "title": "The Judicial System of India",
+    "language": "english",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "patna-hc",
+      "supreme-court-jca"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 161,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-eng-02",
+    "title": "Basics of Civil Procedure",
+    "language": "english",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "patna-hc",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Law",
+    "wordCount": 162,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-eng-03",
+    "title": "Fair Trial in Criminal Cases",
+    "language": "english",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "patna-hc",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "Law",
+    "wordCount": 173,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-eng-04",
+    "title": "Legal Terminology for Court Staff",
+    "language": "english",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "supreme-court-jca",
+      "patna-hc"
+    ],
+    "category": "Syllabus",
+    "domain": "Law",
+    "wordCount": 169,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-eng-05",
+    "title": "Court Records and E-Filing",
+    "language": "english",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "cpct",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 180,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-hin-01",
+    "title": "भारत की न्याय व्यवस्था",
+    "language": "hindi",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "patna-hc",
+      "supreme-court-jca"
+    ],
+    "category": "Syllabus",
+    "domain": "न्यायपालिका",
+    "wordCount": 165,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-hin-02",
+    "title": "दीवानी प्रक्रिया की मूल बातें",
+    "language": "hindi",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "patna-hc",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "विधि",
+    "wordCount": 164,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-hin-03",
+    "title": "आपराधिक मामलों में निष्पक्ष विचारण",
+    "language": "hindi",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "patna-hc",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "विधि",
+    "wordCount": 172,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-hin-04",
+    "title": "न्यायालय कर्मचारियों हेतु विधिक शब्दावली",
+    "language": "hindi",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "supreme-court-jca",
+      "patna-hc"
+    ],
+    "category": "Syllabus",
+    "domain": "विधि",
+    "wordCount": 165,
+    "isPro": false
+  },
+  {
+    "id": "depth2-high-court-hin-05",
+    "title": "न्यायालय अभिलेख और ई-फाइलिंग",
+    "language": "hindi",
+    "examId": "high-court",
+    "targetExams": [
+      "high-court",
+      "cpct",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "न्यायपालिका",
+    "wordCount": 175,
+    "isPro": false
   }
 ];

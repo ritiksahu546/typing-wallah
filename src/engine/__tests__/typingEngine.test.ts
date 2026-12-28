@@ -3016,9 +3016,9 @@ async function runTypingEngineTests() {
       'Keep'
     );
 
-    // E. Expanded original passage library integrity (317 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 317, 'Expanded library must have 317 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 317, 'All passage IDs must be unique');
+    // E. Expanded original passage library integrity (347 passages, zero duplicate IDs)
+    assert.equal(PASSAGES_DATA.length, 347, 'Expanded library must have 347 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 347, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3623,7 +3623,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 317, 'Homepage passage count must be the real 317');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 347, 'Homepage passage count must be the real 347');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -3635,7 +3635,7 @@ async function runTypingEngineTests() {
     assert.ok(navbarSrc40.includes('id="dropdown-tool-free-pdfs"'), 'Free Typing PDFs must be in the main Tools menu');
     assert.ok(navbarSrc40.includes('id="mobile-nav-free-pdfs"'), 'Free Typing PDFs must be in the mobile menu');
     assert.ok(navbarSrc40.includes("makeLinkProps('pdf-library')"), 'PDF menu links must route to pdf-library');
-    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 317, PDF in main menu');
+    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 347, PDF in main menu');
   }
 
   {
@@ -4767,10 +4767,39 @@ async function runTypingEngineTests() {
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'ssc-chsl').length, 19, 'SSC CHSL dedicated passages must be 19');
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'ssc-cgl-dest').length, 8, 'SSC CGL DEST dedicated passages must be 8');
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'rrb-ntpc').length, 20, 'RRB NTPC dedicated passages must be 20');
-    console.log('Test 73 passed: India depth batch +30 original free passages (CPCT 8, SSC 12, RRB 10), 317 total, Hindi/English mix, no garble, additive only');
+    console.log('Test 73 passed: India depth batch +30 original free passages (CPCT 8, SSC 12, RRB 10), Hindi/English mix, no garble, additive only');
   }
 
-  console.log('\nAll 73 automated test suites passed successfully!');
+
+  {
+    // 74. India depth batch 2 (earning phase): +30 original free
+    // passages UPSSSC / Delhi Police HCM / High Court, 347 total
+    // toward the 400-passage target. Additive only.
+    const depth2 = PASSAGES_DATA.filter((p) => p.id.startsWith('depth2-'));
+    assert.equal(depth2.length, 30, 'India depth batch 2 must have 30 original passages');
+    assert.equal(depth2.filter((p) => p.examId === 'upsssc').length, 10, 'UPSSSC depth2 must be 10 passages');
+    assert.equal(depth2.filter((p) => p.examId === 'delhi-police-hcm').length, 10, 'Delhi Police depth2 must be 10 passages');
+    assert.equal(depth2.filter((p) => p.examId === 'high-court').length, 10, 'High Court depth2 must be 10 passages');
+    assert.equal(depth2.filter((p) => p.language === 'hindi').length, 15, 'Depth2 batch must have 15 Hindi passages');
+    assert.equal(depth2.filter((p) => p.language === 'english').length, 15, 'Depth2 batch must have 15 English passages');
+    for (const p of depth2) {
+      const minWords = p.language === 'hindi' ? 120 : 160;
+      assert.ok(p.wordCount >= minWords, `Depth2 passage ${p.id} must be >=${minWords} words, got ${p.wordCount}`);
+      assert.ok(!p.isPro, 'Depth2 passages must be free (guest-first differentiator)');
+      assert.ok(!p.content.includes('\uFFFD'), `Depth2 passage ${p.id} must have no garble`);
+      if (p.language === 'hindi') {
+        assert.ok(/[\u0900-\u097F]/.test(p.content), `Hindi depth2 passage ${p.id} must contain Devanagari`);
+      }
+    }
+    assert.equal(new Set(depth2.map((p) => p.content)).size, 30, 'Depth2 passage contents must all be unique (original, no repeats)');
+    // Dedicated depth after batch 2: UPSSSC 16, Delhi Police 13, High Court 17.
+    assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'upsssc').length, 16, 'UPSSSC dedicated passages must be 16');
+    assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'delhi-police-hcm').length, 13, 'Delhi Police dedicated passages must be 13');
+    assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'high-court').length, 17, 'High Court dedicated passages must be 17');
+    console.log('Test 74 passed: India depth batch 2 +30 original free passages (UPSSSC 10, Delhi Police 10, High Court 10), 347 total toward 400, Hindi/English mix, no garble, additive only');
+  }
+
+  console.log('\nAll 74 automated test suites passed successfully!');
 
 
 }
