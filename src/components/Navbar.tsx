@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       id="main-navbar"
-      className="sticky top-0 z-40 w-full max-w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
+      className="tw-nav sticky top-0 z-40 w-full max-w-full backdrop-blur-md transition-colors duration-200"
     >
       <div className="w-full max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-5">
         <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3 h-16 min-w-0">
@@ -128,11 +128,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             {...makeLinkProps('home')}
             className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 min-w-0 whitespace-nowrap text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-[#0b1f3a] dark:bg-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
+            <div className="tw-logo w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs shrink-0">
               <Keyboard className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </div>
             <span className="text-sm sm:text-base xl:text-lg font-black tracking-tight text-[#0b1f3a] dark:text-white whitespace-nowrap shrink-0">
-              TYPING <span className="text-blue-700 dark:text-blue-400">WALLAH</span>
+              TYPING <span className="text-indigo-600 dark:text-indigo-300">WALLAH</span> <span className="hidden sm:inline text-[10px] font-black tracking-widest text-violet-600 dark:text-violet-300 align-middle">GLOBAL</span>
             </span>
           </a>
 
@@ -518,7 +518,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               id="header-start-test-cta"
               {...makeLinkProps('typing-test')}
-              className="px-2.5 sm:px-3 xl:px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap min-h-[36px]"
+              className="tw-primary px-2.5 sm:px-3 xl:px-3.5 py-2 rounded-full hover:opacity-95 text-white font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap min-h-[36px]"
             >
               <span>Start Test</span>
             </a>

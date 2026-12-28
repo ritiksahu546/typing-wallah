@@ -133,7 +133,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                 <span>The Global Typing Exam Platform • India + {GLOBAL_COUNTRIES.length} countries</span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.05]">
+              <h1 className="tw-hero-title text-4xl sm:text-6xl font-black text-white leading-[1.12]">
                 Type faster. <span className="tw-hl">Get exam-ready.</span>
                 <span className="block text-lg sm:text-2xl font-bold text-indigo-100 mt-3">
                   Free Hindi &amp; English Typing Test
@@ -175,20 +175,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
 
               {/* Honest built-in platform facts (zero fake user/rating numbers) */}
               <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-xl">
-                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px] font-semibold text-indigo-100/80">Exam Profiles</dt>
+                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px]">Exam Profiles</dt>
                   <dd className="text-2xl font-black text-white tabular-nums">{allExams.length}</dd>
                 </div>
-                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px] font-semibold text-indigo-100/80">Passages</dt>
+                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px]">Passages</dt>
                   <dd className="text-2xl font-black text-white tabular-nums">{TOTAL_BUILTIN_PASSAGES}</dd>
                 </div>
-                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px] font-semibold text-indigo-100/80">Countries</dt>
+                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px]">Countries</dt>
                   <dd className="text-2xl font-black text-white tabular-nums">{GLOBAL_COUNTRIES.length}+</dd>
                 </div>
-                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px] font-semibold text-indigo-100/80">Course Lessons</dt>
+                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px]">Course Lessons</dt>
                   <dd className="text-2xl font-black text-white tabular-nums">{TOTAL_BUILTIN_LESSONS}</dd>
                 </div>
               </dl>

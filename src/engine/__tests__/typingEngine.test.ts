@@ -4947,7 +4947,23 @@ async function runTypingEngineTests() {
     console.log('Test 79 passed: prototype global frontend on live homepage, SEO H1 unchanged');
   }
 
-  console.log('\nAll 79 automated test suites passed successfully!');
+  {
+    // 80. Frontend polish: hero word spacing, stat label
+    // contrast, navbar/footer prototype style.
+    const home80 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    const css80 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    const nav80 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    const foot80 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
+    assert.ok(css80.includes('.tw-hero-title') && css80.includes('word-spacing'), 'Hero word spacing required');
+    assert.ok(home80.includes('tw-hero-title') && home80.includes('tw-stat'), 'Hero title/stat classes required');
+    assert.ok(css80.includes('.tw-stat dt{color:#fff'), 'Stat labels must be white for contrast');
+    assert.ok(!home80.includes('text-indigo-100/80'), 'Low-contrast stat label must be gone');
+    assert.ok(nav80.includes('tw-nav') && nav80.includes('tw-logo') && nav80.includes('GLOBAL'), 'Navbar prototype style required');
+    assert.ok(foot80.includes('tw-footer') && foot80.includes('India + 30 countries'), 'Footer prototype/global copy required');
+    console.log('Test 80 passed: frontend polish — hero spacing, stat contrast, navbar/footer prototype');
+  }
+
+  console.log('\nAll 80 automated test suites passed successfully!');
 
 
 }

@@ -22,21 +22,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   });
 
   return (
-    <footer id="main-footer" className="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
+    <footer id="main-footer" className="tw-footer text-slate-200 pt-12 pb-8 border-t border-indigo-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-800">
           {/* Brand & Purpose */}
           <div className="lg:col-span-2 space-y-4">
             <a {...makeLinkProps('home')} className="inline-flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold">
+              <div className="tw-logo w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold">
                 <Keyboard className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="text-xl font-black text-white tracking-tight">
-                TYPING <span className="text-blue-400">WALLAH</span>
+                TYPING <span className="text-indigo-300">WALLAH</span> <span className="text-[10px] font-black tracking-widest text-violet-300 align-middle">GLOBAL</span>
               </span>
             </a>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              India's dedicated online typing practice platform built for competitive government exam aspirants. Realistic exam interfaces, accurate WPM & penalty scoring, and dual Remington GAIL & InScript Hindi support.
+              Global typing exam platform — India + 30 countries, 69 exam profiles. Realistic exam interfaces, accurate WPM & penalty scoring, Hindi Mangal and native-language practice worldwide.
             </p>
             <div className="flex items-center space-x-2 text-xs text-amber-400 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/60 max-w-sm">
               <Award className="w-4 h-4 shrink-0 text-amber-400" aria-hidden="true" />
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-exam-cpct"
                   {...makeLinkProps('cpct-portal')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   MP CPCT Portal
                 </a>
@@ -64,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <a
                     id={`footer-exam-${exam.id}`}
                     {...makeLinkProps('exam-detail', exam.id)}
-                    className="hover:text-blue-400 transition-colors text-left"
+                    className="hover:text-amber-300 transition-colors text-left"
                   >
                     {exam.name}
                   </a>
@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-all-exams"
                   {...makeLinkProps('exams')}
-                  className="hover:text-blue-400 transition-colors text-left font-semibold text-blue-400"
+                  className="hover:text-amber-300 transition-colors text-left font-semibold text-amber-300"
                 >
                   All {totalExamsCount} Exam Simulators →
                 </a>
@@ -92,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-touch-typing"
                   {...makeLinkProps('touch-typing')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Learn Touch Typing Course
                 </a>
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-lessons"
                   {...makeLinkProps('lessons')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   All 92 Touch Typing Lessons
                 </a>
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-daily-challenge"
                   {...makeLinkProps('daily-challenge')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Daily Challenge (5 Min)
                 </a>
@@ -119,7 +119,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-passages"
                   {...makeLinkProps('passages')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Passage Library (Curated)
                 </a>
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-pdf-library"
                   {...makeLinkProps('pdf-library')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Free Typing PDFs (CPCT)
                 </a>
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-efficiency-test"
                   {...makeLinkProps('efficiency-test')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Efficiency Test (MS Word &amp; Excel)
                 </a>
@@ -146,7 +146,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-custom-typing"
                   {...makeLinkProps('custom-typing-test')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Custom Typing Test (Paste / Upload)
                 </a>
@@ -155,7 +155,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-font-converter"
                   {...makeLinkProps('font-converter')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Hindi Font Converter (Kruti Dev ⇄ Mangal)
                 </a>
@@ -164,7 +164,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-wpm-calculator"
                   {...makeLinkProps('wpm-calculator')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   WPM &amp; KDPH Calculator
                 </a>
@@ -173,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-hindi"
                   {...makeLinkProps('hindi-typing')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Hindi InScript & Remington GAIL
                 </a>
@@ -182,7 +182,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-remington-gail"
                   {...makeLinkProps('remington-gail-typing')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Remington GAIL Hindi Typing
                 </a>
@@ -191,7 +191,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-remington-cbi"
                   {...makeLinkProps('remington-cbi-typing')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Remington CBI Hindi Typing
                 </a>
@@ -200,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-inscript"
                   {...makeLinkProps('inscript-typing')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   InScript (BIS IS 13194) Typing
                 </a>
@@ -209,7 +209,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-english"
                   {...makeLinkProps('english-typing')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   English DEST (2000 Depressions)
                 </a>
@@ -218,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-typing-test"
                   {...makeLinkProps('typing-test')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Online Typing Test (1–15 Min)
                 </a>
@@ -227,7 +227,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-patna-hc"
                   {...makeLinkProps('exam-detail', 'patna-hc')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Patna High Court &amp; Judiciary
                 </a>
@@ -236,7 +236,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-leaderboard"
                   {...makeLinkProps('leaderboard')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Aspirants Leaderboard
                 </a>
@@ -254,7 +254,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-dashboard"
                   {...makeLinkProps('dashboard')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Candidate Dashboard
                 </a>
@@ -263,7 +263,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-pricing"
                   {...makeLinkProps('pricing')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Pricing & Plans
                 </a>
@@ -272,7 +272,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-referrals"
                   {...makeLinkProps('referrals')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Invite & Referrals
                 </a>
@@ -281,7 +281,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-blog"
                   {...makeLinkProps('blog')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Preparation Blog & Guides
                 </a>
@@ -290,7 +290,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-about"
                   {...makeLinkProps('about')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   About Us
                 </a>
@@ -299,7 +299,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   id="footer-nav-contact"
                   {...makeLinkProps('contact')}
-                  className="hover:text-blue-400 transition-colors text-left"
+                  className="hover:text-amber-300 transition-colors text-left"
                 >
                   Contact Support
                 </a>
