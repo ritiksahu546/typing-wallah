@@ -1454,10 +1454,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setKeyboardLayout('krutidev');
-                    handleReset();
-                  }}
+                  onClick={() => handleLayoutChange('krutidev')}
                   className={`px-2 py-0.5 rounded transition-colors ${
                     keyboardLayout === 'krutidev'
                       ? 'bg-amber-500 text-slate-950 font-black'
