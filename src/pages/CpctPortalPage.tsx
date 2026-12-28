@@ -347,7 +347,12 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                     min={0}
                     max={1200}
                     value={calcWordsTyped}
-                    onChange={(e) => setCalcWordsTyped(Math.max(0, Number(e.target.value)))}
+                    onChange={(e) => {
+                      const w = Math.max(0, Number(e.target.value) || 0);
+                      setCalcWordsTyped(w);
+                      // Incorrect words total words se zyada nahi ho sakte
+                      setCalcMistakes((prev) => Math.min(prev, w));
+                    }}
                     className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-slate-900 dark:text-white"
                   />
                 </div>
@@ -360,9 +365,11 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                     id="cpct-calc-mistakes"
                     type="number"
                     min={0}
-                    max={300}
+                    max={calcWordsTyped}
                     value={calcMistakes}
-                    onChange={(e) => setCalcMistakes(Math.max(0, Number(e.target.value)))}
+                    onChange={(e) =>
+                      setCalcMistakes(Math.min(calcWordsTyped, Math.max(0, Number(e.target.value) || 0)))
+                    }
                     className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-rose-600 dark:text-rose-400"
                   />
                 </div>
@@ -370,7 +377,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
 
               {/* Calculator Results */}
               {(() => {
-                const correctWords = Math.max(0, calcWordsTyped - calcMistakes);
+                const correctWords = Math.max(0, calcWordsTyped - Math.min(calcMistakes, calcWordsTyped));
                 const exactNetWpm = calcDurationMin > 0 ? correctWords / calcDurationMin : 0;
                 const netWpm = Math.floor(exactNetWpm * 10) / 10;
                 const grossWpm = calcDurationMin > 0 ? Math.floor((calcWordsTyped / calcDurationMin) * 10) / 10 : 0;
