@@ -3000,9 +3000,9 @@ async function runTypingEngineTests() {
       'Keep'
     );
 
-    // E. Expanded original passage library integrity (85 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 85, 'Expanded library must have 85 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 85, 'All passage IDs must be unique');
+    // E. Expanded original passage library integrity (113 passages, zero duplicate IDs)
+    assert.equal(PASSAGES_DATA.length, 113, 'Expanded library must have 113 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 113, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3604,7 +3604,25 @@ async function runTypingEngineTests() {
     console.log('✓ Test 39 passed: CPCT Exact Mode, daily free passage full-pool rotation, WhatsApp/native result share');
   }
 
-  console.log('\nAll 39 automated test suites passed successfully!');
+  {
+    // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
+    // passage count sahi, Free PDF main menu me
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 113, 'Homepage passage count must be the real 113');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
+    const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
+    assert.ok(engineSrc40.includes('sticky bottom-0'), 'Sidebar Submit must stick to the bottom while scrolling');
+    assert.ok(engineSrc40.includes("if (isOfficialCpct && nextLayout === 'krutidev') return;"), 'Official CPCT must reject KrutiDev layout change');
+    assert.ok(engineSrc40.includes("if (isOfficialCpct && keyboardLayout === 'krutidev')"), 'Official CPCT must auto-switch KrutiDev back to Mangal');
+    assert.ok(engineSrc40.includes('disabled={isOfficialCpct}'), 'KrutiDev button/option must be disabled in Official CPCT');
+    const navbarSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    assert.ok(navbarSrc40.includes('id="dropdown-tool-free-pdfs"'), 'Free Typing PDFs must be in the main Tools menu');
+    assert.ok(navbarSrc40.includes('id="mobile-nav-free-pdfs"'), 'Free Typing PDFs must be in the mobile menu');
+    assert.ok(navbarSrc40.includes("makeLinkProps('pdf-library')"), 'PDF menu links must route to pdf-library');
+    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 113, PDF in main menu');
+  }
+
+  console.log('\nAll 40 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {

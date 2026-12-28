@@ -349,6 +349,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <span className="font-bold">Passage Library</span>
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">Exam & syllabus curated papers</span>
                   </a>
+                  <a
+                    id="dropdown-tool-free-pdfs"
+                    role="menuitem"
+                    {...makeLinkProps('pdf-library')}
+                    aria-current={activePage === 'pdf-library' ? 'page' : undefined}
+                    className="w-full text-left px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 flex flex-col"
+                  >
+                    <span className="font-bold">Free Typing PDFs</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">CPCT Hindi &amp; English passages, keyboard chart, 30-day plan</span>
+                  </a>
                   <div className="border-t border-slate-100 dark:border-slate-700 my-1" />
                   <a
                     id="dropdown-tool-converter"
@@ -590,6 +600,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             Passage Library (Curated Papers)
+          </a>
+          <a
+            id="mobile-nav-free-pdfs"
+            {...makeLinkProps('pdf-library')}
+            aria-current={activePage === 'pdf-library' ? 'page' : undefined}
+            className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            Free Typing PDFs (CPCT)
           </a>
           <a
             id="mobile-nav-custom-paste"

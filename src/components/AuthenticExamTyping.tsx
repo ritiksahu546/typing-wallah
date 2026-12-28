@@ -461,6 +461,16 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     typedWords.length >= totalWordsCount &&
     (typedText.endsWith(' ') || typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1]);
   const isEarlySubmitBlocked = isOfficialCpct && !isPassageComplete && remainingSeconds > 0;
+
+  // Official CPCT Hindi sirf Mangal Unicode par hota hai: Kruti Dev 010
+  // practice ke liye hai, official mode me band. Kisi bhi raste se (mode
+  // switch, exam change, draft restore, initial layout) KrutiDev official
+  // CPCT me aa jaye to turant Remington GAIL (Mangal) par wapas le jao.
+  useEffect(() => {
+    if (isOfficialCpct && keyboardLayout === 'krutidev') {
+      setKeyboardLayout('remington_gail');
+    }
+  }, [isOfficialCpct, keyboardLayout]);
   const formatTime = (secs: number) => {
     const wholeSecs = Math.max(0, Math.floor(secs));
     const m = Math.floor(wholeSecs / 60);
@@ -805,6 +815,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // in Practice mode warn first because switching resets the current test.
   const handleLayoutChange = (nextLayout: HindiKeyboardLayout) => {
     if (nextLayout === keyboardLayout) return;
+    // Official CPCT me Kruti Dev select hi nahi hoga (Mangal only).
+    if (isOfficialCpct && nextLayout === 'krutidev') return;
     const testInProgress = isActive && !isFinished && typedText.trim().length > 0;
     if (!testInProgress) {
       setKeyboardLayout(nextLayout);
@@ -1408,6 +1420,23 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             </span>
           )}
 
+          {/* Submit - hamesha visible, sidebar band ya scroll ho tab bhi */}
+          <button
+            type="button"
+            id="exam-submit-button-top"
+            onClick={handleSubmitClick}
+            disabled={isEarlySubmitBlocked}
+            title={
+              isEarlySubmitBlocked
+                ? 'Official CPCT: poora passage type karo ya time khatam hone do - early submit band hai'
+                : 'Submit test'
+            }
+            className="px-4 py-2 min-h-[40px] rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-bold shadow-md transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#1d4ed8]"
+          >
+            <Send className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Submit</span>
+          </button>
+
           {/* Reset / Reload Button */}
           <button
             type="button"
@@ -1509,8 +1538,15 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 </button>
                 <button
                   type="button"
+                  id="layout-krutidev-btn"
+                  disabled={isOfficialCpct}
                   onClick={() => handleLayoutChange('krutidev')}
-                  className={`px-2 py-0.5 rounded transition-colors ${
+                  title={
+                    isOfficialCpct
+                      ? 'Official CPCT me sirf Mangal Unicode (Remington GAIL / InScript) chalta hai - Kruti Dev practice mode me hai'
+                      : 'Kruti Dev 010 layout (practice)'
+                  }
+                  className={`px-2 py-0.5 rounded transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                     keyboardLayout === 'krutidev'
                       ? 'bg-amber-500 text-slate-950 font-black'
                       : 'text-slate-300 hover:text-white'
@@ -1920,7 +1956,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 <p>• Upon timeout, the system will automatically submit your response.</p>
               </div>
 
-              {/* Large Blue Submit Button */}
+              {/* Large Blue Submit Button - sticky bottom, scroll me bhi poora visible */}
+              <div className="sticky bottom-0 -mx-1 px-1 pt-2 pb-1 bg-[#18191d]">
               <button
                 type="button"
                 id="exam-submit-button"
@@ -1937,11 +1974,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 <span>Submit</span>
               </button>
               {isEarlySubmitBlocked && (
-                <p id="cpct-early-submit-note" className="text-[10px] text-amber-300 leading-relaxed">
+                <p id="cpct-early-submit-note" className="text-[10px] text-amber-300 leading-relaxed mt-2">
                   Official CPCT mode: early submit band hai. Poora passage type karo ya time khatam
                   hone do, tabhi final submit hoga. (Practice Mode me early submit chalega.)
                 </p>
               )}
+              </div>
             </div>
           )}
         </div>
@@ -1997,7 +2035,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                     <option value="remington_gail">Remington GAIL (Visual ि)</option>
                     <option value="remington_cbi">Remington CBI (Logical ि)</option>
                     <option value="inscript">InScript (BIS IS 13194)</option>
-                    <option value="krutidev">Kruti Dev 010 (Visual ि)</option>
+                    <option value="krutidev" disabled={isOfficialCpct}>
+                      Kruti Dev 010 (Visual ि){isOfficialCpct ? ' - Official CPCT me band (Mangal only)' : ''}
+                    </option>
                   </select>
                 </div>
               )}
