@@ -2309,6 +2309,11 @@ async function runTypingEngineTests() {
     assert.ok(calcSrc.includes('Math.min(wordsTyped'), 'Calculator mistakes must be clamped to words typed');
     const dashboardSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/UserDashboardPage.tsx'), 'utf-8');
     assert.ok(!dashboardSrc.includes('missRate * 100'), 'Dashboard must not multiply missRate percent by 100 again');
+    // D3. Official mode Pause band, reload warning, CPCT calculator clamp
+    assert.ok(examTypingSrc.includes("scoringMode === 'exam' && !isPaused"), 'Official Exam mode must block Pause (Resume only)');
+    assert.ok(examTypingSrc.includes('warnBeforeUnload'), 'Running test must warn before reload/tab close');
+    const cpctCalcSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/CpctPortalPage.tsx'), 'utf-8');
+    assert.ok(cpctCalcSrc.includes('Math.min(calcWordsTyped'), 'CPCT calculator incorrect words must be clamped to words typed');
 
     // E. /custom-typing-test route, pre-rendered HTML & localStorage-only library privacy
     assert.equal(isKnownSpaPath('/custom-typing-test'), true, '/custom-typing-test must be recognized as valid SPA route');

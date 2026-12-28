@@ -714,6 +714,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // Pause / Resume toggle
   const handleTogglePause = useCallback(() => {
     if (!isActive || isFinished) return;
+    // Official Exam mode me Pause band hai (asli exam me timer rukta nahi).
+    // Sirf Resume allowed hai, agar draft restore se paused aaya ho.
+    if (scoringMode === 'exam' && !isPaused) return;
     if (!isPaused) {
       let nextElapsed = accumulatedElapsedRef.current;
       if (startTimeRef.current) {
@@ -729,7 +732,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       setIsPaused(false);
       setTimeout(() => inputRef.current?.focus(), 30);
     }
-  }, [isActive, isFinished, isPaused, flushDraftSnapshot]);
+  }, [isActive, isFinished, isPaused, scoringMode, flushDraftSnapshot]);
 
   // Reset Session (only clear a matching non-challenge draft on explicit user Reset)
   const handleReset = useCallback((clearMatchingDraft: boolean = false) => {
@@ -874,6 +877,18 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     typedText.trim().length >= 3,
     flushDraftSnapshot
   ]);
+
+  // Reload / tab-close warning while a test is running with typed text,
+  // taaki galti se refresh par chal raha test na khoye (draft autosave alag se hai)
+  useEffect(() => {
+    if (!isActive || isFinished || typedText.trim().length === 0) return;
+    const warnBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warnBeforeUnload);
+    return () => window.removeEventListener('beforeunload', warnBeforeUnload);
+  }, [isActive, isFinished, typedText]);
 
   // Apply a user-pasted passage right inside the active typing test interface
   const handleStartPastedPassage = useCallback(
@@ -1338,7 +1353,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
         {/* Right Controls: Pause/Resume, Reset Button & Settings Button */}
         <div className="flex items-center gap-2">
-          {isActive && !isFinished && (
+          {isActive && !isFinished && (scoringMode !== 'exam' || isPaused) && (
             <button
               type="button"
               onClick={handleTogglePause}
@@ -1351,6 +1366,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             >
               {isPaused ? 'Resume' : 'Pause'}
             </button>
+          )}
+
+          {isActive && !isFinished && scoringMode === 'exam' && !isPaused && (
+            <span className="text-[11px] font-semibold text-slate-400" title="Official Exam mode me Pause band hai">
+              Official mode: Pause band
+            </span>
           )}
 
           {/* Reset / Reload Button */}
