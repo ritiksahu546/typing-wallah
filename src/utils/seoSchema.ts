@@ -408,7 +408,7 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
     const examsList = Object.values(EXAMS_DATA);
     graph.push({
       '@type': 'CollectionPage',
-      name: `Indian Government Exam Typing Simulators`,
+      name: `Government Exam Typing Simulators Worldwide`,
       url: canonicalUrl,
       description,
       mainEntity: {

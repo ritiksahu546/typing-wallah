@@ -225,7 +225,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-black text-slate-900 dark:text-white">{user.name}</h1>
               <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800">
-                {user.isLoggedIn ? 'Registered Aspirant' : 'Guest Mode'}
+                {user.isLoggedIn ? 'Registered Candidate' : 'Guest Mode'}
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{user.email}</p>
@@ -464,7 +464,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
               <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                 <Gift className="w-5 h-5" />
                 <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                  Invite Aspirants
+                  Invite Candidates
                 </h3>
               </div>
               <button

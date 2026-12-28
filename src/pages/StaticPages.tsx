@@ -45,12 +45,12 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">About Typing Wallah</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          <strong>Typing Wallah</strong> (Tagline: <em>Practice Smart. Type Fast. Crack Your Exam.</em>) is an independent online typing practice and test preparation platform created to assist Indian competitive examination candidates preparing for government computer skill tests.
+          <strong>Typing Wallah</strong> (Tagline: <em>Practice Smart. Type Fast. Crack Your Exam.</em>) is an independent online typing practice and test preparation platform created to assist candidates in India and 41 other countries preparing for government and employer typing tests.
         </p>
 
         <h3 className="text-xl font-bold text-slate-900 dark:text-white pt-2">Our Mission</h3>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Typing tests in Indian recruitments have specific grading frameworks—such as 15-minute 2,000 key depressions in SSC CGL DEST, 20/30 Net WPM requirements in MP CPCT, 10× error deduction in RRB NTPC, and strict Devanagari Unicode keyboards (InScript and Remington GAIL). Traditional global typing tutors do not reflect these exam criteria. Typing Wallah bridges this gap by providing an authentic, distraction-free environment adhering strictly to Indian exam specifications.
+          Typing tests differ by country and exam — 15-minute key-depression targets in SSC CGL DEST, Net WPM cutoffs in MP CPCT, character-per-minute grades in Japan, keystroke benchmarks in Korea, and native keyboards from Hindi Mangal to German QWERTZ and French AZERTY. Generic typing tutors do not reflect these criteria. Typing Wallah bridges this gap with an authentic, distraction-free simulator for each exam's published pattern, clearly labelled where a benchmark is advert-set rather than a national standard.
         </p>
 
         <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-800/60 rounded-2xl p-5 text-xs sm:text-sm text-blue-900 dark:text-blue-200 space-y-2">
@@ -116,7 +116,7 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Aspirant Name"
+                placeholder="Your Name"
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:outline-hidden focus:border-blue-600"
               />
             </div>
@@ -349,7 +349,7 @@ export const PricingPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
           <span>Transparent Access</span>
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-          Practice Plans for Every Aspirant
+          Practice Plans for Every Candidate
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300">
           All core English & Hindi typing practice tests, exam simulators, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.
@@ -484,7 +484,7 @@ export const ReferralPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-              Invite Fellow Exam Aspirants
+              Invite Fellow Candidates
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               Share Typing Wallah with your study group and track your community referrals.

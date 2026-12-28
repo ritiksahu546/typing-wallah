@@ -263,12 +263,12 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     ).join('');
     return `
       <section>
-        <h2>Supported Indian Government Typing Exams (${examsList.length} Simulators)</h2>
+        <h2>Government Typing Exams Worldwide (${examsList.length} Simulators)</h2>
         <ul>${examLinks}</ul>
       </section>
       <section>
         <h2>Typing Modes &amp; Course Highlights</h2>
-        <p>Practice in English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL &amp; InScript) with official 5-character word evaluation, Full &amp; Half mistake rules, KDPH metrics, and a ${BUILTIN_COURSE_LESSONS.length}-lesson touch typing course across ${COURSE_LEVELS.length} progressive levels.</p>
+        <p>Practice in English and native languages — including Hindi Mangal, Nepali, German, French, Spanish, Japanese and Korean — with exam-specific timers, error penalties and qualifying speeds, plus a ${BUILTIN_COURSE_LESSONS.length}-lesson touch typing course across ${COURSE_LEVELS.length} progressive levels.</p>
       </section>
       <section>
         <h2>Preparation Guides</h2>
@@ -984,8 +984,8 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       .join('');
     return `
       <section>
-        <h2>Aspirants Typing Speed Rankings</h2>
-        <p>Typing Wallah ranks completed English and Hindi typing tests by Net WPM and accuracy percentage. Guest test scores are saved locally on your device, and signed-in candidates sync results to their personal Candidate Dashboard.</p>
+        <h2>Typing Speed Rankings</h2>
+        <p>Typing Wallah ranks completed English and Hindi typing tests by Net WPM and accuracy percentage. Guest test scores are saved locally on your device, and signed-in users sync results to their personal Candidate Dashboard.</p>
         <ul>
           <li>Filter rankings across English QWERTY and Hindi Mangal (Remington GAIL &amp; InScript) mock tests.</li>
           <li>Compare your Net WPM against qualifying benchmarks for <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/ssc-chsl'))}">SSC CHSL (35 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT (30/20 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/rrb-ntpc'))}">RRB NTPC (30/25 WPM)</a>, and <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/patna-hc'))}">Patna High Court (40/30 WPM)</a>.</li>
@@ -1004,11 +1004,11 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
   if (route.page === 'about') {
     return `
       <section>
-        <h2>Built for Indian Government Exam Typing Aspirants</h2>
-        <p>Typing Wallah was created to give candidates preparing for Indian clerical, judicial, and data-entry examinations a free, browser-based simulator that mirrors official test conditions without requiring third-party font installations.</p>
+        <h2>Built for Government Exam Typing Candidates Worldwide</h2>
+        <p>Typing Wallah was created to give candidates preparing for clerical, court, police and data-entry typing tests in India and 41 other countries a free, browser-based simulator that mirrors official test conditions without requiring third-party font installations.</p>
         <ul>
-          <li>Covers ${examsList.length} government exam profiles including MP CPCT, SSC CHSL, SSC CGL DEST, RRB NTPC, Delhi Police HCM, Patna High Court, Supreme Court JCA, UPSSSC Junior Assistant, BSSC, and DSSSB.</li>
-          <li>Supports English QWERTY and Hindi Mangal Unicode (Remington GAIL and InScript) with Unicode NFC normalization and Devanagari grapheme-accurate mistake scoring.</li>
+          <li>Covers ${examsList.length} government and employer typing profiles across 42 countries, from MP CPCT and SSC CHSL in India to Nepal Lok Sewa, USA Federal Clerk and UK NHS Medical Secretary.</li>
+          <li>Supports English QWERTY, Hindi Mangal Unicode (Remington GAIL and InScript) and native-language practice with Unicode NFC normalization and grapheme-accurate mistake scoring.</li>
           <li>Includes a structured ${BUILTIN_COURSE_LESSONS.length}-lesson touch typing curriculum across ${COURSE_LEVELS.length} levels from Home Row to 50 WPM exam preparation.</li>
         </ul>
       </section>`;
@@ -1018,10 +1018,10 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     return `
       <section>
         <h2>How to Reach the Typing Wallah Team</h2>
-        <p>Have a suggestion for a new state or central government exam typing passage, noticed a Hindi Mangal key-mapping edge case, or need help with your candidate account? Use the contact form on this page to reach our editorial and engineering team.</p>
+        <p>Have a suggestion for a new country or government exam typing passage, noticed a keyboard key-mapping edge case, or need help with your account? Use the contact form on this page to reach our editorial and engineering team.</p>
         <ul>
           <li><strong>Passage &amp; Exam Pattern Requests:</strong> Share official recruitment notification details so we can verify speed cutoffs and error rules accurately.</li>
-          <li><strong>Keyboard &amp; Scoring Feedback:</strong> Report browser, Remington GAIL, or InScript layout behavior along with your operating system and keyboard model.</li>
+          <li><strong>Keyboard &amp; Scoring Feedback:</strong> Report browser and keyboard layout behavior (QWERTY, Remington GAIL, InScript, QWERTZ, AZERTY and others) along with your operating system and keyboard model.</li>
           <li><strong>Account &amp; Privacy Inquiries:</strong> Request data assistance or review our <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/privacy-policy'))}">Privacy Policy</a>.</li>
         </ul>
       </section>`;
@@ -1041,7 +1041,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     return `
       <section>
         <h2>Acceptable Use &amp; Fair Play Guidelines</h2>
-        <p>By using Typing Wallah, you agree to use the English and Hindi typing simulators, touch-typing course, and aspirants leaderboard responsibly for lawful educational practice.</p>
+        <p>By using Typing Wallah, you agree to use the English and Hindi typing simulators, touch-typing course, and leaderboard responsibly for lawful educational practice.</p>
         <ul>
           <li><strong>Fair Leaderboard Conduct:</strong> Automated typing scripts, copy-paste macros, and forged network payloads are prohibited and rejected by server-side verification and rate limits.</li>
           <li><strong>Educational Accuracy:</strong> Exam speed benchmarks are compiled from public notifications for practice guidance; always confirm final rules on official recruitment portals.</li>

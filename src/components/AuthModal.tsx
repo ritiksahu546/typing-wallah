@@ -111,7 +111,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   const handleGuestMode = () => {
-    continueAsGuest(name || 'Guest Aspirant', targetExam);
+    continueAsGuest(name || 'Guest', targetExam);
     onSuccess?.();
     onClose();
   };
@@ -136,7 +136,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <div className="min-w-0 pr-2">
             <h3 id="auth-modal-title" className="text-lg font-bold text-slate-900 dark:text-white truncate">
               {mode === 'signin' && 'Sign In to Your Account'}
-              {mode === 'register' && 'Create Aspirant Account'}
+              {mode === 'register' && 'Create Free Account'}
               {mode === 'forgot' && 'Reset Your Password'}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">

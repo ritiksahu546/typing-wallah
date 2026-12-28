@@ -406,7 +406,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const candidateName =
     user?.name && user.name.trim() !== '' && user.name !== 'Candidate'
       ? user.name
-      : 'Guest Aspirant';
+      : 'Guest';
 
   // Get Exam Data & Per-Exam Scoring Rules
   const currentExam = EXAMS_DATA[selectedExamId] || EXAMS_DATA['high-court'] || EXAMS_DATA['cpct'];

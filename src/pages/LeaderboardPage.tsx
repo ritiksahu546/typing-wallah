@@ -187,7 +187,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold uppercase tracking-wider">
             <Trophy className="w-3.5 h-3.5 text-amber-300" />
-            <span>Aspirants Leaderboard</span>
+            <span>Leaderboard</span>
           </div>
 
           <button
@@ -202,7 +202,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          Aspirants Leaderboard
+          Leaderboard
         </h1>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
@@ -376,7 +376,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-400 font-bold uppercase text-[11px]">
                   <th className="pb-3 text-center w-16">Rank</th>
-                  <th className="pb-3">Aspirant Name</th>
+                  <th className="pb-3">Candidate Name</th>
                   <th className="pb-3">Net WPM</th>
                   <th className="pb-3">Accuracy</th>
                   <th className="pb-3">Exam Category</th>

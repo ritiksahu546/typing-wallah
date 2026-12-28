@@ -57,7 +57,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
       <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">
           <BookOpen className="w-3.5 h-3.5 text-blue-300" />
-          <span>Aspirant Knowledge Base</span>
+          <span>Typing Guides & Knowledge Base</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">

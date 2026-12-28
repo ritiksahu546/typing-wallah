@@ -42,7 +42,7 @@ export const INCLUDED_FREE_FEATURES: string[] = [
 
 export const FREE_PLAN: PlanDefinition = {
   id: 'free',
-  name: 'Free Aspirant Tier',
+  name: 'Free Plan',
   shortName: 'Free Access',
   tagline: 'Complete access to daily typing practice',
   priceInr: 0,
@@ -80,7 +80,7 @@ export const UPCOMING_PAID_PLANS: PlanDefinition[] = [
     description:
       'Upcoming 7-day premium pass for last-week exam revision & advanced diagnostics.',
     features: [
-      'Everything in Free Aspirant Tier',
+      'Everything in Free Plan',
       'Detailed Keystroke Error Heatmaps',
       'Downloadable PDF Exam Scorecards',
       'Priority New Exam Passage Sets'
@@ -102,7 +102,7 @@ export const UPCOMING_PAID_PLANS: PlanDefinition[] = [
     description:
       'Upcoming premium tier for dedicated exam test series & advanced diagnostics.',
     features: [
-      'Everything in Free Aspirant Tier',
+      'Everything in Free Plan',
       'Detailed Keystroke Error Heatmaps',
       'Downloadable PDF Exam Scorecards',
       'Priority New Exam Passage Sets'

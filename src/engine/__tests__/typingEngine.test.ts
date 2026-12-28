@@ -5416,7 +5416,22 @@ async function runTypingEngineTests() {
     assert.equal(new Set(descs97).size, descs97.length, 'Duplicate meta description na ho');
     console.log('Test 98 passed: SEO audit — dynamic counts, no flag titles, short meta, no duplicates');
   }
-  console.log('\nAll 98 automated test suites passed successfully!');
+
+  {
+    // 99. Global audit: prerender/About/schema Indian-only framing na ho,
+    // UI me "Aspirant" na ho (Candidate/Guest global shabd).
+    const pre99 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    assert.ok(!pre99.includes('Supported Indian Government'), 'Prerender home worldwide ho');
+    assert.ok(!pre99.includes('Built for Indian Government'), 'Prerender about worldwide ho');
+    const about99 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/StaticPages.tsx'), 'utf-8');
+    assert.ok(!about99.includes('assist Indian competitive'), 'About page global ho');
+    for (const f99 of ['src/components/Footer.tsx','src/pages/LeaderboardPage.tsx','src/components/AuthModal.tsx']) {
+      const c99 = fs.readFileSync(path.resolve(process.cwd(), f99), 'utf-8');
+      assert.ok(!c99.includes('Aspirant'), `${f99} me Aspirant na ho`);
+    }
+    console.log('Test 99 passed: Global audit — worldwide text, Candidate terminology');
+  }
+  console.log('\nAll 99 automated test suites passed successfully!');
 
 
 }

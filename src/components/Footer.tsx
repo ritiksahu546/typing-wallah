@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </a>
             <p className="text-sm text-slate-200 leading-relaxed max-w-sm">
-              Global typing exam platform — India + 41 countries, 142 exam profiles. Realistic exam interfaces, accurate WPM & penalty scoring, Hindi Mangal and native-language practice worldwide.
+              Global typing exam platform — India + 41 countries, {totalExamsCount} exam profiles. Realistic exam interfaces, accurate WPM & penalty scoring, Hindi Mangal and native-language practice worldwide.
             </p>
             <div className="flex items-center space-x-2 text-xs text-amber-400 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/60 max-w-sm">
               <Award className="w-4 h-4 shrink-0 text-amber-400" aria-hidden="true" />
@@ -247,7 +247,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   {...makeLinkProps('leaderboard')}
                   className="text-slate-100 hover:text-amber-300 focus-visible:text-amber-300 transition-colors text-left"
                 >
-                  Aspirants Leaderboard
+                  Leaderboard
                 </a>
               </li>
             </ul>
@@ -328,7 +328,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <strong>Typing Wallah</strong> is an independent educational practice platform and is <strong>NOT</strong> affiliated with, associated with, authorized by, endorsed by, or in any way officially connected with Physics Wallah, MP CPCT (MAP_IT), Staff Selection Commission (SSC), Railway Recruitment Board (RRB), Delhi Police, State High Courts, UPSSSC, or any government department or public body in India or any other country.
             </p>
             <p className="text-[11px] text-slate-300">
-              Exam names, syllabi, and marks schemes are referenced purely for informational and mock preparation purposes. Aspirants should always verify official notifications on the respective government recruiting body websites.
+              Exam names, syllabi, and marks schemes are referenced purely for informational and mock preparation purposes. Candidates should always verify official notifications on the respective government recruiting body websites.
             </p>
           </div>
         </div>

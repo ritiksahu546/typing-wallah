@@ -227,7 +227,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-4">
                 <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-sm">
                   <Gift className="w-4 h-4 text-amber-600" />
-                  <span>Invite Fellow Exam Aspirants</span>
+                  <span>Invite Fellow Candidates</span>
                 </div>
                 <p className="mt-1 text-xs text-amber-800 dark:text-amber-300/90 leading-relaxed">
                   Share your personal invite code with friends preparing for SSC CHSL, RRB NTPC, MP CPCT, or High Court typing tests so they can practice together with you.

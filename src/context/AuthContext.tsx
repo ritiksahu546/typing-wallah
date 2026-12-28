@@ -39,7 +39,7 @@ const LEGACY_LOCAL_USERS_KEY = 'typing_wallah_local_accounts';
 
 const DEFAULT_GUEST_PROFILE: UserProfile = {
   id: 'guest_aspirant',
-  name: 'Guest Aspirant',
+  name: 'Guest',
   email: 'guest@typingwallah.co.in',
   avatarSeed: 'GA',
   targetExam: 'cpct',
