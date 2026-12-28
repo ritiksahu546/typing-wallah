@@ -3158,9 +3158,9 @@ async function runTypingEngineTests() {
     console.log('✓ Test 35 passed: V16 security overrides, resume autosave/restore, daily challenge lock/completion, Hindi comma/English safety, DOCX tabs, PDF cleanup & PWA precache rules');
   }
 
-  // ==========================================
+  // ===================================  {
   // Test 36: V17 Final Stability Patch Regressions
-  // ==========================================
+  // ===================================  {
   {
     // A. Lazy document parser imports (offline typing without PDF.js / fflate)
     const pasteModalSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/PastePassageModal.tsx'), 'utf-8');
@@ -5015,7 +5015,26 @@ async function runTypingEngineTests() {
     console.log('Test 82 passed: compact country cards, popular first, View All toggle');
   }
 
-  console.log('\nAll 82 automated test suites passed successfully!');
+  {
+    // 83. Explicit fresh launch beats saved draft; homepage exam
+    // search uses the same matchesExamSearch logic as /exams.
+    const app83 = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf-8');
+    assert.ok(app83.includes("setItem('tw_explicit_launch', '1')"), 'handleStartTest must mark explicit launch');
+    assert.ok(app83.includes("getItem('tw_resume_draft') === '1'"), 'Dashboard resume must not be marked explicit');
+    const sim83 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim83.includes('explicitLaunch && !fromDashboard'), 'Explicit launch must skip draft restore');
+    assert.ok(sim83.includes("removeItem('tw_explicit_launch')"), 'Explicit flag must be one-shot so reload restore still works');
+    assert.ok(sim83.includes('draft.examId !== initialExamId'), 'Draft from another exam must not override explicit exam launch');
+    const home83 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(home83.includes('matchesExamSearch(exam, examSearch)'), 'Homepage must use /exams search logic');
+    assert.ok(!home83.includes('fullName.toLowerCase().includes'), 'Homepage substring search must be gone');
+    const all83 = Object.values(EXAMS_DATA);
+    const usa83 = all83.filter((e) => matchesExamSearch(e, 'USA'));
+    assert.ok(usa83.length >= 2 && usa83.every((e) => e.state.endsWith('United States')), 'Homepage USA search must return USA only');
+    console.log('Test 83 passed: explicit launch overrides draft, homepage search = /exams logic');
+  }
+
+  console.log('\nAll 83 automated test suites passed successfully!');
 
 
 }

@@ -275,6 +275,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       const draft = StorageService.getResumeDraft();
       if (!draft || draft.typedText.trim().length < 3) return;
       const fromDashboard = window.sessionStorage.getItem('tw_resume_draft') === '1';
+      const explicitLaunch = window.sessionStorage.getItem('tw_explicit_launch') === '1';
+      // Consume the one-shot flag so a later reload can still restore.
+      window.sessionStorage.removeItem('tw_explicit_launch');
+      if (explicitLaunch && !fromDashboard) return;
       const sameTabActive =
         window.sessionStorage.getItem('tw_active_draft_passage') === draft.passageId;
       const navEntry = performance.getEntriesByType('navigation')[0] as
@@ -289,8 +293,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       if (
         !fromDashboard &&
         !isReload &&
-        initialPassageId &&
-        draft.passageId !== initialPassageId
+        ((initialPassageId && draft.passageId !== initialPassageId) ||
+          draft.examId !== initialExamId)
       ) {
         return;
       }

@@ -37,7 +37,7 @@ import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLa
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
 import { GlobalCountriesSection } from '../components/GlobalCountriesSection';
-import { GLOBAL_COUNTRIES } from '../data/globalCountries';
+import { GLOBAL_COUNTRIES, matchesExamSearch } from '../data/globalCountries';
 
 const PastePassageModal = lazy(() =>
   import('../components/PastePassageModal').then((m) => ({ default: m.PastePassageModal }))
@@ -89,16 +89,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
 
   const filteredExams = useMemo(() => {
-    const q = examSearch.trim().toLowerCase();
+    // Same word-start search logic as /exams (matchesExamSearch), so
+    // "USA" does not match Malaysia's Setiausaha exam on the homepage.
     return allExams.filter((exam) => {
       if (examCategory !== 'all' && exam.category !== examCategory) return false;
-      if (!q) return true;
-      return (
-        exam.name.toLowerCase().includes(q) ||
-        exam.fullName.toLowerCase().includes(q) ||
-        exam.shortTag.toLowerCase().includes(q) ||
-        exam.state.toLowerCase().includes(q)
-      );
+      return matchesExamSearch(exam, examSearch);
     });
   }, [allExams, examSearch, examCategory]);
 

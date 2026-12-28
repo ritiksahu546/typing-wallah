@@ -207,6 +207,16 @@ function AppContent() {
     challengeContext?: DailyChallengeContext
   ) => {
     const isCustomPasted = isUserPastedPassageId(passageId);
+    // Explicit fresh launch wins over any saved draft. Dashboard resume
+    // sets tw_resume_draft right before calling this, so only mark an
+    // explicit launch when that resume flag is absent.
+    try {
+      if (window.sessionStorage.getItem('tw_resume_draft') === '1') {
+        window.sessionStorage.removeItem('tw_explicit_launch');
+      } else {
+        window.sessionStorage.setItem('tw_explicit_launch', '1');
+      }
+    } catch { /* Non-fatal */ }
     setDailyChallengeContext(challengeContext || null);
     if (examId) {
       setSelectedExamId(examId);
