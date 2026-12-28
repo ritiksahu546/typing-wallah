@@ -11,7 +11,8 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        injectRegister: 'auto',
+        // Manual registration in src/main.tsx (update checks + reload on new worker)
+        injectRegister: false,
         devOptions: {
           enabled: false
         },
@@ -58,7 +59,7 @@ export default defineConfig(() => {
           ]
         },
         workbox: {
-          cacheId: 'typingwallah-v16',
+          cacheId: 'typingwallah-v17',
           globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
           // Do NOT precache large optional PDF/DOCX vendor assets; the small filePassageParser chunk IS precached with the page/modal chunks that statically import it, so TXT import never depends on a lazy chunk fetch
           globIgnores: ['**/pdf.worker*.mjs', '**/vendor-pdfjs*.js', '**/vendor-fflate*.js'],
@@ -85,7 +86,7 @@ export default defineConfig(() => {
               urlPattern: /\/assets\/(vendor-pdfjs|vendor-fflate|pdf\.worker).*\.(js|mjs)$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'tw-v16-doc-import',
+                cacheName: 'tw-v17-doc-import',
                 expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 30 },
                 cacheableResponse: { statuses: [0, 200] }
               }
@@ -95,7 +96,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'tw-v16-google-fonts-css',
+                cacheName: 'tw-v17-google-fonts-css',
                 expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 30 }
               }
             },
@@ -103,7 +104,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'tw-v16-google-fonts-files',
+                cacheName: 'tw-v17-google-fonts-files',
                 expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
                 cacheableResponse: { statuses: [0, 200] }
               }

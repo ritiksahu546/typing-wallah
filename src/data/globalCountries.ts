@@ -64,6 +64,10 @@ export function examsForCountry(country: GlobalCountry, exams: ExamInfo[]): Exam
 
 function searchWords(text: string): string[] {
   return text
+    // Dotted abbreviations are one word: "U.S.A." -> "usa", "U.K." -> "uk".
+    // Without this the query splits into u/s/a and word-start matching
+    // returns unrelated countries (U.S.A. also matched UK).
+    .replace(/(\p{L})\.(?=\p{L})/gu, '$1')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()

@@ -3146,7 +3146,7 @@ async function runTypingEngineTests() {
     assert.ok(parserSrc.includes('cleanupPage.cleanup?.()'), 'PDF.js must clean up pages after extraction');
 
     const viteCfg = fs.readFileSync(path.join(process.cwd(), 'vite.config.ts'), 'utf-8');
-    assert.ok(viteCfg.includes("cacheId: 'typingwallah-v16'"), 'PWA must set versioned cacheId');
+    assert.ok(viteCfg.includes("cacheId: 'typingwallah-v17'"), 'PWA must set versioned cacheId');
     assert.ok(viteCfg.includes('**/pdf.worker*.mjs') && viteCfg.includes('**/vendor-pdfjs*.js'), 'PWA precache must exclude large optional PDF assets');
 
     // F. Long exam-sized passage coverage (10/15-min English & Hindi)
@@ -5070,7 +5070,26 @@ async function runTypingEngineTests() {
     assert.ok(sim85.includes('challengeDate: dailyChallengeContext?.date'), 'Daily context server tak jaye');
     console.log('Test 85 passed: daily competition, server-verified publish, no fake entries');
   }
-  console.log('\nAll 85 automated test suites passed successfully!');
+  {
+    // 86. Cache/SW update + U.S.A. dotted-abbreviation search.
+    const all86 = Object.values(EXAMS_DATA);
+    const dotted86 = filterExamsByCountryAndSearch(all86, 'all', 'U.S.A.');
+    assert.ok(dotted86.length >= 2 && dotted86.every((e) => countryNameForExam(e) === 'USA'), 'U.S.A. search sirf USA exams de, UK/Malaysia nahi');
+    const uk86 = filterExamsByCountryAndSearch(all86, 'all', 'U.K.');
+    assert.ok(uk86.length >= 1 && uk86.every((e) => countryNameForExam(e) === 'UK'), 'U.K. search sirf UK exams de');
+    const main86 = fs.readFileSync(path.resolve(process.cwd(), 'src/main.tsx'), 'utf-8');
+    assert.ok(main86.includes("registerSW") && main86.includes('registration.update()'), 'SW manual registration update check ke saath');
+    assert.ok(main86.includes('controllerchange') && main86.includes('hadController'), 'Naya worker aane par ek baar reload, first install par nahi');
+    assert.ok(main86.includes('visibilitychange'), 'Tab visible hone par update check');
+    const vite86 = fs.readFileSync(path.resolve(process.cwd(), 'vite.config.ts'), 'utf-8');
+    assert.ok(vite86.includes('injectRegister: false'), 'Auto inject band, manual registration hi');
+    assert.ok(vite86.includes('skipWaiting: true') && vite86.includes('clientsClaim: true'), 'Naya worker turant control le');
+    assert.ok(vite86.includes("cacheId: 'typingwallah-v17'"), 'Cache version bump purana cache purge kare');
+    const vercel86 = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
+    assert.ok(vercel86.includes('"/sw.js"') && vercel86.includes('no-store'), 'sw.js kabhi HTTP cache me na atke');
+    console.log('Test 86 passed: SW update checks + no-store sw.js, U.S.A./U.K. search sahi desh');
+  }
+  console.log('\nAll 86 automated test suites passed successfully!');
 
 
 }
