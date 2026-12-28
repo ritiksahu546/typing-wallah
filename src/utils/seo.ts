@@ -369,9 +369,9 @@ export function getPageSeoMetadata(
       break;
     case 'exams':
     case 'seo-page':
-      title = `Government Exam Typing Tests (45 Exam Simulators) | ${TITLE_BRAND}`;
+      title = `Government Exam Typing Tests (47 Exam Simulators) | ${TITLE_BRAND}`;
       description =
-        'Practice typing speed benchmarks and error rules for 15 Indian and 30 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat.';
+        'Practice typing speed benchmarks and error rules for 15 Indian and 32 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed.';
       break;
     case 'exam-detail': {
       const resolvedId = examId || 'cpct';

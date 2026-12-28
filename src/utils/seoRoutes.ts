@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (45 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (47 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 30 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 32 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -543,7 +543,11 @@ const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
   'france-adjoint-administratif':
     'concours bureautique honesty, no published WPM, 40 WPM French practice benchmark (verify your avis de concours)',
   'france-greffier-secretariat':
-    'employer-expected 50 WPM French benchmark, free copy practice scoring (no single national exam; verify your avis)'
+    'employer-expected 50 WPM French benchmark, free copy practice scoring (no single national exam; verify your avis)',
+  'japan-nihongo-wapro-kentei':
+    'official Grade 2 standard 500 Japanese characters in 10 minutes, free spaced-phrase practice scoring (verify the official syllabus)',
+  'japan-bunsho-nyuryoku-speed':
+    'official Grade 2 standard 600 net Japanese characters in 10 minutes, free spaced-phrase practice scoring (verify the official syllabus)'
 };
 
 export function buildExamSeoDescription(examId: ExamId): string {
@@ -554,7 +558,14 @@ export function buildExamSeoDescription(examId: ExamId): string {
   const speedParts: string[] = [];
   if (exam.qualifyingEnglishWpm) speedParts.push(`English ${exam.qualifyingEnglishWpm} WPM`);
   if (exam.qualifyingHindiWpm) speedParts.push(`${exam.id === 'nepal-lok-sewa' ? 'Devanagari (Nepali)' : 'Hindi'} ${exam.qualifyingHindiWpm} WPM`);
-  const speedSummary = speedParts.length > 0 ? speedParts.join(' & ') : `${exam.durationMinutes}-minute skill test`;
+  const speedSummary =
+    exam.id === 'japan-nihongo-wapro-kentei'
+      ? 'Grade 2 standard 500 Japanese characters in 10 minutes'
+      : exam.id === 'japan-bunsho-nyuryoku-speed'
+        ? 'Grade 2 standard 600 net Japanese characters in 10 minutes'
+        : speedParts.length > 0
+          ? speedParts.join(' & ')
+          : `${exam.durationMinutes}-minute skill test`;
   const errorSummary =
     EXAM_SEO_ERROR_SUMMARY[exam.id] ??
     (exam.allowedErrorPercent !== undefined

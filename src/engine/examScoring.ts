@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 45 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 47 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -64,7 +64,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'germany-ihk-tastschreiben': 'Germany IHK Tastschreiben / Büromanagement (10-Minuten-Abschrift Tradition): no single national typing exam, counted in Anschläge per minute with strict error quotient, IHK München floor 1,200 Anschläge in 10 minutes at most 0.36 percent errors on PC, office employers commonly expect 200-250 Anschläge/min; practice benchmark 40 WPM (about 200 Anschläge/min) German copy typing at 95 percent accuracy, QWERTZ recommended',
   'germany-justiz-schreibkraft': 'Germany Justiz / Schreibkraft (Employer-Set): no single national exam, Justiz and Kanzlei employers commonly expect 250-350 Anschläge/min at very high accuracy; practice benchmark 50 WPM (about 250 Anschläge/min) German copy typing at 95 percent accuracy, QWERTZ recommended',
   'france-adjoint-administratif': 'France Adjoint Administratif (Concours Bureautique): no published typing speed, territorial épreuve pratique de bureautique 15 minutes coefficient 1 checking word processing, spreadsheet and IT; practice benchmark 40 WPM French at 95 percent accuracy, AZERTY recommended',
-  'france-greffier-secretariat': 'France Greffier / Secrétariat (Employer-Set): no single national exam, secretarial employers commonly expect 45-60 WPM accuracy first; practice benchmark 50 WPM French copy typing at 95 percent accuracy, AZERTY recommended'
+  'france-greffier-secretariat': 'France Greffier / Secrétariat (Employer-Set): no single national exam, secretarial employers commonly expect 45-60 WPM accuracy first; practice benchmark 50 WPM French copy typing at 95 percent accuracy, AZERTY recommended',
+  'japan-nihongo-wapro-kentei': 'Japan Nihongo Wapro Kentei (Official): 10-minute speed test counted in Japanese characters, Grade 2 = 500 characters with 3 deducted per mistake, plus 20-minute document-making test; practice benchmark Grade 2 (50 characters a minute, 10 WPM equivalent), spaced-phrase passages',
+  'japan-bunsho-nyuryoku-speed': 'Japan Bunsho Nyuryoku Speed (Official): 10-minute pure input test certified by net characters, Grade 2 = 600 net characters with 1 deducted per error; practice benchmark Grade 2 (60 characters a minute, 12 WPM equivalent), spaced-phrase passages'
 };
 
 export interface DetailedMistakes {
@@ -1296,6 +1298,35 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the France ${isGreffier ? 'Greffier / Secrétariat' : 'Adjoint Administratif'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact avis de concours; France publishes no official typing speed for this concours.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute French passages and verify your exact avis de concours.`;
+      break;
+    }
+
+    case 'japan-nihongo-wapro-kentei':
+    case 'japan-bunsho-nyuryoku-speed': {
+      // Japan counts characters, not words. Official Grade 2
+      // standards: Wapro Kentei 500 characters in 10 minutes
+      // with 3 deducted per mistake; Bunsho Nyuryoku Speed
+      // 600 net characters in 10 minutes with 1 deducted per
+      // error. Practice passages are spaced phrase by phrase;
+      // spaces are excluded from the character count.
+      const isBunsho = examId === 'japan-bunsho-nyuryoku-speed';
+      const reqCharsPerMinute = isBunsho ? 60 : 50;
+      const deductionPerMistake = isBunsho ? 1 : 3;
+      scoringFormulaName = isBunsho
+        ? 'Japan Bunsho Nyuryoku Speed Grade 2 (600 Net Japanese Characters in 10 Minutes, 1 Deducted per Error)'
+        : 'Japan Nihongo Wapro Kentei Grade 2 (500 Japanese Characters in 10 Minutes, 3 Deducted per Mistake)';
+      targetSpeed = reqCharsPerMinute / 5;
+      const typedJapaneseChars = normTyped.replace(/\s/g, '').length;
+      const netJapaneseChars = Math.max(
+        0,
+        typedJapaneseChars - deductionPerMistake * mistakesDetail.totalMistakes
+      );
+      const charsPerMinute = canScoreSpeed ? netJapaneseChars / safeElapsedMinutes : 0;
+      netWpm = Math.round(charsPerMinute / 5);
+      isQualified = charsPerMinute >= reqCharsPerMinute;
+      qualificationReason = isQualified
+        ? `Grade 2 pace met! Net ${Math.round(charsPerMinute)} Japanese characters a minute reaches the Japan ${isBunsho ? 'Bunsho Nyuryoku Speed' : 'Nihongo Wapro Kentei'} Grade 2 standard (${reqCharsPerMinute * 10} characters in 10 minutes). Verify the current syllabus with the Japan Testing Association.`
+        : `Net ${Math.round(charsPerMinute)} Japanese characters a minute is below the Grade 2 standard of ${reqCharsPerMinute} characters a minute (${reqCharsPerMinute * 10} in 10 minutes). Train full 10-minute Japanese passages and verify the current syllabus.`;
       break;
     }
 

@@ -2301,6 +2301,97 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with the French Ministry of Justice?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official avis de concours or annonce.' }
     ],
     relatedExams: ['france-adjoint-administratif', 'germany-justiz-schreibkraft', 'south-africa-ocj-court-typist']
+  },
+  'japan-nihongo-wapro-kentei': {
+    id: 'japan-nihongo-wapro-kentei',
+    name: 'Japan Nihongo Wapro Kentei (日本語ワープロ検定)',
+    fullName: 'Japan Japanese Word-Processing Test Grade 2 Practice (500 Characters in 10 Minutes)',
+    shortTag: 'Japan Wapro',
+    slug: 'japan-nihongo-wapro-kentei',
+    conductedBy: 'Japan Testing Association (日本情報処理検定協会), supported by the Ministry of Education, Culture, Sports, Science and Technology',
+    category: 'international',
+    state: 'Japan',
+    posts: ['Office administration (事務)', 'Data entry operator', 'Secretary', 'School and municipal office staff'],
+    typingRequired: true,
+    skillTestType: 'Official Speed Test 10 Minutes, Grade 2 = 500 Japanese Characters (Spaced-Phrase Practice Format)',
+    overview:
+      'Nineteenth international country on TypingWallah, and Japan counts typing in characters, not words. The Nihongo Wapro Kentei, the Japanese Word-Processing Test run by the Japan Testing Association with Ministry of Education support, has a ten minute speed test typed from a handwritten manuscript: Grade 4 needs 200 characters, Grade 3 needs 300, Pre-2 needs 400, Grade 2 needs 500, Pre-1 needs 600, Grade 1 needs 700 and Shodan needs 800. Mistakes deduct one, three or five characters each depending on grade, three characters at Grade 2, and a twenty minute document-making test with tables must also be passed at eighty points. Practice here targets the Grade 2 standard of five hundred Japanese characters in ten minutes, about fifty characters a minute, with original Japanese passages. Japanese has no spaces, so practice passages are spaced phrase by phrase so the simulator can score them; type the spaces as shown, confirm each IME conversion with Enter first, and remember the real exam text is unspaced. Always verify the current syllabus with the Japan Testing Association.',
+    qualifyingEnglishWpm: 10,
+    durationMinutes: 10,
+    accuracyRequirement: 'Official Grade 2 standard: 500 Japanese characters in 10 minutes, 3 characters deducted per mistake, plus 20-minute document-making test at 80 points; practice benchmark here is the Grade 2 character standard (shown as 10 WPM equivalent, 50 characters a minute)',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Official: characters typed in 10 minutes minus 3 characters per mistake at Grade 2, pass at 500 or more; practice evaluation here against the same character standard with spaced-phrase passages',
+    passageType: 'Business documents and office Japanese (original Japanese spaced-phrase practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.goukaku.ne.jp',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Official speed test: 10 minutes from a handwritten manuscript, counted in Japanese characters',
+      'Grade 4 = 200, Grade 3 = 300, Pre-2 = 400, Grade 2 = 500, Pre-1 = 600, Grade 1 = 700, Shodan = 800 characters',
+      'Mistakes deduct 1, 3 or 5 characters each by grade (3 at Grade 2); document-making test 20 minutes, 80 points to pass',
+      'Japanese spaced-phrase practice at the Grade 2 standard is live here; real exam text is unspaced, confirm IME conversion with Enter'
+    ],
+    instructions: [
+      'Practise the full ten minutes; Grade 2 means 500 clean Japanese characters, about 50 a minute.',
+      'Type the spaces between phrases as shown and confirm each IME conversion with Enter before the space.',
+      'Keep mistakes low; at Grade 2 every mistake deducts three characters from your total.',
+      'Verify the current syllabus, dates and fees with the Japan Testing Association before applying.'
+    ],
+    faqs: [
+      { question: 'What is the Japan Nihongo Wapro Kentei typing standard?', answer: 'The speed test runs ten minutes from a handwritten manuscript and is counted in Japanese characters: Grade 4 needs 200, Grade 3 needs 300, Pre-2 needs 400, Grade 2 needs 500, Pre-1 needs 600, Grade 1 needs 700 and Shodan needs 800, with one, three or five characters deducted per mistake depending on grade. A twenty minute document-making test must also be passed.' },
+      { question: 'Why are the Japanese practice passages spaced?', answer: 'Japanese text normally has no spaces, but the simulator scores phrase by phrase, so practice passages are spaced between phrases. Type the spaces as shown, confirm each IME conversion with Enter first, and remember the real exam manuscript is unspaced.' },
+      { question: 'Why does the benchmark show 10 WPM?', answer: 'Japan counts characters, not words. Five hundred characters in ten minutes is fifty characters a minute, which equals ten words a minute in the standard five-characters-per-word measure this site uses. The character standard is the one that matters.' },
+      { question: 'Is TypingWallah affiliated with the Japan Testing Association?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the syllabus, dates and fees with the Japan Testing Association.' }
+    ],
+    relatedExams: ['japan-bunsho-nyuryoku-speed', 'france-adjoint-administratif', 'germany-ihk-tastschreiben']
+  },
+  'japan-bunsho-nyuryoku-speed': {
+    id: 'japan-bunsho-nyuryoku-speed',
+    name: 'Japan Bunsho Nyuryoku Speed (文章入力スピード認定)',
+    fullName: 'Japan Text Input Speed Certification Grade 2 Practice (600 Net Characters in 10 Minutes)',
+    shortTag: 'Japan Input Speed',
+    slug: 'japan-bunsho-nyuryoku-speed',
+    conductedBy: 'Japan Testing Association (日本情報処理検定協会), supported by the Ministry of Education, Culture, Sports, Science and Technology',
+    category: 'international',
+    state: 'Japan',
+    posts: ['Data entry operator', 'Office administration (事務)', 'Remote input work', 'Bank and municipal office staff'],
+    typingRequired: true,
+    skillTestType: 'Official Pure Input Test 10 Minutes, Grade 2 = 600 Net Japanese Characters (Spaced-Phrase Practice Format)',
+    overview:
+      'Nineteenth international country on TypingWallah, second Japan profile. The Bunsho Nyuryoku Speed Nintei, the Text Input Speed Certification run by the Japan Testing Association with Ministry of Education support, is a pure ten minute input test: type the given text exactly as shown, and your grade is certified by net characters, total characters minus one character per error. Grade 6 needs 50 net characters, Grade 5 needs 100, Grade 4 needs 250, Grade 3 needs 350, Pre-2 needs 450, Grade 2 needs 600, Pre-1 needs 800, Grade 1 needs 1000, Shodan needs 1500 and Tokudan needs 2000. Practice here targets the Grade 2 standard of six hundred net Japanese characters in ten minutes, about sixty characters a minute, with original Japanese passages including numbers and proper nouns. Japanese has no spaces, so practice passages are spaced phrase by phrase so the simulator can score them; type the spaces as shown, confirm each IME conversion with Enter first, and remember the real exam text is unspaced. Always verify the current syllabus with the Japan Testing Association.',
+    qualifyingEnglishWpm: 12,
+    durationMinutes: 10,
+    accuracyRequirement: 'Official Grade 2 standard: 600 net Japanese characters in 10 minutes, 1 character deducted per error; practice benchmark here is the Grade 2 character standard (shown as 12 WPM equivalent, 60 characters a minute)',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Official: net characters = total characters minus 1 per error in 10 minutes, Grade 2 pass at 600 or more; practice evaluation here against the same character standard with spaced-phrase passages',
+    passageType: 'Data entry, numbers and proper nouns (original Japanese spaced-phrase practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.goukaku.ne.jp',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Official pure input test: 10 minutes, type the given text exactly, certified by net characters',
+      'Grade 4 = 250, Grade 3 = 350, Pre-2 = 450, Grade 2 = 600, Pre-1 = 800, Grade 1 = 1000 net characters',
+      'One character deducted per error; no document-making section, speed and accuracy only',
+      'Japanese spaced-phrase practice at the Grade 2 standard is live here; real exam text is unspaced, confirm IME conversion with Enter'
+    ],
+    instructions: [
+      'Practise the full ten minutes; Grade 2 means 600 net Japanese characters, about 60 a minute.',
+      'Type the spaces between phrases as shown and confirm each IME conversion with Enter before the space.',
+      'Keep errors low; every error deducts one character from your net total.',
+      'Verify the current syllabus, dates and fees with the Japan Testing Association before applying.'
+    ],
+    faqs: [
+      { question: 'What is the Japan Bunsho Nyuryoku Speed standard?', answer: 'It is a ten minute pure input test certified by net characters, total characters minus one per error: Grade 4 needs 250, Grade 3 needs 350, Pre-2 needs 450, Grade 2 needs 600, Pre-1 needs 800 and Grade 1 needs 1000 net characters, with Shodan at 1500 and Tokudan at 2000.' },
+      { question: 'How is this different from the Nihongo Wapro Kentei?', answer: 'The Wapro Kentei also tests document making with tables over twenty minutes and deducts up to five characters per mistake at higher grades. The Bunsho Nyuryoku Speed test measures pure input speed and accuracy only, with one character deducted per error.' },
+      { question: 'Why does the benchmark show 12 WPM?', answer: 'Japan counts characters, not words. Six hundred net characters in ten minutes is sixty characters a minute, which equals twelve words a minute in the standard five-characters-per-word measure this site uses. The character standard is the one that matters.' },
+      { question: 'Is TypingWallah affiliated with the Japan Testing Association?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the syllabus, dates and fees with the Japan Testing Association.' }
+    ],
+    relatedExams: ['japan-nihongo-wapro-kentei', 'france-greffier-secretariat', 'germany-justiz-schreibkraft']
   }
+
 
 };

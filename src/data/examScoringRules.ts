@@ -844,12 +844,44 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-expected 45-60 WPM; no single national exam; verify your avis or annonce.',
     qualifyingSource: 'site_standard'
+  },
+  'japan-nihongo-wapro-kentei': {
+    examId: 'japan-nihongo-wapro-kentei',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Japan Testing Association Nihongo Wapro Kentei syllabus — verify the current syllabus',
+    sourceReference: 'Official speed test 10 minutes from a handwritten manuscript, counted in Japanese characters: Grade 4 = 200, Grade 3 = 300, Pre-2 = 400, Grade 2 = 500, Pre-1 = 600, Grade 1 = 700, Shodan = 800; mistakes deduct 1, 3 or 5 characters by grade (3 at Grade 2); plus 20-minute document-making test at 80 points; practice here targets Grade 2 with spaced-phrase passages',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; every remaining mistake deducts three characters at Grade 2, so accuracy matters as much as speed.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Official: each mistake deducts three characters at Grade 2 (one at Grades 3-4, five at Pre-1 and above) from the character total.',
+    halfMistakeRule: 'Practice simulator counts wrong phrases as mistake words; kanji conversion errors count strictly in the real exam.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Official: pass at 500 or more Japanese characters in 10 minutes after mistake deductions (Grade 2); practice benchmark shown as 10 WPM equivalent (50 characters a minute).',
+    netWpmSource: 'official',
+    qualifyingSummary: 'Official Grade 2 standard 500 characters in 10 minutes; verify the current syllabus.',
+    qualifyingSource: 'official'
+  },
+  'japan-bunsho-nyuryoku-speed': {
+    examId: 'japan-bunsho-nyuryoku-speed',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Japan Testing Association Bunsho Nyuryoku Speed Nintei syllabus — verify the current syllabus',
+    sourceReference: 'Official pure input test 10 minutes, certified by net characters (total minus 1 per error): Grade 4 = 250, Grade 3 = 350, Pre-2 = 450, Grade 2 = 600, Pre-1 = 800, Grade 1 = 1000, Shodan = 1500, Tokudan = 2000; practice here targets Grade 2 with spaced-phrase passages',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; every remaining error deducts one character from the net total.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Official: net characters = total characters typed minus one character per error.',
+    halfMistakeRule: 'Practice simulator counts wrong phrases as mistake words; numbers and proper nouns count strictly in the real exam.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Official: Grade 2 pass at 600 or more net Japanese characters in 10 minutes; practice benchmark shown as 12 WPM equivalent (60 characters a minute).',
+    netWpmSource: 'official',
+    qualifyingSummary: 'Official Grade 2 standard 600 net characters in 10 minutes; verify the current syllabus.',
+    qualifyingSource: 'official'
   }
 
+
 };
-
-
-
 
 export function getExamScoringRule(examId?: ExamId | 'general'): ExamScoringRuleSpec | null {
   if (!examId || examId === 'general') return null;

@@ -64,7 +64,9 @@ export type ExamId =
   | 'germany-ihk-tastschreiben'
   | 'germany-justiz-schreibkraft'
   | 'france-adjoint-administratif'
-  | 'france-greffier-secretariat';
+  | 'france-greffier-secretariat'
+  | 'japan-nihongo-wapro-kentei'
+  | 'japan-bunsho-nyuryoku-speed';
 
 export interface ExamInfo {
   id: ExamId;

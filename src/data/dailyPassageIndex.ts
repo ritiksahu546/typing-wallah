@@ -3107,5 +3107,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 266,
     "isPro": false
+  },
+  {
+    "id": "japan-wapro-jpn-01",
+    "title": "日本語ワープロ検定と速度試験の基準",
+    "language": "english",
+    "examId": "japan-nihongo-wapro-kentei",
+    "targetExams": [
+      "japan-nihongo-wapro-kentei"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 176,
+    "isPro": false
+  },
+  {
+    "id": "japan-wapro-jpn-02",
+    "title": "ビジネス文書と変換の正確さ",
+    "language": "english",
+    "examId": "japan-nihongo-wapro-kentei",
+    "targetExams": [
+      "japan-nihongo-wapro-kentei"
+    ],
+    "category": "Syllabus",
+    "domain": "Business Documents",
+    "wordCount": 157,
+    "isPro": false
+  },
+  {
+    "id": "japan-wapro-jpn-03",
+    "title": "十分間で五百文字を目指す練習",
+    "language": "english",
+    "examId": "japan-nihongo-wapro-kentei",
+    "targetExams": [
+      "japan-nihongo-wapro-kentei"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 158,
+    "isPro": false
+  },
+  {
+    "id": "japan-bunsho-jpn-01",
+    "title": "文章入力スピード認定試験の基準",
+    "language": "english",
+    "examId": "japan-bunsho-nyuryoku-speed",
+    "targetExams": [
+      "japan-bunsho-nyuryoku-speed"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry",
+    "wordCount": 194,
+    "isPro": false
+  },
+  {
+    "id": "japan-bunsho-jpn-02",
+    "title": "データ入力と数字の正確さ",
+    "language": "english",
+    "examId": "japan-bunsho-nyuryoku-speed",
+    "targetExams": [
+      "japan-bunsho-nyuryoku-speed"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry",
+    "wordCount": 167,
+    "isPro": false
+  },
+  {
+    "id": "japan-bunsho-jpn-03",
+    "title": "十分間で六百文字を目指す練習",
+    "language": "english",
+    "examId": "japan-bunsho-nyuryoku-speed",
+    "targetExams": [
+      "japan-bunsho-nyuryoku-speed"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 176,
+    "isPro": false
   }
 ];
