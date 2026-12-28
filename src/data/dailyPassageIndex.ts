@@ -4043,5 +4043,449 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 262,
     "isPro": false
+  },
+  {
+    "id": "depth-cpct-eng-01",
+    "title": "Working with Files and Folders",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "Computer Fundamentals",
+    "wordCount": 166,
+    "isPro": false
+  },
+  {
+    "id": "depth-cpct-eng-02",
+    "title": "Agriculture in Madhya Pradesh",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Madhya Pradesh",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "depth-cpct-eng-03",
+    "title": "Preparing for the CPCT Skill Test",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "rrb-ntpc"
+    ],
+    "category": "Daily",
+    "domain": "Typing Fundamentals",
+    "wordCount": 164,
+    "isPro": false
+  },
+  {
+    "id": "depth-cpct-eng-04",
+    "title": "Spreadsheets in Office Work",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-cgl-dest",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Software",
+    "wordCount": 160,
+    "isPro": false
+  },
+  {
+    "id": "depth-cpct-hin-01",
+    "title": "मध्य प्रदेश की नदियाँ और बांध",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "मध्य प्रदेश",
+    "wordCount": 131,
+    "isPro": false
+  },
+  {
+    "id": "depth-cpct-hin-02",
+    "title": "कार्यालय में कंप्यूटर का उपयोग",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "upsssc",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "कार्यालय कार्य",
+    "wordCount": 139,
+    "isPro": false
+  },
+  {
+    "id": "depth-cpct-hin-03",
+    "title": "स्वास्थ्य और स्वच्छता",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "ssc-chsl"
+    ],
+    "category": "Daily",
+    "domain": "स्वास्थ्य",
+    "wordCount": 123,
+    "isPro": false
+  },
+  {
+    "id": "depth-cpct-hin-04",
+    "title": "इंटरनेट बैंकिंग की सावधानियाँ",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "इंटरनेट सुरक्षा",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-eng-01",
+    "title": "The Indian Constitution at a Glance",
+    "language": "english",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "ssc-cgl-dest",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "Polity",
+    "wordCount": 172,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-eng-02",
+    "title": "Water Conservation for the Future",
+    "language": "english",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "Environment",
+    "wordCount": 168,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-eng-03",
+    "title": "The Role of the Reserve Bank",
+    "language": "english",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "ssc-cgl-dest",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Economy",
+    "wordCount": 166,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-eng-04",
+    "title": "Discipline in Student Life",
+    "language": "english",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "rrb-ntpc",
+      "cpct"
+    ],
+    "category": "Daily",
+    "domain": "General Prose",
+    "wordCount": 168,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-hin-01",
+    "title": "भारतीय संविधान की विशेषताएँ",
+    "language": "hindi",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "rrb-ntpc",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "राजव्यवस्था",
+    "wordCount": 128,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-hin-02",
+    "title": "पर्यावरण संरक्षण का महत्व",
+    "language": "hindi",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "पर्यावरण",
+    "wordCount": 120,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-hin-03",
+    "title": "डिजिटल भारत की ओर बढ़ते कदम",
+    "language": "hindi",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "cpct",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "प्रौद्योगिकी",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-chsl-hin-04",
+    "title": "समय का सदुपयोग",
+    "language": "hindi",
+    "examId": "ssc-chsl",
+    "targetExams": [
+      "ssc-chsl",
+      "rrb-ntpc",
+      "upsssc"
+    ],
+    "category": "Daily",
+    "domain": "सामान्य गद्य",
+    "wordCount": 130,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-dest-eng-01",
+    "title": "Data Entry and Key Depressions",
+    "language": "english",
+    "examId": "ssc-cgl-dest",
+    "targetExams": [
+      "ssc-cgl-dest",
+      "ssc-chsl",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "Typing Fundamentals",
+    "wordCount": 164,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-dest-eng-02",
+    "title": "Records Management in Ministries",
+    "language": "english",
+    "examId": "ssc-cgl-dest",
+    "targetExams": [
+      "ssc-cgl-dest",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Work",
+    "wordCount": 164,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-dest-eng-03",
+    "title": "Census and National Statistics",
+    "language": "english",
+    "examId": "ssc-cgl-dest",
+    "targetExams": [
+      "ssc-cgl-dest",
+      "ssc-chsl",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "Economy",
+    "wordCount": 168,
+    "isPro": false
+  },
+  {
+    "id": "depth-ssc-dest-eng-04",
+    "title": "Accuracy Habits for Operators",
+    "language": "english",
+    "examId": "ssc-cgl-dest",
+    "targetExams": [
+      "ssc-cgl-dest",
+      "cpct",
+      "ssc-chsl"
+    ],
+    "category": "Daily",
+    "domain": "Typing Fundamentals",
+    "wordCount": 162,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-eng-01",
+    "title": "Indian Railways: A Lifeline",
+    "language": "english",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Railways",
+    "wordCount": 169,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-eng-02",
+    "title": "Safety in Train Operations",
+    "language": "english",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Railways",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-eng-03",
+    "title": "The Solar System",
+    "language": "english",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "General Science",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-eng-04",
+    "title": "Freight and the National Economy",
+    "language": "english",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-cgl-dest"
+    ],
+    "category": "Syllabus",
+    "domain": "Economy",
+    "wordCount": 164,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-eng-05",
+    "title": "Preparing for Railway Examinations",
+    "language": "english",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl",
+      "cpct"
+    ],
+    "category": "Daily",
+    "domain": "General Prose",
+    "wordCount": 163,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-hin-01",
+    "title": "भारतीय रेल का महत्व",
+    "language": "hindi",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "रेलवे",
+    "wordCount": 137,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-hin-02",
+    "title": "रेल संचालन में सुरक्षा",
+    "language": "hindi",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "रेलवे",
+    "wordCount": 152,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-hin-03",
+    "title": "सौर मंडल का परिचय",
+    "language": "hindi",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "सामान्य विज्ञान",
+    "wordCount": 135,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-hin-04",
+    "title": "माल ढुलाई और राष्ट्रीय अर्थव्यवस्था",
+    "language": "hindi",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-cgl-dest"
+    ],
+    "category": "Syllabus",
+    "domain": "अर्थव्यवस्था",
+    "wordCount": 131,
+    "isPro": false
+  },
+  {
+    "id": "depth-rrb-hin-05",
+    "title": "रेलवे परीक्षा की तैयारी",
+    "language": "hindi",
+    "examId": "rrb-ntpc",
+    "targetExams": [
+      "rrb-ntpc",
+      "ssc-chsl",
+      "cpct"
+    ],
+    "category": "Daily",
+    "domain": "सामान्य गद्य",
+    "wordCount": 146,
+    "isPro": false
   }
 ];
