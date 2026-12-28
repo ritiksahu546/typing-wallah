@@ -60,7 +60,9 @@ export type ExamId =
   | 'new-zealand-public-service-admin'
   | 'new-zealand-health-medical-secretary'
   | 'saudi-admin-data-entry'
-  | 'saudi-bilingual-secretary-document-controller';
+  | 'saudi-bilingual-secretary-document-controller'
+  | 'germany-ihk-tastschreiben'
+  | 'germany-justiz-schreibkraft';
 
 export interface ExamInfo {
   id: ExamId;

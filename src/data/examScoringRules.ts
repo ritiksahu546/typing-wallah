@@ -775,6 +775,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-expected 40-50 WPM English; no published national standard verified; verify your advertisement.',
     qualifyingSource: 'site_standard'
+  },
+  'germany-ihk-tastschreiben': {
+    examId: 'germany-ihk-tastschreiben',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'IHK chambers, Berufsschulen, Behörden and employers (no single national typing exam) — verify your Prüfungsordnung or Stellenanzeige',
+    sourceReference: 'Germany has no single national typing exam; the classic measure is the 10-Minuten-Abschrift in Anschläge (keystrokes) per minute with a strict error quotient, IHK München certificate floor is 1,200 Anschläge in 10 minutes with at most 0.36 percent errors on PC, office and Büromanagement employers commonly expect 200-250 Anschläge/min; practice benchmark here is 40 WPM (about 200 Anschläge/min) German copy typing at 95 percent accuracy over 5 minutes, QWERTZ recommended',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; the German error quotient counts remaining errors, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation); real Abschrift grading uses the error quotient over keystrokes.',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); German noun capitalisation and umlauts count strictly in real documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM (about 200 Anschläge/min) with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No single national typing exam; verify the requirement in your Prüfungsordnung or Stellenanzeige.',
+    qualifyingSource: 'site_standard'
+  },
+  'germany-justiz-schreibkraft': {
+    examId: 'germany-justiz-schreibkraft',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Gerichte, Staatsanwaltschaften, Kanzleien and Notariate (employer-set, no single national exam) — verify your Ausschreibung',
+    sourceReference: 'Justiz, Kanzlei and Schreibkraft employers commonly expect 250-350 Anschläge/min (about 50-70 WPM) at very high accuracy alongside legal vocabulary; practice benchmark here is 50 WPM (about 250 Anschläge/min) German copy typing at 95 percent accuracy over 5 minutes, QWERTZ recommended',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; names, Aktenzeichen, paragraph numbers and Fristen must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); names, dates and figures count strictly in real court documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 50 WPM (about 250 Anschläge/min) with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-expected 250-350 Anschläge/min; no single national exam; verify your Ausschreibung.',
+    qualifyingSource: 'site_standard'
   }
 };
 

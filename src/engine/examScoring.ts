@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 41 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 43 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -60,7 +60,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'new-zealand-public-service-admin': 'New Zealand Public Service Admin (Employer-Expected): no national typing test, agencies recruit separately and position descriptions on NZ Government Jobs state any skills test, admin employers commonly look for 40-55 WPM where typing is checked; practice benchmark 40 WPM English at 95 percent accuracy, te reo Maori planned later',
   'new-zealand-health-medical-secretary': 'New Zealand Health Medical Secretary (Employer-Set): no national exam, advert-printed examples 50 WPM or more essential and at least 60 WPM at 95 percent accuracy; practice benchmark 50 WPM English copy typing at 95 percent accuracy, audio practice planned later',
   'saudi-admin-data-entry': 'Saudi Arabia Admin / Data Entry (Employer-Expected): no published national typing standard verified, advertisements including on Jadarat state their own requirement, admin and data entry employers commonly expect 35-40 WPM; practice benchmark 40 WPM English at 95 percent accuracy, Arabic planned later',
-  'saudi-bilingual-secretary-document-controller': 'Saudi Bilingual Secretary / Document Controller (Employer-Expected): no published national standard verified, bilingual roles commonly expect 40-50 WPM English with 95 percent accuracy alongside Arabic; practice benchmark 45 WPM English copy typing at 95 percent accuracy, Arabic planned later'
+  'saudi-bilingual-secretary-document-controller': 'Saudi Bilingual Secretary / Document Controller (Employer-Expected): no published national standard verified, bilingual roles commonly expect 40-50 WPM English with 95 percent accuracy alongside Arabic; practice benchmark 45 WPM English copy typing at 95 percent accuracy, Arabic planned later',
+  'germany-ihk-tastschreiben': 'Germany IHK Tastschreiben / Büromanagement (10-Minuten-Abschrift Tradition): no single national typing exam, counted in Anschläge per minute with strict error quotient, IHK München floor 1,200 Anschläge in 10 minutes at most 0.36 percent errors on PC, office employers commonly expect 200-250 Anschläge/min; practice benchmark 40 WPM (about 200 Anschläge/min) German copy typing at 95 percent accuracy, QWERTZ recommended',
+  'germany-justiz-schreibkraft': 'Germany Justiz / Schreibkraft (Employer-Set): no single national exam, Justiz and Kanzlei employers commonly expect 250-350 Anschläge/min at very high accuracy; practice benchmark 50 WPM (about 250 Anschläge/min) German copy typing at 95 percent accuracy, QWERTZ recommended'
 };
 
 export interface DetailedMistakes {
@@ -1240,6 +1242,33 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Saudi ${isSecretary ? 'bilingual secretary / document controller' : 'admin / data entry'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact job advertisement; no published national typing standard was verified and Arabic practice is planned later.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact job advertisement.`;
+      break;
+    }
+
+    case 'germany-ihk-tastschreiben':
+    case 'germany-justiz-schreibkraft': {
+      // Germany: no single national typing exam. The classic
+      // measure is the 10-Minuten-Abschrift in Anschläge
+      // (keystrokes) per minute with a strict error quotient;
+      // IHK München floor is 1,200 Anschläge in 10 minutes at
+      // most 0.36 percent errors on PC. Office employers
+      // commonly expect 200-250 Anschläge/min, Justiz and
+      // Kanzlei Schreibkraft roles 250-350. Benchmarks here
+      // are site standards; German copy practice live.
+      const isJustiz = examId === 'germany-justiz-schreibkraft';
+      const reqSpeed = isJustiz ? 50 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isJustiz
+        ? 'Germany Justiz / Schreibkraft (50 WPM Benchmark, about 250 Anschläge/min, 95 Percent Accuracy, 5-Minute German Copy Practice)'
+        : 'Germany IHK Tastschreiben / Büromanagement (40 WPM Benchmark, about 200 Anschläge/min, 95 Percent Accuracy, 5-Minute German Copy Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsGermany = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsGermany / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Germany ${isJustiz ? 'Justiz / Schreibkraft' : 'IHK Tastschreiben / Büromanagement'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact Prüfungsordnung or Ausschreibung; Germany has no single national typing exam.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute German passages and verify your exact Prüfungsordnung or Ausschreibung.`;
       break;
     }
 

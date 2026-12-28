@@ -2951,5 +2951,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 314,
     "isPro": false
+  },
+  {
+    "id": "germany-ihk-deu-01",
+    "title": "Büromanagement und Tastschreiben in Deutschland",
+    "language": "english",
+    "examId": "germany-ihk-tastschreiben",
+    "targetExams": [
+      "germany-ihk-tastschreiben"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 224,
+    "isPro": false
+  },
+  {
+    "id": "germany-ihk-deu-02",
+    "title": "Die zehn Minuten Abschrift und der Fehlerquotient",
+    "language": "english",
+    "examId": "germany-ihk-tastschreiben",
+    "targetExams": [
+      "germany-ihk-tastschreiben"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Pattern",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "germany-ihk-deu-03",
+    "title": "Fünf Minuten Training für das Büro",
+    "language": "english",
+    "examId": "germany-ihk-tastschreiben",
+    "targetExams": [
+      "germany-ihk-tastschreiben"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "germany-justiz-deu-01",
+    "title": "Schreibkraft bei Gericht und in der Justiz",
+    "language": "english",
+    "examId": "germany-justiz-schreibkraft",
+    "targetExams": [
+      "germany-justiz-schreibkraft"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 266,
+    "isPro": false
+  },
+  {
+    "id": "germany-justiz-deu-02",
+    "title": "Fristen, Schriftsätze und die Kanzlei",
+    "language": "english",
+    "examId": "germany-justiz-schreibkraft",
+    "targetExams": [
+      "germany-justiz-schreibkraft"
+    ],
+    "category": "Syllabus",
+    "domain": "Legal Office",
+    "wordCount": 271,
+    "isPro": false
+  },
+  {
+    "id": "germany-justiz-deu-03",
+    "title": "Fünf Minuten mit fünfzig Wörtern für die Justiz",
+    "language": "english",
+    "examId": "germany-justiz-schreibkraft",
+    "targetExams": [
+      "germany-justiz-schreibkraft"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 270,
+    "isPro": false
   }
 ];

@@ -2120,5 +2120,95 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with Jadarat or the Saudi Government?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official job advertisement.' }
     ],
     relatedExams: ['saudi-admin-data-entry', 'uae-admin-document-controller', 'singapore-banking-customer-ops']
+  },
+  'germany-ihk-tastschreiben': {
+    id: 'germany-ihk-tastschreiben',
+    name: 'Germany IHK Tastschreiben / Büromanagement',
+    fullName: 'Germany IHK Tastschreiben and Büromanagement Typing Practice (10-Minuten-Abschrift)',
+    shortTag: 'Germany IHK',
+    slug: 'germany-ihk-tastschreiben',
+    conductedBy: 'IHK chambers, Berufsschulen, Behörden and employers set their own requirements; no single national typing exam',
+    category: 'international',
+    state: 'Germany',
+    posts: ['Kaufmann/Kauffrau für Büromanagement', 'Verwaltungsfachangestellte', 'Bürokaufmann/Bürokauffrau', 'Office Administrator'],
+    typingRequired: true,
+    skillTestType: '10-Minuten-Abschrift Tradition, Anschläge per Minute with Error Quotient (5-Minute German Practice Format)',
+    overview:
+      'Seventeenth international country on TypingWallah, and the first where the native language practice is live on day one, because German uses Latin script with umlauts. Honest pattern first: Germany has no single national typing exam. The classic measure is the ten minute copy test, the 10-Minuten-Abschrift, counted in Anschläge, keystrokes per minute, where every key press counts including space and shift, and graded by a strict error quotient of errors times one hundred divided by total keystrokes. IHK chambers, vocational schools, authorities, and employers each set their own values, so the Prüfungsordnung or job advertisement for your exact role is always the authority. IHK München, for example, requires at least one thousand two hundred keystrokes in ten minutes with at most zero point three six percent errors on a PC for its certificate of typing skill, and that is a floor, not a workplace target. Office and Büromanagement employers commonly expect about two hundred to two hundred and fifty keystrokes per minute, roughly forty to fifty words, together with DIN 5008 letter formatting. Practice here uses original German passages in a five minute format against a forty words per minute benchmark, about two hundred Anschläge per minute, at ninety five percent accuracy. A QWERTZ keyboard is recommended so umlauts and the swapped Y and Z keys sit where German training expects them. Always verify the requirement in your official Prüfungsordnung or Stellenanzeige.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No single national typing exam; IHK München certificate floor is 1,200 Anschläge in 10 minutes with at most 0.36 percent errors on PC, office employers commonly expect 200-250 Anschläge/min; practice benchmark here is 40 WPM (about 200 Anschläge/min) at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM / about 200 Anschläge per minute benchmark)',
+    passageType: 'Büromanagement, DIN 5008 and 10-Minuten-Abschrift (original German practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.ihk.de',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; IHK chambers, schools, Behörden and employers set their own values',
+      'Classic measure is the 10-Minuten-Abschrift in Anschläge (keystrokes) per minute with a strict error quotient',
+      'IHK München certificate floor: 1,200 Anschläge in 10 minutes, at most 0.36 percent errors on PC',
+      'German 5-minute practice at the 40 WPM benchmark (about 200 Anschläge/min) is live here; QWERTZ keyboard recommended'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words, roughly 1,000 Anschläge.',
+      'Keep accuracy at ninety five percent or better; the German error quotient punishes every mistake.',
+      'Use a QWERTZ keyboard if you can, so umlauts and Y/Z sit in the German positions.',
+      'Verify the requirement in your official Prüfungsordnung or Stellenanzeige.'
+    ],
+    faqs: [
+      { question: 'Is there a Germany government typing test?', answer: 'No single national typing exam exists. The classic measure is the 10-Minuten-Abschrift counted in Anschläge per minute with an error quotient, and IHK chambers, vocational schools, authorities, and employers each set their own values. The Prüfungsordnung or job advertisement for your exact role is the authority.' },
+      { question: 'How many Anschläge per minute do German office jobs expect?', answer: 'Office and Büromanagement employers commonly expect about two hundred to two hundred and fifty keystrokes per minute, roughly forty to fifty words, with DIN 5008 formatting. Practice here uses forty words per minute at ninety five percent accuracy as the benchmark.' },
+      { question: 'Is German typing practice available here?', answer: 'Yes. Original German passages with umlauts are live now, because German uses Latin script. A QWERTZ keyboard is recommended so the keys match German training.' },
+      { question: 'Is TypingWallah affiliated with the IHK?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official Prüfungsordnung or job advertisement.' }
+    ],
+    relatedExams: ['germany-justiz-schreibkraft', 'saudi-admin-data-entry', 'ireland-public-service-clerical']
+  },
+  'germany-justiz-schreibkraft': {
+    id: 'germany-justiz-schreibkraft',
+    name: 'Germany Justiz / Schreibkraft',
+    fullName: 'Germany Justiz, Kanzlei and Schreibkraft Typing Practice',
+    shortTag: 'Germany Justiz',
+    slug: 'germany-justiz-schreibkraft',
+    conductedBy: 'Gerichte, Staatsanwaltschaften, Kanzleien and Notariate recruit separately; each Ausschreibung sets its own requirement',
+    category: 'international',
+    state: 'Germany',
+    posts: ['Justizfachangestellte', 'Rechtsanwalts- und Notarfachangestellte', 'Schreibkraft', 'Protokollführerin/Protokollführer'],
+    typingRequired: true,
+    skillTestType: 'Employer-Set Schreibkraft Typing, German Copy Practice Live (5-Minute Practice Format)',
+    overview:
+      'Seventeenth international country on TypingWallah, second Germany profile. A Schreibkraft in the Justiz, a court, a law firm, or a notary office writes where every word can carry consequences: hearing protocols, court orders and summonses, pleadings, contracts, and deadline registers. Names, file references, paragraph numbers, and dates must be exact, because one wrong character can send a summons to the wrong person or miscalculate a deadline. Honest pattern first: no single national typing exam stands behind these roles. Courts, public prosecutors, law firms, and notaries recruit separately and each Ausschreibung or job advertisement sets its own requirement, so that advertisement is always the authority for your exact post. Where employers print expectations, Justiz, Kanzlei, and assistant roles commonly look for about two hundred and fifty to three hundred and fifty Anschläge per minute, roughly fifty to seventy words, at very high accuracy, alongside legal vocabulary and stamina for long dictation. Practice here uses original German passages in a five minute format against a fifty words per minute benchmark, about two hundred and fifty Anschläge per minute, at ninety five percent accuracy, inside the commonly expected range, with training toward fifty five building a margin for dense legal text. A QWERTZ keyboard is recommended. An online practice score is preparation only, not an employer certificate. Always verify the requirement in the official Ausschreibung for your exact role.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'No single national typing exam; Justiz, Kanzlei and Schreibkraft employers commonly expect 250-350 Anschläge/min at very high accuracy; practice benchmark here is 50 WPM (about 250 Anschläge/min) German copy typing at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 50 WPM / about 250 Anschläge per minute benchmark)',
+    passageType: 'Protokolle, Schriftsätze and Fristenkontrolle (original German practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.arbeitsagentur.de',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; each Ausschreibung sets its own requirement',
+      'Justiz, Kanzlei and Schreibkraft employers commonly expect 250 to 350 Anschläge/min at very high accuracy',
+      'Names, Aktenzeichen, paragraph numbers, amounts in Euro and Fristen must be exact',
+      'German 5-minute copy practice at the 50 WPM benchmark (about 250 Anschläge/min) is live here; QWERTZ recommended'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean words, roughly 1,250 Anschläge.',
+      'Keep accuracy at ninety five percent or better; names, dates and file references must match.',
+      'Aim for 55 clean WPM in practice so 50 stays safe with dense legal text.',
+      'Verify the requirement in the official Ausschreibung for your exact role.'
+    ],
+    faqs: [
+      { question: 'What typing speed do German Justiz and Kanzlei jobs expect?', answer: 'Justiz, Kanzlei, and Schreibkraft employers commonly look for about two hundred and fifty to three hundred and fifty Anschläge per minute, roughly fifty to seventy words, at very high accuracy. Practice here uses fifty words per minute German copy typing at ninety five percent accuracy as the benchmark.' },
+      { question: 'Is there one Germany Schreibkraft typing examination?', answer: 'No single national typing exam was verified for these roles; courts, prosecutors, law firms, and notaries recruit separately and each Ausschreibung sets its own requirement. This page builds the real keyboard skill against the commonly expected range.' },
+      { question: 'Is German typing practice available here?', answer: 'Yes. Original German passages with umlauts, legal vocabulary, and deadline and file-reference context are live now. A QWERTZ keyboard is recommended.' },
+      { question: 'Is TypingWallah affiliated with the German Justiz?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official Ausschreibung.' }
+    ],
+    relatedExams: ['germany-ihk-tastschreiben', 'south-africa-ocj-court-typist', 'australia-court-transcription']
   }
 };
