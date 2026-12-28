@@ -8,6 +8,7 @@ import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
 import { getPathForRoute } from '../utils/seo';
+import { getCpctScaledScorePercent, CPCT_QUALIFYING_NWPM } from '../engine/examScoring';
 import {
   Keyboard,
   Clock,
@@ -308,10 +309,11 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                   MAP_IT Official Formula
                 </span>
                 <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
-                  CPCT Typing Score &amp; Grade Calculator
+                  CPCT Typing Score &amp; Scaled Score Calculator
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Calculate your official Net WPM, accuracy, and scorecard qualification status.
+                  Official formula: NWPM = correct words ÷ time taken. English 30 NWPM / Hindi 20 NWPM
+                  qualifies at a 50% scaled score; there is no separate accuracy or error % cutoff.
                 </p>
               </div>
 
@@ -352,7 +354,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Total Mistakes
+                    Incorrect Words
                   </label>
                   <input
                     id="cpct-calc-mistakes"
@@ -368,28 +370,26 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
 
               {/* Calculator Results */}
               {(() => {
-                const netWords = Math.max(0, calcWordsTyped - calcMistakes);
-                const netWpm = Math.round((netWords / calcDurationMin) * 10) / 10;
-                const grossWpm = Math.round((calcWordsTyped / calcDurationMin) * 10) / 10;
-                const accuracy = calcWordsTyped > 0 ? Math.round((netWords / calcWordsTyped) * 1000) / 10 : 100;
-                const qualifyingCutoff = calcLang === 'hindi' ? 20 : 30;
-                const isPassed = netWpm >= qualifyingCutoff;
-
-                let grade = 'Below Cutoff';
-                if (netWpm >= 50) grade = 'Grade A (≥50 WPM)';
-                else if (netWpm >= 40) grade = 'Grade B (40–49 WPM)';
-                else if (isPassed) grade = 'Grade C (Qualified)';
+                const correctWords = Math.max(0, calcWordsTyped - calcMistakes);
+                const exactNetWpm = calcDurationMin > 0 ? correctWords / calcDurationMin : 0;
+                const netWpm = Math.floor(exactNetWpm * 10) / 10;
+                const grossWpm = calcDurationMin > 0 ? Math.floor((calcWordsTyped / calcDurationMin) * 10) / 10 : 0;
+                const accuracy = calcWordsTyped > 0 ? Math.round((correctWords / calcWordsTyped) * 1000) / 10 : 100;
+                const qualifyingCutoff = CPCT_QUALIFYING_NWPM[calcLang];
+                const isPassed = exactNetWpm >= qualifyingCutoff;
+                const scaledScore = getCpctScaledScorePercent(exactNetWpm, calcLang);
+                const scaledLabel = scaledScore !== null ? `${scaledScore}% Scaled Score` : 'Not Qualified (below 50% scaled)';
 
                 return (
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
                       <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Net Speed</span>
-                        <strong className="text-lg font-black text-blue-700 dark:text-blue-400">{netWpm} WPM</strong>
+                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Net Speed (NWPM)</span>
+                        <strong className="text-lg font-black text-blue-700 dark:text-blue-400">{netWpm} NWPM</strong>
                       </div>
                       <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Gross Speed</span>
-                        <strong className="text-lg font-bold text-slate-800 dark:text-slate-200">{grossWpm} WPM</strong>
+                        <span className="text-[10px] text-slate-500 block uppercase font-semibold">Gross Speed (GWPM)</span>
+                        <strong className="text-lg font-bold text-slate-800 dark:text-slate-200">{grossWpm} GWPM</strong>
                       </div>
                       <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                         <span className="text-[10px] text-slate-500 block uppercase font-semibold">Accuracy</span>
@@ -403,8 +403,8 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-700">
-                      <span>Qualifying Cutoff: <strong>{qualifyingCutoff} Net WPM</strong></span>
-                      <span className="font-semibold text-indigo-600 dark:text-indigo-400">{grade}</span>
+                      <span>Qualifying Cutoff: <strong>{qualifyingCutoff} NWPM = 50% scaled</strong></span>
+                      <span className="font-semibold text-indigo-600 dark:text-indigo-400">{scaledLabel}</span>
                     </div>
                   </div>
                 );
@@ -718,12 +718,12 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                 <td className="py-3 px-4">Allowed — Backspace works in official MP CPCT typing software to edit typed text</td>
               </tr>
               <tr>
-                <td className="py-3 px-4 font-semibold">Speed Formula (App Standard)</td>
-                <td className="py-3 px-4">Net WPM = (Total Gross Words − Penalty Deduction) / Duration in Minutes</td>
+                <td className="py-3 px-4 font-semibold">Speed Formula (Official)</td>
+                <td className="py-3 px-4">NWPM = Correct Words ÷ Time Taken (min); GWPM = (Correct + Incorrect Words) ÷ Time Taken; Accuracy = NWPM x 100 ÷ GWPM (reference only, no accuracy/error % cutoff)</td>
               </tr>
               <tr>
-                <td className="py-3 px-4 font-semibold">Score Grades</td>
-                <td className="py-3 px-4">50+ WPM (A+ Grade), 40–49 WPM (A Grade), 30–39 WPM (B Grade), 20–29 WPM (C Grade)</td>
+                <td className="py-3 px-4 font-semibold">Scaled Score Brackets</td>
+                <td className="py-3 px-4">English: 30–40 NWPM = 50%, 41–50 = 60%, 51–60 = 70%, 61–70 = 80%, 71–80 = 90%, 81+ = 100%. Hindi: 20–25 NWPM = 50%, 26–30 = 60%, 31–35 = 70%, 36–40 = 80%, 41–50 = 90%, 51+ = 100%. Below qualifying NWPM = Not Qualified.</td>
               </tr>
             </tbody>
           </table>

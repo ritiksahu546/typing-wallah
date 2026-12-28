@@ -1840,7 +1840,7 @@ export const BUILTIN_COURSE_LESSONS: TouchTypingCourseLesson[] = [
     levelName: 'Level 10: Speed Training',
     name: '30 WPM Speed Training',
     titleEnglish: 'Benchmark Sprint: 30 WPM',
-    description: 'Reach 30 Net WPM with 90%+ accuracy (CPCT Hindi / SSC baseline).',
+    description: 'Reach 30 Net WPM with 90%+ accuracy (above the CPCT Hindi 20 NWPM qualifying speed; SSC baseline).',
     type: 'speed_test',
     primaryKeys: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
     requiredFingers: ['left_index', 'right_index', 'left_middle', 'right_middle'],
@@ -1995,7 +1995,7 @@ export const BUILTIN_COURSE_LESSONS: TouchTypingCourseLesson[] = [
     levelName: 'Level 11: Exam Preparation',
     name: 'CPCT Practice',
     titleEnglish: 'Madhya Pradesh CPCT English Benchmark',
-    description: 'Passage conforming to MP CPCT assessment guidelines. Requirement: 50 WPM, 90% Accuracy.',
+    description: 'Advanced CPCT English practice passage. Site lesson goal: 50 WPM at 90% accuracy (official CPCT qualifying speed is 30 NWPM in English, with no separate accuracy cutoff).',
     type: 'exam_test',
     primaryKeys: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
     requiredFingers: ['left_index', 'right_index', 'left_middle', 'right_middle'],
@@ -2006,7 +2006,7 @@ export const BUILTIN_COURSE_LESSONS: TouchTypingCourseLesson[] = [
     minAccuracy: 90,
     durationSeconds: 120,
     isPro: true,
-    tips: ['CPCT scorecards show your Net WPM percentile and grade (A/B/C/D).'],
+    tips: ['CPCT scorecards show your NWPM with a scaled score: English 30-40 NWPM = 50% up to 81+ NWPM = 100%; Hindi 20-25 NWPM = 50% up to 51+ NWPM = 100%.'],
     status: 'published'
   },
   {

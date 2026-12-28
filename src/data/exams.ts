@@ -25,10 +25,9 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     qualifyingHindiWpm: 20,
     qualifyingEnglishWpm: 30,
     durationMinutes: 15,
-    accuracyRequirement: 'Net Speed evaluated after subtracting penalty for excessive errors (min 80% accuracy recommended)',
-    allowedErrorPercent: 5,
+    accuracyRequirement: 'No separate accuracy or error % cutoff: only correct words count towards NWPM (Accuracy = NWPM x 100 / GWPM, reference only)',
     supportedKeyboards: ['standard', 'remington_gail', 'inscript'],
-    scoringMethod: 'Net WPM = (Total Gross Words - Penalty Deduction) / Duration in Minutes',
+    scoringMethod: 'NWPM = Correct Words / Time Taken in Minutes; GWPM = (Correct + Incorrect Words) / Time Taken; English 30 NWPM / Hindi 20 NWPM = 50% scaled score',
     passageType: 'State Governance, e-District Schemes, Revenue Administration',
     freeOrPro: 'free',
     officialSource: 'https://cpct.mp.gov.in',
@@ -46,7 +45,7 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       'Ensure hands are positioned in standard home-row posture before beginning.',
       'In CPCT Hindi, ensure your chosen layout (Remington GAIL or InScript) is correctly selected.',
       'Backspace is enabled in CPCT official exam software to correct inadvertent errors.',
-      'Score grades: 50+ WPM (A+ Grade), 40-49 WPM (A Grade), 30-39 WPM (B Grade), 20-29 WPM (C Grade).'
+      'Scaled score (no letter grades): English 30-40 NWPM = 50%, 41-50 = 60%, 51-60 = 70%, 61-70 = 80%, 71-80 = 90%, 81+ = 100%; Hindi 20-25 NWPM = 50%, 26-30 = 60%, 31-35 = 70%, 36-40 = 80%, 41-50 = 90%, 51+ = 100%. Below 30 (English) / 20 (Hindi) NWPM is Not Qualified.'
     ],
     faqs: [
       {
@@ -70,8 +69,8 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
         answer: 'The test consists of Section 1 (75 Multiple Choice Computer Proficiency questions in 75 minutes), Section 2 (English 5-minute mock trial followed by a 15-minute typing test), and Section 3 (Hindi 10-minute mock trial followed by a 15-minute typing test).'
       },
       {
-        question: 'How are MP CPCT typing speed grades categorized?',
-        answer: 'Speed grades referenced from CPCT scoring norms are: 50+ WPM (A+ Grade), 40-49 WPM (A Grade), 30-39 WPM (B Grade), and 20-29 WPM (C Grade).'
+        question: 'How is MP CPCT typing speed scored on the scorecard?',
+        answer: 'CPCT has no letter grades. Net speed (NWPM = correct words divided by time taken in minutes) is converted to a scaled score: English 30-40 NWPM = 50%, 41-50 = 60%, 51-60 = 70%, 61-70 = 80%, 71-80 = 90%, 81+ = 100%; Hindi 20-25 NWPM = 50%, 26-30 = 60%, 31-35 = 70%, 36-40 = 80%, 41-50 = 90%, 51+ = 100%. Below 30 NWPM in English or 20 NWPM in Hindi, that module is Not Qualified. There is no separate accuracy or error percentage cutoff; wrong words simply do not count towards NWPM.'
       },
       {
         question: 'Which Madhya Pradesh government posts require a CPCT scorecard?',

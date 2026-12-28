@@ -830,7 +830,9 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
                     {currentMetrics.accuracy}%
                   </span>
                   <span className="text-[9px] text-slate-500 block mt-0.5">
-                    Grade: {currentMetrics.grade}
+                    {examId === 'cpct' && mode === 'exam'
+                      ? currentMetrics.grade
+                      : `Grade: ${currentMetrics.grade}`}
                   </span>
                 </div>
               </div>
@@ -893,6 +895,11 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
         remainingSeconds={remainingSeconds}
         typedWords={typedWords}
         totalWords={totalWords}
+        scoringNote={
+          examId === 'cpct' && mode === 'exam'
+            ? 'Note: Official CPCT scoring divides correct words by the time actually taken, so your final NWPM uses elapsed time (same as live NWPM), not the full timer. Untyped passage words earn no speed.'
+            : undefined
+        }
       />
     </div>
   );

@@ -8,6 +8,8 @@ interface EarlySubmitModalProps {
   remainingSeconds: number;
   typedWords: number;
   totalWords: number;
+  /** Scoring note shown before confirming; defaults to the full-duration site rule. */
+  scoringNote?: string;
 }
 
 export const EarlySubmitModal: React.FC<EarlySubmitModalProps> = ({
@@ -16,7 +18,8 @@ export const EarlySubmitModal: React.FC<EarlySubmitModalProps> = ({
   onConfirm,
   remainingSeconds,
   typedWords,
-  totalWords
+  totalWords,
+  scoringNote
 }) => {
   useEffect(() => {
     if (!isOpen) return;
@@ -73,7 +76,8 @@ export const EarlySubmitModal: React.FC<EarlySubmitModalProps> = ({
             </span>
           </div>
           <p className="text-[11px] text-amber-700 dark:text-amber-400 pt-1 border-t border-slate-200 dark:border-slate-700">
-            Note: Submitting early calculates your Net Speed (WPM) over the full test duration, so finishing early will not inflate your score.
+            {scoringNote ||
+              'Note: Submitting early calculates your Net Speed (WPM) over the full test duration, so finishing early will not inflate your score.'}
           </p>
         </div>
 

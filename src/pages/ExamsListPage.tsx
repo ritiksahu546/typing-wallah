@@ -171,7 +171,11 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span>Error Limit:</span>
-                    <strong className="text-rose-600">≤ {exam.allowedErrorPercent}%</strong>
+                    <strong className="text-rose-600">
+                      {exam.allowedErrorPercent !== undefined
+                        ? `≤ ${exam.allowedErrorPercent}%`
+                        : 'None (NWPM only)'}
+                    </strong>
                   </div>
                   {rule && (
                     <div className="flex justify-between text-[11px] pt-1 border-t border-slate-50 text-slate-500">

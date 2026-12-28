@@ -78,7 +78,7 @@ service cloud.firestore {
       (!('rewardDaysEarned' in data) || isNumberInRange(data.rewardDaysEarned, 0, 36500));
     }
 
-    function isValidMetricsMap(metrics, durationSeconds) {
+    function isValidMetricsMap(metrics, durationSeconds, examId) {
       return metrics is map &&
         metrics.keys().hasOnly([
           'grossWpm', 'netWpm', 'accuracy', 'totalChars', 'correctChars',
@@ -101,9 +101,12 @@ service cloud.firestore {
         metrics.elapsedSeconds <= durationSeconds + 1 &&
         (!('remainingSeconds' in metrics) || isNumberInRange(metrics.remainingSeconds, 0, 7200)) &&
         metrics.isQualified is bool &&
-        // Mathematical consistency check: grossWpm must align with (totalChars / 5) / (elapsedSeconds / 60) within rounding tolerance (+/- 8 WPM)
-        metrics.grossWpm * 5 * metrics.elapsedSeconds <= (metrics.totalChars * 60) + (8 * 5 * metrics.elapsedSeconds) &&
-        metrics.totalChars * 60 <= (metrics.grossWpm * 5 * metrics.elapsedSeconds) + (8 * 5 * metrics.elapsedSeconds) &&
+        // Mathematical consistency check: grossWpm must align with (totalChars / 5) / (elapsedSeconds / 60) within rounding tolerance (+/- 8 WPM).
+        // CPCT exam mode is exempt: official GWPM counts whole words over time
+        // actually taken, not characters/5, so the tie-out does not hold there.
+        (examId == 'cpct' ||
+          (metrics.grossWpm * 5 * metrics.elapsedSeconds <= (metrics.totalChars * 60) + (8 * 5 * metrics.elapsedSeconds) &&
+           metrics.totalChars * 60 <= (metrics.grossWpm * 5 * metrics.elapsedSeconds) + (8 * 5 * metrics.elapsedSeconds))) &&
         (!('kdph' in metrics) || isNumberInRange(metrics.kdph, 0, 100000)) &&
         (!('grade' in metrics) || (metrics.grade is string && metrics.grade.size() <= 30));
     }
@@ -128,7 +131,7 @@ service cloud.firestore {
       isNumberInRange(data.durationSeconds, 10, 7200) &&
       data.passageId is string && data.passageId.size() >= 1 && data.passageId.size() <= 80 &&
       data.passageTitle is string && data.passageTitle.size() >= 1 && data.passageTitle.size() <= 160 &&
-      isValidMetricsMap(data.metrics, data.durationSeconds) &&
+      isValidMetricsMap(data.metrics, data.durationSeconds, data.examId) &&
       isNumberInRange(data.timestamp, 1000000000000, 9999999999999) &&
       'createdAt' in data &&
       data.createdAt == request.time;

@@ -248,6 +248,13 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   }, [diagnostics]);
 
   const grade = metrics.grade || (isQualified ? 'A' : 'Unqualified');
+  const isCpctResult = examId === 'cpct' && metrics.scaledScorePercent !== undefined;
+  const qualifiedBadgeLabel =
+    metrics.scaledScorePercent != null
+      ? `Qualified • ${metrics.scaledScorePercent}% Scaled Score`
+      : grade.includes('Scaled')
+        ? `Qualified • ${grade}`
+        : `Qualified (Grade ${grade})`;
 
   return (
     <div id="result-dashboard-root" className="w-full max-w-4xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-200 print:max-w-none print:shadow-none bg-slate-50 dark:bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
@@ -273,7 +280,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               )}
             </div>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-1">
-              Candidate Score: <span className="text-amber-300">{metrics.netWpm} Net WPM</span>
+              Candidate Score: <span className="text-amber-300">{metrics.netWpm} {isCpctResult ? 'NWPM' : 'Net WPM'}</span>
             </h2>
             <p className="text-xs sm:text-sm text-white/90">
               Passage: <span className="font-semibold">{passageTitle}</span>
@@ -288,7 +295,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div className="text-sm font-black uppercase tracking-wider text-emerald-200">
-                  Qualified (Grade {grade})
+                  {qualifiedBadgeLabel}
                 </div>
                 <div className="text-[11px] text-white/80">Meets Exam Cutoff</div>
               </div>
@@ -540,16 +547,16 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 tabular-nums">
             <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Full Mistakes</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">{isCpctResult ? 'Correct Words' : 'Full Mistakes'}</span>
               <strong className="text-sm font-bold text-rose-600 dark:text-rose-400">
-                {metrics.fullMistakes ?? 0}
+                {isCpctResult ? (metrics.correctWords ?? 0) : (metrics.fullMistakes ?? 0)}
               </strong>
             </div>
 
             <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Half Mistakes</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">{isCpctResult ? 'Incorrect Words' : 'Half Mistakes'}</span>
               <strong className="text-sm font-bold text-amber-600 dark:text-amber-400">
-                {metrics.halfMistakes ?? 0}
+                {isCpctResult ? (metrics.incorrectWords ?? metrics.fullMistakes ?? 0) : (metrics.halfMistakes ?? 0)}
               </strong>
             </div>
 
@@ -557,11 +564,15 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Error %</span>
               <strong className="text-sm font-bold text-slate-900 dark:text-white">
                 {displayErrorPercent}%
-                {metrics.allowedErrorPercent !== undefined && (
+                {metrics.allowedErrorPercent !== undefined ? (
                   <span className="text-[10px] font-normal text-slate-500 ml-1">
                     (≤{metrics.allowedErrorPercent}%)
                   </span>
-                )}
+                ) : isCpctResult ? (
+                  <span className="text-[10px] font-normal text-slate-500 ml-1">
+                    (no CPCT limit)
+                  </span>
+                ) : null}
               </strong>
             </div>
 
@@ -582,6 +593,15 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                       / {kdphTarget}
                     </span>
                   )}
+                </strong>
+              </div>
+            )}
+
+            {isCpctResult && (
+              <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800">
+                <span className="text-[10px] text-indigo-600 dark:text-indigo-400 block">CPCT Scaled Score</span>
+                <strong className="text-sm font-bold text-indigo-700 dark:text-indigo-300">
+                  {metrics.scaledScorePercent != null ? `${metrics.scaledScorePercent}%` : 'Not Qualified'}
                 </strong>
               </div>
             )}
@@ -615,7 +635,13 @@ export const ResultModal: React.FC<ResultModalProps> = ({
         {/* Visual Accuracy Bar */}
         <div className="space-y-1.5 pt-2">
           <div className="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
-            <span>Accuracy Ratio ({metrics.correctChars} correct / {metrics.totalChars} total)</span>
+            <span>
+              Accuracy Ratio (
+              {isCpctResult && metrics.correctWords !== undefined && metrics.grossWordCount !== undefined
+                ? `${metrics.correctWords} correct / ${metrics.grossWordCount} gross words`
+                : `${metrics.correctChars} correct / ${metrics.totalChars} total`}
+              )
+            </span>
             <span>{metrics.accuracy}%</span>
           </div>
           <div className="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden flex">
@@ -640,8 +666,8 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               </span>
             </div>
             <p>
-              Qualifying cutoff: {language === 'hindi' ? exam.qualifyingHindiWpm : exam.qualifyingEnglishWpm} WPM ({language} medium).
-              Accuracy target: {exam.accuracyRequirement}.
+              Qualifying cutoff: {language === 'hindi' ? exam.qualifyingHindiWpm : exam.qualifyingEnglishWpm} {exam.id === 'cpct' ? 'NWPM (= 50% scaled score)' : 'WPM'} ({language} medium).
+              {exam.id === 'cpct' ? ' Scoring: ' : ' Accuracy target: '}{exam.accuracyRequirement}.
               {examRule && ` Backspace: ${examRule.backspaceAllowed ? 'Allowed' : 'Disabled in Exam Mode'}.`}
             </p>
           </div>
@@ -680,22 +706,34 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                       : `-${diagnostics.examTargetGap.wpmGap} Gap`}
                   </span>
                 </div>
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
-                  <span className="text-slate-600 dark:text-slate-300 font-semibold">
-                    Accuracy ({diagnostics.examTargetGap.actualAccuracy}% / {diagnostics.examTargetGap.requiredAccuracy}%)
-                  </span>
-                  <span
-                    className={`font-black ${
-                      diagnostics.examTargetGap.accuracyGap <= 0
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-rose-600 dark:text-rose-400'
-                    }`}
-                  >
-                    {diagnostics.examTargetGap.accuracyGap <= 0
-                      ? `+${Math.abs(diagnostics.examTargetGap.accuracyGap)}% Ahead`
-                      : `-${diagnostics.examTargetGap.accuracyGap}% Gap`}
-                  </span>
-                </div>
+                {diagnostics.examTargetGap.requiredAccuracy !== undefined &&
+                diagnostics.examTargetGap.accuracyGap !== undefined ? (
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <span className="text-slate-600 dark:text-slate-300 font-semibold">
+                      Accuracy ({diagnostics.examTargetGap.actualAccuracy}% / {diagnostics.examTargetGap.requiredAccuracy}%)
+                    </span>
+                    <span
+                      className={`font-black ${
+                        diagnostics.examTargetGap.accuracyGap <= 0
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    >
+                      {diagnostics.examTargetGap.accuracyGap <= 0
+                        ? `+${Math.abs(diagnostics.examTargetGap.accuracyGap)}% Ahead`
+                        : `-${diagnostics.examTargetGap.accuracyGap}% Gap`}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <span className="text-slate-600 dark:text-slate-300 font-semibold">
+                      Accuracy ({diagnostics.examTargetGap.actualAccuracy}%)
+                    </span>
+                    <span className="font-black text-slate-500 dark:text-slate-400">
+                      Reference only — no CPCT cutoff
+                    </span>
+                  </div>
+                )}
                 {diagnostics.examTargetGap.kdphTarget && (
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
                     <span className="text-slate-600 dark:text-slate-300 font-semibold">

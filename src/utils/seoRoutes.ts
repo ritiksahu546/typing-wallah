@@ -478,13 +478,17 @@ export function buildExamSeoTitle(examId: ExamId): string {
 export function buildExamSeoDescription(examId: ExamId): string {
   const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
   if (exam.id === 'cpct') {
-    return `Complete MP CPCT exam pattern, 15-minute English (30 WPM) & Hindi Mangal (20 WPM) rules, A+ to C grade brackets, and syllabus overview on ${SITE_NAME}.`;
+    return `Complete MP CPCT exam pattern, 15-minute English (30 NWPM) & Hindi Mangal (20 NWPM) qualifying speeds, official NWPM formula and language-wise scaled score brackets (50-100%), and syllabus overview on ${SITE_NAME}.`;
   }
   const speedParts: string[] = [];
   if (exam.qualifyingEnglishWpm) speedParts.push(`English ${exam.qualifyingEnglishWpm} WPM`);
   if (exam.qualifyingHindiWpm) speedParts.push(`Hindi ${exam.qualifyingHindiWpm} WPM`);
   const speedSummary = speedParts.length > 0 ? speedParts.join(' & ') : `${exam.durationMinutes}-minute skill test`;
-  return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test: ${speedSummary}, ${exam.allowedErrorPercent}% error limit, and official scoring on ${SITE_NAME}.`;
+  const errorSummary =
+    exam.allowedErrorPercent !== undefined
+      ? `${exam.allowedErrorPercent}% error limit, and official scoring`
+      : 'official NWPM scoring with no separate error limit';
+  return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test: ${speedSummary}, ${errorSummary} on ${SITE_NAME}.`;
 }
 
 export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
