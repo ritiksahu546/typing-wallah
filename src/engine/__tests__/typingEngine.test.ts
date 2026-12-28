@@ -99,7 +99,7 @@ import {
 } from '../../utils/passageLength';
 import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
 import { createHmac } from 'node:crypto';
-import { PRO_PLANS_SERVER, verifyRazorpaySignature, computeProExpiry, paymentsEnabled } from '../../../api/_lib/razorpayPro';
+import { PRO_PLANS_SERVER, verifyRazorpaySignature, computeProExpiry, paymentsEnabled } from '../../../api/payments';
 import { EXAM_SCORING_RULES, getExamScoringRule } from '../../data/examScoringRules';
 import {
   getStoredSoundTheme,
@@ -5144,10 +5144,10 @@ async function runTypingEngineTests() {
       '2027-02-09T00:00:00.000Z',
       'Active Pro bacha ho to expiry aage badhe'
     );
-    const create88 = fs.readFileSync(path.resolve(process.cwd(), 'api/payments/create-order.ts'), 'utf-8');
+    const create88 = fs.readFileSync(path.resolve(process.cwd(), 'api/payments.ts'), 'utf-8');
     assert.ok(create88.includes('paymentsEnabled()') && create88.includes('503'), 'Keys bina create-order 503 fail-closed');
     assert.ok(!create88.includes('body.amount'), 'Client amount kabhi trust nahi');
-    const verify88 = fs.readFileSync(path.resolve(process.cwd(), 'api/payments/verify.ts'), 'utf-8');
+    const verify88 = fs.readFileSync(path.resolve(process.cwd(), 'api/payments.ts'), 'utf-8');
     assert.ok(verify88.includes('verifyRazorpaySignature') && verify88.includes('alreadyVerified'), 'Verify signature + idempotent');
     const client88 = fs.readFileSync(path.resolve(process.cwd(), 'src/services/payments.ts'), 'utf-8');
     assert.ok(!client88.includes('KEY_SECRET') && !client88.includes('key_secret'), 'Secret frontend me kabhi nahi');

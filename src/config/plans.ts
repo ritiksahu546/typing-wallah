@@ -4,9 +4,9 @@
  * Single source of truth used by both PricingPage and SubscriptionModal so pricing,
  * features, and coming-soon status never drift across views.
  *
- * Razorpay checkout code ready hai (api/payments/*) par FAIL-CLOSED hai:
+ * Razorpay checkout code ready hai (api/payments.ts) par FAIL-CLOSED hai:
  * jab tak Ritik Vercel me RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET /
- * SUPABASE_SERVICE_ROLE_KEY nahi dalta, /api/payments/config enabled:false
+ * SUPABASE_SERVICE_ROLE_KEY nahi dalta, /api/payments?action=config enabled:false
  * deta hai aur UI "Coming Soon" hi dikhati hai. PAYMENTS_ENABLED static
  * fallback false hi rehta hai — asli switch server env hai.
  * All core typing practice features remain 100% free, hamesha.

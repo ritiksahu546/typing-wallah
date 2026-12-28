@@ -14,7 +14,7 @@ let configCache: PaymentsConfig | null = null;
 export async function fetchPaymentsConfig(): Promise<PaymentsConfig> {
   if (configCache) return configCache;
   try {
-    const res = await fetch('/api/payments/config', { headers: { Accept: 'application/json' } });
+    const res = await fetch('/api/payments?action=config', { headers: { Accept: 'application/json' } });
     const data = await res.json().catch(() => null);
     configCache = { enabled: Boolean(data?.enabled) };
   } catch {
@@ -65,7 +65,7 @@ export async function startProCheckout(planId: string): Promise<CheckoutResult> 
   const session = await getValidSupabaseSession();
   if (!session) return { status: 'login_required' };
 
-  const created = await postJson('/api/payments/create-order', session.accessToken, { planId });
+  const created = await postJson('/api/payments?action=create-order', session.accessToken, { planId });
   if (!created.data?.ok) {
     return { status: 'error', message: String(created.data?.reason || 'Checkout shuru nahi ho paya.') };
   }
@@ -95,7 +95,7 @@ export async function startProCheckout(planId: string): Promise<CheckoutResult> 
       theme: { color: '#4f46e5' },
       modal: { ondismiss: () => done({ status: 'cancelled' }) },
       handler: async (response: Record<string, string>) => {
-        const verified = await postJson('/api/payments/verify', session.accessToken, {
+        const verified = await postJson('/api/payments?action=verify', session.accessToken, {
           razorpay_order_id: response.razorpay_order_id,
           razorpay_payment_id: response.razorpay_payment_id,
           razorpay_signature: response.razorpay_signature

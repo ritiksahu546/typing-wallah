@@ -1,17 +1,13 @@
-// Razorpay Pro checkout — server-only helpers (Vercel functions).
+// Razorpay Pro checkout — ek hi self-contained Vercel function.
+// (Alag files + relative import live par FUNCTION_INVOCATION_FAILED de raha
+// tha, health.ts jaisa self-contained pattern hi chalta hai.)
+// Route: /api/payments?action=config | create-order | verify
 //
-// FAIL-CLOSED BY DESIGN: checkout stays disabled until Ritik adds these
-// env vars himself in Vercel (secret kabhi chat/code me nahi):
-//   RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, SUPABASE_SERVICE_ROLE_KEY
-// Until then /api/payments/config reports enabled:false and the site keeps
-// showing "Coming Soon" — free core practice is never touched.
-//
-// Money rules:
-// - Amount hamesha server plan map se aata hai, client amount kabhi trust nahi.
-// - Entitlement sirf HMAC signature verify + Razorpay order amount match ke
-//   baad likha jata hai (service-role se, RLS bypass sirf server par).
-// - Verify idempotent hai: same payment dobara verify karne par dobara
-//   entitlement nahi banta.
+// FAIL-CLOSED: jab tak Ritik Vercel me RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET /
+// SUPABASE_SERVICE_ROLE_KEY nahi dalta, config enabled:false deta hai aur
+// site "Coming Soon" dikhati hai. Secret kabhi chat/code/frontend me nahi.
+// Amount server plan map se, entitlement signature+amount verify ke baad hi,
+// verify idempotent. Free core practice hamesha chalu.
 
 import { createHmac, timingSafeEqual } from 'crypto';
 import type { IncomingMessage, ServerResponse } from 'http';
@@ -248,4 +244,217 @@ export async function razorpayFetchOrder(orderId: string): Promise<any> {
     throw new Error(data?.error?.description || `Razorpay fetch error (${res.status})`);
   }
   return data;
+}
+
+async function configHandler(req: VercelRequest, res: VercelResponse): Promise<void> {
+  if (!applyOriginGuard(req, res, 'GET, OPTIONS')) return;
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET, OPTIONS');
+    sendJson(res, 405, { ok: false, reason: 'Method not allowed. Use GET.' });
+    return;
+  }
+  sendJson(res, 200, {
+    ok: true,
+    enabled: paymentsEnabled(),
+    plans: Object.values(PRO_PLANS_SERVER).map((p) => ({
+      id: p.id,
+      amountPaise: p.amountPaise,
+      durationDays: p.durationDays
+    }))
+  });
+}
+
+async function createOrderHandler(req: VercelRequest, res: VercelResponse): Promise<void> {
+  if (!applyOriginGuard(req, res, 'POST, OPTIONS')) return;
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
+    sendJson(res, 405, { ok: false, reason: 'Method not allowed. Use POST.' });
+    return;
+  }
+  if (!paymentsEnabled()) {
+    sendJson(res, 503, { ok: false, reason: 'Pro checkout abhi live nahi hai. Free practice chalu hai.' });
+    return;
+  }
+
+  try {
+    const user = await verifySupabaseUser(req);
+    if (!user) {
+      sendJson(res, 401, { ok: false, reason: 'Pro lene ke liye pehle login karo.' });
+      return;
+    }
+
+    const body = await readJsonBody(req);
+    const plan = PRO_PLANS_SERVER[String(body.planId || '')];
+    if (!plan) {
+      sendJson(res, 400, { ok: false, reason: 'Unknown plan.' });
+      return;
+    }
+
+    // 1) Apni orders row (status=created). Weekly plan ke liye DB check
+    //    constraint update chahiye (SQL file proactivity me hai) — na ho to
+    //    yahi fail hoga, paisa katne se pehle. Fail-closed.
+    const rows = await supabaseRest('/orders', {
+      method: 'POST',
+      prefer: 'return=representation',
+      body: {
+        user_id: user.id,
+        plan: plan.dbPlan,
+        amount_paise: plan.amountPaise,
+        status: 'created'
+      }
+    });
+    const orderRow = Array.isArray(rows) ? rows[0] : null;
+    if (!orderRow?.id) throw new Error('Order row nahi bani');
+
+    // 2) Razorpay order
+    let razorpayOrder: any;
+    try {
+      razorpayOrder = await razorpayCreateOrder(plan, String(orderRow.id), user.id);
+    } catch (err) {
+      await supabaseRest(`/orders?id=eq.${orderRow.id}`, {
+        method: 'PATCH',
+        body: { status: 'failed' }
+      }).catch(() => {});
+      throw err;
+    }
+
+    // 3) Razorpay order id row me jodo
+    await supabaseRest(`/orders?id=eq.${orderRow.id}`, {
+      method: 'PATCH',
+      body: { razorpay_order_id: String(razorpayOrder.id) }
+    });
+
+    sendJson(res, 200, {
+      ok: true,
+      keyId: paymentsEnv().keyId, // public key id hai, secret nahi
+      razorpayOrderId: String(razorpayOrder.id),
+      amountPaise: plan.amountPaise,
+      currency: 'INR',
+      planId: plan.id,
+      label: plan.label,
+      email: user.email
+    });
+  } catch (err) {
+    sendJson(res, 502, {
+      ok: false,
+      reason: 'Checkout shuru nahi ho paya. Thodi der me phir try karo — paisa nahi kata hai.'
+    });
+  }
+}
+
+async function verifyHandler(req: VercelRequest, res: VercelResponse): Promise<void> {
+  if (!applyOriginGuard(req, res, 'POST, OPTIONS')) return;
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
+    sendJson(res, 405, { ok: false, reason: 'Method not allowed. Use POST.' });
+    return;
+  }
+  if (!paymentsEnabled()) {
+    sendJson(res, 503, { ok: false, reason: 'Pro checkout abhi live nahi hai.' });
+    return;
+  }
+
+  try {
+    const user = await verifySupabaseUser(req);
+    if (!user) {
+      sendJson(res, 401, { ok: false, reason: 'Login session expire ho gaya. Login karke payment id se verify karo.' });
+      return;
+    }
+
+    const body = await readJsonBody(req);
+    const razorpayOrderId = String(body.razorpay_order_id || '');
+    const razorpayPaymentId = String(body.razorpay_payment_id || '');
+    const signature = String(body.razorpay_signature || '');
+
+    if (!verifyRazorpaySignature(razorpayOrderId, razorpayPaymentId, signature, paymentsEnv().keySecret)) {
+      sendJson(res, 400, { ok: false, reason: 'Payment signature verify nahi hua.' });
+      return;
+    }
+
+    const rows = await supabaseRest(
+      `/orders?select=*&razorpay_order_id=eq.${encodeURIComponent(razorpayOrderId)}&limit=1`,
+      { method: 'GET' }
+    );
+    const order = Array.isArray(rows) ? rows[0] : null;
+    if (!order) {
+      sendJson(res, 404, { ok: false, reason: 'Order nahi mila.' });
+      return;
+    }
+    if (String(order.user_id) !== user.id) {
+      sendJson(res, 403, { ok: false, reason: 'Ye order is account ka nahi hai.' });
+      return;
+    }
+
+    // Idempotent: pehle se paid hai to wahi entitlement expiry batao.
+    if (order.status === 'paid' && String(order.razorpay_payment_id || '') === razorpayPaymentId) {
+      const ents = await supabaseRest(
+        `/entitlements?select=expires_at&order_id=eq.${order.id}&order=expires_at.desc&limit=1`,
+        { method: 'GET' }
+      );
+      sendJson(res, 200, {
+        ok: true,
+        alreadyVerified: true,
+        expiresAt: Array.isArray(ents) && ents[0] ? ents[0].expires_at : null
+      });
+      return;
+    }
+    if (order.status === 'paid') {
+      sendJson(res, 409, { ok: false, reason: 'Order pehle se kisi aur payment se paid hai.' });
+      return;
+    }
+
+    // Razorpay se order amount dobara confirm (tamper guard).
+    const remote = await razorpayFetchOrder(razorpayOrderId);
+    if (Number(remote.amount) !== Number(order.amount_paise) || String(remote.currency) !== 'INR') {
+      sendJson(res, 400, { ok: false, reason: 'Payment amount match nahi hua.' });
+      return;
+    }
+
+    const plan = Object.values(PRO_PLANS_SERVER).find((p) => p.dbPlan === String(order.plan));
+    if (!plan) {
+      sendJson(res, 400, { ok: false, reason: 'Unknown plan on order.' });
+      return;
+    }
+
+    // Order paid mark karo (payment_id unique hai — replay yahi rukega).
+    await supabaseRest(`/orders?id=eq.${order.id}&status=neq.paid`, {
+      method: 'PATCH',
+      body: { status: 'paid', razorpay_payment_id: razorpayPaymentId }
+    });
+
+    // Active entitlement bacha hai to expiry uske aage badhao.
+    const active = await supabaseRest(
+      `/entitlements?select=expires_at&user_id=eq.${user.id}&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&order=expires_at.desc&limit=1`,
+      { method: 'GET' }
+    );
+    const currentExpiry =
+      Array.isArray(active) && active[0]?.expires_at ? new Date(active[0].expires_at) : null;
+    const expiresAt = computeProExpiry(new Date(), currentExpiry, plan.durationDays);
+
+    await supabaseRest('/entitlements', {
+      method: 'POST',
+      body: {
+        user_id: user.id,
+        plan: plan.dbPlan,
+        expires_at: expiresAt.toISOString(),
+        order_id: order.id
+      }
+    });
+
+    sendJson(res, 200, { ok: true, alreadyVerified: false, expiresAt: expiresAt.toISOString(), planId: plan.id });
+  } catch (err) {
+    sendJson(res, 502, {
+      ok: false,
+      reason: 'Payment verify nahi ho paya. Paisa kata hai to payment id sambhal kar rakho aur phir try karo.'
+    });
+  }
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+  const url = new URL(req.url || '/', 'https://www.typingwallah.co.in');
+  const action = url.searchParams.get('action') || '';
+  if (action === 'config') return configHandler(req, res);
+  if (action === 'create-order') return createOrderHandler(req, res);
+  if (action === 'verify') return verifyHandler(req, res);
+  sendJson(res, 404, { ok: false, reason: 'Unknown payments action.' });
 }
