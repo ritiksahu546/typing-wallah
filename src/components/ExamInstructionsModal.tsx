@@ -15,7 +15,10 @@ export const ExamInstructionsModal: React.FC<ExamInstructionsModalProps> = ({
 }) => {
   if (!isOpen || !exam) return null;
 
-  const minAccuracy = exam.allowedErrorPercent ? Math.max(0, 100 - exam.allowedErrorPercent) : 90;
+  const minAccuracy =
+    exam.allowedErrorPercent !== undefined
+      ? Math.max(0, 100 - exam.allowedErrorPercent)
+      : null;
   const keyboardsText = exam.supportedKeyboards && exam.supportedKeyboards.length > 0
     ? exam.supportedKeyboards.map(k => {
         if (k === 'remington_gail') return 'Remington GAIL';
@@ -78,7 +81,9 @@ export const ExamInstructionsModal: React.FC<ExamInstructionsModalProps> = ({
             </div>
             <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
               <span className="text-[10px] uppercase font-bold text-slate-500 block">Min Accuracy</span>
-              <span className="text-base font-black text-emerald-600 dark:text-emerald-400">{minAccuracy}%</span>
+              <span className="text-base font-black text-emerald-600 dark:text-emerald-400">
+                {minAccuracy !== null ? `${minAccuracy}%` : 'NWPM only'}
+              </span>
             </div>
           </div>
 

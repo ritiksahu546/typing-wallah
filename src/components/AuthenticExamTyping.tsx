@@ -452,8 +452,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     const finalElapsed = Math.max(1, Math.round(rawElapsed));
     const safeDurationSeconds = Math.max(10, Math.round(durationSeconds || 600), finalElapsed);
 
-    // Final submission always computes WPM over totalDurationSeconds (with >=5s floor)
-    // so Early Submit can never score higher than a full-time run for identical typing.
+    // Final submission computes WPM over totalDurationSeconds (with >=5s floor)
+    // so Early Submit can never score higher than a full-time run for identical
+    // typing -- except CPCT exam mode, where the official MAP_IT formula divides
+    // by time actually taken, matching the live NWPM denominator (see examScoring).
     const metrics = calculateTypingMetrics(
       typedText,
       targetText,
@@ -1770,7 +1772,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   <div className="flex items-center justify-between text-slate-300 tabular-nums">
                     <span className="text-slate-400">Error Limit:</span>
                     <span className="font-mono font-semibold text-amber-300">
-                      ≤ {currentExam.allowedErrorPercent}%
+                      {currentExam.allowedErrorPercent !== undefined
+                        ? `≤ ${currentExam.allowedErrorPercent}%`
+                        : 'None (NWPM only)'}
                     </span>
                   </div>
                 </div>
@@ -1961,6 +1965,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         remainingSeconds={remainingSeconds}
         typedWords={completedWordsCount}
         totalWords={totalWordsCount}
+        scoringNote={
+          selectedExamId === 'cpct' && scoringMode === 'exam'
+            ? 'Note: Official CPCT scoring divides correct words by the time actually taken, so your final NWPM uses elapsed time (same as live NWPM), not the full timer. Untyped passage words earn no speed.'
+            : undefined
+        }
       />
 
       {/* 9. TEST RESULT MODAL OVERLAY */}

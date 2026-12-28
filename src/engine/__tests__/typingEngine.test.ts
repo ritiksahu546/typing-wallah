@@ -5,7 +5,9 @@ import {
   calculateExamScore,
   analyzeMistakes,
   splitGraphemes,
-  EXAM_SCORING_DOCUMENTATION
+  EXAM_SCORING_DOCUMENTATION,
+  getCpctScaledScorePercent,
+  countCpctWords
 } from '../examScoring';
 import { calculateTypingMetrics } from '../metrics';
 import {
@@ -242,20 +244,22 @@ async function runTypingEngineTests() {
     console.log('✓ Test 3 passed: RRB NTPC mistake deduction formula');
   }
 
-  // 4. MP CPCT Net WPM & Qualification Matrix (English >= 30 WPM, Hindi >= 20 WPM)
+  // 4. MP CPCT official NWPM (whole correct words / time taken; Eng >= 30, Hin >= 20)
   {
-    const baseSentence = 'computer proficiency certification test requires thirty words per minute in english ';
-    const fullPassage = baseSentence.repeat(5).trim();
-    const typed200 = fullPassage.slice(0, 200);
-    const cpctEng = calculateExamScore(typed200, fullPassage, 60, 300, 0, 'cpct', 'english');
-    assert.equal(cpctEng.grossWpm, 40, '200 chars in 60s must be 40 Gross WPM');
-    assert.equal(cpctEng.isQualified, true, '40 WPM English in CPCT must qualify');
+    const words = Array.from({ length: 60 }, (_, i) => `word${i}`);
+    const fullPassage = words.join(' ');
+    // 40 correct words in 60s = 40 NWPM (not a chars/5 figure), 50% scaled bracket
+    const cpctEng = calculateExamScore(words.slice(0, 40).join(' ') + ' ', fullPassage, 60, 900, 0, 'cpct', 'english');
+    assert.equal(cpctEng.netWpm, 40, '40 correct words in 60s must be 40 NWPM');
+    assert.equal(cpctEng.grossWpm, 40, '40 gross words in 60s must be 40 GWPM');
+    assert.equal(cpctEng.isQualified, true, '40 NWPM English in CPCT must qualify');
+    assert.equal(cpctEng.scaledScorePercent, 50, '40 NWPM English is the 30-40 = 50% scaled bracket');
 
-    const typed100 = fullPassage.slice(0, 100); // 20 WPM (< 30 WPM English threshold)
-    const cpctEngFail = calculateExamScore(typed100, fullPassage, 60, 300, 0, 'cpct', 'english');
-    assert.equal(cpctEngFail.grossWpm, 20, '100 chars in 60s must be 20 Gross WPM');
-    assert.equal(cpctEngFail.isQualified, false, '20 WPM English in CPCT must not qualify (requires 30 WPM)');
-    console.log('✓ Test 4 passed: MP CPCT Net WPM & qualification thresholds');
+    const cpctEngFail = calculateExamScore(words.slice(0, 20).join(' ') + ' ', fullPassage, 60, 900, 0, 'cpct', 'english');
+    assert.equal(cpctEngFail.netWpm, 20, '20 correct words in 60s must be 20 NWPM');
+    assert.equal(cpctEngFail.isQualified, false, '20 NWPM English in CPCT must not qualify (requires 30 NWPM)');
+    assert.equal(cpctEngFail.scaledScorePercent, null, 'Below 30 NWPM English has no scaled score (Not Qualified)');
+    console.log('✓ Test 4 passed: MP CPCT official NWPM & qualification thresholds');
   }
 
   // 5. Hindi Unicode NFC & Grapheme Cluster Splitting
@@ -1940,7 +1944,14 @@ async function runTypingEngineTests() {
       const scored = calculateExamScore(sampleTyped, sampleRef, 60, 60, 2, examId, 'english', 'exam');
       assert.equal(typeof scored.fullMistakes, 'number', `${examId} must expose top-level fullMistakes`);
       assert.equal(typeof scored.halfMistakes, 'number', `${examId} must expose top-level halfMistakes`);
-      assert.equal(scored.halfMistakes, 1, `${examId} must detect 1 capitalization half mistake ("indian" vs "Indian")`);
+      if (examId === 'cpct') {
+        // Official CPCT has no half mistakes: "indian" vs "Indian" is simply an
+        // incorrect word (no net speed), counted positionally.
+        assert.equal(scored.halfMistakes, 0, 'CPCT must not report half mistakes');
+        assert.equal(scored.incorrectWords, 1, 'CPCT must count the capitalization mismatch as 1 incorrect word');
+      } else {
+        assert.equal(scored.halfMistakes, 1, `${examId} must detect 1 capitalization half mistake ("indian" vs "Indian")`);
+      }
       assert.equal(scored.backspaceCount, 2, `${examId} must preserve backspaceCount`);
       assert.equal(scored.backspaceAllowed, rule.backspaceAllowed, `${examId} backspaceAllowed must match rule`);
       assert.equal(scored.usesKdph, rule.usesKdph, `${examId} usesKdph must match rule`);
@@ -3347,7 +3358,162 @@ async function runTypingEngineTests() {
     console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 43 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
   }
 
-  console.log('\nAll 37 automated test suites passed successfully!');
+
+  // 38. MP CPCT official scoring: scaled brackets, no accuracy/error cutoff,
+  // positional word counting, and live/final time-taken denominator
+  {
+    // Language-wise scaled brackets (Rule Book v1.5 sec. 3.9), whole-NWPM ranges
+    assert.equal(getCpctScaledScorePercent(29.9, 'english'), null);
+    assert.equal(getCpctScaledScorePercent(30, 'english'), 50);
+    assert.equal(getCpctScaledScorePercent(40.9, 'english'), 50, '40.9 NWPM English stays in the 30-40 bracket');
+    assert.equal(getCpctScaledScorePercent(41, 'english'), 60);
+    assert.equal(getCpctScaledScorePercent(51, 'english'), 70);
+    assert.equal(getCpctScaledScorePercent(61, 'english'), 80);
+    assert.equal(getCpctScaledScorePercent(71, 'english'), 90);
+    assert.equal(getCpctScaledScorePercent(81, 'english'), 100);
+    assert.equal(getCpctScaledScorePercent(19.9, 'hindi'), null);
+    assert.equal(getCpctScaledScorePercent(20, 'hindi'), 50);
+    assert.equal(getCpctScaledScorePercent(25.9, 'hindi'), 50);
+    assert.equal(getCpctScaledScorePercent(26, 'hindi'), 60);
+    assert.equal(getCpctScaledScorePercent(31, 'hindi'), 70);
+    assert.equal(getCpctScaledScorePercent(36, 'hindi'), 80);
+    assert.equal(getCpctScaledScorePercent(41, 'hindi'), 90);
+    assert.equal(getCpctScaledScorePercent(50.9, 'hindi'), 90);
+    assert.equal(getCpctScaledScorePercent(51, 'hindi'), 100);
+    // Same speed, different language bracket: 35 NWPM = 50% English, 70% Hindi
+    assert.equal(getCpctScaledScorePercent(35, 'english'), 50);
+    assert.equal(getCpctScaledScorePercent(35, 'hindi'), 70);
+
+    // Positional exact-word counting: a skipped word shifts later comparisons,
+    // case differences are incorrect, and there is no half-mistake credit.
+    assert.deepEqual(countCpctWords('one three four ', 'one two three four'), {
+      correctWords: 1,
+      incorrectWords: 2,
+      grossWords: 3
+    });
+    assert.deepEqual(countCpctWords('One two ', 'one two three'), {
+      correctWords: 1,
+      incorrectWords: 1,
+      grossWords: 2
+    });
+    // Live in-progress last word is not counted until completed; final counts it as typed.
+    assert.deepEqual(countCpctWords('one two thr', 'one two three', false), {
+      correctWords: 2,
+      incorrectWords: 0,
+      grossWords: 2
+    });
+    assert.deepEqual(countCpctWords('one two thr', 'one two three', true), {
+      correctWords: 2,
+      incorrectWords: 1,
+      grossWords: 3
+    });
+
+    // No accuracy/error cutoff: 450 correct of 900 gross words in 15 min is
+    // 30 NWPM at 50% accuracy and still qualifies (50% scaled).
+    const target900 = Array.from({ length: 900 }, (_, i) => `word${i}`);
+    const typed900 = target900.map((w, i) => (i < 450 ? w : `wrong${i}`)).join(' ') + ' ';
+    const lowAccuracy = calculateExamScore(typed900, target900.join(' '), 900, 900, 0, 'cpct', 'english', 'exam', {
+      evaluationBasis: 'total_duration'
+    });
+    assert.equal(lowAccuracy.netWpm, 30);
+    assert.equal(lowAccuracy.grossWpm, 60);
+    assert.equal(lowAccuracy.accuracy, 50);
+    assert.equal(lowAccuracy.isQualified, true, 'CPCT must not disqualify on accuracy: 30 NWPM qualifies at 50% accuracy');
+    assert.equal(lowAccuracy.scaledScorePercent, 50);
+    assert.equal(lowAccuracy.allowedErrorPercent, undefined, 'CPCT has no official error % limit');
+    assert.equal(lowAccuracy.halfMistakes, 0, 'CPCT has no half mistakes');
+    assert.equal(lowAccuracy.correctWords, 450);
+    assert.equal(lowAccuracy.incorrectWords, 450);
+    assert.equal(lowAccuracy.grade, '50% Scaled', 'CPCT grade label must be the scaled score, not a letter grade');
+
+    // Hindi qualifying: 300 correct of 330 gross in 15 min = 20 NWPM = 50% scaled.
+    const hindiTarget = Array.from({ length: 330 }, (_, i) => `shabd${i}`);
+    const hindiTyped = hindiTarget.map((w, i) => (i < 300 ? w : `galat${i}`)).join(' ') + ' ';
+    const hindiQual = calculateExamScore(hindiTyped, hindiTarget.join(' '), 900, 900, 0, 'cpct', 'hindi', 'exam', {
+      evaluationBasis: 'total_duration'
+    });
+    assert.equal(hindiQual.netWpm, 20);
+    assert.equal(hindiQual.isQualified, true);
+    assert.equal(hindiQual.scaledScorePercent, 50);
+
+    // 29.93 NWPM must display as 29.9 and must not qualify or scale.
+    const justBelow = calculateExamScore(
+      target900.slice(0, 449).join(' ') + ' ',
+      target900.join(' '),
+      900,
+      900,
+      0,
+      'cpct',
+      'english',
+      'exam',
+      { evaluationBasis: 'total_duration' }
+    );
+    assert.equal(justBelow.netWpm, 29.9);
+    assert.equal(justBelow.isQualified, false);
+    assert.equal(justBelow.scaledScorePercent, null);
+    assert.equal(justBelow.grade, 'Not Qualified');
+
+    // Live and final use the same time-taken denominator in CPCT exam mode:
+    // 240 correct words at 480s of a 900s test is 30 NWPM live and final,
+    // not 16 NWPM over the full timer.
+    const liveCpct = calculateExamScore(
+      target900.slice(0, 240).join(' ') + ' ',
+      target900.join(' '),
+      480,
+      900,
+      0,
+      'cpct',
+      'english',
+      'exam',
+      { evaluationBasis: 'elapsed' }
+    );
+    const finalCpct = calculateExamScore(
+      target900.slice(0, 240).join(' ') + ' ',
+      target900.join(' '),
+      480,
+      900,
+      0,
+      'cpct',
+      'english',
+      'exam',
+      { evaluationBasis: 'total_duration' }
+    );
+    assert.equal(liveCpct.netWpm, 30, 'Live CPCT NWPM divides by elapsed time taken');
+    assert.equal(finalCpct.netWpm, liveCpct.netWpm, 'Final CPCT NWPM must match live NWPM at the same elapsed time');
+    assert.equal(finalCpct.isQualified, true);
+
+    // Finishing the passage early: 450 correct words in 450s = 60 NWPM (70% scaled),
+    // scored over time taken rather than the full 900s timer.
+    const earlyFinish = calculateExamScore(
+      target900.slice(0, 450).join(' ') + ' ',
+      target900.slice(0, 450).join(' '),
+      450,
+      900,
+      0,
+      'cpct',
+      'english',
+      'exam',
+      { evaluationBasis: 'total_duration' }
+    );
+    assert.equal(earlyFinish.netWpm, 60);
+    assert.equal(earlyFinish.scaledScorePercent, 70);
+
+    // Site claims must stay consistent with the official model.
+    assert.equal(EXAMS_DATA['cpct'].allowedErrorPercent, undefined, 'CPCT exam data must not claim a 5% error limit');
+    assert.ok(EXAMS_DATA['cpct'].accuracyRequirement.includes('No separate accuracy'));
+    assert.ok(!JSON.stringify(EXAMS_DATA['cpct'].faqs).includes('A+ Grade'));
+    assert.ok(!EXAM_SCORING_RULES['cpct'].qualifyingSummary.includes('80%'));
+    assert.equal(EXAM_SCORING_RULES['cpct'].netWpmSource, 'official');
+    assert.ok(!EXAM_SCORING_DOCUMENTATION['cpct'].includes('80%'));
+    const portalSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CpctPortalPage.tsx'), 'utf-8');
+    assert.ok(!portalSrc.includes('A+ Grade') && portalSrc.includes('getCpctScaledScorePercent'));
+    const prerenderSrc = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    assert.ok(!prerenderSrc.includes('Scorecard Grade Brackets'));
+
+    console.log('✓ Test 38 passed: CPCT official NWPM, scaled brackets, no accuracy/error cutoff, live=final time taken');
+  }
+
+  console.log('\nAll 38 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {

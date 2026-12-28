@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout, Language } from '../types';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { getCpctScaledScorePercent } from '../engine/examScoring';
 import {
   Calculator,
   CheckCircle2,
@@ -37,7 +38,7 @@ interface ExamRuleConfig {
   defaultDurationMin: number;
   targetWpm: number;
   targetKdph: number;
-  allowedErrorPercent: number;
+  allowedErrorPercent?: number;
   language: Language;
   hasHalfMistakes: boolean;
   description: string;
@@ -90,14 +91,13 @@ const EXAM_PRESETS: ExamRuleConfig[] = [
     examId: 'cpct',
     name: 'MP CPCT (MAP_IT)',
     defaultDurationMin: 15,
-    targetWpm: 20, // 20 Hindi, 30 English
+    targetWpm: 20, // Hindi qualifying NWPM (English: 30 NWPM)
     targetKdph: 6000,
-    allowedErrorPercent: 10,
     language: 'hindi',
     hasHalfMistakes: false,
-    description: '15-minute Hindi (Mangal — Remington GAIL/InScript) target 20 WPM. English 30 WPM.',
+    description: '15-minute Hindi (Mangal — Remington GAIL/InScript) qualifying speed 20 NWPM = 50% scaled score. English qualifying speed is 30 NWPM. No separate accuracy/error % cutoff.',
     officialFormulaNote:
-      'MAP_IT scoring formula: Net WPM = Total Correct Words / 15 Minutes. Backspace is unrestricted.'
+      'Official MAP_IT formula: NWPM = Correct Words / Time Taken (min); GWPM = (Correct + Incorrect Words) / Time Taken; Accuracy = NWPM x 100 / GWPM (reference only). Hindi scaled: 20-25 NWPM = 50%, 26-30 = 60%, 31-35 = 70%, 36-40 = 80%, 41-50 = 90%, 51+ = 100%. English scaled: 30-40 = 50% up to 81+ = 100%. Backspace is allowed.'
   },
   {
     id: 'rrb-ntpc',
@@ -230,14 +230,20 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
       if (kdph < presetConfig.targetKdph) {
         qualifyingStatus = 'disqualified';
         disqualificationReason = `KDPH (${kdph}) is below target 8000 KDPH.`;
-      } else if (errorPercent > presetConfig.allowedErrorPercent) {
+      } else if (
+        presetConfig.allowedErrorPercent !== undefined &&
+        errorPercent > presetConfig.allowedErrorPercent
+      ) {
         qualifyingStatus = 'disqualified';
         disqualificationReason = `Error rate (${errorPercent}%) exceeds maximum permissible ${presetConfig.allowedErrorPercent}%.`;
       }
     } else {
       // SSC CHSL & General formula
       netWpm = Math.max(0, Math.round((grossWpm - equivalentMistakes / mins) * 10) / 10);
-      if (errorPercent > presetConfig.allowedErrorPercent) {
+      if (
+        presetConfig.allowedErrorPercent !== undefined &&
+        errorPercent > presetConfig.allowedErrorPercent
+      ) {
         qualifyingStatus = 'disqualified';
         disqualificationReason = `Error rate (${errorPercent}%) exceeds permissible limit (${presetConfig.allowedErrorPercent}%).`;
       } else if (netWpm < presetConfig.targetWpm) {
@@ -245,6 +251,11 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
         disqualificationReason = `Net WPM (${netWpm}) is below qualifying cutoff (${presetConfig.targetWpm} WPM).`;
       }
     }
+
+    const cpctScaledScore =
+      presetConfig.id === 'cpct'
+        ? getCpctScaledScorePercent(netWpm, presetConfig.language)
+        : undefined;
 
     return {
       grossWpm,
@@ -254,7 +265,8 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
       accuracy,
       equivalentMistakes,
       qualifyingStatus,
-      disqualificationReason
+      disqualificationReason,
+      cpctScaledScore
     };
   }, [durationMinutes, wordsTyped, keyDepressions, fullMistakes, halfMistakes, presetConfig]);
 
@@ -499,7 +511,9 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   </h3>
                   <p className="text-xs mt-0.5">
                     {calculations.qualifyingStatus === 'qualified'
-                      ? `Meets ${presetConfig.name} standards (Net WPM ≥ ${presetConfig.targetWpm}, Errors ≤ ${presetConfig.allowedErrorPercent}%)`
+                      ? presetConfig.id === 'cpct'
+                        ? `Meets ${presetConfig.name} qualifying speed (${calculations.netWpm} NWPM ≥ ${presetConfig.targetWpm} NWPM = ${calculations.cpctScaledScore}% scaled score; no separate error % limit)`
+                        : `Meets ${presetConfig.name} standards (Net WPM ≥ ${presetConfig.targetWpm}, Errors ≤ ${presetConfig.allowedErrorPercent}%)`
                       : calculations.disqualificationReason}
                   </p>
                 </div>
@@ -560,6 +574,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                 <span
                   id="calc-error-percent"
                   className={`block text-2xl sm:text-3xl font-black font-mono mt-1 ${
+                    presetConfig.allowedErrorPercent === undefined ||
                     calculations.errorPercent <= presetConfig.allowedErrorPercent
                       ? 'text-emerald-600'
                       : 'text-rose-600'
@@ -568,7 +583,9 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   {calculations.errorPercent}%
                 </span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">
-                  Allowed: ≤{presetConfig.allowedErrorPercent}%
+                  {presetConfig.allowedErrorPercent !== undefined
+                    ? `Allowed: ≤${presetConfig.allowedErrorPercent}%`
+                    : 'No separate error limit (NWPM only)'}
                 </span>
               </div>
             </div>

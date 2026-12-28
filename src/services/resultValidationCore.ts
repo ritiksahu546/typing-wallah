@@ -130,9 +130,13 @@ export function verifyLeaderboardSubmissionPayload(
 
   // Mathematical consistency check: final grossWpm is computed over total test duration
   // (and must be 0 if elapsedSeconds < 5 to prevent instant-submit inflation).
+  // CPCT exam mode is the official exception: GWPM counts whole words over the
+  // time actually taken, so it cannot be derived from totalChars / 5 / duration.
+  // CPCT results are still cross-checked by server recomputation from typedText
+  // (resultVerification) before any leaderboard eligibility is granted.
   const expectedGrossWpm =
     m.elapsedSeconds < 5 ? 0 : (m.totalChars / 5) / (result.durationSeconds / 60);
-  if (Math.abs(m.grossWpm - expectedGrossWpm) > 8) {
+  if (result.examId !== 'cpct' && Math.abs(m.grossWpm - expectedGrossWpm) > 8) {
     return {
       valid: false,
       leaderboardEligible: false,

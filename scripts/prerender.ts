@@ -709,7 +709,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           <li>English Qualifying Speed: ${exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'Not Mandatory'}</li>
           <li>Hindi Qualifying Speed: ${exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM (Mangal Unicode)` : 'Not Mandatory'}</li>
           <li>Accuracy Requirement: ${escapeHtml(exam.accuracyRequirement)}</li>
-          <li>Scoring Method: ${escapeHtml(exam.scoringMethod || `Standard 5-char word count (${exam.allowedErrorPercent}% error allowance)`)}</li>
+          <li>Scoring Method: ${escapeHtml(exam.scoringMethod || (exam.allowedErrorPercent !== undefined ? `Standard 5-char word count (${exam.allowedErrorPercent}% error allowance)` : 'Official NWPM scoring, no separate error limit'))}</li>
           <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.join(', '))}</li>
         </ul>
       </section>
@@ -848,9 +848,9 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
             <tr><td>Hindi Qualifying Speed</td><td><strong>${cpct.qualifyingHindiWpm} WPM</strong> (15 minutes Mangal Unicode actual test + 10-minute mock trial)</td></tr>
             <tr><td>MCQ Written Section</td><td>75 Multiple-Choice Questions (75 minutes) covering IT, MS Office &amp; reasoning</td></tr>
             <tr><td>Supported Hindi Layouts</td><td>${escapeHtml(cpct.supportedKeyboards.join(', '))}</td></tr>
-            <tr><td>Backspace &amp; Editing</td><td>Backspace is permitted without penalty; Net WPM deducts uncorrected errors</td></tr>
+            <tr><td>Backspace &amp; Editing</td><td>Backspace is permitted; only exactly correct words count towards NWPM, incorrect words earn no net speed</td></tr>
             <tr><td>Scoring Formula</td><td>${escapeHtml(cpct.scoringMethod || cpct.accuracyRequirement)}</td></tr>
-            <tr><td>Scorecard Grade Brackets</td><td>50+ WPM (A+), 40–49 WPM (A), 30–39 WPM (B), 20–29 WPM (C)</td></tr>
+            <tr><td>Scorecard Scaled Score</td><td>English: 30–40 NWPM = 50%, 41–50 = 60%, 51–60 = 70%, 61–70 = 80%, 71–80 = 90%, 81+ = 100%. Hindi: 20–25 NWPM = 50%, 26–30 = 60%, 31–35 = 70%, 36–40 = 80%, 41–50 = 90%, 51+ = 100%. No letter grades and no separate accuracy/error % cutoff.</td></tr>
           </tbody>
         </table>
       </section>

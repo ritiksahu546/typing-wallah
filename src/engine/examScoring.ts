@@ -25,7 +25,7 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'ssc-selection-post': 'SSC Selection Post (Official SSC Norms): Full & Half Mistakes, 10,500 KDPH (Eng) / 9,000 KDPH (Hin), <=7% error',
   'ssc-steno': 'SSC Stenographer (Official Mistake Rules): Full & Half Mistakes, <=5% (Grade C) / <=7% (Grade D)',
   'rrb-ntpc': 'RRB NTPC (Official): 5% of total words allowed free; excess mistakes penalized at 10x words deducted',
-  cpct: 'MP CPCT (Official Cutoffs / Site Standard Model): >=30 WPM (Eng) / >=20 WPM (Hin) in 15 min, >=80% accuracy',
+  cpct: 'MP CPCT (Official MAP_IT): NWPM = Correct Words / Time Taken (min); English >=30 NWPM / Hindi >=20 NWPM = 50% scaled score, language-wise scaled brackets up to 100%; no separate accuracy/error % cutoff',
   'patna-hc': 'Patna High Court (Official Cutoffs): >=40 WPM (Eng) / >=30 WPM (Hin), >=90% accuracy, 1 Error = 1 Word',
   'high-court': 'Judicial High Court (Site Standard): >=35 WPM (Eng) / >=30 WPM (Hin), >=90% accuracy, Backspace locked in Exam Mode',
   'supreme-court-jca': 'Supreme Court JCA (Official Cutoffs): >=35 WPM English with strict <=3.0% maximum mistake limit',
@@ -61,7 +61,11 @@ export interface ExamScoreResult extends TypingMetrics {
   penaltyDeductionWords: number;
   errorPercentage: number;
   mistakePercentage: number;
-  allowedErrorPercent: number;
+  allowedErrorPercent?: number;
+  scaledScorePercent?: number | null;
+  correctWords?: number;
+  incorrectWords?: number;
+  grossWordCount?: number;
   backspaceAllowed: boolean;
   ruleVerification: 'official' | 'site_standard';
   meritMarks?: number;
@@ -72,7 +76,96 @@ export interface ExamScoreResult extends TypingMetrics {
   qualificationReason: string;
   scoringFormulaName: string;
   scoringMode: 'exam' | 'practice';
-  grade: 'A+' | 'A' | 'B' | 'C' | 'Unqualified';
+  grade: string;
+}
+
+/**
+ * MP CPCT official typing assessment (MAP_IT Rule Book v1.5, sec. 3.9, and the
+ * CPCT "Typing Test Assessment" formula published via cpct.mp.gov.in):
+ * - Words are split on spaces and compared position-by-position with the passage.
+ * - Gross Words (GW) = correct words + incorrect words; Net Words (NW) = correct words only.
+ * - GWPM = GW / time taken in minutes; NWPM = NW / time taken in minutes.
+ * - Accuracy % = NWPM x 100 / GWPM (reference only; there is NO separate
+ *   accuracy or error-percentage cutoff, and no half-mistake credit).
+ * - Qualifying: English >= 30 NWPM, Hindi (Unicode) >= 20 NWPM, each = 50% scaled score.
+ * - Scaled score brackets differ per language (see getCpctScaledScorePercent).
+ * - Time taken runs from test start to final submission, so finishing the
+ *   passage and submitting early is scored over the elapsed time, not the
+ *   full allotted duration.
+ */
+export const CPCT_QUALIFYING_NWPM: Record<'english' | 'hindi', number> = {
+  english: 30,
+  hindi: 20
+};
+
+/**
+ * Official CPCT scaled score for a net speed, or null when below the
+ * qualifying speed (score card shows "Not Qualified" under 50%).
+ * Brackets are whole-NWPM ranges in the rule book, so the whole part of the
+ * NWPM decides the bracket (e.g. 40.9 NWPM English is still the 50% bracket);
+ * this never flatters the candidate.
+ */
+export function getCpctScaledScorePercent(
+  netWpm: number,
+  language: 'english' | 'hindi'
+): number | null {
+  const whole = Math.floor(netWpm);
+  if (language === 'hindi') {
+    if (whole >= 51) return 100;
+    if (whole >= 41) return 90;
+    if (whole >= 36) return 80;
+    if (whole >= 31) return 70;
+    if (whole >= 26) return 60;
+    if (whole >= 20) return 50;
+    return null;
+  }
+  if (whole >= 81) return 100;
+  if (whole >= 71) return 90;
+  if (whole >= 61) return 80;
+  if (whole >= 51) return 70;
+  if (whole >= 41) return 60;
+  if (whole >= 30) return 50;
+  return null;
+}
+
+export interface CpctWordCounts {
+  correctWords: number;
+  incorrectWords: number;
+  grossWords: number;
+}
+
+/**
+ * Counts CPCT correct/incorrect words exactly as the official assessment:
+ * split on whitespace, compare each typed word with the passage word in the
+ * same position, exact match only (case/punctuation differences are incorrect,
+ * and a skipped or extra word shifts every following comparison).
+ * While typing live, the in-progress last word (no trailing space yet) is not
+ * counted until it is completed; on final submission it is counted as typed.
+ */
+export function countCpctWords(
+  typedText: string,
+  targetText: string,
+  includeInProgressLastWord = false
+): CpctWordCounts {
+  const targetWords = (targetText || '').normalize('NFC').trim().split(/\s+/).filter(Boolean);
+  const allTypedWords = (typedText || '').normalize('NFC').trim().split(/\s+/).filter(Boolean);
+  const hasTrailingSpace = /\s$/.test(typedText || '');
+  const typedWords =
+    !includeInProgressLastWord && allTypedWords.length > 0 && !hasTrailingSpace
+      ? allTypedWords.slice(0, -1)
+      : allTypedWords;
+
+  let correctWords = 0;
+  for (let i = 0; i < typedWords.length; i++) {
+    if (targetWords[i] !== undefined && typedWords[i] === targetWords[i]) {
+      correctWords++;
+    }
+  }
+  return {
+    correctWords,
+    incorrectWords: typedWords.length - correctWords,
+    grossWords: typedWords.length
+  };
 }
 
 /**
@@ -235,16 +328,26 @@ export function calculateExamScore(
   const normTyped = typedText.normalize('NFC');
   const normTarget = targetText.normalize('NFC');
   const evaluationBasis = options?.evaluationBasis ?? 'elapsed';
+  const isFinalSubmission = evaluationBasis === 'total_duration';
+  // Official CPCT scoring divides by the time actually taken (start to final
+  // submission), in both live and final evaluation, so live NWPM and final
+  // NWPM use the same denominator. Other exams keep the site rule below.
+  const isCpctExamMode = examId === 'cpct' && scoringMode === 'exam';
 
   // Enforce elapsed-time stabilization floors so WPM is never computed by dividing by near-zero time:
   // - Live mode ('elapsed'): 0 WPM until >=3s elapsed, stabilized with a 10s floor for the first 10s.
   // - Final submission ('total_duration'): requires >=5s elapsed floor and divides by totalDurationSeconds
   //   so Early Submit can never score higher than a full-time run for identical typing.
+  // - CPCT exam mode exception (official formula): final NWPM divides by elapsed
+  //   time taken, matching the live denominator instead of the full timer.
   const canScoreSpeed =
     normTyped.length > 0 &&
-    (evaluationBasis === 'total_duration' ? elapsedSeconds >= 5 : elapsedSeconds >= 3);
-  const speedDenominatorSeconds =
-    evaluationBasis === 'total_duration'
+    (isFinalSubmission ? elapsedSeconds >= 5 : elapsedSeconds >= 3);
+  const speedDenominatorSeconds = isCpctExamMode
+    ? isFinalSubmission
+      ? Math.max(elapsedSeconds, 1)
+      : Math.max(elapsedSeconds, 10)
+    : isFinalSubmission
       ? Math.max(totalDurationSeconds, 10)
       : Math.max(elapsedSeconds, 10);
   const safeElapsedMinutes = speedDenominatorSeconds / 60;
@@ -325,12 +428,12 @@ export function calculateExamScore(
 
   // Standard word conversion: 5 characters / keystrokes = 1 word
   const grossWords = totalChars / 5;
-  const grossWpm = canScoreSpeed ? Math.round(grossWords / safeElapsedMinutes) : 0;
+  let grossWpm = canScoreSpeed ? Math.round(grossWords / safeElapsedMinutes) : 0;
 
   // Detailed full and half mistakes evaluation (include final word on test completion)
-  const mistakesDetail = analyzeMistakes(normTyped, normTarget, evaluationBasis === 'total_duration');
-  const accuracy = totalChars > 0 ? Number(((correctChars / totalChars) * 100).toFixed(1)) : 100;
-  const errorPercentage = totalChars > 0 ? Number(((incorrectChars / totalChars) * 100).toFixed(2)) : 0;
+  let mistakesDetail = analyzeMistakes(normTyped, normTarget, isFinalSubmission);
+  let accuracy = totalChars > 0 ? Number(((correctChars / totalChars) * 100).toFixed(1)) : 100;
+  let errorPercentage = totalChars > 0 ? Number(((incorrectChars / totalChars) * 100).toFixed(2)) : 0;
 
   // Effective mistake words accounts for both word-level mistakes and raw mistyped character spans
   const effectiveMistakeWords = Math.max(mistakesDetail.totalMistakes, incorrectChars / 5);
@@ -359,10 +462,16 @@ export function calculateExamScore(
   const backspaceAllowed = effectiveScoringMode === 'practice' ? true : (ruleSpec?.backspaceAllowed ?? true);
   const ruleVerification: 'official' | 'site_standard' =
     effectiveScoringMode === 'practice' ? 'site_standard' : (ruleSpec?.overallRuleSource ?? 'site_standard');
-  const allowedErrorPercent = examConfig?.allowedErrorPercent ?? 5;
-  const mistakePercentage = grossWords > 0
+  // CPCT has no official error-percentage limit; never report one for it.
+  const allowedErrorPercent =
+    examId === 'cpct' ? undefined : examConfig?.allowedErrorPercent ?? 5;
+  let mistakePercentage = grossWords > 0
     ? Number(((effectiveMistakeWords / grossWords) * 100).toFixed(2))
     : 0;
+  let scaledScorePercent: number | null | undefined = undefined;
+  let correctWordCount: number | undefined = undefined;
+  let incorrectWordCount: number | undefined = undefined;
+  let grossWordCount: number | undefined = undefined;
   let meritMarks: number | undefined = undefined;
   let maxMeritMarks: number | undefined = undefined;
 
@@ -519,21 +628,53 @@ export function calculateExamScore(
     }
 
     case 'cpct': {
-      // MP CPCT Evaluation (MAP_IT Cutoffs): English 30 WPM, Hindi 20 WPM, Accuracy >= 80%
-      scoringFormulaName = 'MP CPCT Evaluation (30 Eng / 20 Hin Net WPM, >=80% Accuracy)';
-      const reqSpeed = language === 'hindi' ? 20 : 30;
+      // MP CPCT official evaluation (MAP_IT Rule Book v1.5 + Typing Test
+      // Assessment formula): whole-word positional counting, NWPM = correct
+      // words / time taken, qualifying English 30 / Hindi 20 NWPM (= 50%
+      // scaled), language-wise scaled brackets, NO accuracy/error cutoff.
+      scoringFormulaName =
+        'MP CPCT Official NWPM (Correct Words / Time Taken; Eng 30 / Hin 20 NWPM = 50% Scaled)';
+      const reqSpeed = CPCT_QUALIFYING_NWPM[language];
       targetSpeed = reqSpeed;
 
-      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
-      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
-      isQualified = netWpm >= reqSpeed && accuracy >= 80;
+      const counts = countCpctWords(normTyped, normTarget, isFinalSubmission);
+      correctWordCount = counts.correctWords;
+      incorrectWordCount = counts.incorrectWords;
+      grossWordCount = counts.grossWords;
+      mistakesDetail = {
+        fullMistakes: counts.incorrectWords,
+        halfMistakes: 0,
+        totalMistakes: counts.incorrectWords,
+        omittedWords: 0,
+        substitutedWords: counts.incorrectWords,
+        spellingErrors: 0,
+        capitalizationErrors: 0,
+        punctuationErrors: 0
+      };
 
+      const exactNetWpm = canScoreSpeed ? counts.correctWords / safeElapsedMinutes : 0;
+      const exactGrossWpm = canScoreSpeed ? counts.grossWords / safeElapsedMinutes : 0;
+      // Truncate (never round up) to 1 decimal so 29.99 NWPM can never
+      // display as a qualifying 30.0 NWPM.
+      netWpm = Math.floor(exactNetWpm * 10) / 10;
+      grossWpm = Math.floor(exactGrossWpm * 10) / 10;
+      accuracy =
+        counts.grossWords > 0
+          ? Number(((counts.correctWords / counts.grossWords) * 100).toFixed(1))
+          : 100;
+      errorPercentage =
+        counts.grossWords > 0
+          ? Number(((counts.incorrectWords / counts.grossWords) * 100).toFixed(2))
+          : 0;
+      mistakePercentage = errorPercentage;
+      scaledScorePercent = getCpctScaledScorePercent(exactNetWpm, language);
+      isQualified = exactNetWpm >= reqSpeed;
+
+      const timeTakenMin = Number(safeElapsedMinutes.toFixed(1));
       if (isQualified) {
-        qualificationReason = `Qualified! Net speed: ${netWpm} WPM (Target: ${reqSpeed} WPM) with ${accuracy}% accuracy. Scorecard eligible.`;
+        qualificationReason = `Qualified! ${netWpm} NWPM (${counts.correctWords} correct / ${counts.grossWords} gross words in ${timeTakenMin} min time taken) = ${scaledScorePercent}% scaled score. ${language === 'hindi' ? 'Hindi' : 'English'} qualifying speed is ${reqSpeed} NWPM; CPCT has no separate accuracy or error % cutoff.`;
       } else {
-        qualificationReason = netWpm < reqSpeed
-          ? `Not Qualified: Net speed of ${netWpm} WPM is below minimum ${reqSpeed} WPM requirement.`
-          : `Not Qualified: Accuracy of ${accuracy}% is below mandatory 80% threshold.`;
+        qualificationReason = `Not Qualified: ${netWpm} NWPM (${counts.correctWords} correct / ${counts.grossWords} gross words in ${timeTakenMin} min time taken) is below the ${language === 'hindi' ? 'Hindi' : 'English'} qualifying speed of ${reqSpeed} NWPM (50% scaled score). Accuracy (${accuracy}%) is reference only in CPCT.`;
       }
       break;
     }
@@ -727,9 +868,12 @@ export function calculateExamScore(
     }
   }
 
-  // Calculate performance Grade
-  let grade: 'A+' | 'A' | 'B' | 'C' | 'Unqualified' = 'Unqualified';
-  if (isQualified) {
+  // Calculate performance Grade. CPCT has no A+/A/B/C grade: its score card
+  // shows NWPM with a language-wise scaled score percentage instead.
+  let grade: string = 'Unqualified';
+  if (isCpctExamMode) {
+    grade = scaledScorePercent != null ? `${scaledScorePercent}% Scaled` : 'Not Qualified';
+  } else if (isQualified) {
     if (netWpm >= targetSpeed + 15 && accuracy >= 98) {
       grade = 'A+';
     } else if (netWpm >= targetSpeed + 5 && accuracy >= 95) {
@@ -767,6 +911,10 @@ export function calculateExamScore(
     errorPercentage,
     mistakePercentage,
     allowedErrorPercent,
+    scaledScorePercent,
+    correctWords: correctWordCount,
+    incorrectWords: incorrectWordCount,
+    grossWordCount,
     backspaceAllowed,
     ruleVerification,
     meritMarks,

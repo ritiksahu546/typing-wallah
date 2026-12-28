@@ -202,7 +202,9 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
 
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-xs">
           <span className="text-xs font-bold text-slate-400 block uppercase">Error Limit</span>
-          <span className="text-2xl font-black text-rose-600">≤ {exam.allowedErrorPercent}%</span>
+          <span className="text-2xl font-black text-rose-600">
+            {exam.allowedErrorPercent !== undefined ? `≤ ${exam.allowedErrorPercent}%` : 'None'}
+          </span>
           <span className="text-[11px] text-slate-400 block mt-0.5">{exam.accuracyRequirement.slice(0, 20)}...</span>
         </div>
       </div>
@@ -685,7 +687,9 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                 <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
                   <span className="text-slate-400 block text-[11px]">Max Error Limit</span>
                   <span className="font-bold text-rose-600 dark:text-rose-400 text-sm">
-                    ≤ {exam.allowedErrorPercent}%
+                    {exam.allowedErrorPercent !== undefined
+                      ? `≤ ${exam.allowedErrorPercent}%`
+                      : 'None (NWPM only)'}
                   </span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">

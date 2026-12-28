@@ -53,7 +53,8 @@ export interface ExamInfo {
   keyDepressionsTarget?: number;
   durationMinutes: number;
   accuracyRequirement: string;
-  allowedErrorPercent: number;
+  /** Official error-percentage limit, when the exam has one. CPCT has none (NWPM only). */
+  allowedErrorPercent?: number;
   supportedKeyboards: ('standard' | HindiKeyboardLayout)[];
   patternSummary: string[];
   instructions: string[];
@@ -116,6 +117,11 @@ export interface TypingMetrics {
   ruleVerification?: 'official' | 'site_standard';
   meritMarks?: number;
   maxMeritMarks?: number;
+  /** CPCT official scaled score (50-100%), or null when below qualifying NWPM. */
+  scaledScorePercent?: number | null;
+  correctWords?: number;
+  incorrectWords?: number;
+  grossWordCount?: number;
   grade?: string;
   qualificationReason?: string;
   scoringFormulaName?: string;
@@ -157,9 +163,9 @@ export interface ExamTargetGap {
   requiredWpm: number;
   actualWpm: number;
   wpmGap: number;
-  requiredAccuracy: number;
+  requiredAccuracy?: number;
   actualAccuracy: number;
-  accuracyGap: number;
+  accuracyGap?: number;
   kdphTarget?: number;
   actualKdph?: number;
   kdphGap?: number;

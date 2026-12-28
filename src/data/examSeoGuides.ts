@@ -20,23 +20,24 @@ export const EXAM_DETAILED_GUIDES: Partial<Record<ExamId, ExamDetailedGuide>> = 
           'To earn a qualifying scorecard for Assistant Grade-3 (AG-3), Data Entry Operator (DEO), Steno-Typist, and ministerial postings across MP government departments, candidates must clear the English typing test at a minimum of 30 Net WPM and/or the Hindi typing test at a minimum of 20 Net WPM depending on the specific recruitment notification.'
         ],
         bullets: [
-          'English Typing Target: Minimum 30 Net WPM over 15 continuous minutes (approx. 2,250+ net keystrokes) on standard QWERTY keyboard.',
-          'Hindi Typing Target: Minimum 20 Net WPM over 15 continuous minutes (approx. 1,500+ net keystrokes) in Mangal Unicode using either Remington GAIL or InScript layout.',
+          'English Typing Target: Minimum 30 NWPM (450 correct words over the full 15 minutes) on standard QWERTY keyboard.',
+          'Hindi Typing Target: Minimum 20 NWPM (300 correct words over the full 15 minutes) in Mangal Unicode using either Remington GAIL or InScript layout.',
           'Pre-Test Mock Window: MAP_IT exam centers provide a 10-minute trial typing session before the official clock starts so candidates can verify keyboard keys and layout selection.',
-          'Scorecard Validity & Grades: Net speed is graded into official brackets — 50+ WPM (A+ Grade / 100% weightage), 40–49 WPM (A Grade), 30–39 WPM (B Grade), and 20–29 WPM (C Grade for Hindi qualifying).'
+          'Scorecard Scaled Score (no letter grades): English 30–40 NWPM = 50%, 41–50 = 60%, 51–60 = 70%, 61–70 = 80%, 71–80 = 90%, 81+ = 100%; Hindi 20–25 NWPM = 50%, 26–30 = 60%, 31–35 = 70%, 36–40 = 80%, 41–50 = 90%, 51+ = 100%. Below 30 NWPM (English) / 20 NWPM (Hindi) the module is Not Qualified; the scorecard is valid for 7 years.'
         ]
       },
       {
-        heading: 'How MP CPCT Typing Scoring & Mistake Deductions Work',
+        heading: 'How MP CPCT Typing Scoring Works (Official NWPM Formula)',
         paragraphs: [
-          'MP CPCT measures typing output using the standard 5-character word unit (5 key depressions including spaces = 1 word). Gross WPM equals Total Characters Typed divided by 5, then divided by the 15-minute duration. Net WPM deducts error penalties for omitted words, substituted words, extra words, and character/matra mismatches.',
-          'Worked Example: Suppose a candidate types 2,700 characters in a 15-minute MP CPCT English test (540 gross words = 36 Gross WPM) with 15 uncorrected errors. After subtracting error deductions, Net Words = 525, producing a Net Speed of 525 ÷ 15 = 35 Net WPM (B Grade — Qualified). Because backspace is enabled in the official MP CPCT test software, fixing typos immediately within the active word protects Net WPM without incurring negative backspace marks.'
+          'MP CPCT counts whole words, not characters: typed text is split on spaces and each word is compared with the passage word in the same position. Only exactly matching words are correct. Gross Words = correct + incorrect words, Net Words = correct words only, and both speeds divide by the time actually taken (start to final submission), so finishing the passage and submitting early is scored over the elapsed time, not the full 15 minutes. There are no half mistakes and no separate accuracy or error-percentage cutoff — a wrong word simply earns no net speed.',
+          'Worked Example: Suppose a candidate types 540 words in the 15-minute English test and 525 of them match the passage exactly. GWPM = 540 ÷ 15 = 36, NWPM = 525 ÷ 15 = 35, accuracy = 35 x 100 ÷ 36 = 97.2% (reference only). 35 NWPM falls in the English 30–40 bracket, so the scaled score is 50% — Qualified. The same 35 NWPM in Hindi would be the 70% bracket (31–35), because the scaled brackets differ per language. Backspace is enabled in the official software, so fixing a typo before moving on protects NWPM.'
         ],
         bullets: [
-          'Gross WPM Formula: (Total Key Depressions ÷ 5) ÷ 15 Minutes.',
-          'Net WPM Formula: (Total Gross Words − Penalty Deductions) ÷ 15 Minutes.',
-          'Hindi Mangal Unicode Evaluation: Matras (ा, ि, ी, ु, ू), anusvara (ं), and halant conjuncts (्) are normalized in Unicode NFC and checked grapheme-by-grapheme.',
-          'Recommended Accuracy Target: Aim for 92%+ accuracy in English and 90%+ in Hindi to maintain a safe margin above the 30 WPM and 20 WPM cutoffs.'
+          'Gross Speed Formula: GWPM = (Correct Words + Incorrect Words) ÷ Time Taken in Minutes.',
+          'Net Speed Formula: NWPM = Correct Words ÷ Time Taken in Minutes. Only NWPM goes on the scorecard.',
+          'Accuracy Formula: Accuracy % = NWPM x 100 ÷ GWPM. It is reference information only; CPCT sets no minimum accuracy or maximum error % — qualification is NWPM alone.',
+          'Word Matching: Case, punctuation and matra differences make a word incorrect; a skipped or extra word shifts every following word comparison, so steady accuracy beats raw speed.',
+          'Preparation Margin: Aim for 35–40 NWPM in English and 25–30 NWPM in Hindi in practice so an exam-day drop still clears the 30 / 20 NWPM qualifying speeds.'
         ]
       }
     ]

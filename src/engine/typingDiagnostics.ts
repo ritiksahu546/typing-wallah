@@ -210,9 +210,16 @@ export function buildRuleBasedRecommendations(params: {
     tips.push(
       `Speed Gap: You need +${examTargetGap.wpmGap} Net WPM to reach the ${examTargetGap.examName} qualifying benchmark (${examTargetGap.requiredWpm} WPM). Focus on consistent rhythm over rushing.`
     );
-  } else if (examTargetGap && examTargetGap.wpmGap <= 0 && metrics.accuracy >= examTargetGap.requiredAccuracy) {
+  } else if (
+    examTargetGap &&
+    examTargetGap.wpmGap <= 0 &&
+    (examTargetGap.requiredAccuracy === undefined ||
+      metrics.accuracy >= examTargetGap.requiredAccuracy)
+  ) {
     tips.push(
-      `Qualifying pace achieved for ${examTargetGap.examName}! Maintain ${Math.max(95, examTargetGap.requiredAccuracy)}%+ accuracy on full-duration mocks to lock in a safe margin.`
+      examTargetGap.requiredAccuracy === undefined
+        ? `Qualifying pace achieved for ${examTargetGap.examName}! This exam qualifies on net speed alone, so keep correct-word speed above ${examTargetGap.requiredWpm} NWPM on full-duration mocks to lock in a safe margin.`
+        : `Qualifying pace achieved for ${examTargetGap.examName}! Maintain ${Math.max(95, examTargetGap.requiredAccuracy)}%+ accuracy on full-duration mocks to lock in a safe margin.`
     );
   }
 
@@ -284,7 +291,11 @@ export function buildSessionDiagnostics(params: {
       language === 'hindi'
         ? examConfig.qualifyingHindiWpm || 25
         : examConfig.qualifyingEnglishWpm || 30;
-    const requiredAccuracy = Math.max(80, 100 - (examConfig.allowedErrorPercent ?? 10));
+    // CPCT qualifies on NWPM alone; it has no accuracy/error cutoff to gap against.
+    const requiredAccuracy =
+      examId === 'cpct'
+        ? undefined
+        : Math.max(80, 100 - (examConfig.allowedErrorPercent ?? 10));
     const kdphTarget = metrics.usesKdph ? metrics.kdphTarget : undefined;
     examTargetGap = {
       examName: examConfig.name,
@@ -293,7 +304,10 @@ export function buildSessionDiagnostics(params: {
       wpmGap: requiredWpm - metrics.netWpm,
       requiredAccuracy,
       actualAccuracy: metrics.accuracy,
-      accuracyGap: Number((requiredAccuracy - metrics.accuracy).toFixed(1)),
+      accuracyGap:
+        requiredAccuracy !== undefined
+          ? Number((requiredAccuracy - metrics.accuracy).toFixed(1))
+          : undefined,
       kdphTarget,
       actualKdph: kdphTarget ? metrics.kdph : undefined,
       kdphGap: kdphTarget ? kdphTarget - (metrics.kdph || 0) : undefined
