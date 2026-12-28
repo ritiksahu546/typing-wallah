@@ -3731,5 +3731,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 319,
     "isPro": false
+  },
+  {
+    "id": "kenya-psc-eng-01",
+    "title": "Assistant Office Administrator and the Registry",
+    "language": "english",
+    "examId": "kenya-psc-office-administrator",
+    "targetExams": [
+      "kenya-psc-office-administrator"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 284,
+    "isPro": false
+  },
+  {
+    "id": "kenya-psc-eng-02",
+    "title": "County Office Correspondence and Public Service",
+    "language": "english",
+    "examId": "kenya-psc-office-administrator",
+    "targetExams": [
+      "kenya-psc-office-administrator"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 283,
+    "isPro": false
+  },
+  {
+    "id": "kenya-psc-eng-03",
+    "title": "Minutes, Meetings and Fifty Words a Minute",
+    "language": "english",
+    "examId": "kenya-psc-office-administrator",
+    "targetExams": [
+      "kenya-psc-office-administrator"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Office Administration",
+    "wordCount": 276,
+    "isPro": false
+  },
+  {
+    "id": "kenya-secretary-eng-04",
+    "title": "The Secretary and the Daily Diary",
+    "language": "english",
+    "examId": "kenya-secretary-copy-typist",
+    "targetExams": [
+      "kenya-secretary-copy-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 241,
+    "isPro": false
+  },
+  {
+    "id": "kenya-secretary-eng-05",
+    "title": "Copy Typist and Careful Checking",
+    "language": "english",
+    "examId": "kenya-secretary-copy-typist",
+    "targetExams": [
+      "kenya-secretary-copy-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 254,
+    "isPro": false
+  },
+  {
+    "id": "kenya-secretary-eng-06",
+    "title": "From Thirty to Forty Words a Minute",
+    "language": "english",
+    "examId": "kenya-secretary-copy-typist",
+    "targetExams": [
+      "kenya-secretary-copy-typist"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Office Administration",
+    "wordCount": 245,
+    "isPro": false
   }
 ];

@@ -3009,6 +3009,93 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any Vietnamese hospital or agency?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official recruitment notice.' }
     ],
     relatedExams: ['vietnam-van-thu-hanh-chinh', 'indonesia-court-transcriber', 'thailand-meeting-report-officer']
+  },
+  'kenya-psc-office-administrator': {
+    id: 'kenya-psc-office-administrator',
+    name: 'Kenya PSC Office Administrator',
+    fullName: 'Kenya Assistant Office Administrator KNEC Typewriting III English Typing Test (50 WPM)',
+    shortTag: 'Kenya PSC Admin',
+    slug: 'kenya-psc-office-administrator',
+    conductedBy: 'Public Service Commission, county public service boards and state corporations through their own adverts; KNEC Business Education certificates',
+    category: 'international',
+    state: 'Kenya',
+    posts: ['Assistant Office Administrator III', 'Office Administrative Assistant', 'Personal Secretary'],
+    typingRequired: true,
+    skillTestType: 'KNEC Certificate Ladder; Adverts Ask Typewriting III 50 WPM or Computerised Document Processing III with Shorthand II 80 WPM, Practice Benchmark 50 WPM English at 95 Percent Accuracy (5-Minute Practice Format)',
+    overview:
+      'Twenty-seventh international country on TypingWallah. Honest pattern first: Kenya typing runs through the KNEC Business Education Single and Group Certificates ladder, Typewriting One at thirty words a minute, Typewriting Two at forty and Typewriting Three at fifty, alongside shorthand grades. There is no separate national typing exam day; the KNEC certificate is the gate and each advert sets the level. Public Service Commission, county and state corporation adverts for Assistant Office Administrator Three repeatedly ask for Typewriting Three at fifty words a minute or Computerised Document Processing Three, with Shorthand Two at eighty words a minute and subjects such as Business English, Office Practice, Secretarial Duties, Commerce and Office Management, or a KNEC Diploma in Secretarial Studies. Practice here uses a five minute English format against the fifty WPM benchmark at ninety five percent accuracy, with original passages about registries, county correspondence and minutes. This practice is not a KNEC certificate, and Kiswahili practice is planned later. Always verify the exact requirements in your official advert.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'KNEC Typewriting III standard 50 w.p.m. asked in Assistant Office Administrator adverts. Practice benchmark here is 50 WPM English at 95 percent accuracy; practice is not a KNEC certificate',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Registry, County Correspondence and Minutes in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.publicservice.go.ke',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'KNEC certificate ladder: Typewriting I 30, II 40, III 50 w.p.m.; no separate national typing exam day',
+      'Assistant Office Administrator adverts ask Typewriting III 50 w.p.m. or Computerised Document Processing III',
+      'Shorthand II 80 w.p.m. plus Business English, Office Practice, Secretarial Duties, Commerce, Office Management',
+      'English 5-minute practice at the 50 WPM / 95 percent benchmark is live here; Kiswahili planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean English words.',
+      'Train file references, dates, names and amounts in shillings strictly.',
+      'Remember this practice is not a KNEC certificate; the certificate examination is the real gate.',
+      'Verify the exact subjects and speeds in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Kenya Assistant Office Administrator need?', answer: 'Adverts repeatedly ask for KNEC Typewriting III at 50 w.p.m. or Computerised Document Processing III, with Shorthand II at 80 w.p.m. and related Business Education subjects, or a KNEC Diploma in Secretarial Studies. Verify your exact advert.' },
+      { question: 'Does this practice give me a KNEC certificate?', answer: 'No. TypingWallah is free practice only. The KNEC Business Education examination and certificate remain the official gate for these posts.' },
+      { question: 'Is TypingWallah affiliated with the Public Service Commission or KNEC?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['kenya-secretary-copy-typist', 'south-africa-dpsa-admin', 'south-africa-ocj-court-typist']
+  },
+  'kenya-secretary-copy-typist': {
+    id: 'kenya-secretary-copy-typist',
+    name: 'Kenya Secretary / Copy Typist',
+    fullName: 'Kenya Secretary KNEC Typewriting II English Typing Test (40 WPM)',
+    shortTag: 'Kenya Secretary',
+    slug: 'kenya-secretary-copy-typist',
+    conductedBy: 'Each Kenyan ministry, county, university or employer through its own advert; KNEC Business Education certificates',
+    category: 'international',
+    state: 'Kenya',
+    posts: ['Secretary', 'Copy Typist', 'Clerical Officer'],
+    typingRequired: true,
+    skillTestType: 'KNEC Certificate Ladder; Secretary Adverts Ask Typewriting II 40 WPM, Copy Typist Typewriting I 30 WPM, Practice Benchmark 40 WPM English at 95 Percent Accuracy (5-Minute Practice Format)',
+    overview:
+      'Twenty-seventh international country on TypingWallah, second Kenya profile. Secretary and copy typist posts sit on the same KNEC Business Education ladder: Typewriting One at thirty words a minute for entry copy typist work, Typewriting Two at forty for secretary adverts, and Typewriting Three at fifty for Assistant Office Administrator grades. Each ministry, county, university or employer advert sets the exact level and subjects, so there is no single national typing exam day to prepare for; the certificate grade in the advert is the authority. Practice here uses a five minute English format against the forty WPM Typewriting Two benchmark at ninety five percent accuracy, with original passages about the secretary diary, copy typing and building speed from thirty to forty. This practice is not a KNEC certificate, and Kiswahili practice is planned later. Always verify the exact requirements in your official advert.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'KNEC Typewriting II standard 40 w.p.m. asked in Secretary adverts; Copy Typist Typewriting I is 30 w.p.m. Practice benchmark here is 40 WPM English at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Secretary Diary, Copy Typing and Speed Building in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.publicservice.go.ke',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'KNEC ladder: Copy Typist Typewriting I 30 w.p.m., Secretary Typewriting II 40 w.p.m.',
+      'Each advert sets the exact certificate level and subjects; no single national typing exam day',
+      'Typewriting III 50 w.p.m. is the next grade for Assistant Office Administrator posts',
+      'English 5-minute practice at the 40 WPM / 95 percent benchmark is live here; Kiswahili planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean English words.',
+      'Proofread names, dates, times and amounts before printing any document.',
+      'Remember this practice is not a KNEC certificate.',
+      'Verify the exact certificate level in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Kenya Secretary need?', answer: 'Secretary adverts commonly ask for KNEC Typewriting II at 40 w.p.m., while Copy Typist posts ask Typewriting I at 30 w.p.m. The exact level is set by each advert.' },
+      { question: 'How do I move from Copy Typist to Office Administrator?', answer: 'Climb the KNEC ladder: Typewriting I 30, II 40 and III 50 w.p.m., with shorthand and Business Education subjects for the higher grades. Practice here benchmarks each typing speed.' },
+      { question: 'Is TypingWallah affiliated with KNEC or any Kenyan employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['kenya-psc-office-administrator', 'south-africa-dpsa-admin', 'malaysia-spa-pembantu-tadbir']
   }
 };
-

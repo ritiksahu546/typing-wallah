@@ -1117,6 +1117,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-set standard; hospital advert evidence 50 từ a minute, verify your exact recruitment notice.',
     qualifyingSource: 'site_standard'
+  },
+  'kenya-psc-office-administrator': {
+    examId: 'kenya-psc-office-administrator',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact PSC, county or employer advert — verify before applying; Public Service Commission at publicservice.go.ke, KNEC certificates',
+    sourceReference: 'KNEC Business Education Single and Group Certificates ladder Typewriting I 30, II 40, III 50 w.p.m.; Assistant Office Administrator III adverts repeatedly ask Typewriting III (50 w.p.m.) or Computerised Document Processing III with Shorthand II (80 w.p.m.) and Business English, Office Practice, Secretarial Duties, Commerce and Office Management, or a KNEC Diploma in Secretarial Studies. No separate national typing exam day; practice here is not a KNEC certificate',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of the KNEC examination and your exact advert.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; file references, dates, names and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 50 WPM English at 95 percent accuracy over 5 minutes, matching the KNEC Typewriting III speed.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'KNEC Typewriting III 50 w.p.m. advert standard; 50 WPM / 95 percent is the practice benchmark, verify your exact advert.',
+    qualifyingSource: 'site_standard'
+  },
+  'kenya-secretary-copy-typist': {
+    examId: 'kenya-secretary-copy-typist',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact ministry, county, university or employer advert — verify before applying; KNEC certificates',
+    sourceReference: 'KNEC ladder: Secretary adverts ask Typewriting II (40 w.p.m.), Copy Typist posts Typewriting I (30 w.p.m.), Assistant Office Administrator Typewriting III (50 w.p.m.). Each advert sets the exact level; practice here is not a KNEC certificate and Kiswahili practice is planned later',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of the KNEC examination and your exact advert.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; names, dates, times and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 40 WPM English at 95 percent accuracy over 5 minutes, matching the KNEC Typewriting II speed.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'KNEC Typewriting II 40 w.p.m. Secretary standard (Copy Typist I is 30); verify your exact advert.',
+    qualifyingSource: 'site_standard'
   }
 };
 

@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 61 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 63 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -80,7 +80,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'thailand-clerical-officer': 'Thailand Clerical Officer เจ้าพนักงานธุรการ (Announcement-Set): no single national cutoff, published examples Thai 25 / English 25 net words a minute and government-employee clerical Thai 20 / English 15; old OCSC formula 4 Thai keystrokes = 1 word minus 10 words per wrong word, practice benchmark Thai 25 net words a minute, spaced-word passages, Kedmanee',
   'thailand-meeting-report-officer': 'Thailand Meeting Report Officer เจ้าพนักงานจัดทำรายงานการประชุม (Announcement-Set): published example Thai 35 / English 25 net words a minute, no single national cutoff; old OCSC formula 4 Thai keystrokes = 1 word minus 10 words per wrong word, practice benchmark Thai 35 net words a minute, spaced-word passages, Kedmanee',
   'vietnam-van-thu-hanh-chinh': 'Vietnam Văn Thư / Hành Chính Văn Phòng (No Verified National Cutoff): the công chức exam has no standard typing stage (vòng 1 MCQ, vòng 2 written professional paper) and no official speed figure is published; practice benchmark 40 WPM Vietnamese at 95 percent accuracy, Telex input',
-  'vietnam-thu-ky-y-khoa': 'Vietnam Thư Ký / Thư Ký Y Khoa (Employer-Set): thư ký văn phòng textbook standard 60-70 chữ a minute, hospital hành chính / thư ký y khoa advert evidence 50 từ a minute ten-finger; practice benchmark 50 WPM Vietnamese at 95 percent accuracy, Telex input'
+  'vietnam-thu-ky-y-khoa': 'Vietnam Thư Ký / Thư Ký Y Khoa (Employer-Set): thư ký văn phòng textbook standard 60-70 chữ a minute, hospital hành chính / thư ký y khoa advert evidence 50 từ a minute ten-finger; practice benchmark 50 WPM Vietnamese at 95 percent accuracy, Telex input',
+  'kenya-psc-office-administrator': 'Kenya PSC Office Administrator (KNEC Certificate Ladder): Assistant Office Administrator adverts ask Typewriting III 50 w.p.m. or Computerised Document Processing III with Shorthand II 80 w.p.m.; practice benchmark 50 WPM English at 95 percent accuracy, practice is not a KNEC certificate, Kiswahili planned later',
+  'kenya-secretary-copy-typist': 'Kenya Secretary / Copy Typist (KNEC Certificate Ladder): Secretary adverts ask Typewriting II 40 w.p.m., Copy Typist Typewriting I 30 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Kiswahili planned later'
 };
 
 export interface DetailedMistakes {
@@ -1452,6 +1454,32 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Vietnam ${isThuKy ? 'Thư Ký / Thư Ký Y Khoa' : 'Văn Thư / Hành Chính Văn Phòng'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact recruitment notice; Vietnam has no verified national typing cutoff.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute Vietnamese passages with Telex input, protect tone marks, and verify your exact recruitment notice.`;
+      break;
+    }
+
+    case 'kenya-psc-office-administrator':
+    case 'kenya-secretary-copy-typist': {
+      // Kenya typing runs through the KNEC Business
+      // Education certificate ladder: Typewriting I 30,
+      // II 40, III 50 w.p.m. Assistant Office
+      // Administrator adverts ask Typewriting III 50
+      // with Shorthand II 80; Secretary adverts ask
+      // Typewriting II 40. Practice benchmarks match
+      // those speeds; practice is not a KNEC certificate.
+      const isPscAdmin = examId === 'kenya-psc-office-administrator';
+      const reqSpeed = isPscAdmin ? 50 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isPscAdmin
+        ? 'Kenya PSC Office Administrator (KNEC Typewriting III 50 WPM Practice Benchmark, 95 Percent Accuracy, 5-Minute English Copy Practice)'
+        : 'Kenya Secretary / Copy Typist (KNEC Typewriting II 40 WPM Practice Benchmark, 95 Percent Accuracy, 5-Minute English Copy Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsKenya = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsKenya / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Kenya ${isPscAdmin ? 'PSC Office Administrator KNEC Typewriting III' : 'Secretary KNEC Typewriting II'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). This practice is not a KNEC certificate; verify your exact advert.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute English passages, protect names, dates and file references, and verify your exact advert.`;
       break;
     }
 
