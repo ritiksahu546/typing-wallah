@@ -1247,7 +1247,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 97, 'Expected 97 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 99, 'Expected 99 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1554,7 +1554,7 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 96, 'public/sitemap.xml must contain all 96 canonical public URLs (including /lessons and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 98, 'public/sitemap.xml must contain all 98 canonical public URLs (including /lessons and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/lessons`), 'Lessons Hub /lessons must appear in sitemap.xml');
@@ -1765,8 +1765,8 @@ async function runTypingEngineTests() {
 
     // Bug #8: Pricing Free tier lists all 47 exam simulators and keeps Pro plans Coming Soon
     assert.ok(
-      FREE_PLAN.features.includes('All 67 Government Exam Simulators'),
-      'Pricing FREE_PLAN must advertise All 67 Government Exam Simulators'
+      FREE_PLAN.features.includes('All 69 Government Exam Simulators'),
+      'Pricing FREE_PLAN must advertise All 69 Government Exam Simulators'
     );
     assert.equal(PAYMENTS_ENABLED, false, 'PAYMENTS_ENABLED must stay false');
 
@@ -1823,9 +1823,9 @@ async function runTypingEngineTests() {
     assert.ok(indexHtml.includes(`property="og:image" content="${SITE_BASE_URL}/og-image.png"`), 'index.html must set og:image');
     assert.ok(indexHtml.includes(`name="twitter:image" content="${SITE_BASE_URL}/og-image.png"`), 'index.html must set twitter:image');
 
-    // 3. FAQPage JSON-LD emitted for all 67 exam pages + CPCT portal
+    // 3. FAQPage JSON-LD emitted for all 69 exam pages + CPCT portal
     const examIds = Object.keys(EXAMS_DATA) as Array<keyof typeof EXAMS_DATA>;
-    assert.equal(examIds.length, 67, 'Expected 67 exam profiles in EXAMS_DATA');
+    assert.equal(examIds.length, 69, 'Expected 69 exam profiles in EXAMS_DATA');
     for (const examId of examIds) {
       const payload = buildSeoJsonLdPayload({
         page: 'exam-detail',
@@ -1938,14 +1938,14 @@ async function runTypingEngineTests() {
       );
     }
 
-    console.log('✓ Test 27 passed: OG image, favicons, 67-exam FAQPage JSON-LD, CPCT canonicalization, expanded pages & Homepage H1 verified');
+    console.log('✓ Test 27 passed: OG image, favicons, 69-exam FAQPage JSON-LD, CPCT canonicalization, expanded pages & Homepage H1 verified');
   }
 
-  // 28. Per-Exam Scoring Fidelity (All 67 Exams), Efficiency Test (MS Word & MS Excel), Syllabus Passages & "Up Next"
+  // 28. Per-Exam Scoring Fidelity (All 69 Exams), Efficiency Test (MS Word & MS Excel), Syllabus Passages & "Up Next"
   {
-    // A. Per-Exam Scoring Fidelity across all 67 exams
+    // A. Per-Exam Scoring Fidelity across all 69 exams
     const allExamIds = Object.keys(EXAMS_DATA) as ExamId[];
-    assert.equal(allExamIds.length, 67, 'Expected exactly 67 government exam simulators');
+    assert.equal(allExamIds.length, 69, 'Expected exactly 69 government exam simulators');
 
     const sampleRef = 'The Union Parliament enacts statutory legislation for administrative governance and public welfare across all Indian states with transparent accounting.';
     const sampleTyped = 'The Union Parliament enacts statutory legislation for administrative governance and public welfare across all indian states with transparent accounting.';
@@ -2485,7 +2485,7 @@ async function runTypingEngineTests() {
 
     // E. Technical SEO, Routes & Prerendering
     assert.equal(STATIC_PUBLIC_ROUTES.length, 26, 'STATIC_PUBLIC_ROUTES must have 26 static routes (including /lessons)');
-    assert.equal(getAllPublicSeoRoutes().length, 97, 'getAllPublicSeoRoutes must return 97 public routes (26 static + 67 exams + 4 blogs)');
+    assert.equal(getAllPublicSeoRoutes().length, 99, 'getAllPublicSeoRoutes must return 99 public routes (26 static + 69 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -2531,7 +2531,7 @@ async function runTypingEngineTests() {
   }
 
   // -------------------------------------------------------------------------
-  // Test 32: Sprint 4 Touch Typing sound themes, 67 exam instructions modal,
+  // Test 32: Sprint 4 Touch Typing sound themes, 69 exam instructions modal,
   // candidate readiness meter, streak card, weak-key drill & verified leaderboard
   // -------------------------------------------------------------------------
   {
@@ -2545,9 +2545,9 @@ async function runTypingEngineTests() {
     setStoredSoundTheme('mechanical');
     assert.equal(getStoredSoundTheme(), 'mechanical');
 
-    // B. 67 Exam Simulators & Pre-Exam Instructions Fidelity
+    // B. 69 Exam Simulators & Pre-Exam Instructions Fidelity
     const examKeys = Object.keys(EXAMS_DATA);
-    assert.equal(examKeys.length, 67, 'There must be exactly 67 verified exam simulators');
+    assert.equal(examKeys.length, 69, 'There must be exactly 69 verified exam simulators');
     for (const id of examKeys) {
       const rule = EXAM_SCORING_RULES[id as any];
       assert.ok(rule, `EXAM_SCORING_RULES must contain entry for exam ${id}`);
@@ -2680,7 +2680,7 @@ async function runTypingEngineTests() {
     const allTimeItems = testItems;
     assert.equal(allTimeItems.length, 3, 'All 3 items match all-time filter');
 
-    console.log('✓ Test 32 passed: Sprint 4 sound themes, 67 exam instructions modal, candidate readiness meter, streak card, weak-key drill & verified leaderboard');
+    console.log('✓ Test 32 passed: Sprint 4 sound themes, 69 exam instructions modal, candidate readiness meter, streak card, weak-key drill & verified leaderboard');
   }
 
   // 33. Sprint 5: Kruti Dev / DevLys ⇄ Mangal Unicode Converter, Client-Side File Passage Import (.txt, .docx, .pdf), WPM & KDPH Calculator & Route Gating
@@ -3016,9 +3016,9 @@ async function runTypingEngineTests() {
       'Keep'
     );
 
-    // E. Expanded original passage library integrity (281 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 281, 'Expanded library must have 281 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 281, 'All passage IDs must be unique');
+    // E. Expanded original passage library integrity (287 passages, zero duplicate IDs)
+    assert.equal(PASSAGES_DATA.length, 287, 'Expanded library must have 287 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 287, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3303,8 +3303,8 @@ async function runTypingEngineTests() {
     const distUrls = Array.from(sitemapDistXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
     const publicUrls = Array.from(sitemapPublicXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
 
-    assert.equal(distUrls.length, 96, 'dist/sitemap.xml must contain exactly 96 canonical URLs');
-    assert.equal(publicUrls.length, 96, 'public/sitemap.xml must contain exactly 96 canonical URLs');
+    assert.equal(distUrls.length, 98, 'dist/sitemap.xml must contain exactly 98 canonical URLs');
+    assert.equal(publicUrls.length, 98, 'public/sitemap.xml must contain exactly 98 canonical URLs');
     assert.ok(distUrls.includes(`${SITE_BASE_URL}/lessons`), 'dist/sitemap.xml must include /lessons');
     assert.deepEqual(distUrls, publicUrls, 'dist/sitemap.xml and public/sitemap.xml must match identically');
 
@@ -3416,7 +3416,7 @@ async function runTypingEngineTests() {
     assert.equal(allSchemaLessons.filter((l) => l.isAccessibleForFree).length, 92, '/lessons Course JSON-LD must mark all 92 lessons free while Pro is coming soon');
     assert.equal(allSchemaLessons.filter((l) => !l.isAccessibleForFree).length, 0, '/lessons Course JSON-LD must not mark lessons Pro while all are free');
 
-    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 96 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
+    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 98 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
   }
 
 
@@ -3623,7 +3623,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 281, 'Homepage passage count must be the real 281');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 287, 'Homepage passage count must be the real 287');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -3635,7 +3635,7 @@ async function runTypingEngineTests() {
     assert.ok(navbarSrc40.includes('id="dropdown-tool-free-pdfs"'), 'Free Typing PDFs must be in the main Tools menu');
     assert.ok(navbarSrc40.includes('id="mobile-nav-free-pdfs"'), 'Free Typing PDFs must be in the mobile menu');
     assert.ok(navbarSrc40.includes("makeLinkProps('pdf-library')"), 'PDF menu links must route to pdf-library');
-    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 281, PDF in main menu');
+    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 287, PDF in main menu');
   }
 
   {
@@ -4697,7 +4697,50 @@ async function runTypingEngineTests() {
     console.log('Test 71 passed: Ghana Civil Service Secretary + Typist/Records Assistant profiles, 6 original English passages, SEO routes, accuracy gate and Government Secretarial School honesty disclosed');
   }
 
-  console.log('\nAll 71 automated test suites passed successfully!');
+{
+    // 72. Egypt Admin / Data Entry + Bilingual
+    // Secretary: teesva international desh
+    // (Global Phase 30, target complete). No
+    // verified national figure claimed.
+    const egAdmin = EXAMS_DATA['egypt-admin-data-entry'];
+    const egSec = EXAMS_DATA['egypt-bilingual-secretary-executive-assistant'];
+    assert.ok(egAdmin && egSec, 'Egypt Admin and Secretary profiles must exist');
+    assert.equal(egAdmin.category, 'international');
+    assert.equal(egSec.category, 'international');
+    assert.equal(egAdmin.qualifyingEnglishWpm, 40, 'Egypt Admin benchmark is 40 WPM practice target');
+    assert.equal(egSec.qualifyingEnglishWpm, 45, 'Egypt Secretary benchmark is 45 WPM practice target');
+    assert.equal(egAdmin.durationMinutes, 5, 'Egypt Admin practice format is 5 minutes');
+    assert.equal(egSec.durationMinutes, 5, 'Egypt Secretary practice format is 5 minutes');
+    assert.ok(egAdmin.overview.includes('forty WPM'), 'Egypt Admin overview must state 40 WPM benchmark');
+    assert.ok(egAdmin.overview.includes('not a certificate'), 'Egypt Admin overview must disclose practice is not a certificate');
+    assert.ok(egSec.overview.includes('forty five WPM'), 'Egypt Secretary overview must state 45 WPM benchmark');
+    assert.ok(egAdmin.officialSource.includes('cao.gov.eg'), 'Egypt Admin official source must be cao.gov.eg');
+    assert.ok(egSec.officialSource.includes('cao.gov.eg'), 'Egypt Secretary official source must be cao.gov.eg');
+    const egPassages = PASSAGES_DATA.filter((p) => p.id.startsWith('egypt-'));
+    assert.equal(egPassages.length, 6, 'Egypt batch must have 6 original passages');
+    assert.equal(egPassages.filter((p) => p.id.includes('-admin-')).length, 3, 'Egypt batch must have 3 Admin passages');
+    assert.equal(egPassages.filter((p) => p.id.includes('-secretary-')).length, 3, 'Egypt batch must have 3 Secretary passages');
+    for (const p of egPassages) {
+      const minWords = p.id.includes('-secretary-') ? 235 : 210;
+      assert.ok(p.wordCount >= minWords, `Egypt passage ${p.id} must cover format with margin (>=${minWords} words), got ${p.wordCount}`);
+      assert.ok(!p.isPro, 'Egypt passages must be free (guest-first differentiator)');
+      assert.ok(!p.content.includes('\uFFFD'), `Egypt passage ${p.id} must have no garble`);
+    }
+    const egRef = egPassages[3].content;
+    const egWords = egRef.split(/\s+/);
+    const egClean = calculateExamScore(egWords.slice(0, 240).join(' '), egRef, 300, 300, 0, 'egypt-bilingual-secretary-executive-assistant');
+    const egSloppyWords = egWords.slice(0, 240);
+    for (let i = 0; i < egSloppyWords.length; i += 10) egSloppyWords[i] = 'wrong';
+    const egSloppy = calculateExamScore(egSloppyWords.join(' '), egRef, 300, 300, 0, 'egypt-bilingual-secretary-executive-assistant');
+    assert.ok(egClean.isQualified, 'Egypt Secretary clean 48 WPM run must qualify');
+    assert.ok(!egSloppy.isQualified, 'Egypt Secretary sloppy run must not qualify (accuracy gate)');
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/exam/egypt-admin-data-entry'), 'Egypt Admin exam SEO route must exist');
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/exam/egypt-bilingual-secretary-executive-assistant'), 'Egypt Secretary exam SEO route must exist');
+    console.log('Test 72 passed: Egypt Admin/Data Entry + Bilingual Secretary profiles, 6 original English passages, SEO routes, accuracy gate and no-national-standard honesty disclosed');
+  }
+
+  console.log('\nAll 72 automated test suites passed successfully!');
+
 
 }
 

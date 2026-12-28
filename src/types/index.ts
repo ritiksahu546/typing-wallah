@@ -86,7 +86,9 @@ export type ExamId =
   | 'nigeria-confidential-secretary'
   | 'nigeria-typist-secretariat-assistant'
   | 'ghana-civil-service-secretary'
-  | 'ghana-typist-records-assistant';
+  | 'ghana-typist-records-assistant'
+  | 'egypt-admin-data-entry'
+  | 'egypt-bilingual-secretary-executive-assistant';
 
 export interface ExamInfo {
   id: ExamId;

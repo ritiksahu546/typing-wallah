@@ -1219,6 +1219,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Advert-set typist requirements, secretary level 50 w.p.m.; 40 WPM / 95 percent practice benchmark, verify your exact advert.',
     qualifyingSource: 'site_standard'
+  },
+  'egypt-admin-data-entry': {
+    examId: 'egypt-admin-data-entry',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact ministry, agency or company advert — verify before applying; Central Agency for Organization and Administration at cao.gov.eg',
+    sourceReference: 'Egypt has no verified single national typing standard. Government clerical hiring is agency-wise under the CAOA framework; adverts ask good typing speed with high accuracy, spreadsheets and Arabic plus English without printing a figure. Arabic typing is planned later and practice here is not a certificate',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of your exact advert assessment.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; national numbers, dates, names and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 40 WPM English at 95 percent accuracy over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Advert-set admin requirements, good speed with high accuracy plus Arabic and English; 40 WPM / 95 percent practice benchmark, verify your exact advert.',
+    qualifyingSource: 'site_standard'
+  },
+  'egypt-bilingual-secretary-executive-assistant': {
+    examId: 'egypt-bilingual-secretary-executive-assistant',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact ministry, university, embassy or company advert — verify before applying',
+    sourceReference: 'Bilingual secretary requirements are employer-set; fluent Arabic and English commonly required with no verified national typing figure claimed here. Arabic typing is planned later and practice here is not a certificate',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of your exact advert assessment.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; titles, dates, reference numbers and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 45 WPM English at 95 percent accuracy over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-set bilingual requirements, fluent Arabic and English; 45 WPM / 95 percent practice benchmark, verify your exact advert.',
+    qualifyingSource: 'site_standard'
   }
 };
 

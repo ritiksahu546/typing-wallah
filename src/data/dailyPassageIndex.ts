@@ -3965,5 +3965,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 249,
     "isPro": false
+  },
+  {
+    "id": "egypt-admin-eng-01",
+    "title": "Admin and Data Entry Work in Cairo",
+    "language": "english",
+    "examId": "egypt-admin-data-entry",
+    "targetExams": [
+      "egypt-admin-data-entry"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 265,
+    "isPro": false
+  },
+  {
+    "id": "egypt-admin-eng-02",
+    "title": "The Registry Desk and Careful Checking",
+    "language": "english",
+    "examId": "egypt-admin-data-entry",
+    "targetExams": [
+      "egypt-admin-data-entry"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 260,
+    "isPro": false
+  },
+  {
+    "id": "egypt-admin-eng-03",
+    "title": "Building Speed Without Losing Accuracy",
+    "language": "english",
+    "examId": "egypt-admin-data-entry",
+    "targetExams": [
+      "egypt-admin-data-entry"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Office Administration",
+    "wordCount": 267,
+    "isPro": false
+  },
+  {
+    "id": "egypt-secretary-eng-04",
+    "title": "Bilingual Secretary and the Executive Office",
+    "language": "english",
+    "examId": "egypt-bilingual-secretary-executive-assistant",
+    "targetExams": [
+      "egypt-bilingual-secretary-executive-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 265,
+    "isPro": false
+  },
+  {
+    "id": "egypt-secretary-eng-05",
+    "title": "Minutes, Meetings and Two Languages",
+    "language": "english",
+    "examId": "egypt-bilingual-secretary-executive-assistant",
+    "targetExams": [
+      "egypt-bilingual-secretary-executive-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 258,
+    "isPro": false
+  },
+  {
+    "id": "egypt-secretary-eng-06",
+    "title": "From Admin Desk to Executive Assistant",
+    "language": "english",
+    "examId": "egypt-bilingual-secretary-executive-assistant",
+    "targetExams": [
+      "egypt-bilingual-secretary-executive-assistant"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Secretarial Studies",
+    "wordCount": 262,
+    "isPro": false
   }
 ];

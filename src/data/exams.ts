@@ -3273,5 +3273,93 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any Ghanaian employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
     ],
     relatedExams: ['ghana-civil-service-secretary', 'nigeria-typist-secretariat-assistant', 'south-africa-dpsa-admin']
+  },
+  'egypt-admin-data-entry': {
+    id: 'egypt-admin-data-entry',
+    name: 'Egypt Admin / Data Entry',
+    fullName: 'Egypt Admin / Data Entry English Typing Test (40 WPM Practice Benchmark)',
+    shortTag: 'Egypt Admin',
+    slug: 'egypt-admin-data-entry',
+    conductedBy: 'Each Egyptian ministry, agency, university, hospital or company through its own advert; Central Agency for Organization and Administration framework for government posts',
+    category: 'international',
+    state: 'Egypt',
+    posts: ['Admin Assistant', 'Data Entry Operator', 'Registry Clerk'],
+    typingRequired: true,
+    skillTestType: 'Advert-Set Admin and Data Entry Work; Adverts Ask Good Typing Speed with High Accuracy plus Arabic and English, Practice Benchmark 40 WPM English at 95 Percent Accuracy (5-Minute Practice Format)',
+    overview:
+      'Thirtieth international country on TypingWallah. Honest pattern first: Egypt has no verified single national typing standard and no published national typing cutoff is claimed here. Government clerical hiring is agency-wise under the Central Agency for Organization and Administration framework, while Cairo admin and data entry adverts commonly ask for good typing speed with high accuracy, spreadsheet skills and Arabic plus English, without printing an exact speed figure. Practice here therefore uses a five minute English format against a forty WPM benchmark at ninety five percent accuracy, with original passages about data entry, the registry desk and careful checking. Arabic typing on the Arabic 101 layout is planned later and is not claimed as live. This practice is not a certificate. Always verify the exact speed, languages and qualifications in your official advert.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No verified national typing figure claimed; adverts ask good speed with high accuracy plus Arabic and English. Practice benchmark here is 40 WPM English at 95 percent accuracy; practice is not a certificate',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Data Entry, Registry Desk and Careful Checking in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://cao.gov.eg',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No verified single national typing standard; each advert is the authority',
+      'Government clerical hiring is agency-wise under the CAOA framework',
+      'Adverts ask good typing speed with high accuracy, spreadsheets, Arabic and English',
+      'English 5-minute practice at the 40 WPM / 95 percent benchmark is live here; Arabic planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean English words.',
+      'Train national numbers, dates, names, governorates and amounts in pounds strictly.',
+      'Remember Arabic typing is planned later and this practice is not a certificate.',
+      'Verify the exact requirements in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does an Egypt Admin or Data Entry officer need?', answer: 'No single verified national figure is claimed here because each advert sets its own requirement. Adverts commonly ask for good typing speed with high accuracy plus Arabic and English; 40 WPM at 95 percent accuracy is the practice benchmark here.' },
+      { question: 'Is Arabic typing available here?', answer: 'Not yet. Arabic typing uses the Arabic 101 layout and is planned later. English practice is live now and no Arabic claim is made until it is verified.' },
+      { question: 'Is TypingWallah affiliated with CAOA or any Egyptian employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['egypt-bilingual-secretary-executive-assistant', 'saudi-admin-data-entry', 'uae-admin-document-controller']
+  },
+  'egypt-bilingual-secretary-executive-assistant': {
+    id: 'egypt-bilingual-secretary-executive-assistant',
+    name: 'Egypt Bilingual Secretary / Executive Assistant',
+    fullName: 'Egypt Bilingual Secretary / Executive Assistant English Typing Test (45 WPM Practice Benchmark)',
+    shortTag: 'Egypt Secretary',
+    slug: 'egypt-bilingual-secretary-executive-assistant',
+    conductedBy: 'Each Egyptian ministry, university, embassy, international organisation or company through its own advert',
+    category: 'international',
+    state: 'Egypt',
+    posts: ['Bilingual Secretary', 'Executive Assistant', 'Executive Secretary'],
+    typingRequired: true,
+    skillTestType: 'Employer-Set Bilingual Secretary Work; Fluent Arabic and English Commonly Required, Practice Benchmark 45 WPM English at 95 Percent Accuracy (5-Minute Practice Format)',
+    overview:
+      'Thirtieth international country on TypingWallah, second Egypt profile. Bilingual secretary and executive assistant posts in Cairo support directors, deans, ambassadors and chief executives in ministries, universities, embassies and international organisations. Employers commonly require fluent Arabic and English, confident computer skills and polished correspondence, while exact typing figures are set by each advert rather than by one national standard, and no verified national figure is claimed here. Practice here uses a five minute English format against a forty five WPM benchmark at ninety five percent accuracy, with original passages about the executive office, minutes and career progression. Arabic typing on the Arabic 101 layout is planned later and is not claimed as live. This practice is not a certificate. Always verify the exact languages, speed and qualifications in your official advert.',
+    qualifyingEnglishWpm: 45,
+    durationMinutes: 5,
+    accuracyRequirement: 'No verified national typing figure claimed; fluent Arabic and English commonly required. Practice benchmark here is 45 WPM English at 95 percent accuracy; practice is not a certificate',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Executive Office, Minutes and Bilingual Correspondence in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://cao.gov.eg',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Bilingual secretary work is employer-set; no single national typing standard',
+      'Fluent Arabic and English, computer skills and polished correspondence commonly required',
+      'No verified national typing figure is claimed here; the advert is the authority',
+      'English 5-minute practice at the 45 WPM / 95 percent benchmark is live here; Arabic planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 45 WPM means about 225 clean English words.',
+      'Train titles, names, dates, reference numbers and amounts in pounds strictly.',
+      'Remember Arabic typing is planned later and this practice is not a certificate.',
+      'Verify the exact requirements in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does an Egypt Bilingual Secretary need?', answer: 'No single verified national figure is claimed here because each advert sets its own requirement. Employers commonly require fluent Arabic and English; 45 WPM English at 95 percent accuracy is the practice benchmark here.' },
+      { question: 'Is Arabic typing available here?', answer: 'Not yet. Arabic typing uses the Arabic 101 layout and is planned later. English practice is live now and no Arabic claim is made until it is verified.' },
+      { question: 'Is TypingWallah affiliated with any Egyptian employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['egypt-admin-data-entry', 'saudi-bilingual-secretary-document-controller', 'ghana-civil-service-secretary']
   }
 };

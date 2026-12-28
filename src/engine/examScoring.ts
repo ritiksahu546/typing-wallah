@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 67 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 69 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -86,7 +86,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'nigeria-confidential-secretary': 'Nigeria Confidential Secretary (Scheme of Service Ladder): Grade IV shorthand/typewriting 80/35, Grade III 100/50, Grade II 120/60 w.p.m.; practice benchmark 50 WPM English at 95 percent accuracy, shorthand separate, practice is not a certificate, Hausa/Yoruba/Igbo planned later',
   'nigeria-typist-secretariat-assistant': 'Nigeria Typist / Secretariat Assistant (Scheme of Service Ladder): entry typewriting 25, Typist Grade II 35, Grade I 50 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Hausa/Yoruba/Igbo planned later',
   'ghana-civil-service-secretary': 'Ghana Civil Service Secretary (Advert-Assessed): Government Secretarial School secretarial class; public service secretary adverts have printed typing speed 50 w.p.m. with typing skills assessment; practice benchmark 50 WPM English at 95 percent accuracy, shorthand separate, practice is not a certificate, Twi/Ga/Ewe planned later',
-  'ghana-typist-records-assistant': 'Ghana Typist / Records Assistant (Advert-Set): no verified official grade figure claimed, secretary level 50 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Twi/Ga/Ewe planned later'
+  'ghana-typist-records-assistant': 'Ghana Typist / Records Assistant (Advert-Set): no verified official grade figure claimed, secretary level 50 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Twi/Ga/Ewe planned later',
+  'egypt-admin-data-entry': 'Egypt Admin / Data Entry (Advert-Set): no verified national typing figure claimed, adverts ask good speed with high accuracy plus Arabic and English; practice benchmark 40 WPM English at 95 percent accuracy, Arabic planned later, practice is not a certificate',
+  'egypt-bilingual-secretary-executive-assistant': 'Egypt Bilingual Secretary / Executive Assistant (Employer-Set): fluent Arabic and English commonly required, no verified national figure claimed; practice benchmark 45 WPM English at 95 percent accuracy, Arabic planned later'
 };
 
 export interface DetailedMistakes {
@@ -1538,6 +1540,31 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Ghana ${isSecretary ? 'Civil Service Secretary' : 'Typist / Records Assistant'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). This practice is not a certificate and shorthand is separate; verify your exact advert.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute English passages, protect names, dates and file references, and verify your exact advert.`;
+      break;
+    }
+
+    case 'egypt-admin-data-entry':
+    case 'egypt-bilingual-secretary-executive-assistant': {
+      // Egypt has no verified single national
+      // typing standard. Hiring is agency and
+      // advert set; adverts ask good speed with
+      // high accuracy plus Arabic and English.
+      // Arabic typing planned later, practice is
+      // not a certificate.
+      const isSecretaryEg = examId === 'egypt-bilingual-secretary-executive-assistant';
+      const reqSpeedEg = isSecretaryEg ? 45 : 40;
+      const reqAccuracyEg = 95;
+      scoringFormulaName = isSecretaryEg
+        ? 'Egypt Bilingual Secretary / Executive Assistant (Employer-Set 45 WPM Practice Benchmark, 95 Percent Accuracy, 5-Minute English Copy Practice)'
+        : 'Egypt Admin / Data Entry (Advert-Set 40 WPM Practice Benchmark, 95 Percent Accuracy, 5-Minute English Copy Practice)';
+      targetSpeed = reqSpeedEg;
+      const netWordsEgypt = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsEgypt / safeElapsedMinutes)) : 0;
+      const accuracyPercentEg = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeedEg && accuracyPercentEg >= reqAccuracyEg;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercentEg.toFixed(1)} percent accuracy reaches the Egypt ${isSecretaryEg ? 'Bilingual Secretary / Executive Assistant' : 'Admin / Data Entry'} practice benchmark (>= ${reqSpeedEg} WPM, >= ${reqAccuracyEg} percent accuracy). Arabic typing is planned later and this practice is not a certificate; verify your exact advert.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercentEg.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeedEg} WPM at ${reqAccuracyEg} percent accuracy. Train full 5-minute English passages, protect names, dates and numbers, and verify your exact advert.`;
       break;
     }
 
