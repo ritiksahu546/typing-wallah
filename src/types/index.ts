@@ -49,7 +49,8 @@ export type ExamId =
   | 'australia-court-transcription'
   | 'philippines-govt-clerk'
   | 'philippines-bpo'
-  | 'uae-admin-document-controller';
+  | 'uae-admin-document-controller'
+  | 'malaysia-spa-pembantu-tadbir';
 
 export interface ExamInfo {
   id: ExamId;

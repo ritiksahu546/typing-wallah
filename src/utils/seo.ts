@@ -369,9 +369,9 @@ export function getPageSeoMetadata(
       break;
     case 'exams':
     case 'seo-page':
-      title = `Government Exam Typing Tests (30 Exam Simulators) | ${TITLE_BRAND}`;
+      title = `Government Exam Typing Tests (31 Exam Simulators) | ${TITLE_BRAND}`;
       description =
-        'Practice typing speed benchmarks and error rules for 15 Indian and 15 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO and UAE Admin / Document Controller.';
+        'Practice typing speed benchmarks and error rules for 15 Indian and 16 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller and Malaysia SPA Pembantu Tadbir.';
       break;
     case 'exam-detail': {
       const resolvedId = examId || 'cpct';

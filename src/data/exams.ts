@@ -1624,6 +1624,52 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any UAE government body?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official advertisement.' }
     ],
     relatedExams: ['philippines-bpo', 'australia-aps-admin', 'usa-federal-clerk']
+  },
+  'malaysia-spa-pembantu-tadbir': {
+    id: 'malaysia-spa-pembantu-tadbir',
+    name: 'Malaysia SPA Pembantu Tadbir',
+    fullName: 'Malaysia SPA Pembantu Tadbir (Perkeranian/Operasi) / Pembantu Setiausaha Pejabat Typing Practice',
+    shortTag: 'Malaysia SPA',
+    slug: 'malaysia-spa-pembantu-tadbir',
+    conductedBy: 'Suruhanjaya Perkhidmatan Awam (SPA) recruitment; Jabatan Perkhidmatan Awam (JPA) service examination after appointment',
+    category: 'international',
+    state: 'Malaysia',
+    posts: ['Pembantu Tadbir (Perkeranian/Operasi)', 'Pembantu Setiausaha Pejabat', 'Setiausaha Pejabat', 'Pegawai Khidmat Pelanggan'],
+    typingRequired: true,
+    skillTestType: 'No SPA Typing Speed to Apply; JPA Service Exam Transcript 20 WPM, Max 4 Percent Errors (5-Minute Practice Format)',
+    overview:
+      'Eleventh international country on TypingWallah. Honest pattern first: the Public Service Commission of Malaysia does not set a typing speed to apply for Pembantu Tadbir or Pembantu Setiausaha Pejabat, so there is no official SPA typing cutoff to clear at application. Typing is tested after appointment instead: the JPA service examination for Pembantu Setiausaha Pejabat asks candidates to take notes at thirty words per minute and type the transcript at twenty words per minute with at most four percent errors, senior secretaries take faster notes, and Pembantu Tadbir takes the ISAC computer competency test. Clerical employers commonly expect functional typing around thirty to forty words per minute in Bahasa Melayu and English. Practice here uses a five minute format in both languages against a thirty words per minute benchmark with ninety six percent accuracy, above the transcript figure so a safety margin exists. Bahasa Melayu uses the Latin alphabet on a standard QWERTY keyboard, so both languages are live here now. Always verify the requirement in your advertisement and service examination syllabus.',
+    qualifyingEnglishWpm: 30,
+    durationMinutes: 5,
+    accuracyRequirement: 'SPA sets no typing speed to apply; JPA service exam transcript 20 WPM with at most 4 percent errors; practice benchmark here is 30 WPM at 96 percent accuracy',
+    allowedErrorPercent: 4,
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 96 percent (practice evaluation against the 30 WPM benchmark; JPA transcript allows at most 4 percent errors)',
+    passageType: 'Bahasa Melayu and English Official Letters, Minutes and Counter Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.spa.gov.my',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'SPA sets no typing speed to apply for Pembantu Tadbir / Pembantu Setiausaha Pejabat',
+      'JPA service exam: notes 30 WPM, transcript typing 20 WPM, at most 4 percent errors',
+      'Pembantu Tadbir takes the ISAC computer competency test after appointment',
+      'Bahasa Melayu + English 5-minute practice at the 30 WPM / 96 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes in both languages; 30 WPM means about 150 clean words.',
+      'Keep errors at four percent or less, matching the JPA transcript allowance.',
+      'Aim for 35 clean WPM in practice so 30 stays safe under examination pressure.',
+      'Verify the requirement in your advertisement and service examination syllabus.'
+    ],
+    faqs: [
+      { question: 'What typing speed does Malaysia SPA require for Pembantu Tadbir?', answer: 'None at application. SPA does not set a typing speed to apply for Pembantu Tadbir or Pembantu Setiausaha Pejabat. Typing is assessed after appointment through the JPA service examination and computer competency tests, so this page is preparation, not an application gate.' },
+      { question: 'What does the JPA service examination ask?', answer: 'For Pembantu Setiausaha Pejabat, candidates take notes at thirty words per minute and type the transcript at twenty words per minute with at most four percent errors. Senior secretaries take faster notes, and Pembantu Tadbir takes the ISAC computer test.' },
+      { question: 'Is Bahasa Melayu typing available here?', answer: 'Yes. Bahasa Melayu uses the Latin alphabet on a standard QWERTY keyboard, so three original Bahasa Melayu passages and three English passages are live here, free and without login.' },
+      { question: 'Is TypingWallah affiliated with SPA or JPA?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official advertisement and syllabus.' }
+    ],
+    relatedExams: ['uae-admin-document-controller', 'philippines-govt-clerk', 'bangladesh-bpsc']
   }
 };
 

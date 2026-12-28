@@ -588,6 +588,23 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-tested speed commonly 35-50 WPM English where tested; no single national typing exam; verify your advertisement.',
     qualifyingSource: 'site_standard'
+  },
+  'malaysia-spa-pembantu-tadbir': {
+    examId: 'malaysia-spa-pembantu-tadbir',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'SPA application (no typing speed set) + JPA service examination — verify your syllabus',
+    sourceReference: 'SPA sets no typing speed to apply for Pembantu Tadbir / Pembantu Setiausaha Pejabat; JPA service exam transcript 20 WPM with at most 4 percent errors (notes 30 WPM), Pembantu Tadbir ISAC computer test; practice benchmark here is 30 WPM Bahasa Melayu + English at 96 percent accuracy over 5 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; the JPA transcript allowance is at most 4 percent errors, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); names and identity numbers count strictly in real records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 30 WPM with accuracy >= 96 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No SPA typing speed at application; JPA transcript 20 WPM, max 4 percent errors; verify your advertisement and syllabus.',
+    qualifyingSource: 'site_standard'
   }
 };
 

@@ -2483,5 +2483,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 267,
     "isPro": false
+  },
+  {
+    "id": "malaysia-spa-bm-01",
+    "title": "Bahasa Melayu: Pembantu Tadbir di Pejabat Kerajaan",
+    "language": "english",
+    "examId": "malaysia-spa-pembantu-tadbir",
+    "targetExams": [
+      "malaysia-spa-pembantu-tadbir"
+    ],
+    "category": "Syllabus",
+    "domain": "Pentadbiran Kerajaan",
+    "wordCount": 191,
+    "isPro": false
+  },
+  {
+    "id": "malaysia-spa-bm-02",
+    "title": "Bahasa Melayu: Setiausaha Pejabat dan Nota Mesyuarat",
+    "language": "english",
+    "examId": "malaysia-spa-pembantu-tadbir",
+    "targetExams": [
+      "malaysia-spa-pembantu-tadbir"
+    ],
+    "category": "Syllabus",
+    "domain": "Kesetiausahaan",
+    "wordCount": 193,
+    "isPro": false
+  },
+  {
+    "id": "malaysia-spa-bm-03",
+    "title": "Bahasa Melayu: Perkhidmatan Kaunter dan Rekod Digital",
+    "language": "english",
+    "examId": "malaysia-spa-pembantu-tadbir",
+    "targetExams": [
+      "malaysia-spa-pembantu-tadbir"
+    ],
+    "category": "Syllabus",
+    "domain": "Perkhidmatan Awam",
+    "wordCount": 189,
+    "isPro": false
+  },
+  {
+    "id": "malaysia-spa-eng-04",
+    "title": "The Administrative Assistant in Putrajaya",
+    "language": "english",
+    "examId": "malaysia-spa-pembantu-tadbir",
+    "targetExams": [
+      "malaysia-spa-pembantu-tadbir"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 210,
+    "isPro": false
+  },
+  {
+    "id": "malaysia-spa-eng-05",
+    "title": "Official Letters in Two Languages",
+    "language": "english",
+    "examId": "malaysia-spa-pembantu-tadbir",
+    "targetExams": [
+      "malaysia-spa-pembantu-tadbir"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 206,
+    "isPro": false
+  },
+  {
+    "id": "malaysia-spa-eng-06",
+    "title": "Five Minutes at Thirty Words",
+    "language": "english",
+    "examId": "malaysia-spa-pembantu-tadbir",
+    "targetExams": [
+      "malaysia-spa-pembantu-tadbir"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 222,
+    "isPro": false
   }
 ];
