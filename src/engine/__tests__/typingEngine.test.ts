@@ -4818,22 +4818,22 @@ async function runTypingEngineTests() {
     const covered = new Set<string>();
     for (const country of GLOBAL_COUNTRIES) {
       const exams = examsForCountry(country, allExamsList);
-      assert.ok(exams.length >= 1, `${country.name} must have at least 1 live exam on homepage grid`);
-      assert.ok(country.flag.length > 0, `${country.name} must have a flag for the grid`);
+      assert.ok(exams.length >= 1, `${country.name} must have at least 1 live exam in homepage dropdown`);
+      assert.ok(country.flag.length > 0, `${country.name} must have a flag for the dropdown`);
       for (const e of exams) {
         assert.ok(!covered.has(e.id), `International exam ${e.id} must belong to exactly one country`);
         covered.add(e.id);
       }
     }
-    assert.equal(covered.size, intl.length, 'Country grid must cover every international exam exactly once');
+    assert.equal(covered.size, intl.length, 'Country dropdown must cover every international exam exactly once');
     const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
     assert.ok(homeSrc.includes('GlobalCountriesSection'), 'Homepage must render the global countries section');
     assert.ok(homeSrc.includes("'international'"), 'Homepage exam filters must include International');
     const sectionSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    for (const id of ['global-countries-section', 'home-country-search-input', 'home-country-selector', 'global-country-grid', 'global-international-exams']) {
+    for (const id of ['global-countries-section', 'home-country-search-input', 'home-country-selector', 'global-international-exams']) {
       assert.ok(sectionSrc.includes(id), `Global section must contain #${id}`);
     }
-    console.log('Test 75 passed: TypingWallah Global homepage — 30 countries, 54 international exams covered exactly once, 69 total exams, country search/selector/grid/section present');
+    console.log('Test 75 passed: TypingWallah Global homepage — 30 countries, 54 international exams covered exactly once, 69 total exams, country search/selector/section present, no country cards');
   }
 
 
@@ -4968,7 +4968,7 @@ async function runTypingEngineTests() {
     // 81. ChatGPT audit P1 fixes: draft session override guard,
     // settings modal focus trap, exam-directory search word-start
     // (USA must not return Malaysia), South Korea alias, India in
-    // the country grid, footer contrast.
+    // the country dropdown, footer contrast.
     const all81 = Object.values(EXAMS_DATA);
     const examSearch = (q: string) => all81.filter((e) => matchesExamSearch(e, q));
     assert.ok(examSearch('USA').length >= 2, 'USA exam search must find USA exams');
@@ -4984,7 +4984,7 @@ async function runTypingEngineTests() {
     assert.deepEqual(countryNames81('India'), ['India'], 'India country search must show India only');
     assert.deepEqual(countryNames81('USA'), ['USA'], 'USA country search still USA only');
     const section81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    assert.ok(section81.includes('INDIA_COUNTRY'), 'Country grid must include India');
+    assert.ok(section81.includes('INDIA_COUNTRY'), 'Country dropdown must include India');
     assert.ok(section81.includes('All Countries (India +'), 'Country selector must label India + 30');
     const sim81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(sim81.includes('draftRestoreAttemptedRef'), 'Draft restore must run once, not override new sessions');
@@ -4996,23 +4996,24 @@ async function runTypingEngineTests() {
     const foot81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
     assert.ok(!foot81.includes('text-slate-400') && !foot81.includes('text-slate-500'), 'Footer low-contrast slate-400/500 text must be gone');
     assert.ok(foot81.includes('text-slate-100 hover:text-amber-300'), 'Footer links must be high contrast');
-    console.log('Test 81 passed: ChatGPT audit P1 — session override guard, settings focus trap, exam search USA/Malaysia, South Korea alias, India grid, footer contrast');
+    console.log('Test 81 passed: ChatGPT audit P1 — session override guard, settings focus trap, exam search USA/Malaysia, South Korea alias, India dropdown, footer contrast');
   }
 
   {
-    // 82. Compact country cards: popular first, rest behind
-    // View All, small chip cards, shorter homepage section.
+    // 82. Country cards removed (Ritik, 29 Dec): select-country
+    // dropdown already hai, cards jagah le rahe the. Sirf dropdown
+    // + search rakho, filter sync bana rahe.
     const sec82 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    assert.ok(sec82.includes('POPULAR_COUNTRIES'), 'Popular countries list required');
-    for (const n of ['India','Nepal','Pakistan','Bangladesh','USA','UK','Canada','Australia','UAE']) {
-      assert.ok(sec82.includes(`'${n}'`), `Popular list must include ${n}`);
-    }
-    assert.ok(sec82.includes('showAllCountries') && sec82.includes('home-country-view-all'), 'View All toggle required');
-    assert.ok(sec82.includes('View All ${countriesWithExams.length} Countries'), 'View All must show total count');
-    assert.ok(sec82.includes('lg:grid-cols-6 gap-2'), 'Compact grid required');
-    assert.ok(!sec82.includes('text-3xl leading-none block'), 'Big flag card must be gone');
+    assert.ok(!sec82.includes('global-country-grid'), 'Country card grid must be gone');
+    assert.ok(!sec82.includes('POPULAR_COUNTRIES'), 'Popular country cards list must be gone');
+    assert.ok(!sec82.includes('home-country-view-all'), 'View All countries toggle must be gone');
+    assert.ok(!sec82.includes('showAllCountries'), 'Show-all countries state must be gone');
+    assert.ok(sec82.includes('home-country-selector'), 'Select country dropdown must stay');
+    assert.ok(sec82.includes('home-country-search-input'), 'Country/exam search must stay');
+    assert.ok(sec82.includes('All Countries (India +'), 'Dropdown must list India + 30 countries');
+    assert.ok(sec82.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, countrySearch)'), 'Filter sync must stay: selected country only');
     assert.ok(sec82.includes('internationalExams.slice(0, 3)'), 'Only 3 popular exams on homepage');
-    console.log('Test 82 passed: compact country cards, popular first, View All toggle');
+    console.log('Test 82 passed: country cards removed, dropdown + search only, filter sync intact');
   }
 
   {

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
-import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch, filterExamsByCountryAndSearch } from '../data/globalCountries';
+import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, filterExamsByCountryAndSearch } from '../data/globalCountries';
 import { TOTAL_BUILTIN_PASSAGES } from '../data/homeSummary';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
@@ -21,16 +21,10 @@ interface GlobalCountriesSectionProps {
 }
 
 /**
- * TypingWallah Global on the homepage: country search/selector, the
- * 30-country grid, and the selected country's international exams.
- * Additive only — Indian exam sections, hero and SEO copy stay untouched.
+ * TypingWallah Global: sirf country dropdown + search (cards nahi,
+ * Ritik ka faisla 29 Dec — select option already hai, cards jagah
+ * le rahe the). Filter sync: selected country ke sirf usi ke exams.
  */
-// Popular countries first; the rest stay behind View All so the
-// homepage stays short. Search always searches every country.
-const POPULAR_COUNTRIES = [
-  'India', 'Nepal', 'Pakistan', 'Bangladesh', 'USA', 'UK',
-  'Canada', 'Australia', 'UAE', 'Philippines', 'Sri Lanka', 'Malaysia'
-];
 
 export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
   onStartTest,
@@ -40,7 +34,6 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
 }) => {
   const [countrySearch, setCountrySearch] = useState<string>('');
   const setSelectedCountry = onSelectCountry;
-  const [showAllCountries, setShowAllCountries] = useState<boolean>(false);
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
   const internationalExams = useMemo(
@@ -64,27 +57,6 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
     [allExams]
   );
 
-  const orderedCountries = useMemo(() => {
-    const rank = (name: string) => {
-      const i = POPULAR_COUNTRIES.indexOf(name);
-      return i === -1 ? POPULAR_COUNTRIES.length : i;
-    };
-    return [...countriesWithExams].sort((a, b) => rank(a.country.name) - rank(b.country.name));
-  }, [countriesWithExams]);
-
-  const visibleCountries = useMemo(() => {
-    if (countrySearch.trim()) {
-      return orderedCountries.filter(({ country, exams }) =>
-        matchesCountrySearch(country, exams, countrySearch)
-      );
-    }
-    if (showAllCountries) return orderedCountries;
-    // Collapsed: popular only, but never hide the selected country.
-    return orderedCountries.filter(
-      ({ country }) =>
-        POPULAR_COUNTRIES.includes(country.name) || country.name === selectedCountry
-    );
-  }, [orderedCountries, countrySearch, showAllCountries, selectedCountry]);
 
   // Filter sync: selected country ke sirf usi ke exams; search usi
   // selection ke andar filter karta hai, purane exams stale nahi rehte.
@@ -172,69 +144,6 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
           </select>
         </label>
       </div>
-
-      {/* India + 30-country grid */}
-      {visibleCountries.length === 0 ? (
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-          No country matched &ldquo;{countrySearch}&rdquo;. Try Nepal, Pakistan, USA or UK.
-        </div>
-      ) : (
-        <div
-          id="global-country-grid"
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2"
-        >
-          {visibleCountries.map(({ country, exams }) => {
-            const isSelected = selectedCountry === country.name;
-            return (
-              <button
-                key={country.name}
-                id={`home-country-${country.name.toLowerCase().replace(/\s+/g, '-')}`}
-                type="button"
-                onClick={() => setSelectedCountry(isSelected ? 'all' : country.name)}
-                aria-pressed={isSelected}
-                className={`tw-card rounded-xl border px-2.5 py-2 text-left transition-all hover:-translate-y-0.5 cursor-pointer flex items-center gap-2 min-w-0 ${
-                  isSelected
-                    ? 'tw-primary border-transparent text-white'
-                    : 'bg-white dark:bg-slate-900 border-[#e2e7f3] dark:border-slate-800 hover:border-indigo-400 text-[#141c33] dark:text-white'
-                }`}
-              >
-                <span className="text-lg leading-none shrink-0" aria-hidden="true">
-                  {country.flag}
-                </span>
-                <span className="min-w-0">
-                  <span className="font-bold text-xs block leading-tight truncate">
-                    {country.name}
-                  </span>
-                  <span
-                    className={`text-[10px] block tabular-nums ${
-                      isSelected ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    {exams.length} {exams.length === 1 ? 'exam' : 'exams'}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {!countrySearch.trim() && (
-        <div className="flex justify-center">
-          <button
-            id="home-country-view-all"
-            type="button"
-            onClick={() => setShowAllCountries((v) => !v)}
-            aria-expanded={showAllCountries}
-            className="px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 tw-card inline-flex items-center gap-1 cursor-pointer"
-          >
-            {showAllCountries
-              ? 'Show Popular Countries Only'
-              : `View All ${countriesWithExams.length} Countries`}
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      )}
 
       {/* International exams for the selected country */}
       <div className="space-y-3">
