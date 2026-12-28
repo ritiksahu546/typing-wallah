@@ -89,7 +89,8 @@ import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
 import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam } from '../../data/globalCountries';
-import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels } from '../../data/examNativeLabels';
+import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
+import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START, DAILY_SCHEDULE_DAYS } from '../../data/dailyPassageSchedule';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
 import {
@@ -3025,8 +3026,8 @@ async function runTypingEngineTests() {
     );
 
     // E. Expanded original passage library integrity (400 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 532, 'Expanded library must have 532 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 532, 'All passage IDs must be unique');
+    assert.equal(PASSAGES_DATA.length, 538, 'Expanded library must have 538 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 538, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3632,7 +3633,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 532, 'Homepage passage count must be the real 532');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 538, 'Homepage passage count must be the real 538');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -4819,7 +4820,7 @@ async function runTypingEngineTests() {
     const intl = allExamsList.filter((e) => e.category === 'international');
     assert.equal(allExamsList.length, 113, 'Total exam profiles must be 113 (15 Indian + 98 international)');
     assert.equal(intl.length, 98, 'International exam profiles must be 98');
-    assert.ok(TOTAL_BUILTIN_PASSAGES >= 532, 'Homepage passage stat must be at least 532');
+    assert.ok(TOTAL_BUILTIN_PASSAGES >= 538, 'Homepage passage stat must be at least 538');
     const covered = new Set<string>();
     for (const country of GLOBAL_COUNTRIES) {
       const exams = examsForCountry(country, allExamsList);
@@ -4864,7 +4865,7 @@ async function runTypingEngineTests() {
       }
     }
     assert.equal(new Set(depth3.map((p) => p.content)).size, 53, 'Depth3 passage contents must all be unique (original, no repeats)');
-    assert.equal(PASSAGES_DATA.length, 532, 'Library must reach exactly 532 passages');
+    assert.equal(PASSAGES_DATA.length, 538, 'Library must reach exactly 538 passages');
     // Dedicated depth after batch 3: BSSC 22, DSSSB 19, Supreme Court 17.
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'bssc-bihar').length, 22, 'BSSC dedicated passages must be 22');
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'dsssb').length, 19, 'DSSSB dedicated passages must be 19');
@@ -5196,19 +5197,20 @@ async function runTypingEngineTests() {
     const batch1Ids = ['usa-911-dispatcher','uk-legal-secretary','canada-911-call-taker','canada-medical-transcriptionist','australia-triple-zero-call-taker','pakistan-court-stenographer','pakistan-data-entry-operator','bangladesh-data-entry-operator','bangladesh-stenographer-computer-operator','nepal-computer-operator','nepal-rastra-bank-typist','philippines-court-stenographer'];
     for (const id of batch1Ids) {
       assert.ok(EXAMS_DATA[id as keyof typeof EXAMS_DATA], `Batch1 exam ${id} must exist`);
-      assert.equal(PASSAGES_DATA.filter((p) => p.examId === id).length, 3, `Batch1 exam ${id} must have 3 passages`);
+      const expected91 = id === 'nepal-computer-operator' || id === 'nepal-rastra-bank-typist' ? 6 : 3;
+      assert.equal(PASSAGES_DATA.filter((p) => p.examId === id).length, expected91, `Batch1 exam ${id} must have ${expected91} passages (Nepal exams: 3 English + 3 Nepali)`);
     }
     const batch1 = PASSAGES_DATA.filter((p) => p.id.startsWith('batch1-'));
     assert.equal(batch1.length, 36, 'Batch1 must have 36 passages');
     assert.ok(batch1.every((p) => !p.isPro && p.wordCount >= 160 && !p.content.includes('\uFFFD')), 'Batch1 passages free, long, no garble');
     assert.equal(new Set(batch1.map((p) => p.content)).size, 36, 'Batch1 contents unique');
     assert.equal(Object.values(EXAMS_DATA).length, 113, 'Total exams 113');
-    assert.equal(PASSAGES_DATA.length, 532, 'Total passages 532');
-    console.log('Test 91 passed: Global batch 1, 12 verified profiles, 36 passages, 113 exams / 532 passages');
+    assert.equal(PASSAGES_DATA.length, 538, 'Total passages 538');
+    console.log('Test 91 passed: Global batch 1, 12 verified profiles, 36 passages, 113 exams / 538 passages');
   }
   {
     // 92. Global exams batch 2: 32 verified typing-related profiles
-    // in remaining countries, 96 original free passages, 113/532 counts.
+    // in remaining countries, 96 original free passages, 113/538 counts.
     const batch2Ids = ['brazil-oficial-promotoria-mpsp', 'egypt-bpo-customer-support', 'france-secretaire-medical', 'france-stenotypiste-transcription', 'germany-kriminalpolizei-schreibdienst', 'germany-medizinischer-schreibdienst', 'ghana-court-recorder', 'ghana-us-embassy-admin-assistant', 'indonesia-billing-customer-service', 'indonesia-data-entry-specialist', 'ireland-dictaphone-typist', 'ireland-garda-control-room', 'italy-stenodattilografo', 'japan-chat-operator', 'kenya-hansard-reporter', 'kenya-judiciary-qa-transcriber', 'korea-data-entry-clerk', 'malaysia-data-entry-clerk', 'new-zealand-court-reporter', 'new-zealand-fenz-dispatcher', 'nigeria-data-entry-officer', 'nigeria-waec-typewriting', 'singapore-transcript-editor', 'south-africa-data-capturer', 'south-africa-litigation-secretary', 'spain-administrativo-servicios-generales', 'sri-lanka-court-stenographer', 'sri-lanka-management-assistant', 'uae-arabic-legal-typist', 'uae-medical-transcriptionist', 'vietnam-data-entry-operator', 'vietnam-health-records-data-entry'];
     for (const id of batch2Ids) {
       assert.ok(EXAMS_DATA[id as keyof typeof EXAMS_DATA], `Batch2 exam ${id} must exist`);
@@ -5219,10 +5221,63 @@ async function runTypingEngineTests() {
     assert.ok(batch2.every((p) => !p.isPro && p.wordCount >= 100 && !p.content.includes('\uFFFD')), 'Batch2 passages free, long, no garble');
     assert.equal(new Set(batch2.map((p) => p.content)).size, 96, 'Batch2 contents unique');
     assert.equal(Object.values(EXAMS_DATA).length, 113, 'Total exams 113');
-    assert.equal(PASSAGES_DATA.length, 532, 'Total passages 532');
-    console.log('Test 92 passed: Global batch 2, 32 verified profiles, 96 passages, 113 exams / 532 passages');
+    assert.equal(PASSAGES_DATA.length, 538, 'Total passages 538');
+    console.log('Test 92 passed: Global batch 2, 32 verified profiles, 96 passages, 113 exams / 538 passages');
   }
-  console.log('\nAll 92 automated test suites passed successfully!');
+  {
+    // 93. Nepal asli Nepali + daily passage date-lock.
+    const nepalExams93 = ['nepal-lok-sewa', 'nepal-computer-operator', 'nepal-rastra-bank-typist'] as const;
+    for (const id93 of nepalExams93) {
+      assert.ok(examDevanagariIsNepali(id93), `${id93} Devanagari asli Nepali hai`);
+      const nepali93 = PASSAGES_DATA.filter(
+        (p) => p.language === 'hindi' && isPassageTaggedForExam(p, id93)
+      );
+      assert.ok(nepali93.length >= 10, `${id93} ke paas kam se kam 10 asli Nepali passage hon, mile ${nepali93.length}`);
+      assert.ok(
+        nepali93.every((p) => p.id.startsWith('nepal-nep-') && !p.isPro && p.wordCount >= 120),
+        `${id93} Nepali pool sirf asli Nepali free passage, Indian Hindi ek bhi nahi`
+      );
+    }
+    assert.ok(!examDevanagariIsNepali('cpct'), 'CPCT Hindi hi rahe, Nepali nahi');
+    const sim93 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim93.includes('examDevanagariIsNepali(selectedExamId)'), 'Simulator Nepal par Hindi fallback band kare');
+    assert.ok(sim93.includes("return 'nepal-nep-01'"), 'Nepal initial passage asli Nepali, hin-free-01 nahi');
+    // Daily date-lock: library badle (naye passage jude/hate) to bhi
+    // pinned date ka passage wahi rahe.
+    assert.equal(DAILY_SCHEDULE_START, '2026-12-29', 'Daily schedule 29 Dec 2026 se pin');
+    for (const series93 of Object.values(DAILY_PINNED_PASSAGES)) {
+      assert.equal(series93.length, DAILY_SCHEDULE_DAYS, 'Har series poore window ke liye pin');
+    }
+    const grown93 = [
+      ...DAILY_PASSAGE_INDEX,
+      { id: 'aaa-new-eng', title: 'New', language: 'english' as const, category: 'Daily', wordCount: 150, isPro: false },
+      { id: 'aaa-new-hin', title: 'New', language: 'hindi' as const, category: 'Daily', wordCount: 150, isPro: false },
+      { id: 'zzz-new-eng', title: 'New', language: 'english' as const, category: 'Daily', wordCount: 150, isPro: false }
+    ];
+    const pinnedIds93 = new Set(Object.values(DAILY_PINNED_PASSAGES).flat());
+    const shrunk93 = DAILY_PASSAGE_INDEX.filter((p) => pinnedIds93.has(p.id) || !p.id.startsWith('batch2-'));
+    for (const d93 of ['2026-12-29', '2026-12-30', '2027-06-15', '2028-12-28']) {
+      const base93 = getDailyChallenge(d93, DAILY_PASSAGE_INDEX);
+      for (const lib93 of [grown93, shrunk93]) {
+        const alt93 = getDailyChallenge(d93, lib93);
+        assert.equal(alt93.english.passageId, base93.english.passageId, `${d93} English daily library badalne se na badle`);
+        assert.equal(alt93.hindi.passageId, base93.hindi.passageId, `${d93} Hindi daily library badalne se na badle`);
+      }
+      assert.equal(
+        getDailyFreePassage(grown93, 'english', d93, 'cpct', 750, 600)?.id,
+        getDailyFreePassage(DAILY_PASSAGE_INDEX, 'english', d93, 'cpct', 750, 600)?.id,
+        `${d93} CPCT English daily bhi lock rahe`
+      );
+      assert.equal(
+        getDailyFreePassage(grown93, 'hindi', d93, 'cpct', 500, 400)?.id,
+        getDailyFreePassage(DAILY_PASSAGE_INDEX, 'hindi', d93, 'cpct', 500, 400)?.id,
+        `${d93} CPCT Hindi daily bhi lock rahe`
+      );
+    }
+    assert.equal(getDailyChallenge('2026-12-29', DAILY_PASSAGE_INDEX).hindi.passageId, 'depth3-bssc-hin-01', 'Aaj ka Hindi daily pin se pehle wala hi rahe, beech din me na badle');
+    console.log('Test 93 passed: Nepal asli Nepali pool, Hindi fallback band, daily passage date-lock');
+  }
+  console.log('\nAll 93 automated test suites passed successfully!');
 
 
 }

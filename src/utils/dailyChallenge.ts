@@ -1,4 +1,5 @@
 import { DailyChallengeContext, ExamId, HindiKeyboardLayout, Language } from '../types';
+import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START } from '../data/dailyPassageSchedule';
 
 export interface DailyChallengeScheduleItem {
   id: string;
@@ -243,6 +244,25 @@ export function getDailyFreePassage<T extends DailyFreePassageCandidate>(
   maxWords?: number,
   minWords?: number
 ): T | null {
+  // Date-lock: pinned schedule wala passage hi milega, library badle to
+  // bhi date ka daily passage nahi badlega. Pin sirf in chaar series ke
+  // liye hai; baaki picks purane deterministic algorithm se chalte hain.
+  const pinnedSeries =
+    !examId && maxWords === 650 && !minWords
+      ? language
+      : examId === 'cpct' && language === 'english' && maxWords === 750 && minWords === 600
+        ? 'cpctEnglish'
+        : examId === 'cpct' && language === 'hindi' && maxWords === 500 && minWords === 400
+          ? 'cpctHindi'
+          : null;
+  if (pinnedSeries) {
+    const offset = getDayNumber(dateStr) - getDayNumber(DAILY_SCHEDULE_START);
+    const pinnedId = DAILY_PINNED_PASSAGES[pinnedSeries][offset];
+    if (pinnedId) {
+      const pinned = passages.find((p) => p.id === pinnedId && p.language === language && !p.isPro);
+      if (pinned) return pinned;
+    }
+  }
   let freePool = passages.filter((p) => p.language === language && !p.isPro);
   if (maxWords || minWords) {
     // Sized pool (e.g. CPCT 15-min exact: English 600-750, Hindi 400-500).

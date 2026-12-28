@@ -1769,7 +1769,9 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "language": "hindi",
     "examId": "nepal-lok-sewa",
     "targetExams": [
-      "nepal-lok-sewa"
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
     ],
     "category": "Syllabus",
     "domain": "सार्वजनिक प्रशासन",
@@ -1782,7 +1784,9 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "language": "hindi",
     "examId": "nepal-lok-sewa",
     "targetExams": [
-      "nepal-lok-sewa"
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
     ],
     "category": "Syllabus",
     "domain": "कम्प्युटर सीप",
@@ -1795,7 +1799,9 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "language": "hindi",
     "examId": "nepal-lok-sewa",
     "targetExams": [
-      "nepal-lok-sewa"
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
     ],
     "category": "Syllabus",
     "domain": "कृषि",
@@ -1808,7 +1814,9 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "language": "hindi",
     "examId": "nepal-lok-sewa",
     "targetExams": [
-      "nepal-lok-sewa"
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
     ],
     "category": "Syllabus",
     "domain": "वातावरण",
@@ -1822,6 +1830,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "examId": "nepal-lok-sewa",
     "targetExams": [
       "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist",
       "state-gov"
     ],
     "category": "Syllabus",
@@ -1836,11 +1846,103 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "examId": "nepal-lok-sewa",
     "targetExams": [
       "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist",
       "state-gov"
     ],
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 172,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-05",
+    "title": "Nepali: तथ्याङ्क प्रविष्टिमा शुद्धता",
+    "language": "hindi",
+    "examId": "nepal-computer-operator",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "तथ्याङ्क व्यवस्थापन",
+    "wordCount": 154,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-06",
+    "title": "Nepali: स्थानीय तह र सेवा प्रवाह",
+    "language": "hindi",
+    "examId": "nepal-computer-operator",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "स्थानीय शासन",
+    "wordCount": 138,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-07",
+    "title": "Nepali: शिक्षा र युवा रोजगारी",
+    "language": "hindi",
+    "examId": "nepal-computer-operator",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "शिक्षा",
+    "wordCount": 131,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-08",
+    "title": "Nepali: नेपाल राष्ट्र बैंक र वित्तीय स्थायित्व",
+    "language": "hindi",
+    "examId": "nepal-rastra-bank-typist",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "केन्द्रीय बैंक",
+    "wordCount": 142,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-09",
+    "title": "Nepali: अभिलेख व्यवस्थापन र कार्यालय कार्यविधि",
+    "language": "hindi",
+    "examId": "nepal-rastra-bank-typist",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "कार्यालय कार्यविधि",
+    "wordCount": 138,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-10",
+    "title": "Nepali: स्वास्थ्य सेवा र जनचेतना",
+    "language": "hindi",
+    "examId": "nepal-rastra-bank-typist",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "nepal-computer-operator",
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "स्वास्थ्य",
+    "wordCount": 133,
     "isPro": false
   },
   {

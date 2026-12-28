@@ -254,3 +254,16 @@ export function getExamBenchmarkLabel(exam: ExamInfo): string {
 export function examUsesFullPassageOnly(examId: ExamId): boolean {
   return Boolean(EXAM_NATIVE_LABELS[examId]?.fullPassageOnly);
 }
+
+/** Nepal exams: Devanagari bucket asli Nepali hai, Indian Hindi nahi. */
+export function examDevanagariIsNepali(examId: ExamId): boolean {
+  return (EXAM_NATIVE_LABELS[examId]?.devanagariLanguage ?? '').startsWith('Nepali');
+}
+
+/** Passage is exam ke liye tagged hai ya nahi. */
+export function isPassageTaggedForExam(
+  passage: { examId?: ExamId; targetExams?: ExamId[] },
+  examId: ExamId
+): boolean {
+  return passage.examId === examId || Boolean(passage.targetExams?.includes(examId));
+}

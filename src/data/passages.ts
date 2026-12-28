@@ -3,7 +3,7 @@ import { splitPassageWords } from '../utils/passageLength';
 import { EXPANDED_PASSAGES_BATCH_1 } from './expandedPassages';
 import { LONG_EXAM_PASSAGES_BATCH } from './longExamPassages';
 import { CPCT_PASSAGES_BATCH, CPCT_LONG_PASSAGES } from './cpctPassages';
-import { NEPAL_PASSAGES_BATCH } from './nepalPassages';
+import { NEPAL_PASSAGES_BATCH, NEPAL_NEPALI_PASSAGES_BATCH2 } from './nepalPassages';
 import { PAKISTAN_PASSAGES_BATCH } from './pakistanPassages';
 import { BANGLADESH_PASSAGES_BATCH } from './bangladeshPassages';
 import { USA_PASSAGES_BATCH } from './usaPassages';
@@ -782,6 +782,7 @@ export const PASSAGES_DATA: Passage[] = [
   ...CPCT_PASSAGES_BATCH,
   ...CPCT_LONG_PASSAGES,
   ...NEPAL_PASSAGES_BATCH,
+  ...NEPAL_NEPALI_PASSAGES_BATCH2,
   ...PAKISTAN_PASSAGES_BATCH,
   ...BANGLADESH_PASSAGES_BATCH,
   ...USA_PASSAGES_BATCH,

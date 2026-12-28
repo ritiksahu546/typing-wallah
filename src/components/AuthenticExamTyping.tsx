@@ -17,7 +17,9 @@ import {
   examUsesFullPassageOnly,
   getExamBenchmarkLabel,
   getExamLanguageLabel,
-  getExamNativeLabels
+  getExamNativeLabels,
+  examDevanagariIsNepali,
+  isPassageTaggedForExam
 } from '../data/examNativeLabels';
 import { PASSAGES_DATA } from '../data/passages';
 import { calculateTypingMetrics } from '../engine/metrics';
@@ -127,9 +129,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [selectedPassageId, setSelectedPassageId] = useState<string>(() => {
     if (initialPassageId) return initialPassageId;
     const examSpecific = PASSAGES_DATA.find(
-      (p) => p.language === initialLanguage && p.examId === initialExamId
+      (p) => p.language === initialLanguage && isPassageTaggedForExam(p, initialExamId as ExamId)
     );
     if (examSpecific) return examSpecific.id;
+    // Nepal Nepali par Indian Hindi fallback band — asli Nepali hi milega.
+    if (initialLanguage === 'hindi' && examDevanagariIsNepali(initialExamId as ExamId)) return 'nepal-nep-01';
     return initialLanguage === 'hindi' ? 'hin-free-01' : 'eng-free-01';
   });
   const [isPassageDropdownOpen, setIsPassageDropdownOpen] = useState<boolean>(false);
@@ -424,7 +428,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // Filter passages by active language (including locally pasted passage & admin custom passages)
   const availablePassages = useMemo(() => {
     const custom = StorageService.getCustomPassages().filter((p) => p.language === language);
-    const builtin = PASSAGES_DATA.filter((p) => p.language === language);
+    const builtin = PASSAGES_DATA.filter(
+      (p) =>
+        p.language === language &&
+        // Nepal exam me Nepali tab par Indian Hindi passage kabhi nahi —
+        // sirf is exam ke liye tagged asli Nepali passage dikhenge.
+        (!(language === 'hindi' && examDevanagariIsNepali(selectedExamId)) ||
+          isPassageTaggedForExam(p, selectedExamId))
+    );
     const map = new Map<string, Passage>();
     if (userPastedPassage && userPastedPassage.language === language) {
       map.set(userPastedPassage.id, userPastedPassage);
@@ -436,7 +447,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       if (!map.has(p.id)) map.set(p.id, p);
     });
     return Array.from(map.values());
-  }, [language, userPastedPassage]);
+  }, [language, userPastedPassage, selectedExamId]);
 
   const availableCategories = useMemo(() => {
     const cats = Array.from(new Set(availablePassages.map((p) => p.category).filter(Boolean))) as string[];
@@ -1752,7 +1763,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 if (isDailyChallengeLocked) return;
                 setLanguage('english');
                 setSelectedCategory('All');
-                const firstEng = PASSAGES_DATA.find((p) => p.language === 'english');
+                const firstEng =
+                  PASSAGES_DATA.find(
+                    (p) => p.language === 'english' && isPassageTaggedForExam(p, selectedExamId)
+                  ) || PASSAGES_DATA.find((p) => p.language === 'english');
                 if (firstEng) setSelectedPassageId(firstEng.id);
                 handleReset();
               }}
@@ -1770,7 +1784,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 if (isDailyChallengeLocked) return;
                 setLanguage('hindi');
                 setSelectedCategory('All');
-                const firstHin = PASSAGES_DATA.find((p) => p.language === 'hindi');
+                const firstHin =
+                  PASSAGES_DATA.find(
+                    (p) => p.language === 'hindi' && isPassageTaggedForExam(p, selectedExamId)
+                  ) ||
+                  // Nepal par Hindi fallback band, baaki exams par purana fallback.
+                  (examDevanagariIsNepali(selectedExamId)
+                    ? undefined
+                    : PASSAGES_DATA.find((p) => p.language === 'hindi'));
                 if (firstHin) setSelectedPassageId(firstHin.id);
                 handleReset();
               }}
