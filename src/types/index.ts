@@ -35,7 +35,9 @@ export type ExamId =
   | 'dsssb'
   | 'state-gov'
   | 'autonomous-inst'
-  | 'nepal-lok-sewa';
+  | 'nepal-lok-sewa'
+  | 'pakistan-fpsc'
+  | 'pakistan-ppsc';
 
 export interface ExamInfo {
   id: ExamId;

@@ -1247,7 +1247,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 46, 'Expected 46 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 48, 'Expected 48 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1809,7 +1809,7 @@ async function runTypingEngineTests() {
 
     // 3. FAQPage JSON-LD emitted for all 15 exam pages + CPCT portal
     const examIds = Object.keys(EXAMS_DATA) as Array<keyof typeof EXAMS_DATA>;
-    assert.equal(examIds.length, 16, 'Expected 16 exam profiles in EXAMS_DATA');
+    assert.equal(examIds.length, 18, 'Expected 18 exam profiles in EXAMS_DATA');
     for (const examId of examIds) {
       const payload = buildSeoJsonLdPayload({
         page: 'exam-detail',
@@ -2469,7 +2469,7 @@ async function runTypingEngineTests() {
 
     // E. Technical SEO, Routes & Prerendering
     assert.equal(STATIC_PUBLIC_ROUTES.length, 25, 'STATIC_PUBLIC_ROUTES must have 25 static routes (including /lessons)');
-    assert.equal(getAllPublicSeoRoutes().length, 46, 'getAllPublicSeoRoutes must return 46 public routes (26 static + 16 exams + 4 blogs)');
+    assert.equal(getAllPublicSeoRoutes().length, 48, 'getAllPublicSeoRoutes must return 48 public routes (26 static + 18 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -3001,8 +3001,8 @@ async function runTypingEngineTests() {
     );
 
     // E. Expanded original passage library integrity (113 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 119, 'Expanded library must have 119 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 119, 'All passage IDs must be unique');
+    assert.equal(PASSAGES_DATA.length, 125, 'Expanded library must have 125 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 125, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3607,7 +3607,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 119, 'Homepage passage count must be the real 119');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 125, 'Homepage passage count must be the real 125');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -3619,7 +3619,7 @@ async function runTypingEngineTests() {
     assert.ok(navbarSrc40.includes('id="dropdown-tool-free-pdfs"'), 'Free Typing PDFs must be in the main Tools menu');
     assert.ok(navbarSrc40.includes('id="mobile-nav-free-pdfs"'), 'Free Typing PDFs must be in the mobile menu');
     assert.ok(navbarSrc40.includes("makeLinkProps('pdf-library')"), 'PDF menu links must route to pdf-library');
-    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 119, PDF in main menu');
+    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 125, PDF in main menu');
   }
 
   {
@@ -3686,7 +3686,32 @@ async function runTypingEngineTests() {
     console.log('✓ Test 43 passed: Nepal Lok Sewa profile, 6 original passages, SEO route');
   }
 
-  console.log('\nAll 43 automated test suites passed successfully!');
+  {
+    // 44. Pakistan FPSC/PPSC: dusra international desh (Global Phase 2)
+    const fpsc = EXAMS_DATA['pakistan-fpsc'];
+    const ppsc = EXAMS_DATA['pakistan-ppsc'];
+    assert.ok(fpsc && ppsc, 'Pakistan FPSC and PPSC exam profiles must exist');
+    assert.equal(fpsc.category, 'international');
+    assert.equal(ppsc.category, 'international');
+    assert.equal(fpsc.qualifyingEnglishWpm, 30, 'FPSC LDC/UDC benchmark is 30 WPM English');
+    assert.equal(ppsc.qualifyingEnglishWpm, 25, 'PPSC Junior Clerk benchmark is 25 WPM English');
+    assert.ok(fpsc.officialSource.includes('fpsc.gov.pk'), 'FPSC official source must be fpsc.gov.pk');
+    assert.ok(ppsc.officialSource.includes('ppsc.gop.pk'), 'PPSC official source must be ppsc.gop.pk');
+    assert.ok(fpsc.overview.includes('40 WPM'), 'FPSC overview must state Stenotypist 40 WPM typing');
+    assert.ok(fpsc.overview.includes('Urdu'), 'FPSC overview must disclose Urdu planned later');
+    const pakPassages = PASSAGES_DATA.filter((p) => p.id.startsWith('pakistan-eng-'));
+    assert.equal(pakPassages.length, 6, 'Pakistan batch must have 6 original passages');
+    for (const p of pakPassages) {
+      assert.equal(p.language, 'english', 'Pakistan batch is English-first');
+      assert.ok(p.wordCount >= 180, `Pakistan passage ${p.id} must be exam-length (>=180 words), got ${p.wordCount}`);
+      assert.ok(!p.isPro, 'Pakistan passages must be free (guest-first differentiator)');
+    }
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/exam/pakistan-fpsc'), 'FPSC exam SEO route must exist');
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/exam/pakistan-ppsc'), 'PPSC exam SEO route must exist');
+    console.log('✓ Test 44 passed: Pakistan FPSC/PPSC profiles, 6 original passages, SEO routes');
+  }
+
+  console.log('\nAll 44 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {

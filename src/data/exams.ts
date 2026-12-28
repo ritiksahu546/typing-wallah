@@ -884,5 +884,133 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       }
     ],
     relatedExams: ['cpct', 'upsssc', 'state-gov']
+  },
+
+  'pakistan-fpsc': {
+    id: 'pakistan-fpsc',
+    name: 'Pakistan FPSC',
+    fullName: 'Pakistan Federal Public Service Commission (FPSC) LDC / UDC / Stenotypist Typing Test',
+    shortTag: 'FPSC',
+    slug: 'pakistan-fpsc',
+    conductedBy: 'Federal Public Service Commission, Pakistan (FPSC)',
+    category: 'international',
+    state: 'Pakistan',
+    posts: [
+      'Lower Division Clerk (LDC)',
+      'Upper Division Clerk (UDC)',
+      'Stenotypist (BS-14)',
+      'Data Entry Operator'
+    ],
+    typingRequired: true,
+    skillTestType: 'English Typing Skill Test (advertisement-specific duration, commonly 5-10 Minutes)',
+    overview:
+      'Second international country on TypingWallah. FPSC federal clerical posts commonly ask for English typing of about 30 words per minute for LDC/UDC posts, while Stenotypist (BS-14) posts commonly ask for 40 WPM typing together with 80 WPM shorthand. Exact speed, duration and backspace rules are set in each advertisement, so always verify your own advertisement at fpsc.gov.pk. Practice here is English typing; Urdu typing practice is planned later.',
+    qualifyingEnglishWpm: 30,
+    durationMinutes: 10,
+    accuracyRequirement: 'Advertisement-specific: commonly 30 WPM English for LDC/UDC and 40 WPM typing (plus 80 WPM shorthand) for Stenotypist; high accuracy expected',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes (site standard evaluation; verify advertisement rules)',
+    passageType: 'Federal Secretariat Correspondence, Public Service, E-Governance (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://fpsc.gov.pk',
+    notificationDate: '2026-11-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'LDC / UDC: English typing about 30 WPM (advertisement-specific)',
+      'Stenotypist (BS-14): typing about 40 WPM plus shorthand about 80 WPM',
+      'Duration is set by the advertisement/centre, commonly 5 or 10 minutes; practise both here',
+      'Backspace rules vary by centre software; train with high accuracy so either rule is safe',
+      'English practice is live here; Urdu typing practice is planned later'
+    ],
+    instructions: [
+      'Read your advertisement first: speed, duration and backspace rule come from that notice.',
+      'Aim 5 WPM above your post target so test-day nervousness does not drop you below it.',
+      'Practise official English vocabulary: file numbers, dates, designations and punctuation.',
+      'Stenotypist candidates must train shorthand dictation separately; this simulator practises the typing part.'
+    ],
+    faqs: [
+      {
+        question: 'What typing speed does FPSC ask for LDC?',
+        answer: 'Federal LDC/UDC advertisements commonly ask for about 30 WPM English typing. The exact requirement is always in your own advertisement at fpsc.gov.pk.'
+      },
+      {
+        question: 'What is the FPSC Stenotypist typing requirement?',
+        answer: 'Stenotypist (BS-14) posts commonly ask for 80 WPM shorthand and 40 WPM typing. This simulator practises the typing part; shorthand dictation needs separate training.'
+      },
+      {
+        question: 'Is Urdu typing available here for FPSC?',
+        answer: 'Not yet. English typing practice is live; Urdu typing is planned as a later phase. Check your advertisement whether your post tests Urdu.'
+      },
+      {
+        question: 'Is TypingWallah affiliated with FPSC?',
+        answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules, dates and pattern at fpsc.gov.pk and in your advertisement.'
+      }
+    ],
+    relatedExams: ['pakistan-ppsc', 'nepal-lok-sewa', 'state-gov']
+  },
+
+  'pakistan-ppsc': {
+    id: 'pakistan-ppsc',
+    name: 'Pakistan PPSC',
+    fullName: 'Punjab Public Service Commission (PPSC) Junior Clerk Typing Test',
+    shortTag: 'PPSC',
+    slug: 'pakistan-ppsc',
+    conductedBy: 'Punjab Public Service Commission, Pakistan (PPSC)',
+    category: 'international',
+    state: 'Punjab, Pakistan',
+    posts: [
+      'Junior Clerk (BS-11)',
+      'Senior Assistant',
+      'Stenographer',
+      'Data Entry Operator'
+    ],
+    typingRequired: true,
+    skillTestType: 'English Typing Skill Test on Computer (advertisement-specific duration)',
+    overview:
+      'PPSC Junior Clerk (BS-11) advertisements commonly ask for English typing of about 25 words per minute on computer, tested after the written examination. Other PPSC posts set their own speeds in the advertisement. Always verify your own advertisement at ppsc.gop.pk. Practice here is English typing; Urdu typing practice is planned later.',
+    qualifyingEnglishWpm: 25,
+    durationMinutes: 10,
+    accuracyRequirement: 'Advertisement-specific: Junior Clerk commonly 25 WPM English on computer; high accuracy expected',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes (site standard evaluation; verify advertisement rules)',
+    passageType: 'District Administration, Clerical Work, Digital Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://ppsc.gop.pk',
+    notificationDate: '2025-01-01',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Junior Clerk (BS-11): English typing about 25 WPM on computer (advertisement-specific)',
+      'Typing test is held after the written test for shortlisted candidates',
+      'Duration and backspace rules are set by the advertisement/centre; practise 5 and 10 minutes here',
+      'Train to 30+ WPM so the 25 WPM bar stays safe under pressure',
+      'English practice is live here; Urdu typing practice is planned later'
+    ],
+    instructions: [
+      'Read your advertisement first: speed, duration and backspace rule come from that notice.',
+      'Build accuracy before speed; wrong words reduce net speed.',
+      'Practise district-office vocabulary: registers, dispatch, diary numbers and notices.',
+      'Attempt full-length timed tests without looking at the keyboard.'
+    ],
+    faqs: [
+      {
+        question: 'What typing speed does PPSC ask for Junior Clerk?',
+        answer: 'PPSC Junior Clerk (BS-11) advertisements commonly ask for about 25 WPM English typing on computer. The exact requirement is always in your own advertisement at ppsc.gop.pk.'
+      },
+      {
+        question: 'When is the PPSC typing test held?',
+        answer: 'For Junior Clerk, the typing test is generally held after the written test for shortlisted candidates. Confirm the schedule in your advertisement and roll number slip.'
+      },
+      {
+        question: 'Is Urdu typing available here for PPSC?',
+        answer: 'Not yet. English typing practice is live; Urdu typing is planned as a later phase. Check your advertisement whether your post tests Urdu.'
+      },
+      {
+        question: 'Is TypingWallah affiliated with PPSC?',
+        answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules, dates and pattern at ppsc.gop.pk and in your advertisement.'
+      }
+    ],
+    relatedExams: ['pakistan-fpsc', 'nepal-lok-sewa', 'state-gov']
   }
 };

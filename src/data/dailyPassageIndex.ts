@@ -1842,5 +1842,88 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 172,
     "isPro": false
+  },
+  {
+    "id": "pakistan-eng-01",
+    "title": "Federal Secretariat Correspondence",
+    "language": "english",
+    "examId": "pakistan-fpsc",
+    "targetExams": [
+      "pakistan-fpsc",
+      "pakistan-ppsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Work",
+    "wordCount": 192,
+    "isPro": false
+  },
+  {
+    "id": "pakistan-eng-02",
+    "title": "The Stenotypist and the Dictation Room",
+    "language": "english",
+    "examId": "pakistan-fpsc",
+    "targetExams": [
+      "pakistan-fpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenography",
+    "wordCount": 194,
+    "isPro": false
+  },
+  {
+    "id": "pakistan-eng-03",
+    "title": "Public Service and the Citizen",
+    "language": "english",
+    "examId": "pakistan-fpsc",
+    "targetExams": [
+      "pakistan-fpsc",
+      "pakistan-ppsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 193,
+    "isPro": false
+  },
+  {
+    "id": "pakistan-eng-04",
+    "title": "Junior Clerk in a Punjab District Office",
+    "language": "english",
+    "examId": "pakistan-ppsc",
+    "targetExams": [
+      "pakistan-ppsc",
+      "pakistan-fpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "District Administration",
+    "wordCount": 195,
+    "isPro": false
+  },
+  {
+    "id": "pakistan-eng-05",
+    "title": "E-Governance and Digital Records",
+    "language": "english",
+    "examId": "pakistan-ppsc",
+    "targetExams": [
+      "pakistan-ppsc",
+      "pakistan-fpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Governance",
+    "wordCount": 190,
+    "isPro": false
+  },
+  {
+    "id": "pakistan-eng-06",
+    "title": "Preparing for the Commission Typing Test",
+    "language": "english",
+    "examId": "pakistan-ppsc",
+    "targetExams": [
+      "pakistan-ppsc",
+      "pakistan-fpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 203,
+    "isPro": false
   }
 ];

@@ -4,6 +4,7 @@ import { EXPANDED_PASSAGES_BATCH_1 } from './expandedPassages';
 import { LONG_EXAM_PASSAGES_BATCH } from './longExamPassages';
 import { CPCT_PASSAGES_BATCH, CPCT_LONG_PASSAGES } from './cpctPassages';
 import { NEPAL_PASSAGES_BATCH } from './nepalPassages';
+import { PAKISTAN_PASSAGES_BATCH } from './pakistanPassages';
 
 const RAW_PASSAGES_DATA: Passage[] = [
   // =========================================================================
@@ -747,7 +748,8 @@ export const PASSAGES_DATA: Passage[] = [
   ...LONG_EXAM_PASSAGES_BATCH,
   ...CPCT_PASSAGES_BATCH,
   ...CPCT_LONG_PASSAGES,
-  ...NEPAL_PASSAGES_BATCH
+  ...NEPAL_PASSAGES_BATCH,
+  ...PAKISTAN_PASSAGES_BATCH
 ].map((passage) => ({
   ...passage,
   wordCount: splitPassageWords(passage.content).length,

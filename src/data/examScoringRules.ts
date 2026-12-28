@@ -33,7 +33,7 @@ export interface ExamScoringRuleSpec {
 }
 
 /**
- * Per-Exam Scoring Fidelity Matrix for all 16 Government Exam Simulators.
+ * Per-Exam Scoring Fidelity Matrix for all 18 Government Exam Simulators.
  *
  * Honesty Principle:
  * - Rules explicitly published in official recruitment notifications / rulebooks
@@ -350,6 +350,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'official',
     qualifyingSummary: 'Kharidar/Nayab Subba: Devanagari 150 words / 5 min, full marks at 25 correct WPM; English 200 words / 5 min, full marks at 30 correct WPM. Computer Operator texts are longer (200 / 225 words).',
     qualifyingSource: 'official'
+  },
+  'pakistan-fpsc': {
+    examId: 'pakistan-fpsc',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'FPSC Advertisement Pattern (fpsc.gov.pk) — verify your advertisement',
+    sourceReference: 'FPSC advertisements commonly list LDC/UDC English typing about 30 WPM and Stenotypist (BS-14) 80 WPM shorthand / 40 WPM typing; exact speed, duration and backspace rules are advertisement-specific',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; centre software rules vary by advertisement, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (site standard evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'LDC/UDC about 30 WPM English; Stenotypist about 40 WPM typing plus 80 WPM shorthand (advertisement-specific).',
+    qualifyingSource: 'site_standard'
+  },
+  'pakistan-ppsc': {
+    examId: 'pakistan-ppsc',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'PPSC Advertisement Pattern (ppsc.gop.pk) — verify your advertisement',
+    sourceReference: 'PPSC Junior Clerk (BS-11) advertisements commonly list English typing about 25 WPM on computer after the written test; exact speed, duration and backspace rules are advertisement-specific',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; centre software rules vary by advertisement, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (site standard evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Junior Clerk (BS-11) about 25 WPM English on computer (advertisement-specific).',
+    qualifyingSource: 'site_standard'
   }
 };
 
