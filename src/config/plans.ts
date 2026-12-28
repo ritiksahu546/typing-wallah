@@ -69,7 +69,7 @@ export const UPCOMING_PAID_PLANS: PlanDefinition[] = [
     id: 'weekly_pro',
     name: 'Weekly Pro',
     shortName: 'Weekly Pro (Planned)',
-    tagline: 'Exam week ke liye short premium pass',
+    tagline: 'Short premium pass for exam week',
     priceInr: 49,
     amountPaise: 4900,
     durationDays: 7,

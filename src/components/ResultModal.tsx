@@ -136,7 +136,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     const prefix = trimmedName ? `${trimmedName} achieved` : 'I achieved';
     const scaled = metrics.scaledScorePercent != null ? ` (${metrics.scaledScorePercent}% scaled score)` : '';
     const status = isQualified ? ' Qualified!' : '';
-    return `${prefix} ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah!${scaled}${status} Beat my score - roz free passage practice karo: ${shareUrl} #TypingWallah #GovtExams`;
+    return `${prefix} ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah!${scaled}${status} Beat my score — practice a free passage every day: ${shareUrl} #TypingWallah #GovtExams`;
   };
 
   const handleShare = () => {
@@ -246,7 +246,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     ctx.font = '20px system-ui, -apple-system, sans-serif';
     const todayLabel = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-    ctx.fillText(`www.typingwallah.co.in - Roz Free Passage - Beat My Score! - ${todayLabel}`, 88, 548);
+    ctx.fillText(`www.typingwallah.co.in - Free Daily Passage - Beat My Score! - ${todayLabel}`, 88, 548);
 
     return canvas;
   };
@@ -411,7 +411,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
         >
           <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
           <span>
-            <strong>Private Custom Passage:</strong> Yeh passage aur result sirf aapke browser (localStorage) me save hai — server ya leaderboard par nahi bheja gaya.
+            <strong>Private Custom Passage:</strong> This passage and result are saved only in your browser (localStorage) — nothing was sent to a server or the leaderboard.
           </span>
         </div>
       )}
@@ -1115,7 +1115,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>WhatsApp Par Share Karo</span>
+            <span>Share on WhatsApp</span>
           </button>
           <button
             id="result-native-share-btn"
@@ -1124,11 +1124,11 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Scorecard Image Share Karo</span>
+            <span>Share Scorecard Image</span>
           </button>
         </div>
         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-          Doston ko challenge karo — "Beat my score!" Mobile par image ke saath share hoga, desktop par WhatsApp khulega.
+          Challenge your friends — "Beat my score!" On mobile the image shares directly; on desktop WhatsApp will open.
         </p>
       </div>
 

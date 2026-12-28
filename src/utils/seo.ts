@@ -302,14 +302,14 @@ export function getPageSeoMetadata(
   blogPost?: BlogPost | null,
   countrySlug?: string
 ): PageSeoMetadata {
-  let title = `Free Hindi & English Typing Test for Govt Exams | ${TITLE_BRAND}`;
+  let title = `Free Typing Test for Government Exams Worldwide | ${TITLE_BRAND}`;
   let description = SITE_DEFAULT_DESCRIPTION;
 
   switch (page) {
     case 'typing-test':
-      title = `Free Online Typing Test — Hindi & English Govt Exam Practice | ${TITLE_BRAND}`;
+      title = `Free Online Typing Test — Government Exam Practice Worldwide | ${TITLE_BRAND}`;
       description =
-        'Free Hindi (Mangal — Remington GAIL, InScript & Kruti Dev) aur English typing test for MP CPCT, SSC CHSL aur govt exams. 1–15 min timers, live Net WPM, accuracy aur mistake breakdown — bina login practice karo.';
+        'Free typing tests for government exams in India and 40+ countries worldwide — English, Hindi Mangal (Remington GAIL, InScript, Kruti Dev) and native-language practice. 1–15 min timers, live Net WPM, accuracy and mistake breakdown, no sign-up needed.';
       break;
     case 'custom-typing-test':
       title = `Custom Typing Test — Paste Your Own Hindi & English Passage | ${TITLE_BRAND}`;
@@ -317,12 +317,12 @@ export function getPageSeoMetadata(
         'Practice typing on your own Hindi (Mangal Unicode — Remington GAIL, Remington CBI & InScript) or English text. Save up to 20 private passages in your browser with zero server upload.';
       break;
     case 'daily-challenge':
-      title = `Daily Typing Challenge — Hindi & English Streak Practice | ${TITLE_BRAND}`;
+      title = `Daily Typing Challenge — Free Passage & Streak Practice | ${TITLE_BRAND}`;
       description =
         'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.';
       break;
     case 'passages':
-      title = `Exam Typing Passage Library — Curated Hindi & English Papers | ${TITLE_BRAND}`;
+      title = `Exam Typing Passage Library — Free Practice Passages | ${TITLE_BRAND}`;
       description =
         'Browse and practice curated Hindi (Mangal Unicode) and English typing passages for SSC, MP CPCT, RRB, and High Court exams with 1 to 15-minute timers.';
       break;

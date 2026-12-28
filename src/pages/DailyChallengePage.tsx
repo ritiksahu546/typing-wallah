@@ -249,7 +249,7 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
       <section className="rounded-3xl bg-gradient-to-r from-amber-500 to-orange-600 text-white p-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-black">🏆 Daily Competition</h2>
-          <p className="text-sm text-white/90">Aaj ka passage sabke liye ek hi hai. Guest free khelo; leaderboard ranking sirf server-verified score ki hogi.</p>
+          <p className="text-sm text-white/90">Today's passage is the same for everyone. Guests play free; leaderboard ranking uses server-verified scores only.</p>
         </div>
         <button type="button" onClick={() => onNavigate('leaderboard')} className="px-5 py-2.5 rounded-xl bg-white text-orange-700 font-black text-sm cursor-pointer">Aaj ki Ranking Dekho →</button>
       </section>

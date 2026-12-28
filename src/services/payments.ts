@@ -67,12 +67,12 @@ export async function startProCheckout(planId: string): Promise<CheckoutResult> 
 
   const created = await postJson('/api/payments?action=create-order', session.accessToken, { planId });
   if (!created.data?.ok) {
-    return { status: 'error', message: String(created.data?.reason || 'Checkout shuru nahi ho paya.') };
+    return { status: 'error', message: String(created.data?.reason || 'Checkout could not be started.') };
   }
 
   const loaded = await loadRazorpayCheckout();
   if (!loaded || !window.Razorpay) {
-    return { status: 'error', message: 'Payment window load nahi hua. Internet check karke phir try karo.' };
+    return { status: 'error', message: 'The payment window could not load. Check your internet connection and try again.' };
   }
 
   const order = created.data;
@@ -107,7 +107,7 @@ export async function startProCheckout(planId: string): Promise<CheckoutResult> 
             status: 'error',
             message: String(
               verified.data?.reason ||
-                'Payment ho gaya par verify nahi hua. Payment id sambhal kar rakho.'
+                'Payment completed but verification failed. Please keep your payment ID safe.'
             ),
             paymentId: response.razorpay_payment_id
           });

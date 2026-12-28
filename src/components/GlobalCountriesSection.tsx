@@ -93,10 +93,10 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
             Your Country. Your Exam. Your Success.
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5 max-w-2xl">
-            India ke saath ab {GLOBAL_COUNTRIES.length} international countries ke government
-            typing exams — {internationalExams.length} international profiles, kul{' '}
-            {allExams.length} exams aur {TOTAL_BUILTIN_PASSAGES} passages, sab free practice,
-            bina login.
+            Government typing exams from India and {GLOBAL_COUNTRIES.length} countries
+            worldwide — {internationalExams.length} international profiles,{' '}
+            {allExams.length} exams and {TOTAL_BUILTIN_PASSAGES} passages in total, all free
+            to practice with no sign-up.
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -167,14 +167,14 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
         {selectedExams.length === 0 ? (
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500 dark:text-slate-400">
             {selectedCountry !== 'all'
-              ? `${selectedCountry} me "${countrySearch}" se koi exam nahi mila.`
+              ? `No exam in ${selectedCountry} matched "${countrySearch}".`
               : `No exams matched "${countrySearch}".`}{' '}
             <button
               type="button"
               onClick={() => { setCountrySearch(''); setSelectedCountry('all'); }}
               className="font-bold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
             >
-              Filter clear karo
+              Clear filter
             </button>
           </div>
         ) : null}
@@ -231,9 +231,9 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
           })}
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          Har desh ke exact rules usi ke official advertisement/notice se verify karo — practice
-          benchmark har exam page par saaf likha hai. TypingWallah kisi government body se
-          affiliated nahi hai.
+          Always verify the exact rules in your official advertisement or notice — the practice
+          benchmark is clearly stated on every exam page. TypingWallah is not affiliated with
+          any government body.
         </p>
       </div>
     </section>

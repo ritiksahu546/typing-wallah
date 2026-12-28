@@ -325,7 +325,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Independent Platform Disclaimer & Non-Affiliation Statement:
             </p>
             <p className="leading-relaxed">
-              <strong>Typing Wallah</strong> is an independent educational practice platform and is <strong>NOT</strong> affiliated with, associated with, authorized by, endorsed by, or in any way officially connected with Physics Wallah, MP CPCT (MAP_IT), Staff Selection Commission (SSC), Railway Recruitment Board (RRB), Delhi Police, State High Courts, UPSSSC, or any state or central government department.
+              <strong>Typing Wallah</strong> is an independent educational practice platform and is <strong>NOT</strong> affiliated with, associated with, authorized by, endorsed by, or in any way officially connected with Physics Wallah, MP CPCT (MAP_IT), Staff Selection Commission (SSC), Railway Recruitment Board (RRB), Delhi Police, State High Courts, UPSSSC, or any government department or public body in India or any other country.
             </p>
             <p className="text-[11px] text-slate-300">
               Exam names, syllabi, and marks schemes are referenced purely for informational and mock preparation purposes. Aspirants should always verify official notifications on the respective government recruiting body websites.

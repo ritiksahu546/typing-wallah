@@ -389,7 +389,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (isSupabaseConfigured()) {
       const session = await supabaseSignUp(cleanEmail, pass, cleanName);
       if (!session) {
-        throw new Error('Account ban gaya. Email par aaya confirmation link kholo, phir login karo.');
+        throw new Error('Account created. Open the confirmation link sent to your email, then sign in.');
       }
       await syncSupabaseProfile(session);
       trackEvent('sign_up', { method: 'email', exam_type: targetExam });

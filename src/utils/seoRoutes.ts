@@ -39,7 +39,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/',
     page: 'home',
-    title: `Free Hindi & English Typing Test for Govt Exams | ${TITLE_BRAND}`,
+    title: `Free Typing Test for Government Exams Worldwide | ${TITLE_BRAND}`,
     description: SITE_DEFAULT_DESCRIPTION,
     h1: 'Free Online Typing Test. Prepare for Your Exam.',
     summary:
@@ -51,9 +51,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/typing-test',
     page: 'typing-test',
-    title: `Free Online Typing Test — Hindi & English Govt Exam Practice | ${TITLE_BRAND}`,
+    title: `Free Online Typing Test — Government Exam Practice Worldwide | ${TITLE_BRAND}`,
     description:
-      'Free Hindi (Mangal — Remington GAIL, InScript & Kruti Dev) aur English typing test for MP CPCT, SSC CHSL aur govt exams. 1–15 min timers, live Net WPM, accuracy aur mistake breakdown — bina login practice karo.',
+      'Free typing tests for government exams in India and 40+ countries worldwide — English, Hindi Mangal (Remington GAIL, InScript, Kruti Dev) and native-language practice. 1–15 min timers, live Net WPM, accuracy and mistake breakdown, no sign-up needed.',
     h1: 'Online Government Exam Typing Test Simulator',
     summary:
       'Practice timed English (QWERTY) and Hindi (Mangal Remington GAIL & InScript) typing tests or paste your own custom passage privately in your browser with official Gross WPM, Net WPM, KDPH, and Full/Half mistake evaluation.',
@@ -83,7 +83,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/daily-challenge',
     page: 'daily-challenge',
-    title: `Daily Typing Challenge — Hindi & English Streak Practice | ${TITLE_BRAND}`,
+    title: `Daily Typing Challenge — Free Passage & Streak Practice | ${TITLE_BRAND}`,
     description:
       'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.',
     h1: 'Daily Typing Challenge — 5-Minute Daily Speed Drill',
@@ -99,7 +99,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/passages',
     page: 'passages',
-    title: `Exam Typing Passage Library — Curated Hindi & English Papers | ${TITLE_BRAND}`,
+    title: `Exam Typing Passage Library — Free Practice Passages | ${TITLE_BRAND}`,
     description:
       'Browse and practice curated Hindi (Mangal Unicode) and English typing passages for SSC, MP CPCT, RRB, and High Court exams with 1 to 15-minute timers.',
     h1: 'Exam Typing Passage Library',

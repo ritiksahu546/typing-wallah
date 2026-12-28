@@ -3663,11 +3663,11 @@ async function runTypingEngineTests() {
     for (const seoFile of ['src/utils/seo.ts', 'src/utils/seoRoutes.ts']) {
       const seoSrc = fs.readFileSync(path.resolve(process.cwd(), seoFile), 'utf-8');
       assert.ok(!seoSrc.includes('Apna khud ka Hindi'), `${seoFile} typing-test meta must not be the old custom-passage copy`);
-      assert.ok(seoSrc.includes('Kruti Dev) aur English typing test'), `${seoFile} typing-test meta must be exam-practice copy`);
+      assert.ok(seoSrc.includes('Government Exam Practice Worldwide'), `${seoFile} typing-test meta must be exam-practice copy`);
       assert.ok(!seoSrc.includes('protects Firebase account data'), `${seoFile} privacy meta must not be Firebase-only`);
     }
     const homeSrc41 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    assert.ok(homeSrc41.includes('Kruti Dev Practice Karo'), 'Homepage KrutiDev card must be live, not pending');
+    assert.ok(homeSrc41.includes('Practice Kruti Dev'), 'Homepage KrutiDev card must be live, not pending');
     assert.ok(!homeSrc41.includes('Not yet released'), 'Homepage must not call KrutiDev unreleased');
     assert.equal((homeSrc41.match(/Pending Verify/g) || []).length, 1, 'Only DevLys stays Pending Verify on homepage');
     const engineSrc41 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
@@ -4947,7 +4947,7 @@ async function runTypingEngineTests() {
     assert.ok(css79.includes('linear-gradient(135deg,#3730a3,#4f46e5 45%,#7c3aed)'), 'Prototype hero gradient required');
     assert.ok(css79.includes('linear-gradient(120deg,#b45309,#ea580c 55%,#db2777)'), 'Prototype daily banner gradient required');
     assert.ok(home79.includes('tw-hero') && home79.includes('tw-banner'), 'Homepage must use prototype hero/banner');
-    assert.ok(home79.includes('Type faster.') && home79.includes('Get exam-ready.') && home79.includes('Free Hindi &amp; English Typing Test'), 'SEO H1 text must stay');
+    assert.ok(home79.includes('Type faster.') && home79.includes('Get exam-ready.') && home79.includes('Free Typing Tests for Government Exams Worldwide'), 'Global SEO H1 text must stay');
     assert.ok(global79.includes('Choose your country'), 'Prototype country heading required');
     assert.ok(global79.includes('rounded-[18px]'), 'Prototype card radius required');
     console.log('Test 79 passed: prototype global frontend on live homepage, SEO H1 unchanged');
@@ -5070,9 +5070,9 @@ async function runTypingEngineTests() {
     assert.ok(api85.includes('_daily_'), 'Daily entry date-wise alag ho');
     const lb85 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
     assert.ok(lb85.includes('daily-competition') && lb85.includes('challengeDate === todayIst'), 'Daily ranking aaj ki verified entries hi');
-    assert.ok(lb85.includes('Koi fake entry nahi'), 'Fake entry nahi wala sach page par');
+    assert.ok(lb85.includes('No fake entries'), 'Fake entry nahi wala sach page par');
     const dc85 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/DailyChallengePage.tsx'), 'utf-8');
-    assert.ok(dc85.includes('Daily Competition') && dc85.includes('Guest free khelo'), 'Guest free competition banner');
+    assert.ok(dc85.includes('Daily Competition') && dc85.includes('Guests play free'), 'Guest free competition banner');
     const sim85 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(sim85.includes('challengeDate: dailyChallengeContext?.date'), 'Daily context server tak jaye');
     console.log('Test 85 passed: daily competition, server-verified publish, no fake entries');
@@ -5343,7 +5343,39 @@ async function runTypingEngineTests() {
     assert.equal(GLOBAL_COUNTRIES.length, 41, '41 international countries');
     console.log('Test 95 passed: Major trending exams, 23 verified profiles, 69 passages, 136 exams / 607 passages / 42 desh');
   }
-  console.log('\nAll 95 automated test suites passed successfully!');
+  // Test 96: Global English text — international surfaces English, India exam Hindi rahe
+  {
+    const globalFiles96 = [
+      'index.html',
+      'src/pages/HomePage.tsx',
+      'src/components/GlobalCountriesSection.tsx',
+      'src/pages/CountryPages.tsx',
+      'src/pages/LeaderboardPage.tsx',
+      'src/pages/DailyChallengePage.tsx',
+      'src/components/ResultModal.tsx',
+      'src/components/PastePassageModal.tsx',
+      'src/config/siteConfig.ts',
+      'src/utils/seo.ts',
+      'src/utils/seoRoutes.ts'
+    ];
+    const hinglish96 = ['Aaj Ka Free', 'Roz Ek Naya', 'Sab desh dikhao', 'dikh rahe hain', 'bina login', 'Filter clear karo', 'Share Karo', 'Practice Shuru Karo', 'ke saath ab', 'Apna desh chuno'];
+    for (const file96 of globalFiles96) {
+      const src96 = fs.readFileSync(path.resolve(process.cwd(), file96), 'utf-8');
+      for (const phrase96 of hinglish96) {
+        assert.ok(!src96.includes(phrase96), `${file96} me Hinglish "${phrase96}" nahi hona chahiye (global English)`);
+      }
+    }
+    const home96 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(home96.includes('Free Typing Tests for Government Exams Worldwide'), 'Homepage H1 global English ho');
+    assert.ok(home96.includes('Hindi Mangal'), 'Homepage par Hindi Mangal option phir bhi dikhe');
+    const index96 = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+    assert.ok(index96.includes('Free Typing Test for Government Exams Worldwide'), 'Homepage title global English ho');
+    // India-specific page par Hindi/Hinglish bana rahe
+    const cpct96 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CpctPortalPage.tsx'), 'utf-8');
+    assert.ok(cpct96.includes('Aaj Ka Free Hindi Passage'), 'CPCT (India) page par Hindi text bana rahe');
+    console.log('Test 96 passed: Global English text, India exam Hindi retained');
+  }
+  console.log('\nAll 96 automated test suites passed successfully!');
 
 
 }

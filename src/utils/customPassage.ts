@@ -68,7 +68,7 @@ export function validatePastedPassage(rawText: string): PastedPassageValidation 
       wordCount: 0,
       charCount: 0,
       normalizedText: '',
-      error: 'Kripya apna passage paste karein. Khali text se test shuru nahi ho sakta.'
+      error: 'Please paste your passage. A test cannot start with empty text.'
     };
   }
 
@@ -78,7 +78,7 @@ export function validatePastedPassage(rawText: string): PastedPassageValidation 
       wordCount: splitWords(cleaned).length,
       charCount: cleaned.length,
       normalizedText: cleaned,
-      error: `Passage bahut lamba hai (${cleaned.length.toLocaleString()} characters). Browser storage limit ke liye kripya ${MAX_PASTED_PASSAGE_CHARS.toLocaleString()} characters se kam text paste karein.`
+      error: `Passage is too long (${cleaned.length.toLocaleString()} characters). Please paste text under ${MAX_PASTED_PASSAGE_CHARS.toLocaleString()} characters to stay within the browser storage limit.`
     };
   }
 
@@ -91,7 +91,7 @@ export function validatePastedPassage(rawText: string): PastedPassageValidation 
       wordCount,
       charCount: cleaned.length,
       normalizedText: cleaned,
-      error: `Passage bahut chhota hai (${wordCount} shabd). Practice shuru karne ke liye kam se kam ${MIN_PASTED_PASSAGE_WORDS} shabd paste karein.`
+      error: `Passage is too short (${wordCount} words). Paste at least ${MIN_PASTED_PASSAGE_WORDS} words to start practicing.`
     };
   }
 

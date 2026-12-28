@@ -53,9 +53,10 @@ export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
           Typing Tests by Country
         </h1>
         <p className="text-sm sm:text-base text-indigo-100 max-w-3xl leading-relaxed">
-          Your Country. Your Exam. Your Success. India ke saath {GLOBAL_COUNTRIES.length}{' '}
-          international countries — kul {allExams.length} government typing exam simulators, sab
-          free practice, bina login. Apna desh chuno, uske saare typing exams ek page par milenge.
+          Your Country. Your Exam. Your Success. Government typing exams from India and{' '}
+          {GLOBAL_COUNTRIES.length}{' '}
+          countries worldwide — {allExams.length} government typing exam simulators, all free
+          to practice with no sign-up. Choose your country to see all its typing exams on one page.
         </p>
       </div>
 
@@ -86,9 +87,9 @@ export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
 
       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed inline-flex items-start gap-1.5">
         <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-        Har desh ke exact rules usi ke official advertisement/notice se verify karo — practice
-        benchmark har exam page par saaf likha hai. TypingWallah kisi government body se affiliated
-        nahi hai.
+        Always verify the exact rules in your official advertisement or notice — the practice
+        benchmark is clearly stated on every exam page. TypingWallah is not affiliated with any
+        government body.
       </p>
     </div>
   );
@@ -125,10 +126,9 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
           {country.flag} {country.name} Typing Tests
         </h1>
         <p className="text-sm sm:text-base text-indigo-100 max-w-3xl leading-relaxed">
-          {country.name} ke {exams.length} government typing exam profile
-          {exams.length === 1 ? '' : 's'} — exam-pattern timer, speed benchmark aur mistake
-          scoring ke saath free practice, bina login. Neeche apna exam chuno aur seedha mock test
-          shuru karo.
+          {exams.length} government typing exam profile{exams.length === 1 ? '' : 's'} for{' '}
+          {country.name} — free practice with exam-pattern timers, speed benchmarks and mistake
+          scoring, no sign-up needed. Choose your exam below and start a mock test right away.
         </p>
       </div>
 
@@ -223,9 +223,9 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed inline-flex items-start gap-1.5">
           <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-          Exact rules apne official advertisement/notice se verify karo — jahan koi single national
-          standard nahi hai, wahan benchmark advert/notice-based hai aur exam page par saaf likha
-          hai. TypingWallah kisi government body se affiliated nahi hai.
+          Always verify the exact rules in your official advertisement or notice — where there is no
+          single national standard, the benchmark is based on published adverts and notices and is
+          clearly stated on the exam page. TypingWallah is not affiliated with any government body.
         </p>
       </section>
     </div>

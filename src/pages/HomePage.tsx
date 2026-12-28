@@ -131,12 +131,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               <h1 className="tw-hero-title text-4xl sm:text-6xl font-black text-white leading-[1.12]">
                 Type faster. <span className="tw-hl">Get exam-ready.</span>
                 <span className="block text-lg sm:text-2xl font-bold text-indigo-100 mt-3">
-                  Free Hindi &amp; English Typing Test
+                  Free Typing Tests for Government Exams Worldwide
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-indigo-100/90 leading-relaxed max-w-xl">
-                Free Hindi and English typing practice for CPCT, SSC, Railway and government exams — now with typing exams from {GLOBAL_COUNTRIES.length} countries worldwide.
+                Free typing practice for government exams in India and {GLOBAL_COUNTRIES.length} countries worldwide — English, Hindi Mangal and native-language tests for clerical, court, police and data-entry roles.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -460,11 +460,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                 </div>
                 <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">Kruti Dev Typing</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Kruti Dev 010 layout verified hai — type Kruti style me karo, output saaf Mangal Unicode milega. Converter bhi free hai.
+                  Verified Kruti Dev 010 layout — type in Kruti style and get clean Mangal Unicode output. The converter is free too.
                 </p>
               </div>
               <span className="text-xs font-bold text-amber-700 dark:text-amber-400 inline-flex items-center gap-1 pt-1">
-                Kruti Dev Practice Karo <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                Practice Kruti Dev <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </a>
 
@@ -563,7 +563,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider">
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Aaj Ka Free Passage · {todayChallenge.formattedDate}</span>
+              <span>Today's Free Passage · {todayChallenge.formattedDate}</span>
               {dailyStreak > 0 && (
                 <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold inline-flex items-center gap-1">
                   <Flame className="w-3 h-3 text-amber-400" aria-hidden="true" />
@@ -572,10 +572,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               )}
             </div>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Roz Ek Naya Free Passage — 5-Minute Daily Drill
+              A New Free Passage Every Day — 5-Minute Daily Drill
             </h2>
             <p className="text-sm text-orange-50/95 leading-relaxed">
-              Har din ek naya free Hindi aur English passage, poori free library se date ke hisaab se chuna gaya — bina login, bina paise. Practice karo, streak banao, privacy browser me hi rehti hai.
+              A new free Hindi and English passage every day, picked by date from the full free library — no sign-up, no payment. Practice daily, build your streak, and keep your data private in your browser.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-orange-50">
               <span className="flex items-center gap-1">
@@ -643,14 +643,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
           {selectedCountry !== 'all' && (
             <div className="flex items-center gap-2 text-xs font-bold text-indigo-700 dark:text-indigo-300">
               <span className="px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800">
-                {selectedCountry} ke {filteredExams.length} exams dikh rahe hain
+                Showing {filteredExams.length} exams for {selectedCountry}
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedCountry('all')}
                 className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer"
               >
-                Sab desh dikhao ✕
+                Show all countries ✕
               </button>
             </div>
           )}

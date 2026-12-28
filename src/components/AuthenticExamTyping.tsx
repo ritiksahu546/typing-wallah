@@ -1679,8 +1679,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           )}
 
           {isActive && !isFinished && scoringMode === 'exam' && !isPaused && (
-            <span className="text-[11px] font-semibold text-slate-400" title="Official Exam mode me Pause band hai">
-              Official mode: Pause band
+            <span className="text-[11px] font-semibold text-slate-400" title="Pause is disabled in Official Exam mode">
+              Official mode: Pause disabled
             </span>
           )}
 
@@ -1719,8 +1719,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             aria-pressed={isFocusMode}
             title={
               isFocusMode
-                ? 'Focus Mode band karo (Esc)'
-                : 'Focus Mode: sirf passage, typing box, timer aur stats'
+                ? 'Exit Focus Mode (Esc)'
+                : 'Focus Mode: passage, typing box, timer and stats only'
             }
             className={`px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-bold flex items-center gap-1.5 transition-colors ${
               isFocusMode
@@ -1961,8 +1961,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           role="alert"
         >
           <span>
-            Official Exam mode me test chalte hue {nativeLabels.devanagariLanguage ?? 'Hindi'} layout lock rehta hai. Layout badalna hai to
-            pehle test reset karo.
+            In Official Exam mode the {nativeLabels.devanagariLanguage ?? 'Hindi'} layout stays locked while the test is running. Reset the test first if you want to change it.
           </span>
           <button
             type="button"
@@ -2524,10 +2523,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             role="alertdialog"
             aria-label="Layout change warning"
           >
-            <h3 className="font-bold text-base text-white">Layout badalne se test reset hoga</h3>
+            <h3 className="font-bold text-base text-white">Changing the layout will reset the test</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Abhi type kiya hua text aur counters mit jayenge aur test shuru se chalega. Kya aap
-              phir bhi {nativeLabels.devanagariLanguage ?? 'Hindi'} layout badalna chahte hain?
+              Your typed text and counters will be cleared and the test will restart. Do you still
+              want to change the {nativeLabels.devanagariLanguage ?? 'Hindi'} layout?
             </p>
             <div className="flex justify-end gap-2">
               <button
@@ -2536,7 +2535,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 onClick={cancelLayoutChange}
                 className="px-4 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold"
               >
-                Nahi, test jaari rakho
+                No, keep my test
               </button>
               <button
                 type="button"

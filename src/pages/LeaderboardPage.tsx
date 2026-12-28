@@ -222,12 +222,12 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-2xl font-black">🏆 Daily Competition — {todayIst}</h2>
-            <p className="text-sm text-white/90">Sabke liye aaj ka ek hi passage. Guest bilkul free khelo; ranking me sirf server-verified score aayega (sign-in karke test do). Koi fake entry nahi.</p>
+            <p className="text-sm text-white/90">One passage for everyone today. Guests play completely free; only server-verified scores enter the ranking (sign in to submit yours). No fake entries, ever.</p>
           </div>
-          <button type="button" onClick={() => onNavigate('daily-challenge')} className="px-5 py-2.5 rounded-xl bg-white text-orange-700 font-black text-sm cursor-pointer">Aaj ka Challenge Khelo →</button>
+          <button type="button" onClick={() => onNavigate('daily-challenge')} className="px-5 py-2.5 rounded-xl bg-white text-orange-700 font-black text-sm cursor-pointer">Play Today's Challenge →</button>
         </div>
         {dailyEntries.length === 0 ? (
-          <p className="text-sm bg-white/15 rounded-xl p-3">Aaj abhi koi server-verified entry nahi hai — pehle verified score wale tum ban sakte ho.</p>
+          <p className="text-sm bg-white/15 rounded-xl p-3">No server-verified entry yet today — you could be the first verified score on the board.</p>
         ) : (
           <ol className="space-y-1.5 text-sm">
             {dailyEntries.map((i, idx) => (

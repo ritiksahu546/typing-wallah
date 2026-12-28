@@ -173,7 +173,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
     e.preventDefault();
     const validation = validatePastedPassage(text);
     if (!validation.valid) {
-      setErrorMessage(validation.error || 'Kripya kam se kam 20 shabd paste karein.');
+      setErrorMessage(validation.error || 'Please paste at least 20 words.');
       return;
     }
 
@@ -230,7 +230,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
                 अपना Passage Paste करो
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-400 truncate">
-                Hindi Mangal Unicode ya English text paste karke turant practice karein
+                Paste Hindi Mangal Unicode or English text and start practicing instantly
               </p>
             </div>
           </div>
@@ -429,7 +429,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
               <div className="flex items-center gap-2 min-w-0">
                 <FileUp className="w-4 h-4 text-blue-400 shrink-0" aria-hidden="true" />
                 <span className="text-slate-300 truncate text-[11px] sm:text-xs">
-                  Ya direct file upload karein (.txt, .docx, .pdf):
+                  Or upload a file directly (.txt, .docx, .pdf):
                 </span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -470,7 +470,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
                   htmlFor="paste-passage-textarea"
                   className="text-[11px] font-bold uppercase tracking-wider text-slate-300"
                 >
-                  Apna Text Yahan Paste Karein ({language === 'hindi' ? 'Hindi Mangal Unicode' : 'English'})
+                  Paste Your Text Here ({language === 'hindi' ? 'Hindi Mangal Unicode' : 'English'})
                 </label>
                 <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums">
                   <span
@@ -482,7 +482,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
                     }`}
                   >
                     {meetsMinWords && <CheckCircle2 className="w-3 h-3" aria-hidden="true" />}
-                    {liveWordCount} shabd
+                    {liveWordCount} words
                   </span>
                   <span className="text-slate-500 hidden sm:inline">
                     {liveCharCount.toLocaleString()} chars
@@ -503,7 +503,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
 
               {autoDetectedHindi && (
                 <p className="text-[11px] text-amber-300">
-                  Devanagari Unicode text detect hua — language automatically Hindi Mangal par set kar di gayi hai.
+                  Devanagari Unicode text detected — language has been set to Hindi Mangal automatically.
                 </p>
               )}
 
@@ -546,7 +546,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
               >
                 <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
                 <span>
-                  Privacy Note: Aapka paste kiya hua text sirf aapke browser (localStorage) me save hota hai — server par nahi bheja jata.
+                  Privacy Note: Your pasted text is saved only in your browser (localStorage) — it is never sent to a server.
                 </span>
               </p>
             </div>
@@ -568,7 +568,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
               className="w-full sm:w-auto px-6 py-2.5 sm:py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current text-amber-300" aria-hidden="true" />
-              <span>Practice Shuru Karo</span>
+              <span>Start Practice</span>
             </button>
           </div>
         </form>

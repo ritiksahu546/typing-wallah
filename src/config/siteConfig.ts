@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Typing Wallah';
 export const SITE_TAGLINE = 'Practice Smart. Type Fast. Crack Your Exam.';
 export const SITE_DEFAULT_DESCRIPTION =
-  'Free Hindi (Mangal Remington GAIL & InScript) and English typing test platform for MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and High Court exams.';
+  'Free typing test platform for government exams in India and 40+ countries worldwide — English, Hindi Mangal and native-language practice, no sign-up needed.';
 
 export const PRIMARY_PRODUCTION_DOMAIN = 'https://www.typingwallah.co.in';
 export const SITE_THEME_COLOR = '#2563eb';
@@ -9,7 +9,7 @@ export const SITE_OG_IMAGE_PATH = '/og-image.png';
 export const SITE_OG_IMAGE_WIDTH = 1200;
 export const SITE_OG_IMAGE_HEIGHT = 630;
 export const SITE_OG_IMAGE_ALT =
-  'Typing Wallah — Free Hindi & English Typing Test for CPCT, SSC, and RRB Exams';
+  'TypingWallah — Free Typing Test for Government Exams Worldwide';
 
 function normalizeBaseUrl(raw?: string): string {
   if (!raw || typeof raw !== 'string') return '';
