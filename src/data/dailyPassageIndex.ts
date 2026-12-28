@@ -2327,5 +2327,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 354,
     "isPro": false
+  },
+  {
+    "id": "philippines-clerk-eng-01",
+    "title": "The Government Clerk and Encoder",
+    "language": "english",
+    "examId": "philippines-govt-clerk",
+    "targetExams": [
+      "philippines-govt-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 241,
+    "isPro": false
+  },
+  {
+    "id": "philippines-clerk-eng-02",
+    "title": "Records, Queues and Accuracy",
+    "language": "english",
+    "examId": "philippines-govt-clerk",
+    "targetExams": [
+      "philippines-govt-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 243,
+    "isPro": false
+  },
+  {
+    "id": "philippines-clerk-eng-03",
+    "title": "Five Minutes at Thirty Five Words",
+    "language": "english",
+    "examId": "philippines-govt-clerk",
+    "targetExams": [
+      "philippines-govt-clerk"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 263,
+    "isPro": false
+  },
+  {
+    "id": "philippines-bpo-eng-01",
+    "title": "The BPO Agent at the Keyboard",
+    "language": "english",
+    "examId": "philippines-bpo",
+    "targetExams": [
+      "philippines-bpo"
+    ],
+    "category": "Syllabus",
+    "domain": "Customer Support",
+    "wordCount": 236,
+    "isPro": false
+  },
+  {
+    "id": "philippines-bpo-eng-02",
+    "title": "Chat, Email and Clear Notes",
+    "language": "english",
+    "examId": "philippines-bpo",
+    "targetExams": [
+      "philippines-bpo"
+    ],
+    "category": "Syllabus",
+    "domain": "Customer Support",
+    "wordCount": 238,
+    "isPro": false
+  },
+  {
+    "id": "philippines-bpo-eng-03",
+    "title": "Five Minutes at Forty Words",
+    "language": "english",
+    "examId": "philippines-bpo",
+    "targetExams": [
+      "philippines-bpo"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 285,
+    "isPro": false
   }
 ];

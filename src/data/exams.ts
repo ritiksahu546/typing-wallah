@@ -1489,4 +1489,96 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     ],
     relatedExams: ['australia-aps-admin', 'uk-police-call-handler', 'sri-lanka-stenographer']
   }
+  ,
+  'philippines-govt-clerk': {
+    id: 'philippines-govt-clerk',
+    name: 'Philippines Govt Clerk',
+    fullName: 'Philippines Government Clerk / Encoder Typing Assessment (Agency Hiring)',
+    shortTag: 'Philippines Clerk',
+    slug: 'philippines-govt-clerk',
+    conductedBy: 'Individual Philippine agencies and local government units (CSC exam itself has no typing module)',
+    category: 'international',
+    state: 'Philippines',
+    posts: ['Clerk', 'Administrative Aide', 'Encoder', 'Data Encoder'],
+    typingRequired: true,
+    skillTestType: 'Agency Clerical Typing Assessment: Commonly 30-40 WPM Where Tested (5-Minute Practice Format)',
+    overview:
+      'Ninth international country on TypingWallah. The Philippine Civil Service Examination has no typing module at either professional or sub professional level, so there is no single national typing exam for government clerks. Individual agencies and local government units sometimes test typing during their own hiring for clerk, administrative aide, and encoder posts, and where they do, the usual range is thirty to forty words per minute in English, with data encoders sometimes measured in keystrokes per hour instead. Practice here uses a five minute English format against a thirty five words per minute benchmark with ninety five percent accuracy. Always verify whether typing is tested, and at what speed, in the vacancy notice for your exact post.',
+    qualifyingEnglishWpm: 35,
+    durationMinutes: 5,
+    accuracyRequirement: 'Agency-tested speed commonly 30-40 WPM where tested (CSC exam itself has no typing module); practice benchmark here is 35 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 35 WPM benchmark)',
+    passageType: 'Government Records, Frontline Service and Encoding (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://csc.gov.ph',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'The Civil Service Examination itself has no typing module',
+      'Agencies and local government units may test typing for clerk and encoder hiring',
+      'Where tested, the usual range is 30 to 40 words per minute in English',
+      'English 5-minute practice at the 35 WPM benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 35 WPM means about 175 clean words.',
+      'Keep accuracy at ninety five percent or better; one wrong digit can reject a record.',
+      'Aim for 40 clean WPM in practice so 35 stays safe under assessment pressure.',
+      'Verify whether typing is tested at all in your vacancy notice; agencies differ.'
+    ],
+    faqs: [
+      { question: 'Does the Philippine Civil Service Exam have a typing test?', answer: 'No. Neither the professional nor the sub professional Career Service Examination includes typing. Some agencies test typing separately during hiring for clerk and encoder posts.' },
+      { question: 'What typing speed do Philippine government clerk posts need?', answer: 'Where an agency tests typing, the usual range is thirty to forty words per minute in English. The vacancy notice for the exact post is the authority.' },
+      { question: 'Is there one official Philippines clerk typing exam?', answer: 'No. Each agency and local government unit hires through its own process. This page is independent practice against a thirty five words per minute benchmark.' },
+      { question: 'Is TypingWallah affiliated with the Civil Service Commission?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official vacancy notice.' }
+    ],
+    relatedExams: ['philippines-bpo', 'australia-aps-admin', 'usa-federal-clerk']
+  },
+  'philippines-bpo': {
+    id: 'philippines-bpo',
+    name: 'Philippines BPO',
+    fullName: 'Philippines BPO / Call Centre Typing Screen (Employer Hiring)',
+    shortTag: 'Philippines BPO',
+    slug: 'philippines-bpo',
+    conductedBy: 'Individual BPO and call centre employers (no single industry standard)',
+    category: 'international',
+    state: 'Philippines',
+    posts: ['Customer Service Representative', 'Chat Support Agent', 'Email Support Agent', 'Data Entry Associate'],
+    typingRequired: true,
+    skillTestType: 'Employer Typing Screen: Voice 30-35 WPM, Chat/Email 40-50 WPM Commonly (5-Minute Practice Format)',
+    overview:
+      'Ninth international country on TypingWallah. The Philippines is one of the largest BPO and call centre markets in the world, and a typing screen is a routine step in hiring, but there is no single industry standard and no national BPO typing exam. Each company and each account sets its own passing score. Voice accounts commonly accept thirty to thirty five words per minute, chat and email support commonly ask forty to fifty, and data entry posts state thirty five to fifty with high accuracy. Employer screens are often short, sometimes one to three minutes. Practice here uses a five minute English format against a forty words per minute benchmark with ninety five percent accuracy to build stamina above most entry screens. Always ask the recruiter for the exact speed and test length for your account.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'Employer-screened speed commonly 30-35 WPM voice, 40-50 WPM chat/email, 35-50 WPM data entry; practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Customer Support, Chat, Email and Data Entry (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.ibpap.org',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single industry standard; each company and account sets its own passing score',
+      'Voice accounts commonly accept 30 to 35 words per minute',
+      'Chat and email support commonly ask 40 to 50; data entry states 35 to 50',
+      'English 5-minute practice at the 40 WPM benchmark is live here; real screens are often shorter'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; quality review counts mistakes.',
+      'Aim for 45 clean WPM in practice so 40 stays safe on a busy shift.',
+      'Ask the recruiter for the exact speed and test length; accounts differ.'
+    ],
+    faqs: [
+      { question: 'What typing speed do Philippine BPO jobs need?', answer: 'It depends on the account. Voice roles commonly accept thirty to thirty five words per minute, chat and email support commonly ask forty to fifty, and data entry posts state thirty five to fifty with high accuracy.' },
+      { question: 'Is there one official Philippines BPO typing exam?', answer: 'No. Each company and account runs its own hiring screen, often one to three minutes. This page is independent practice against a forty words per minute benchmark.' },
+      { question: 'How long is a BPO typing test?', answer: 'Employer screens are often short, sometimes one to three minutes. Practising full five minute passages builds stamina so short screens feel easier.' },
+      { question: 'Is TypingWallah affiliated with any BPO company?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the exact requirement with your recruiter.' }
+    ],
+    relatedExams: ['philippines-govt-clerk', 'uk-police-call-handler', 'canada-federal-secretary']
+  }
 };
+

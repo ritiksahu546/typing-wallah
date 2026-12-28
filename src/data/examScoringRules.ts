@@ -537,6 +537,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-published speed 50-80 WPM with very high accuracy; no single national test; verify your position description.',
     qualifyingSource: 'site_standard'
+  },
+  'philippines-govt-clerk': {
+    examId: 'philippines-govt-clerk',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Agency vacancy notices (CSC exam itself has no typing module) — verify your exact post',
+    sourceReference: 'No single national test; CSC Career Service Examination has no typing module, agencies/LGUs that test clerk and encoder hiring commonly use 30-40 WPM; practice benchmark here is 35 WPM at 95 percent accuracy over 5 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; agencies set speed and format, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 35 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Agency-tested speed commonly 30-40 WPM where tested; CSC exam itself has no typing module; verify your vacancy notice.',
+    qualifyingSource: 'site_standard'
+  },
+  'philippines-bpo': {
+    examId: 'philippines-bpo',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Employer hiring screens — ask your recruiter for the exact account figure',
+    sourceReference: 'No single industry standard; voice accounts commonly 30-35 WPM, chat/email 40-50 WPM, data entry posts 35-50 WPM; practice benchmark here is 40 WPM at 95 percent accuracy over 5 minutes (real screens often 1-3 minutes)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; employers set speed, accuracy and test length, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); quality review counts spelling strictly.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-screened speed commonly 30-50 WPM by account type; no single industry standard; verify with your recruiter.',
+    qualifyingSource: 'site_standard'
   }
 };
 

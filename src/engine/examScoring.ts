@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 27 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 29 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -46,7 +46,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'uk-nhs-medical-secretary': 'UK NHS Medical Secretary (Trust Person Specification): commonly 50-60 WPM, often audio typing; no single national test, practice benchmark 50 WPM at 95 percent accuracy',
   'uk-police-call-handler': 'UK Police Call Handler (Force Selection): published figures commonly 26-35 WPM, sometimes with accuracy condition; no single national test, practice benchmark 35 WPM at 90 percent accuracy',
   'australia-aps-admin': 'Australia APS Admin (Agency Selection): most APS roles do not test typing, admin roles that do commonly expect 40-60 WPM in the APSJobs job pack; no single national test, practice benchmark 40 WPM at 95 percent accuracy',
-  'australia-court-transcription': 'Australia Court Transcription (Court/Contractor Selection): SA Audio Reporter 70-80 WPM at 98 percent accuracy, NSW Sound Reporter minimum 50 WPM, contractors commonly 75 WPM; no single national test, practice benchmark 70 WPM at 98 percent accuracy'
+  'australia-court-transcription': 'Australia Court Transcription (Court/Contractor Selection): SA Audio Reporter 70-80 WPM at 98 percent accuracy, NSW Sound Reporter minimum 50 WPM, contractors commonly 75 WPM; no single national test, practice benchmark 70 WPM at 98 percent accuracy',
+  'philippines-govt-clerk': 'Philippines Govt Clerk (Agency Hiring): CSC exam itself has no typing module, agencies/LGUs that test clerk and encoder hiring commonly use 30-40 WPM; practice benchmark 35 WPM at 95 percent accuracy',
+  'philippines-bpo': 'Philippines BPO (Employer Screen): no single industry standard, voice 30-35 WPM, chat/email 40-50 WPM, data entry 35-50 WPM; practice benchmark 40 WPM at 95 percent accuracy'
 };
 
 export interface DetailedMistakes {
@@ -1028,6 +1030,31 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the ${isAps ? 'APS administration' : 'court transcription'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact ${isAps ? 'APSJobs job information pack' : 'position description'}; there is no single national test.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact ${isAps ? 'APSJobs job information pack' : 'position description'}.`;
+      break;
+    }
+
+    case 'philippines-govt-clerk':
+    case 'philippines-bpo': {
+      // Philippines has no single national typing exam for either
+      // track. The CSC Career Service Examination has no typing
+      // module; agencies/LGUs that test clerk and encoder hiring
+      // commonly use 30-40 WPM. BPO hiring has no industry standard:
+      // voice 30-35, chat/email 40-50, data entry 35-50 WPM.
+      // Benchmarks here are site standards.
+      const isClerk = examId === 'philippines-govt-clerk';
+      const reqSpeed = isClerk ? 35 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isClerk
+        ? 'Philippines Govt Clerk (35 WPM Benchmark, 95 Percent Accuracy, 5-Minute Practice)'
+        : 'Philippines BPO (40 WPM Benchmark, 95 Percent Accuracy, 5-Minute Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsPh = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsPh / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the ${isClerk ? 'government clerk' : 'BPO'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact ${isClerk ? 'vacancy notice; the CSC exam itself has no typing module' : 'account requirement with your recruiter; there is no single industry standard'}.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact ${isClerk ? 'vacancy notice' : 'account requirement'}.`;
       break;
     }
 

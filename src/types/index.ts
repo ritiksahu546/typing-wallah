@@ -46,7 +46,9 @@ export type ExamId =
   | 'uk-nhs-medical-secretary'
   | 'uk-police-call-handler'
   | 'australia-aps-admin'
-  | 'australia-court-transcription';
+  | 'australia-court-transcription'
+  | 'philippines-govt-clerk'
+  | 'philippines-bpo';
 
 export interface ExamInfo {
   id: ExamId;
