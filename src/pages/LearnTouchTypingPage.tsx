@@ -852,7 +852,7 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
             }}
             className="text-blue-700 dark:text-blue-400 hover:underline"
           >
-            All 15 Government Exam Simulators
+            All 16 Government Exam Simulators
           </a>
           <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">•</span>
           <a

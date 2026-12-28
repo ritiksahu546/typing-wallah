@@ -369,7 +369,7 @@ export function getPageSeoMetadata(
       break;
     case 'exams':
     case 'seo-page':
-      title = `Government Exam Typing Tests (15 Exam Simulators) | ${TITLE_BRAND}`;
+      title = `Government Exam Typing Tests (16 Exam Simulators) | ${TITLE_BRAND}`;
       description =
         'Practice official typing speed cutoffs and error rules for 15 Indian government exams including MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and Courts.';
       break;

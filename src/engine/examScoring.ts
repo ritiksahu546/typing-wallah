@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 15 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 16 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -34,7 +34,8 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'delhi-police-hcm': 'Delhi Police HCM (Official 25-Mark Brackets): >=30 WPM (Eng) / >=25 WPM (Hin); up to 25 merit marks at 50+ WPM',
   upsssc: 'UPSSSC Jr Asst (Official Cutoffs): >=30 WPM (Eng) & >=25 WPM (Hin) in 5-min sessions, >=85% accuracy',
   'state-gov': 'State Secretariat & Ministerial (Site Standard): >=30 WPM (Eng) / >=25 WPM (Hin), <=8% error limit',
-  'autonomous-inst': 'AIIMS & Autonomous JAA (Site Standard NTA Pattern): >=35 WPM (10,500 KDPH Eng) / >=30 WPM (Hin), <=7% error'
+  'autonomous-inst': 'AIIMS & Autonomous JAA (Site Standard NTA Pattern): >=35 WPM (10,500 KDPH Eng) / >=30 WPM (Hin), <=7% error',
+  'nepal-lok-sewa': 'Nepal Lok Sewa (Official Syllabus): Correct WPM = (Typed - Wrong Words) / 5 min; full marks 25 Devanagari / 30 English correct WPM'
 };
 
 export interface DetailedMistakes {
@@ -847,6 +848,20 @@ export function calculateExamScore(
           ? `Not Qualified: Net speed of ${netWpm} WPM (${kdph} KDPH) is below target of ${reqSpeed} WPM (${targetKdphValue} KDPH).`
           : `Not Qualified: Mistake rate (${mistakePercentage}%) exceeds permitted ${maxAllowedErrorPercent}% ceiling.`;
       }
+      break;
+    }
+
+    case 'nepal-lok-sewa': {
+      // Nepal Lok Sewa Aayog: Correct WPM = (Total Typed - Wrong Words) / Minutes
+      scoringFormulaName = 'Nepal Lok Sewa Correct WPM (Full Marks 25 Devanagari / 30 English)';
+      const reqSpeed = language === 'hindi' ? 25 : 30;
+      targetSpeed = reqSpeed;
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed;
+      qualificationReason = isQualified
+        ? `Full-marks speed! Correct speed of ${netWpm} WPM meets the Lok Sewa full-marks target (>= ${reqSpeed} correct WPM).`
+        : `Correct speed ${netWpm} WPM. Lok Sewa marks rise with correct WPM; full marks at ${reqSpeed} correct WPM in 5 minutes.`;
       break;
     }
 

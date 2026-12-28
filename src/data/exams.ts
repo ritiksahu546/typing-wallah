@@ -819,5 +819,70 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       }
     ],
     relatedExams: ['ssc-chsl', 'dsssb']
+  },
+
+  'nepal-lok-sewa': {
+    id: 'nepal-lok-sewa',
+    name: 'Nepal Lok Sewa',
+    fullName: 'Nepal Lok Sewa Aayog (Public Service Commission) Kharidar / Nayab Subba / Computer Operator Typing Test',
+    shortTag: 'Lok Sewa',
+    slug: 'nepal-lok-sewa',
+    conductedBy: 'Lok Sewa Aayog, Nepal (Public Service Commission)',
+    category: 'international',
+    state: 'Nepal',
+    posts: [
+      'Kharidar (Non-Gazetted Second Class)',
+      'Nayab Subba (Non-Gazetted First Class)',
+      'Computer Operator',
+      'Assistant Computer Operator'
+    ],
+    typingRequired: true,
+    skillTestType: 'Computer Skill Test (Devanagari Nepali & English Typing, 5 Minutes Each)',
+    overview:
+      'First international exam on TypingWallah. Nepal Lok Sewa Aayog skill tests for Kharidar and Nayab Subba include Devanagari typing of a 150-word text in 5 minutes and English typing of a 200-word text in 5 minutes. Correct words per minute decide the marks: full marks at 25 correct WPM in Devanagari and 30 correct WPM in English. Computer Operator posts use longer texts (Devanagari 200 words, English 225 words, 5 minutes each). Always verify the pattern in your own vacancy notice and syllabus at psc.gov.np.',
+    qualifyingHindiWpm: 25,
+    qualifyingEnglishWpm: 30,
+    durationMinutes: 5,
+    accuracyRequirement: 'Marks by correct words per minute: Devanagari full marks (2.5) at 25+ correct WPM, English full marks (2.5) at 30+ correct WPM (Kharidar/Nayab Subba); wrong words are deducted',
+    supportedKeyboards: ['standard', 'remington_gail', 'inscript'],
+    scoringMethod: 'Correct WPM = (Total Words Typed - Wrong Words) / 5 Minutes; marks follow the official Lok Sewa table',
+    passageType: 'Public Administration, Computer Skills, Agriculture, Environment (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://psc.gov.np',
+    notificationDate: '2024-07-04',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Kharidar / Nayab Subba: Devanagari 150 words in 5 minutes (2.5 marks), English 200 words in 5 minutes (2.5 marks)',
+      'Full marks at 25 correct WPM (Devanagari) and 30 correct WPM (English); marks start at 5 / 6 correct WPM',
+      'Computer Operator: Devanagari 200 words and English 225 words, 5 minutes each',
+      'Correct WPM = (total words typed - wrong words) / 5; punctuation counts',
+      'Practice here in Devanagari Unicode (Remington GAIL / InScript layouts); if your centre uses Preeti, also practise that layout before the exam'
+    ],
+    instructions: [
+      'Accuracy before speed: a wrong word is deducted from your total, so clean typing scores more than fast careless typing.',
+      'Type every punctuation mark exactly as given, including the Devanagari danda.',
+      'Practise 5-minute sprints in both Nepali and English; both sections carry marks.',
+      'Verify layout (Preeti or Unicode) and pattern from your vacancy notice; provincial commissions may differ.'
+    ],
+    faqs: [
+      {
+        question: 'What is the Lok Sewa Kharidar typing test pattern?',
+        answer: 'Devanagari typing of a 150-word text in 5 minutes and English typing of a 200-word text in 5 minutes, each worth 2.5 marks in the computer skill test. Full marks need 25 correct WPM in Devanagari and 30 correct WPM in English.'
+      },
+      {
+        question: 'How is Lok Sewa typing speed calculated?',
+        answer: 'Correct words per minute = (total words typed minus wrong words) divided by 5 minutes. Marks follow the official table, starting at 5 correct WPM in Devanagari and 6 in English.'
+      },
+      {
+        question: 'Which keyboard layout should I practise for Lok Sewa?',
+        answer: 'The syllabus says Devanagari typing without naming one layout. Many centres use Preeti, others Unicode. TypingWallah practises Devanagari Unicode with Remington GAIL and InScript layouts; check your notice and also practise Preeti if your centre uses it.'
+      },
+      {
+        question: 'Is TypingWallah affiliated with Lok Sewa Aayog?',
+        answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules, dates and pattern at psc.gov.np and in your vacancy notice.'
+      }
+    ],
+    relatedExams: ['cpct', 'upsssc', 'state-gov']
   }
 };

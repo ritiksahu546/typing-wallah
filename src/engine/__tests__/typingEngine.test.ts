@@ -1247,7 +1247,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 44, 'Expected 44 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 46, 'Expected 46 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1809,7 +1809,7 @@ async function runTypingEngineTests() {
 
     // 3. FAQPage JSON-LD emitted for all 15 exam pages + CPCT portal
     const examIds = Object.keys(EXAMS_DATA) as Array<keyof typeof EXAMS_DATA>;
-    assert.equal(examIds.length, 15, 'Expected 15 exam profiles in EXAMS_DATA');
+    assert.equal(examIds.length, 16, 'Expected 16 exam profiles in EXAMS_DATA');
     for (const examId of examIds) {
       const payload = buildSeoJsonLdPayload({
         page: 'exam-detail',
@@ -2469,7 +2469,7 @@ async function runTypingEngineTests() {
 
     // E. Technical SEO, Routes & Prerendering
     assert.equal(STATIC_PUBLIC_ROUTES.length, 25, 'STATIC_PUBLIC_ROUTES must have 25 static routes (including /lessons)');
-    assert.equal(getAllPublicSeoRoutes().length, 44, 'getAllPublicSeoRoutes must return 44 public routes (25 static + 15 exams + 4 blogs)');
+    assert.equal(getAllPublicSeoRoutes().length, 46, 'getAllPublicSeoRoutes must return 46 public routes (26 static + 16 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -3001,8 +3001,8 @@ async function runTypingEngineTests() {
     );
 
     // E. Expanded original passage library integrity (113 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 113, 'Expanded library must have 113 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 113, 'All passage IDs must be unique');
+    assert.equal(PASSAGES_DATA.length, 119, 'Expanded library must have 119 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 119, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3607,7 +3607,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 113, 'Homepage passage count must be the real 113');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 119, 'Homepage passage count must be the real 119');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -3619,7 +3619,7 @@ async function runTypingEngineTests() {
     assert.ok(navbarSrc40.includes('id="dropdown-tool-free-pdfs"'), 'Free Typing PDFs must be in the main Tools menu');
     assert.ok(navbarSrc40.includes('id="mobile-nav-free-pdfs"'), 'Free Typing PDFs must be in the mobile menu');
     assert.ok(navbarSrc40.includes("makeLinkProps('pdf-library')"), 'PDF menu links must route to pdf-library');
-    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 113, PDF in main menu');
+    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 119, PDF in main menu');
   }
 
   {
@@ -3664,7 +3664,29 @@ async function runTypingEngineTests() {
     console.log('✓ Test 42 passed: Focus Mode toggle, stats strip, Esc exit, persisted preference');
   }
 
-  console.log('\nAll 42 automated test suites passed successfully!');
+
+  {
+    // 43. Nepal Lok Sewa: pehla international exam (Global Phase 1)
+    const nepal = EXAMS_DATA['nepal-lok-sewa'];
+    assert.ok(nepal, 'Nepal Lok Sewa exam profile must exist');
+    assert.equal(nepal.category, 'international');
+    assert.equal(nepal.durationMinutes, 5, 'Lok Sewa typing sections are 5 minutes');
+    assert.equal(nepal.qualifyingHindiWpm, 25, 'Devanagari full-marks speed is 25 correct WPM');
+    assert.equal(nepal.qualifyingEnglishWpm, 30, 'English full-marks speed is 30 correct WPM');
+    assert.ok(nepal.officialSource.includes('psc.gov.np'), 'Official source must be psc.gov.np');
+    const nepalPassages = PASSAGES_DATA.filter((p) => p.examId === 'nepal-lok-sewa');
+    assert.equal(nepalPassages.length, 6, 'Nepal batch must have 6 original passages');
+    assert.equal(nepalPassages.filter((p) => p.language === 'hindi').length, 4, '4 Nepali Devanagari passages');
+    assert.equal(nepalPassages.filter((p) => p.language === 'english').length, 2, '2 English passages');
+    for (const p of nepalPassages) {
+      assert.ok(p.wordCount >= 120, `Nepal passage ${p.id} must be exam-length (>=120 words), got ${p.wordCount}`);
+      assert.ok(!p.isPro, 'Nepal passages must be free (guest-first differentiator)');
+    }
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/exam/nepal-lok-sewa'), 'Nepal exam SEO route must exist');
+    console.log('✓ Test 43 passed: Nepal Lok Sewa profile, 6 original passages, SEO route');
+  }
+
+  console.log('\nAll 43 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {

@@ -1762,5 +1762,85 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 458,
     "isPro": false
+  },
+  {
+    "id": "nepal-nep-01",
+    "title": "Nepali: सार्वजनिक सेवा र नागरिकको विश्वास",
+    "language": "hindi",
+    "examId": "nepal-lok-sewa",
+    "targetExams": [
+      "nepal-lok-sewa"
+    ],
+    "category": "Syllabus",
+    "domain": "सार्वजनिक प्रशासन",
+    "wordCount": 148,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-02",
+    "title": "Nepali: कम्प्युटर अपरेटरको दैनिक काम",
+    "language": "hindi",
+    "examId": "nepal-lok-sewa",
+    "targetExams": [
+      "nepal-lok-sewa"
+    ],
+    "category": "Syllabus",
+    "domain": "कम्प्युटर सीप",
+    "wordCount": 148,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-03",
+    "title": "Nepali: कृषि र ग्रामीण जीवन",
+    "language": "hindi",
+    "examId": "nepal-lok-sewa",
+    "targetExams": [
+      "nepal-lok-sewa"
+    ],
+    "category": "Syllabus",
+    "domain": "कृषि",
+    "wordCount": 143,
+    "isPro": false
+  },
+  {
+    "id": "nepal-nep-04",
+    "title": "Nepali: वातावरण संरक्षण र पर्यटन",
+    "language": "hindi",
+    "examId": "nepal-lok-sewa",
+    "targetExams": [
+      "nepal-lok-sewa"
+    ],
+    "category": "Syllabus",
+    "domain": "वातावरण",
+    "wordCount": 145,
+    "isPro": false
+  },
+  {
+    "id": "nepal-eng-01",
+    "title": "Office Correspondence for Lok Sewa",
+    "language": "english",
+    "examId": "nepal-lok-sewa",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Work",
+    "wordCount": 183,
+    "isPro": false
+  },
+  {
+    "id": "nepal-eng-02",
+    "title": "Digital Services and Public Trust",
+    "language": "english",
+    "examId": "nepal-lok-sewa",
+    "targetExams": [
+      "nepal-lok-sewa",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Governance",
+    "wordCount": 172,
+    "isPro": false
   }
 ];

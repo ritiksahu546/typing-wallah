@@ -14,7 +14,8 @@ export type ExamCategory =
   | 'state_gov'
   | 'courts'
   | 'delhi'
-  | 'autonomous';
+  | 'autonomous'
+  | 'international';
 
 export type ExamStatus = 'Active' | 'Archived' | 'Verification Required';
 
@@ -33,7 +34,8 @@ export type ExamId =
   | 'bssc-bihar'
   | 'dsssb'
   | 'state-gov'
-  | 'autonomous-inst';
+  | 'autonomous-inst'
+  | 'nepal-lok-sewa';
 
 export interface ExamInfo {
   id: ExamId;

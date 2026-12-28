@@ -303,7 +303,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (15 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (16 Exam Simulators) | ${TITLE_BRAND}`,
     description:
       'Practice official typing speed cutoffs and error rules for 15 Indian government exams including MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, and Courts.',
     h1: 'Government Typing Exam Simulators',
@@ -498,7 +498,7 @@ export function buildExamSeoDescription(examId: ExamId): string {
   }
   const speedParts: string[] = [];
   if (exam.qualifyingEnglishWpm) speedParts.push(`English ${exam.qualifyingEnglishWpm} WPM`);
-  if (exam.qualifyingHindiWpm) speedParts.push(`Hindi ${exam.qualifyingHindiWpm} WPM`);
+  if (exam.qualifyingHindiWpm) speedParts.push(`${exam.id === 'nepal-lok-sewa' ? 'Devanagari (Nepali)' : 'Hindi'} ${exam.qualifyingHindiWpm} WPM`);
   const speedSummary = speedParts.length > 0 ? speedParts.join(' & ') : `${exam.durationMinutes}-minute skill test`;
   const errorSummary =
     exam.allowedErrorPercent !== undefined

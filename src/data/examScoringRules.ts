@@ -33,7 +33,7 @@ export interface ExamScoringRuleSpec {
 }
 
 /**
- * Per-Exam Scoring Fidelity Matrix for all 15 Government Exam Simulators.
+ * Per-Exam Scoring Fidelity Matrix for all 16 Government Exam Simulators.
  *
  * Honesty Principle:
  * - Rules explicitly published in official recruitment notifications / rulebooks
@@ -333,6 +333,23 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: '≥ 35 Net WPM (English) / ≥ 30 Net WPM (Hindi) with ≤ 7% error cutoff (Site Standard).',
     qualifyingSource: 'site_standard'
+  },
+  'nepal-lok-sewa': {
+    examId: 'nepal-lok-sewa',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Lok Sewa Aayog Syllabus Pattern (psc.gov.np)',
+    sourceReference: 'Lok Sewa Aayog Kharidar/Nayab Subba syllabus (approved 4 July 2024) and Computer Operator syllabus (psc.gov.np); verify your vacancy notice',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; confirm centre software rules from your notice.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'A wrong word is deducted from total words typed before dividing by 5 minutes; missing punctuation makes the word incorrect.',
+    halfMistakeRule: 'No half mistakes in the Lok Sewa table: speed is correct words per minute.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Correct WPM = (Total Words Typed - Wrong Words) / 5 Minutes.',
+    netWpmSource: 'official',
+    qualifyingSummary: 'Kharidar/Nayab Subba: Devanagari 150 words / 5 min, full marks at 25 correct WPM; English 200 words / 5 min, full marks at 30 correct WPM. Computer Operator texts are longer (200 / 225 words).',
+    qualifyingSource: 'official'
   }
 };
 

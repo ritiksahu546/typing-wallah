@@ -25,7 +25,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
   onNavigate
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterType, setFilterType] = useState<'all' | 'central' | 'state' | 'court'>('all');
+  const [filterType, setFilterType] = useState<'all' | 'central' | 'state' | 'court' | 'international'>('all');
 
   const exams = Object.values(EXAMS_DATA).filter((e) => {
     const matchesSearch =
@@ -61,6 +61,9 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
         (e.category === 'courts' || e.id.includes('court') || e.id.includes('hc') || e.id.includes('supreme'))
       );
     }
+    if (filterType === 'international') {
+      return matchesSearch && e.category === 'international';
+    }
     return matchesSearch;
   });
 
@@ -85,14 +88,14 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
         </h1>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-          Select any official central or state government typing recruitment examination to view its syllabus, qualifying WPM requirements, and launch dedicated mock tests.
+          Select any official central, state or international government typing recruitment examination to view its syllabus, qualifying WPM requirements, and launch dedicated mock tests.
         </p>
       </div>
 
       {/* Filter and Search Bar */}
       <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-bold w-full md:w-auto">
-          {(['all', 'central', 'state', 'court'] as const).map((tab) => (
+          {(['all', 'central', 'state', 'court', 'international'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
