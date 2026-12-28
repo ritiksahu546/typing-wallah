@@ -1,0 +1,233 @@
+import React from 'react';
+import { ActivePage, ExamId } from '../types';
+import { EXAMS_DATA } from '../data/exams';
+import {
+  ALL_COUNTRIES,
+  GLOBAL_COUNTRIES,
+  countryBySlug,
+  countryPath,
+  countrySlug,
+  examsForCountryAll
+} from '../data/globalCountries';
+import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
+import { getPathForRoute } from '../utils/seo';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { ArrowRight, Clock, Globe, Play, ShieldCheck } from 'lucide-react';
+
+interface CountryPagesProps {
+  onStartTest: (examId: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
+  onNavigate: (page: ActivePage, examId?: ExamId, countrySlug?: string) => void;
+}
+
+function useAnchorNav(onNavigate: CountryPagesProps['onNavigate']) {
+  return (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: ActivePage,
+    examId?: ExamId,
+    slug?: string
+  ) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      onNavigate(page, examId, slug);
+    }
+  };
+}
+
+/** /countries — har desh ka page, ek jagah. */
+export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
+  const handleAnchorNav = useAnchorNav(onNavigate);
+  const allExams = Object.values(EXAMS_DATA);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[{ label: 'Home', page: 'home' }, { label: 'Countries' }]}
+        onNavigate={onNavigate}
+      />
+      <div className="bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
+        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
+          <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>TypingWallah Global</span>
+        </div>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
+          Typing Tests by Country
+        </h1>
+        <p className="text-sm sm:text-base text-indigo-100 max-w-3xl leading-relaxed">
+          Your Country. Your Exam. Your Success. India ke saath {GLOBAL_COUNTRIES.length}{' '}
+          international countries — kul {allExams.length} government typing exam simulators, sab
+          free practice, bina login. Apna desh chuno, uske saare typing exams ek page par milenge.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {ALL_COUNTRIES.map((country) => {
+          const exams = examsForCountryAll(country, allExams);
+          return (
+            <a
+              key={country.name}
+              href={countryPath(country)}
+              onClick={(e) => handleAnchorNav(e, 'country', undefined, countrySlug(country))}
+              className="rounded-[18px] bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-800 p-4 flex flex-col gap-1 shadow-xs hover:shadow-md hover:border-indigo-400 hover:-translate-y-0.5 transition-all"
+            >
+              <span className="text-2xl" aria-hidden="true">{country.flag}</span>
+              <span className="font-black text-base text-[#0b1f3a] dark:text-white">
+                {country.name} Typing Tests
+              </span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                {exams.length} exam{exams.length === 1 ? '' : 's'} • free practice
+              </span>
+              <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1 mt-1">
+                View exams <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </a>
+          );
+        })}
+      </div>
+
+      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed inline-flex items-start gap-1.5">
+        <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+        Har desh ke exact rules usi ke official advertisement/notice se verify karo — practice
+        benchmark har exam page par saaf likha hai. TypingWallah kisi government body se affiliated
+        nahi hai.
+      </p>
+    </div>
+  );
+};
+
+/** /country/<slug> — ek desh ke saare typing exams, ek page par. */
+export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
+  slug,
+  onStartTest,
+  onNavigate
+}) => {
+  const handleAnchorNav = useAnchorNav(onNavigate);
+  const country = countryBySlug(slug) || ALL_COUNTRIES[0];
+  const allExams = Object.values(EXAMS_DATA);
+  const exams = examsForCountryAll(country, allExams);
+  const otherCountries = ALL_COUNTRIES.filter((c) => c.name !== country.name);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', page: 'home' },
+          { label: 'Countries', page: 'countries' },
+          { label: `${country.name} Typing Tests` }
+        ]}
+        onNavigate={onNavigate}
+      />
+      <div className="bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
+        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
+          <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>TypingWallah Global</span>
+        </div>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
+          {country.flag} {country.name} Typing Tests
+        </h1>
+        <p className="text-sm sm:text-base text-indigo-100 max-w-3xl leading-relaxed">
+          {country.name} ke {exams.length} government typing exam profile
+          {exams.length === 1 ? '' : 's'} — exam-pattern timer, speed benchmark aur mistake
+          scoring ke saath free practice, bina login. Neeche apna exam chuno aur seedha mock test
+          shuru karo.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {exams.map((exam) => {
+          const labels = getExamNativeLabels(exam);
+          const defaultLang: 'english' | 'hindi' = exam.qualifyingEnglishWpm
+            ? 'english'
+            : 'hindi';
+          return (
+            <article
+              key={exam.id}
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-indigo-300 transition-all space-y-4"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-xs truncate">
+                    {exam.shortTag}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-400 inline-flex items-center gap-1 tabular-nums shrink-0">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    {exam.durationMinutes} min
+                  </span>
+                </div>
+                <div>
+                  <h2 className="font-bold text-slate-900 dark:text-white text-lg leading-snug">
+                    {exam.name}
+                  </h2>
+                  <p className="text-xs text-slate-400 mt-0.5">{exam.conductedBy}</p>
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                  {exam.overview}
+                </p>
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-700 dark:text-slate-200">
+                  <div className="flex justify-between gap-2">
+                    <span>{labels.primaryLanguage} Benchmark:</span>
+                    <strong className="text-indigo-700 dark:text-indigo-300 text-right">
+                      {getExamBenchmarkLabel(exam)}
+                    </strong>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span>Keyboard:</span>
+                    <strong className="text-right">{labels.keyboard}</strong>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span>Error Limit:</span>
+                    <strong className="text-rose-600">
+                      {exam.allowedErrorPercent !== undefined
+                        ? `≤ ${exam.allowedErrorPercent}%`
+                        : 'None (NWPM only)'}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center space-x-2">
+                <button
+                  type="button"
+                  onClick={() => onStartTest(exam.id, defaultLang, exam.durationMinutes * 60)}
+                  className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  <span>Practice Free</span>
+                </button>
+                <a
+                  href={getPathForRoute('exam-detail', exam.id)}
+                  onClick={(e) => handleAnchorNav(e, 'exam-detail', exam.id)}
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs"
+                >
+                  Exam Pattern
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <section className="space-y-3">
+        <h2 className="font-black text-lg text-[#0b1f3a] dark:text-white tracking-tight">
+          Other Countries
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {otherCountries.map((other) => (
+            <a
+              key={other.name}
+              href={countryPath(other)}
+              onClick={(e) => handleAnchorNav(e, 'country', undefined, countrySlug(other))}
+              className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:border-indigo-400 transition-colors"
+            >
+              {other.flag} {other.name}
+            </a>
+          ))}
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed inline-flex items-start gap-1.5">
+          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          Exact rules apne official advertisement/notice se verify karo — jahan koi single national
+          standard nahi hai, wahan benchmark advert/notice-based hai aur exam page par saaf likha
+          hai. TypingWallah kisi government body se affiliated nahi hai.
+        </p>
+      </section>
+    </div>
+  );
+};

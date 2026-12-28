@@ -441,6 +441,8 @@ export type ActivePage =
   | 'lessons'
   | 'exams'
   | 'exam-detail'
+  | 'countries'
+  | 'country'
   | 'cpct'
   | 'cpct-portal'
   | 'hindi-typing'

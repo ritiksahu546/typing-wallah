@@ -62,6 +62,31 @@ export function examsForCountry(country: GlobalCountry, exams: ExamInfo[]): Exam
   );
 }
 
+/** India + the 30 international countries, India first. */
+export const ALL_COUNTRIES: GlobalCountry[] = [INDIA_COUNTRY, ...GLOBAL_COUNTRIES];
+
+/** URL slug for a country page: "South Africa" -> "south-africa", "USA" -> "usa". */
+export function countrySlug(country: GlobalCountry): string {
+  return country.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function countryPath(country: GlobalCountry): string {
+  return `/country/${countrySlug(country)}`;
+}
+
+export function countryBySlug(slug: string): GlobalCountry | undefined {
+  return ALL_COUNTRIES.find((country) => countrySlug(country) === slug);
+}
+
+/** Every exam of a country, India included (its profiles are the
+ * non-international ones). Every exam belongs to exactly one country. */
+export function examsForCountryAll(country: GlobalCountry, exams: ExamInfo[]): ExamInfo[] {
+  if (country.name === INDIA_COUNTRY.name) {
+    return exams.filter((exam) => exam.category !== 'international');
+  }
+  return examsForCountry(country, exams);
+}
+
 function searchWords(text: string): string[] {
   return text
     // Dotted abbreviations are one word: "U.S.A." -> "usa", "U.K." -> "uk".

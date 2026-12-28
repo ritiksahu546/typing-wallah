@@ -11,7 +11,8 @@ import {
   SITE_OG_IMAGE_PATH,
   SITE_OG_IMAGE_WIDTH
 } from '../config/siteConfig';
-import { BreadcrumbNode, buildExamSeoDescription, buildExamSeoTitle, TITLE_BRAND } from './seoRoutes';
+import { BreadcrumbNode, buildCountriesSeoDescription, buildCountriesSeoTitle, buildCountrySeoDescription, buildCountrySeoTitle, buildExamSeoDescription, buildExamSeoTitle, TITLE_BRAND } from './seoRoutes';
+import { countryBySlug } from '../data/globalCountries';
 import { buildSeoJsonLdPayload } from './seoSchema';
 
 export { SITE_BASE_URL };
@@ -20,6 +21,7 @@ export interface RouteParseResult {
   page: ActivePage;
   examId?: ExamId;
   blogSlug?: string;
+  countrySlug?: string;
   openAuthModal?: boolean;
 }
 
@@ -41,7 +43,8 @@ const PRIVATE_NOINDEX_PAGES = new Set<ActivePage>([
 export function getPathForRoute(
   page: ActivePage,
   examId?: ExamId,
-  blogPost?: BlogPost | null
+  blogPost?: BlogPost | null,
+  countrySlug?: string
 ): string {
   switch (page) {
     case 'home':
@@ -88,6 +91,10 @@ export function getPathForRoute(
       return '/exams';
     case 'exam-detail':
       return `/exam/${examId || 'cpct'}`;
+    case 'countries':
+      return '/countries';
+    case 'country':
+      return `/country/${countrySlug || 'india'}`;
     case 'dashboard':
       return '/dashboard';
     case 'leaderboard':
@@ -145,6 +152,7 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   if (clean === '/wpm-calculator' || clean === '/typing-calculator') return { page: 'wpm-calculator' };
   if (clean === '/mp-cpct-typing-test' || clean === '/cpct' || clean === '/cpct-portal') return { page: 'cpct' };
   if (clean === '/exams' || clean === '/seo-page') return { page: 'exams' };
+  if (clean === '/countries') return { page: 'countries' };
   if (clean === '/dashboard') return { page: 'dashboard' };
   if (clean === '/leaderboard') return { page: 'leaderboard' };
   if (clean === '/pricing') return { page: 'pricing' };
@@ -161,6 +169,14 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
     const rawId = clean.slice('/exam/'.length);
     if (VALID_EXAM_IDS.has(rawId)) {
       return { page: 'exam-detail', examId: rawId as ExamId };
+    }
+    return { page: '404' };
+  }
+
+  if (clean.startsWith('/country/')) {
+    const slug = clean.slice('/country/'.length);
+    if (slug && countryBySlug(slug)) {
+      return { page: 'country', countrySlug: slug };
     }
     return { page: '404' };
   }
@@ -189,7 +205,8 @@ function setMetaTag(selector: string, attrName: string, attrValue: string, conte
 export function getBreadcrumbsForRoute(
   page: ActivePage,
   examId?: ExamId,
-  blogPost?: BlogPost | null
+  blogPost?: BlogPost | null,
+  countrySlug?: string
 ): BreadcrumbNode[] {
   const home: BreadcrumbNode = { label: 'Home', path: '/' };
   switch (page) {
@@ -241,6 +258,16 @@ export function getBreadcrumbsForRoute(
     case 'exams':
     case 'seo-page':
       return [home, { label: 'Govt Exams', path: '/exams' }];
+    case 'countries':
+      return [home, { label: 'Countries', path: '/countries' }];
+    case 'country': {
+      const country = countryBySlug(countrySlug || 'india');
+      return [
+        home,
+        { label: 'Countries', path: '/countries' },
+        { label: `${country?.name || 'Country'} Typing Tests`, path: getPathForRoute(page, examId, blogPost, countrySlug) }
+      ];
+    }
     case 'leaderboard':
       return [home, { label: 'Leaderboard', path: '/leaderboard' }];
     case 'pricing':
@@ -272,7 +299,8 @@ export interface PageSeoMetadata {
 export function getPageSeoMetadata(
   page: ActivePage,
   examId?: ExamId,
-  blogPost?: BlogPost | null
+  blogPost?: BlogPost | null,
+  countrySlug?: string
 ): PageSeoMetadata {
   let title = `Free Hindi & English Typing Test for Govt Exams | ${TITLE_BRAND}`;
   let description = SITE_DEFAULT_DESCRIPTION;
@@ -379,6 +407,18 @@ export function getPageSeoMetadata(
       description = buildExamSeoDescription(resolvedId);
       break;
     }
+    case 'countries':
+      title = buildCountriesSeoTitle();
+      description = buildCountriesSeoDescription();
+      break;
+    case 'country': {
+      const country = countryBySlug(countrySlug || 'india');
+      if (country) {
+        title = buildCountrySeoTitle(country);
+        description = buildCountrySeoDescription(country);
+      }
+      break;
+    }
     case 'dashboard':
       title = `Candidate Dashboard | ${TITLE_BRAND}`;
       description = 'Personal typing performance analytics and exam readiness dashboard.';
@@ -448,7 +488,7 @@ export function getPageSeoMetadata(
   const canonicalPath =
     page === 'exam-detail' && (examId || 'cpct') === 'cpct'
       ? '/mp-cpct-typing-test'
-      : getPathForRoute(page, examId, blogPost);
+      : getPathForRoute(page, examId, blogPost, countrySlug);
 
   return {
     title,
@@ -464,9 +504,10 @@ export function getPageSeoMetadata(
 export function updatePageSeo(
   page: ActivePage,
   examId?: ExamId,
-  blogPost?: BlogPost | null
+  blogPost?: BlogPost | null,
+  countrySlug?: string
 ) {
-  const { title, description, robots, canonicalPath } = getPageSeoMetadata(page, examId, blogPost);
+  const { title, description, robots, canonicalPath } = getPageSeoMetadata(page, examId, blogPost, countrySlug);
   const origin = getSiteBaseUrl();
   const canonicalUrl = `${origin}${canonicalPath === '/' ? '/' : canonicalPath}`;
   const ogImageUrl = `${origin}${SITE_OG_IMAGE_PATH}`;
@@ -506,7 +547,7 @@ export function updatePageSeo(
     document.head.appendChild(scriptEl);
   }
 
-  const breadcrumbs = getBreadcrumbsForRoute(page, examId, blogPost);
+  const breadcrumbs = getBreadcrumbsForRoute(page, examId, blogPost, countrySlug);
   const jsonLdPayload = buildSeoJsonLdPayload({
     page,
     canonicalUrl,

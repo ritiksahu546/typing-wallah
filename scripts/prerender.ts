@@ -22,6 +22,7 @@ import { getExamBenchmarkLabel, getExamNativeLabels } from '../src/data/examNati
 import { EXAM_DETAILED_GUIDES, ExamGuideSection, LEADERBOARD_SCORING_GUIDE } from '../src/data/examSeoGuides';
 import { BLOG_POSTS } from '../src/data/blogs';
 import { PASSAGES_DATA } from '../src/data/passages';
+import { ALL_COUNTRIES, countryBySlug, countryPath, examsForCountryAll } from '../src/data/globalCountries';
 import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../src/config/plans';
 import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../src/data/touchTypingCourseCurriculum';
 import {
@@ -844,6 +845,34 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       )
       .join('');
     return `<section><h2>All ${examsList.length} Government Typing Exam Simulators</h2><ul>${examCards}</ul></section>`;
+  }
+
+  if (route.page === 'countries') {
+    const countryCards = ALL_COUNTRIES.map((country) => {
+      const exams = examsForCountryAll(country, examsList);
+      return `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(country)))}"><strong>${escapeHtml(country.flag)} ${escapeHtml(country.name)} Typing Tests</strong></a> — ${exams.length} government typing exam profiles, free practice without login.</li>`;
+    }).join('');
+    return `<section><h2>Typing Tests by Country (India + 30 Countries)</h2><ul>${countryCards}</ul></section>`;
+  }
+
+  if (route.page === 'country' && route.countrySlug) {
+    const country = countryBySlug(route.countrySlug);
+    if (country) {
+      const exams = examsForCountryAll(country, examsList);
+      const examCards = exams
+        .map(
+          (ex) =>
+            `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${ex.id}`))}"><strong>${escapeHtml(ex.name)}</strong> (${escapeHtml(ex.fullName)})</a> — ${ex.durationMinutes} min, ${escapeHtml(getExamNativeLabels(ex).primaryLanguage)}, ${escapeHtml(getExamBenchmarkLabel(ex))}: ${escapeHtml(ex.overview)}</li>`
+        )
+        .join('');
+      const otherLinks = ALL_COUNTRIES.filter((c) => c.name !== country.name)
+        .map(
+          (c) =>
+            `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(c)))}">${escapeHtml(c.flag)} ${escapeHtml(c.name)} Typing Tests</a></li>`
+        )
+        .join('');
+      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Exact rules apne official advertisement/notice se verify karo. TypingWallah kisi government body se affiliated nahi hai.</p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
+    }
   }
 
   if (route.page === 'pricing') {

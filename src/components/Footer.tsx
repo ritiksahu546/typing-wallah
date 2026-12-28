@@ -79,6 +79,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   All {totalExamsCount} Exam Simulators →
                 </a>
               </li>
+              <li>
+                <a
+                  id="footer-all-countries"
+                  {...makeLinkProps('countries')}
+                  className="text-slate-100 hover:text-amber-300 focus-visible:text-amber-300 transition-colors text-left font-semibold text-amber-300"
+                >
+                  Typing Tests by Country →
+                </a>
+              </li>
             </ul>
           </div>
 

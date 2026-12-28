@@ -88,7 +88,7 @@ import {
 import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
-import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam } from '../../data/globalCountries';
+import { ALL_COUNTRIES, GLOBAL_COUNTRIES, INDIA_COUNTRY, countryBySlug, countryPath, countrySlug, examsForCountry, examsForCountryAll, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam } from '../../data/globalCountries';
 import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
 import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START, DAILY_SCHEDULE_DAYS } from '../../data/dailyPassageSchedule';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
@@ -1256,7 +1256,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 143, 'Expected 143 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 175, 'Expected 175 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1563,7 +1563,7 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 142, 'public/sitemap.xml must contain all 142 canonical public URLs (including /lessons and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 174, 'public/sitemap.xml must contain all 174 canonical public URLs (including /lessons, country pages and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/lessons`), 'Lessons Hub /lessons must appear in sitemap.xml');
@@ -2494,7 +2494,7 @@ async function runTypingEngineTests() {
 
     // E. Technical SEO, Routes & Prerendering
     assert.equal(STATIC_PUBLIC_ROUTES.length, 26, 'STATIC_PUBLIC_ROUTES must have 26 static routes (including /lessons)');
-    assert.equal(getAllPublicSeoRoutes().length, 143, 'getAllPublicSeoRoutes must return 143 public routes (26 static + 113 exams + 4 blogs)');
+    assert.equal(getAllPublicSeoRoutes().length, 175, 'getAllPublicSeoRoutes must return 175 public routes (26 static + 1 countries index + 31 country pages + 113 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -3313,8 +3313,8 @@ async function runTypingEngineTests() {
     const distUrls = Array.from(sitemapDistXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
     const publicUrls = Array.from(sitemapPublicXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
 
-    assert.equal(distUrls.length, 142, 'dist/sitemap.xml must contain exactly 142 canonical URLs');
-    assert.equal(publicUrls.length, 142, 'public/sitemap.xml must contain exactly 142 canonical URLs');
+    assert.equal(distUrls.length, 174, 'dist/sitemap.xml must contain exactly 174 canonical URLs');
+    assert.equal(publicUrls.length, 174, 'public/sitemap.xml must contain exactly 174 canonical URLs');
     assert.ok(distUrls.includes(`${SITE_BASE_URL}/lessons`), 'dist/sitemap.xml must include /lessons');
     assert.deepEqual(distUrls, publicUrls, 'dist/sitemap.xml and public/sitemap.xml must match identically');
 
@@ -3340,7 +3340,7 @@ async function runTypingEngineTests() {
       );
 
       // Runtime title matches prerendered title
-      const runtimeMeta = getPageSeoMetadata(route.page, route.examId, undefined);
+      const runtimeMeta = getPageSeoMetadata(route.page, route.examId, undefined, route.countrySlug);
       if (route.page !== 'blog-post') {
         assert.equal(
           runtimeMeta.title,
@@ -3426,7 +3426,7 @@ async function runTypingEngineTests() {
     assert.equal(allSchemaLessons.filter((l) => l.isAccessibleForFree).length, 92, '/lessons Course JSON-LD must mark all 92 lessons free while Pro is coming soon');
     assert.equal(allSchemaLessons.filter((l) => !l.isAccessibleForFree).length, 0, '/lessons Course JSON-LD must not mark lessons Pro while all are free');
 
-    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 142 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
+    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 174 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
   }
 
 
@@ -5277,7 +5277,60 @@ async function runTypingEngineTests() {
     assert.equal(getDailyChallenge('2026-12-29', DAILY_PASSAGE_INDEX).hindi.passageId, 'depth3-bssc-hin-01', 'Aaj ka Hindi daily pin se pehle wala hi rahe, beech din me na badle');
     console.log('Test 93 passed: Nepal asli Nepali pool, Hindi fallback band, daily passage date-lock');
   }
-  console.log('\nAll 93 automated test suites passed successfully!');
+  // Test 94: Country SEO pages — har desh ka alag page exam list ke saath
+  {
+    const allExams94 = Object.values(EXAMS_DATA);
+    assert.equal(ALL_COUNTRIES.length, 31, 'India + 30 international countries');
+    const slugs94 = ALL_COUNTRIES.map((c) => countrySlug(c));
+    assert.equal(new Set(slugs94).size, 31, 'Har country slug unique ho');
+    assert.ok(slugs94.includes('india') && slugs94.includes('usa') && slugs94.includes('south-africa') && slugs94.includes('new-zealand') && slugs94.includes('sri-lanka'), 'Slug format sahi ho');
+    // Har exam exactly ek country page par aaye, koi exam chhoote nahi
+    const seen94 = new Map<string, number>();
+    for (const country of ALL_COUNTRIES) {
+      const exams = examsForCountryAll(country, allExams94);
+      assert.ok(exams.length >= 1, `${country.name} page par kam se kam 1 exam ho`);
+      for (const exam of exams) seen94.set(exam.id, (seen94.get(exam.id) || 0) + 1);
+    }
+    assert.equal(seen94.size, allExams94.length, 'Saare exams country pages par cover hon');
+    assert.ok([...seen94.values()].every((n) => n === 1), 'Koi exam do country pages par na aaye');
+    assert.equal(examsForCountryAll(INDIA_COUNTRY, allExams94).length, 15, 'India page par 15 Indian exams');
+    // Routes + sitemap
+    const routes94 = getAllPublicSeoRoutes();
+    assert.ok(routes94.some((r) => r.path === '/countries' && r.page === 'countries'), '/countries index route ho');
+    for (const country of ALL_COUNTRIES) {
+      const route = routes94.find((r) => r.path === countryPath(country));
+      assert.ok(route, `${country.name} SEO route ho`);
+      assert.equal(route!.page, 'country');
+      assert.equal(route!.countrySlug, countrySlug(country));
+      assert.ok(!route!.excludeFromSitemap, `${country.name} page sitemap me ho`);
+      assert.ok(route!.title.includes(country.name), `${country.name} title me desh ka naam ho`);
+      assert.ok(route!.h1.includes(country.name), `${country.name} H1 me desh ka naam ho`);
+    }
+    // SPA routing round-trip
+    assert.deepEqual(parseRouteFromPath('/countries'), { page: 'countries' });
+    assert.deepEqual(parseRouteFromPath('/country/nepal'), { page: 'country', countrySlug: 'nepal' });
+    assert.equal(parseRouteFromPath('/country/atlantis').page, '404', 'Galat country slug 404 ho');
+    assert.equal(getPathForRoute('country', undefined, null, 'usa'), '/country/usa');
+    assert.equal(getPathForRoute('countries'), '/countries');
+    assert.equal(isKnownSpaPath('/countries'), true);
+    assert.equal(isKnownSpaPath('/country/japan'), true);
+    assert.equal(isKnownSpaPath('/country/atlantis'), false);
+    assert.equal(countryBySlug('south-africa')?.name, 'South Africa');
+    const nepalMeta94 = getPageSeoMetadata('country', undefined, null, 'nepal');
+    assert.ok(nepalMeta94.title.includes('Nepal'), 'Nepal page title sahi ho');
+    assert.equal(nepalMeta94.canonicalPath, '/country/nepal');
+    assert.equal(nepalMeta94.robots, 'index, follow');
+    const crumbs94 = getBreadcrumbsForRoute('country', undefined, null, 'nepal');
+    assert.equal(crumbs94[1].path, '/countries');
+    assert.equal(crumbs94[2].path, '/country/nepal');
+    // Page component + internal links maujood hon
+    const countryPageSrc94 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CountryPages.tsx'), 'utf-8');
+    assert.ok(countryPageSrc94.includes('Practice Free') && countryPageSrc94.includes('Exam Pattern'), 'Country page par exam cards hon');
+    const footerSrc94 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
+    assert.ok(footerSrc94.includes('footer-all-countries'), 'Footer se countries page link ho');
+    console.log('Test 94 passed: Country SEO pages (31 desh + index, har exam ek page par, sitemap me)');
+  }
+  console.log('\nAll 94 automated test suites passed successfully!');
 
 
 }

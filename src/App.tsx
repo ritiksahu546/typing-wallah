@@ -52,6 +52,12 @@ const ExamDetailPage = lazy(() =>
 const ExamsListPage = lazy(() =>
   import('./pages/ExamsListPage').then((m) => ({ default: m.ExamsListPage }))
 );
+const CountriesPage = lazy(() =>
+  import('./pages/CountryPages').then((m) => ({ default: m.CountriesPage }))
+);
+const CountryPage = lazy(() =>
+  import('./pages/CountryPages').then((m) => ({ default: m.CountryPage }))
+);
 const HindiTypingPage = lazy(() =>
   import('./pages/HindiTypingPage').then((m) => ({ default: m.HindiTypingPage }))
 );
@@ -166,6 +172,7 @@ function AppContent() {
     }
     return null;
   });
+  const [selectedCountrySlug, setSelectedCountrySlug] = useState<string>(initialRoute.countrySlug || 'india');
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(Boolean(initialRoute.openAuthModal));
 
   // Capture ?ref= query parameter if present
@@ -190,6 +197,9 @@ function AppContent() {
         const found = BLOG_POSTS.find((b) => b.slug === parsed.blogSlug);
         if (found) setSelectedBlogPost(found);
       }
+      if (parsed.countrySlug) {
+        setSelectedCountrySlug(parsed.countrySlug);
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -198,9 +208,9 @@ function AppContent() {
   // Sync URL, SEO tags, and GA4 SPA page_view on route changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    updatePageSeo(activePage, selectedExamId, selectedBlogPost);
+    updatePageSeo(activePage, selectedExamId, selectedBlogPost, selectedCountrySlug);
 
-    const targetPath = getPathForRoute(activePage, selectedExamId, selectedBlogPost);
+    const targetPath = getPathForRoute(activePage, selectedExamId, selectedBlogPost, selectedCountrySlug);
     const isLoginRouteOpen = window.location.pathname === '/login' && isAuthModalOpen;
     if (window.location.pathname !== targetPath && activePage !== '404' && !isLoginRouteOpen) {
       window.history.pushState({}, '', targetPath);
@@ -208,9 +218,12 @@ function AppContent() {
 
     const trackedPath = activePage === '404' || isLoginRouteOpen ? window.location.pathname : targetPath;
     trackPageView(trackedPath, document.title);
-  }, [activePage, selectedExamId, selectedBlogPost, isAuthModalOpen]);
+  }, [activePage, selectedExamId, selectedBlogPost, selectedCountrySlug, isAuthModalOpen]);
 
-  const handleNavigate = (page: ActivePage, examId?: ExamId) => {
+  const handleNavigate = (page: ActivePage, examId?: ExamId, countrySlug?: string) => {
+    if (countrySlug) {
+      setSelectedCountrySlug(countrySlug);
+    }
     if (examId) {
       setSelectedExamId(examId);
       trackEvent('exam_selected', {
@@ -389,6 +402,21 @@ function AppContent() {
 
           {(activePage === 'exams' || activePage === 'seo-page') && (
             <ExamsListPage
+              onStartTest={(eId, lang, dur) => handleStartTest(eId, lang, dur)}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'countries' && (
+            <CountriesPage
+              onStartTest={(eId, lang, dur) => handleStartTest(eId, lang, dur)}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          {activePage === 'country' && (
+            <CountryPage
+              slug={selectedCountrySlug}
               onStartTest={(eId, lang, dur) => handleStartTest(eId, lang, dur)}
               onNavigate={handleNavigate}
             />

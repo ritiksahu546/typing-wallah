@@ -99,6 +99,15 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
             bina login.
           </p>
         </div>
+        <div className="flex items-center gap-2 shrink-0">
+        <a
+          href={getPathForRoute('countries')}
+          onClick={(e) => handleAnchorNav(e, 'countries')}
+          className="px-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 tw-card inline-flex items-center gap-1"
+        >
+          <span>All Countries</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
         <a
           href={getPathForRoute('exams')}
           onClick={(e) => handleAnchorNav(e, 'exams')}
@@ -107,6 +116,7 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
           <span>View All {allExams.length} Exams</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </a>
+        </div>
       </div>
 
       {/* Country search + selector */}

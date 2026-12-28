@@ -3,6 +3,7 @@ import { EXAMS_DATA } from '../data/exams';
 import { BLOG_POSTS } from '../data/blogs';
 import { SITE_NAME, SITE_DEFAULT_DESCRIPTION } from '../config/siteConfig';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
+import { ALL_COUNTRIES, GlobalCountry, countryBySlug, countryPath, examsForCountryAll } from '../data/globalCountries';
 
 export const TITLE_BRAND = 'TypingWallah';
 
@@ -18,6 +19,7 @@ export interface PublicSeoRoute {
   page: ActivePage;
   examId?: ExamId;
   blogSlug?: string;
+  countrySlug?: string;
   title: string;
   description: string;
   h1: string;
@@ -732,6 +734,31 @@ export function buildExamSeoDescription(examId: ExamId): string {
   return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test${countryContext}: ${speedAndError} on ${SITE_NAME}.`;
 }
 
+
+/** Country SEO page (/country/<slug>): one page per country listing
+ * every typing exam profile of that country, so "Nepal typing test"
+ * style searches land on a page that lists the real exams. */
+export function buildCountrySeoTitle(country: GlobalCountry): string {
+  const exams = examsForCountryAll(country, Object.values(EXAMS_DATA));
+  return `${country.flag} ${country.name} Typing Tests — ${exams.length} Govt Exam Simulators | ${TITLE_BRAND}`;
+}
+
+export function buildCountrySeoDescription(country: GlobalCountry): string {
+  const exams = examsForCountryAll(country, Object.values(EXAMS_DATA));
+  const names = exams.slice(0, 6).map((exam) => exam.name).join(', ');
+  const more = exams.length > 6 ? ` and ${exams.length - 6} more` : '';
+  return `Free ${country.name} government typing test practice for ${exams.length} exam profiles: ${names}${more}. Exam-pattern timers, speed benchmarks and mistake scoring, free without login on ${SITE_NAME}. Verify exact rules in your official advertisement or notice.`;
+}
+
+export function buildCountriesSeoTitle(): string {
+  return `Typing Tests by Country — India + 30 Countries | ${TITLE_BRAND}`;
+}
+
+export function buildCountriesSeoDescription(): string {
+  const total = Object.keys(EXAMS_DATA).length;
+  return `Choose your country and practice its government typing exams free: India plus 30 international countries, ${total} exam simulators with exam-pattern timers, speed benchmarks and scoring, no login needed on ${SITE_NAME}.`;
+}
+
 export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
   const examRoutes: PublicSeoRoute[] = Object.values(EXAMS_DATA).map((exam) => {
     const isCpctDetail = exam.id === 'cpct';
@@ -774,7 +801,42 @@ export function getAllPublicSeoRoutes(): PublicSeoRoute[] {
     author: post.author
   }));
 
-  return [...STATIC_PUBLIC_ROUTES, ...examRoutes, ...blogRoutes];
+  const countriesRoute: PublicSeoRoute = {
+    path: '/countries',
+    page: 'countries',
+    title: buildCountriesSeoTitle(),
+    description: buildCountriesSeoDescription(),
+    h1: 'Typing Tests by Country',
+    summary: buildCountriesSeoDescription(),
+    changefreq: 'weekly',
+    priority: '0.90',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Countries', path: '/countries' }
+    ]
+  };
+
+  const countryRoutes: PublicSeoRoute[] = ALL_COUNTRIES.map((country) => {
+    const exams = examsForCountryAll(country, Object.values(EXAMS_DATA));
+    return {
+      path: countryPath(country),
+      page: 'country' as const,
+      countrySlug: countryPath(country).slice('/country/'.length),
+      title: buildCountrySeoTitle(country),
+      description: buildCountrySeoDescription(country),
+      h1: `${country.name} Typing Tests`,
+      summary: buildCountrySeoDescription(country),
+      changefreq: 'weekly' as const,
+      priority: country.name === 'India' ? '0.92' : '0.88',
+      breadcrumbs: [
+        { label: 'Home', path: '/' },
+        { label: 'Countries', path: '/countries' },
+        { label: `${country.name} Typing Tests`, path: countryPath(country) }
+      ]
+    };
+  });
+
+  return [...STATIC_PUBLIC_ROUTES, countriesRoute, ...countryRoutes, ...examRoutes, ...blogRoutes];
 }
 
 export const VALID_STATIC_PATHS = new Set<string>([
@@ -804,6 +866,7 @@ export const VALID_STATIC_PATHS = new Set<string>([
   '/cpct-portal',
   '/exams',
   '/seo-page',
+  '/countries',
   '/dashboard',
   '/leaderboard',
   '/pricing',
@@ -836,6 +899,11 @@ export function isKnownSpaPath(pathname: string): boolean {
   if (clean.startsWith('/blog/')) {
     const slug = clean.slice('/blog/'.length);
     return Boolean(slug && VALID_BLOG_SLUGS.has(slug));
+  }
+
+  if (clean.startsWith('/country/')) {
+    const slug = clean.slice('/country/'.length);
+    return Boolean(slug && countryBySlug(slug));
   }
 
   return false;
