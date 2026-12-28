@@ -3185,5 +3185,93 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any Nigerian employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
     ],
     relatedExams: ['nigeria-confidential-secretary', 'kenya-secretary-copy-typist', 'south-africa-dpsa-admin']
+  },
+  'ghana-civil-service-secretary': {
+    id: 'ghana-civil-service-secretary',
+    name: 'Ghana Civil Service Secretary',
+    fullName: 'Ghana Civil Service Secretary / Stenographer English Typing Test (50 WPM)',
+    shortTag: 'Ghana Secretary',
+    slug: 'ghana-civil-service-secretary',
+    conductedBy: 'Ministries, departments and agencies through their own adverts; Office of the Head of the Civil Service and Government Secretarial School training',
+    category: 'international',
+    state: 'Ghana',
+    posts: ['Secretary', 'Stenographer Secretary', 'Senior Secretary'],
+    typingRequired: true,
+    skillTestType: 'Advert-Assessed Typing; Public Service Secretary Adverts Have Printed 50 WPM with Typing Skills Assessment, Practice Benchmark 50 WPM English at 95 Percent Accuracy (5-Minute Practice Format)',
+    overview:
+      'Twenty-ninth international country on TypingWallah. Honest pattern first: Ghana has no single national typing exam day. The Office of the Head of the Civil Service runs the Government Secretarial School in Accra, established in nineteen fifty two, which trains the secretarial class of ministries, departments and agencies in shorthand, typing and English, with regional branches supporting in-service grades. Public service secretary adverts have printed a typing speed of fifty words a minute, with candidates assessed on typing skills alongside HND Secretaryship and Management or degree routes. Exact grade figures are set by each official advert, so the advert is the authority and Nigerian grade figures must not be copied onto Ghana. Shorthand is a separate skill and is not practised in this simulator. Practice here uses a five minute English format against the fifty WPM benchmark at ninety five percent accuracy, with original passages about the ministry registry, secretarial training and minutes. This practice is not a certificate, and Twi, Ga and Ewe practice is planned later. Always verify the exact speed, qualifications and assessment in your official advert.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'Public service secretary adverts have printed typing speed 50 w.p.m. with typing skills assessment. Practice benchmark here is 50 WPM English at 95 percent accuracy; practice is not a certificate',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Ministry Registry, Secretarial Training and Minutes in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://ohcs.gov.gh',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam day; each ministry, department or agency advert is the authority',
+      'Government Secretarial School (Accra, est. 1952) trains the Secretarial Class in shorthand, typing and English',
+      'Public service secretary adverts have printed typing speed 50 w.p.m. with typing skills assessment',
+      'English 5-minute practice at the 50 WPM / 95 percent benchmark is live here; shorthand separate, Twi/Ga/Ewe planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean English words.',
+      'Train file references, dates, names, grade levels and amounts in cedis strictly.',
+      'Remember shorthand is a separate skill and this practice is not a certificate.',
+      'Verify the exact speed and qualifications in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Ghana Civil Service Secretary need?', answer: 'Public service secretary adverts have printed a typing speed of 50 w.p.m. with candidates assessed on typing skills, alongside secretaryship qualifications. Exact figures are set by each advert, so verify yours.' },
+      { question: 'Does this practice give me a secretarial certificate?', answer: 'No. TypingWallah is free practice only. Government Secretarial School training and the qualifications in the official advert remain the gate, and shorthand is a separate skill.' },
+      { question: 'Is TypingWallah affiliated with OHCS or any Ghanaian employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['ghana-typist-records-assistant', 'nigeria-confidential-secretary', 'kenya-secretary-copy-typist']
+  },
+  'ghana-typist-records-assistant': {
+    id: 'ghana-typist-records-assistant',
+    name: 'Ghana Typist / Records Assistant',
+    fullName: 'Ghana Typist / Records Assistant English Typing Test (40 WPM Practice Benchmark)',
+    shortTag: 'Ghana Typist',
+    slug: 'ghana-typist-records-assistant',
+    conductedBy: 'Each Ghanaian ministry, department, agency or local authority through its own advert',
+    category: 'international',
+    state: 'Ghana',
+    posts: ['Typist', 'Records Assistant', 'Registry Assistant'],
+    typingRequired: true,
+    skillTestType: 'Advert-Set Typist and Records Work; Practice Benchmark 40 WPM English at 95 Percent Accuracy on the Road to Secretary 50 WPM (5-Minute Practice Format)',
+    overview:
+      'Twenty-ninth international country on TypingWallah, second Ghana profile. Typist and records assistant work sits below the secretary grades: daily letters, notices, reports, filing, retrieval and careful checking in ministries, departments, agencies and local authorities. There is no single national typing exam day for these posts and no verified official grade figure is claimed here; each advert sets its own requirements, while secretary adverts above this level have printed fifty words a minute. Practice here therefore uses a five minute English format against a forty WPM benchmark at ninety five percent accuracy, a solid foundation on the road to fifty, with original passages about the records office, careful checking and speed building. This practice is not a certificate, and Twi, Ga and Ewe practice is planned later. Always verify the exact requirements in your official advert.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No verified official typist grade figure claimed; secretary adverts have printed 50 w.p.m. Practice benchmark here is 40 WPM English at 95 percent accuracy; practice is not a certificate',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Records Office, Copy Typing and Speed Building in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://ohcs.gov.gh',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Typist and records work is advert-set; no single national typing exam day',
+      'No verified official typist grade figure is claimed here; the advert is the authority',
+      'Secretary posts above this level have printed 50 w.p.m. in public service adverts',
+      'English 5-minute practice at the 40 WPM / 95 percent benchmark is live here; Twi/Ga/Ewe planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean English words.',
+      'Proofread names, dates, times, file references and amounts before printing.',
+      'Remember this practice is not a certificate; advert qualifications are the gate.',
+      'Verify the exact requirements in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Ghana Typist or Records Assistant need?', answer: 'No single verified official figure is claimed here because each advert sets its own requirement. Secretary posts above this level have printed 50 w.p.m.; 40 WPM at 95 percent accuracy is the practice foundation here.' },
+      { question: 'How do I move from Typist to Secretary in Ghana?', answer: 'Build typing towards 50 w.p.m., add shorthand and secretarial qualifications such as Government Secretarial School training or HND Secretaryship and Management, and verify each advert. Practice here benchmarks the typing speeds.' },
+      { question: 'Is TypingWallah affiliated with any Ghanaian employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['ghana-civil-service-secretary', 'nigeria-typist-secretariat-assistant', 'south-africa-dpsa-admin']
   }
 };

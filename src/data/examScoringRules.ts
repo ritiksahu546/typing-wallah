@@ -1185,6 +1185,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Typist ladder 25 entry, 35 Grade II, 50 Grade I w.p.m.; 40 WPM / 95 percent practice benchmark, verify your exact advert.',
     qualifyingSource: 'site_standard'
+    },
+  'ghana-civil-service-secretary': {
+    examId: 'ghana-civil-service-secretary',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact ministry, department or agency advert — verify before applying; Office of the Head of the Civil Service at ohcs.gov.gh',
+    sourceReference: 'Government Secretarial School (Accra, est. 1952) trains the Secretarial Class in shorthand, typing and English. Public service secretary adverts have printed typing speed 50 w.p.m. with typing skills assessment. No single national typing exam day; shorthand is separate and practice here is not a certificate',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of your exact advert assessment.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; file references, dates, names, grade levels and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 50 WPM English at 95 percent accuracy over 5 minutes, matching the advert-printed secretary speed.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Secretary adverts have printed 50 w.p.m. with typing assessment; 50 WPM / 95 percent is the practice benchmark, verify your exact advert.',
+    qualifyingSource: 'site_standard'
+  },
+  'ghana-typist-records-assistant': {
+    examId: 'ghana-typist-records-assistant',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact ministry, department, agency or local authority advert — verify before applying',
+    sourceReference: 'Typist and records assistant requirements are advert-set; no verified official grade figure is claimed here. Secretary posts above this level have printed 50 w.p.m. Practice here is not a certificate and Twi, Ga and Ewe practice is planned later',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of your exact advert assessment.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; names, dates, times and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 40 WPM English at 95 percent accuracy over 5 minutes, on the road to secretary 50.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Advert-set typist requirements, secretary level 50 w.p.m.; 40 WPM / 95 percent practice benchmark, verify your exact advert.',
+    qualifyingSource: 'site_standard'
   }
 };
 

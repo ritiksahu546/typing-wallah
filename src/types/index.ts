@@ -84,7 +84,9 @@ export type ExamId =
   | 'kenya-psc-office-administrator'
   | 'kenya-secretary-copy-typist'
   | 'nigeria-confidential-secretary'
-  | 'nigeria-typist-secretariat-assistant';
+  | 'nigeria-typist-secretariat-assistant'
+  | 'ghana-civil-service-secretary'
+  | 'ghana-typist-records-assistant';
 
 export interface ExamInfo {
   id: ExamId;

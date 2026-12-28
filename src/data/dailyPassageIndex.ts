@@ -3887,5 +3887,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 247,
     "isPro": false
+  },
+  {
+    "id": "ghana-secretary-eng-01",
+    "title": "Civil Service Secretary and the Ministry Registry",
+    "language": "english",
+    "examId": "ghana-civil-service-secretary",
+    "targetExams": [
+      "ghana-civil-service-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 281,
+    "isPro": false
+  },
+  {
+    "id": "ghana-secretary-eng-02",
+    "title": "Government Secretarial School and Professional Pride",
+    "language": "english",
+    "examId": "ghana-civil-service-secretary",
+    "targetExams": [
+      "ghana-civil-service-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 279,
+    "isPro": false
+  },
+  {
+    "id": "ghana-secretary-eng-03",
+    "title": "Minutes, Meetings and Fifty Words a Minute",
+    "language": "english",
+    "examId": "ghana-civil-service-secretary",
+    "targetExams": [
+      "ghana-civil-service-secretary"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Secretarial Studies",
+    "wordCount": 279,
+    "isPro": false
+  },
+  {
+    "id": "ghana-typist-eng-04",
+    "title": "The Typist and the Records Office",
+    "language": "english",
+    "examId": "ghana-typist-records-assistant",
+    "targetExams": [
+      "ghana-typist-records-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 240,
+    "isPro": false
+  },
+  {
+    "id": "ghana-typist-eng-05",
+    "title": "Records Assistant and Careful Checking",
+    "language": "english",
+    "examId": "ghana-typist-records-assistant",
+    "targetExams": [
+      "ghana-typist-records-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "ghana-typist-eng-06",
+    "title": "From Forty to Fifty Words a Minute",
+    "language": "english",
+    "examId": "ghana-typist-records-assistant",
+    "targetExams": [
+      "ghana-typist-records-assistant"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Secretarial Studies",
+    "wordCount": 249,
+    "isPro": false
   }
 ];

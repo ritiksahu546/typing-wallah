@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 65 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 67 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -84,7 +84,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'kenya-psc-office-administrator': 'Kenya PSC Office Administrator (KNEC Certificate Ladder): Assistant Office Administrator adverts ask Typewriting III 50 w.p.m. or Computerised Document Processing III with Shorthand II 80 w.p.m.; practice benchmark 50 WPM English at 95 percent accuracy, practice is not a KNEC certificate, Kiswahili planned later',
   'kenya-secretary-copy-typist': 'Kenya Secretary / Copy Typist (KNEC Certificate Ladder): Secretary adverts ask Typewriting II 40 w.p.m., Copy Typist Typewriting I 30 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Kiswahili planned later',
   'nigeria-confidential-secretary': 'Nigeria Confidential Secretary (Scheme of Service Ladder): Grade IV shorthand/typewriting 80/35, Grade III 100/50, Grade II 120/60 w.p.m.; practice benchmark 50 WPM English at 95 percent accuracy, shorthand separate, practice is not a certificate, Hausa/Yoruba/Igbo planned later',
-  'nigeria-typist-secretariat-assistant': 'Nigeria Typist / Secretariat Assistant (Scheme of Service Ladder): entry typewriting 25, Typist Grade II 35, Grade I 50 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Hausa/Yoruba/Igbo planned later'
+  'nigeria-typist-secretariat-assistant': 'Nigeria Typist / Secretariat Assistant (Scheme of Service Ladder): entry typewriting 25, Typist Grade II 35, Grade I 50 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Hausa/Yoruba/Igbo planned later',
+  'ghana-civil-service-secretary': 'Ghana Civil Service Secretary (Advert-Assessed): Government Secretarial School secretarial class; public service secretary adverts have printed typing speed 50 w.p.m. with typing skills assessment; practice benchmark 50 WPM English at 95 percent accuracy, shorthand separate, practice is not a certificate, Twi/Ga/Ewe planned later',
+  'ghana-typist-records-assistant': 'Ghana Typist / Records Assistant (Advert-Set): no verified official grade figure claimed, secretary level 50 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Twi/Ga/Ewe planned later'
 };
 
 export interface DetailedMistakes {
@@ -1508,6 +1510,33 @@ export function calculateExamScore(
       isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Nigeria ${isConfidential ? 'Confidential Secretary Grade III typewriting' : 'Typist / Secretariat Assistant'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). This practice is not a certificate and shorthand is separate; verify your exact advert.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute English passages, protect names, dates and file references, and verify your exact advert.`;
+      break;
+    }
+
+    case 'ghana-civil-service-secretary':
+    case 'ghana-typist-records-assistant': {
+      // Ghana has no single national typing exam
+      // day. Government Secretarial School trains
+      // the Secretarial Class; public service
+      // secretary adverts have printed 50 w.p.m.
+      // with typing assessment. Typist/records is
+      // advert-set with no verified grade figure
+      // claimed; shorthand separate, practice is
+      // not a certificate.
+      const isSecretary = examId === 'ghana-civil-service-secretary';
+      const reqSpeed = isSecretary ? 50 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isSecretary
+        ? 'Ghana Civil Service Secretary (Advert-Printed 50 WPM Practice Benchmark, 95 Percent Accuracy, 5-Minute English Copy Practice)'
+        : 'Ghana Typist / Records Assistant (Advert-Set 40 WPM Practice Benchmark, 95 Percent Accuracy, 5-Minute English Copy Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsGhana = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsGhana / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Ghana ${isSecretary ? 'Civil Service Secretary' : 'Typist / Records Assistant'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). This practice is not a certificate and shorthand is separate; verify your exact advert.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute English passages, protect names, dates and file references, and verify your exact advert.`;
       break;
     }
