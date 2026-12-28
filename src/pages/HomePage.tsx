@@ -35,6 +35,8 @@ import {
 import { getDailyChallenge, getTodayDateString } from '../utils/dailyChallenge';
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
+import { GlobalCountriesSection } from '../components/GlobalCountriesSection';
+import { GLOBAL_COUNTRIES } from '../data/globalCountries';
 
 const PastePassageModal = lazy(() =>
   import('../components/PastePassageModal').then((m) => ({ default: m.PastePassageModal }))
@@ -58,7 +60,8 @@ const EXAM_CATEGORY_FILTERS: { id: 'all' | ExamCategory; label: string }[] = [
   { id: 'courts', label: 'Courts' },
   { id: 'state_gov', label: 'State Govt' },
   { id: 'delhi', label: 'Delhi' },
-  { id: 'autonomous', label: 'Autonomous' }
+  { id: 'autonomous', label: 'Autonomous' },
+  { id: 'international', label: 'International 🌍' }
 ];
 
 const QUICK_DURATIONS: { seconds: number; label: string }[] = [
@@ -125,7 +128,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <div className="lg:col-span-6 space-y-5 sm:space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 border border-blue-200/80 dark:border-blue-800 text-[#0b1f3a] dark:text-blue-200 text-xs font-bold">
                 <ShieldCheck className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden="true" />
-                <span>Free practice mode • No login required</span>
+                <span>Free practice mode • No login required • India + {GLOBAL_COUNTRIES.length} countries</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0b1f3a] dark:text-white leading-[1.1]">
@@ -136,7 +139,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Free Hindi and English typing practice for CPCT, SSC, Railway and government exams.
+                Free Hindi and English typing practice for CPCT, SSC, Railway and government exams — now with typing exams from {GLOBAL_COUNTRIES.length} countries worldwide.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -169,7 +172,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               </div>
 
               {/* Honest built-in platform facts (zero fake user/rating numbers) */}
-              <dl className="grid grid-cols-3 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 max-w-md">
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 max-w-lg">
                 <div>
                   <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Exam Profiles</dt>
                   <dd className="text-xl font-black text-[#0b1f3a] dark:text-white tabular-nums">{allExams.length}</dd>
@@ -177,6 +180,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                 <div>
                   <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Passages</dt>
                   <dd className="text-xl font-black text-[#0b1f3a] dark:text-white tabular-nums">{TOTAL_BUILTIN_PASSAGES}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Countries</dt>
+                  <dd className="text-xl font-black text-[#0b1f3a] dark:text-white tabular-nums">{GLOBAL_COUNTRIES.length}+</dd>
                 </div>
                 <div>
                   <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Course Lessons</dt>
@@ -361,7 +368,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20 pt-12 sm:pt-16">
-        {/* 2. PRACTICE OPTIONS CARDS (8 CARDS) */}
+        {/* 2. TYPINGWALLAH GLOBAL — 30 COUNTRIES */}
+        <GlobalCountriesSection onStartTest={onStartTest} onNavigate={onNavigate} />
+
+        {/* 3. PRACTICE OPTIONS CARDS (8 CARDS) */}
         <section id="practice-options-section" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
@@ -644,7 +654,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                 type="search"
                 value={examSearch}
                 onChange={(e) => setExamSearch(e.target.value)}
-                placeholder="Search CPCT, SSC, RRB, High Court..."
+                placeholder="Search CPCT, SSC, Nepal, USA, FPSC..."
                 aria-label="Search government typing exams"
                 className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-blue-600"
               />

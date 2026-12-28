@@ -84,6 +84,7 @@ import {
 import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
+import { GLOBAL_COUNTRIES, examsForCountry } from '../../data/globalCountries';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
 import {
@@ -4799,7 +4800,40 @@ async function runTypingEngineTests() {
     console.log('Test 74 passed: India depth batch 2 +30 original free passages (UPSSSC 10, Delhi Police 10, High Court 10), 347 total toward 400, Hindi/English mix, no garble, additive only');
   }
 
-  console.log('\nAll 74 automated test suites passed successfully!');
+
+  {
+    // 75. TypingWallah Global homepage frontend: country
+    // search/selector data, 30-country grid coverage and
+    // international exams section. Additive only — hero
+    // SEO/CPCT copy and scoring untouched.
+    assert.equal(GLOBAL_COUNTRIES.length, 30, 'Homepage must list 30 international countries');
+    const allExamsList = Object.values(EXAMS_DATA);
+    const intl = allExamsList.filter((e) => e.category === 'international');
+    assert.equal(allExamsList.length, 69, 'Total exam profiles must be 69 (15 Indian + 54 international)');
+    assert.equal(intl.length, 54, 'International exam profiles must be 54');
+    assert.ok(TOTAL_BUILTIN_PASSAGES >= 347, 'Homepage passage stat must be at least 347');
+    const covered = new Set<string>();
+    for (const country of GLOBAL_COUNTRIES) {
+      const exams = examsForCountry(country, allExamsList);
+      assert.ok(exams.length >= 1, `${country.name} must have at least 1 live exam on homepage grid`);
+      assert.ok(country.flag.length > 0, `${country.name} must have a flag for the grid`);
+      for (const e of exams) {
+        assert.ok(!covered.has(e.id), `International exam ${e.id} must belong to exactly one country`);
+        covered.add(e.id);
+      }
+    }
+    assert.equal(covered.size, intl.length, 'Country grid must cover every international exam exactly once');
+    const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(homeSrc.includes('GlobalCountriesSection'), 'Homepage must render the global countries section');
+    assert.ok(homeSrc.includes("'international'"), 'Homepage exam filters must include International');
+    const sectionSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
+    for (const id of ['global-countries-section', 'home-country-search-input', 'home-country-selector', 'global-country-grid', 'global-international-exams']) {
+      assert.ok(sectionSrc.includes(id), `Global section must contain #${id}`);
+    }
+    console.log('Test 75 passed: TypingWallah Global homepage — 30 countries, 54 international exams covered exactly once, 69 total exams, country search/selector/grid/section present');
+  }
+
+  console.log('\nAll 75 automated test suites passed successfully!');
 
 
 }
