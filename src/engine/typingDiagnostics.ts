@@ -301,7 +301,7 @@ export function buildSessionDiagnostics(params: {
       examName: examConfig.name,
       requiredWpm,
       actualWpm: metrics.netWpm,
-      wpmGap: requiredWpm - metrics.netWpm,
+      wpmGap: Number((requiredWpm - metrics.netWpm).toFixed(1)),
       requiredAccuracy,
       actualAccuracy: metrics.accuracy,
       accuracyGap:
@@ -310,7 +310,7 @@ export function buildSessionDiagnostics(params: {
           : undefined,
       kdphTarget,
       actualKdph: kdphTarget ? metrics.kdph : undefined,
-      kdphGap: kdphTarget ? kdphTarget - (metrics.kdph || 0) : undefined
+      kdphGap: kdphTarget ? Math.round(kdphTarget - (metrics.kdph || 0)) : undefined
     };
   }
 

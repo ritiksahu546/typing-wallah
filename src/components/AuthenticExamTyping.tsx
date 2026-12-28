@@ -130,6 +130,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   );
   const [showKeyboardMap, setShowKeyboardMap] = useState<boolean>(false);
   const [showEarlySubmitModal, setShowEarlySubmitModal] = useState<boolean>(false);
+  const [pendingLayoutChange, setPendingLayoutChange] = useState<HindiKeyboardLayout | null>(null);
+  const [layoutLockNotice, setLayoutLockNotice] = useState<boolean>(false);
+  const layoutWarningPausedRef = useRef<boolean>(false);
   const [activeResult, setActiveResult] = useState<TestResultRecord | null>(null);
   const [activeDiagnostics, setActiveDiagnostics] = useState<SessionDiagnostics | null>(null);
   const [dailyChallengeOutcome, setDailyChallengeOutcome] = useState<{
@@ -423,6 +426,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
   // Remaining time (never negative)
   const remainingSeconds = Math.max(0, durationSeconds - Math.floor(elapsedSeconds));
+  // Official CPCT: final submission only on full passage completion or timeout.
+  // Practice mode keeps early submit.
+  const isOfficialCpct = selectedExamId === 'cpct' && scoringMode === 'exam';
+  const isPassageComplete =
+    totalWordsCount > 0 &&
+    typedWords.length >= totalWordsCount &&
+    (typedText.endsWith(' ') || typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1]);
+  const isEarlySubmitBlocked = isOfficialCpct && !isPassageComplete && remainingSeconds > 0;
   const formatTime = (secs: number) => {
     const wholeSecs = Math.max(0, Math.floor(secs));
     const m = Math.floor(wholeSecs / 60);
@@ -744,6 +755,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     setActiveDiagnostics(null);
     setDailyChallengeOutcome(null);
     setShowEarlySubmitModal(false);
+    setPendingLayoutChange(null);
+    setLayoutLockNotice(false);
     if (clearMatchingDraft === true && !dailyChallengeContext) {
       StorageService.clearResumeDraftIfMatches(activePassage.id);
     }
@@ -752,6 +765,44 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       inputRef.current.focus();
     }
   }, [dailyChallengeContext, activePassage.id]);
+
+  // Hindi layout change: locked during a running Official Exam test;
+  // in Practice mode warn first because switching resets the current test.
+  const handleLayoutChange = (nextLayout: HindiKeyboardLayout) => {
+    if (nextLayout === keyboardLayout) return;
+    const testInProgress = isActive && !isFinished && typedText.trim().length > 0;
+    if (!testInProgress) {
+      setKeyboardLayout(nextLayout);
+      handleReset();
+      return;
+    }
+    if (scoringMode === 'exam') {
+      setLayoutLockNotice(true);
+      return;
+    }
+    // Pause the practice timer while the warning is open so reading it costs no time
+    if (!isPaused) {
+      handleTogglePause();
+      layoutWarningPausedRef.current = true;
+    }
+    setPendingLayoutChange(nextLayout);
+  };
+
+  const cancelLayoutChange = () => {
+    setPendingLayoutChange(null);
+    if (layoutWarningPausedRef.current) {
+      layoutWarningPausedRef.current = false;
+      handleTogglePause();
+    }
+  };
+
+  const confirmLayoutChange = () => {
+    if (!pendingLayoutChange) return;
+    layoutWarningPausedRef.current = false;
+    setKeyboardLayout(pendingLayoutChange);
+    setPendingLayoutChange(null);
+    handleReset();
+  };
 
   // Keep latest draft snapshot ref updated WITHOUT restarting save timers on 250ms clock ticks
   useEffect(() => {
@@ -1037,7 +1088,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
   // Handle Submit button click
   const handleSubmitClick = () => {
-    if (isFinished) return;
+    if (isFinished || isEarlySubmitBlocked) return;
     if (remainingSeconds > 30 && completedWordsCount < totalWordsCount * 0.5) {
       setShowEarlySubmitModal(true);
     } else {
@@ -1370,10 +1421,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               <div className="flex rounded-md bg-[#242730] p-0.5 text-[11px] font-bold border border-[#374151]">
                 <button
                   type="button"
-                  onClick={() => {
-                    setKeyboardLayout('remington_gail');
-                    handleReset();
-                  }}
+                  onClick={() => handleLayoutChange('remington_gail')}
                   className={`px-2 py-0.5 rounded transition-colors ${
                     keyboardLayout === 'remington_gail'
                       ? 'bg-amber-500 text-slate-950 font-black'
@@ -1384,10 +1432,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setKeyboardLayout('remington_cbi');
-                    handleReset();
-                  }}
+                  onClick={() => handleLayoutChange('remington_cbi')}
                   className={`px-2 py-0.5 rounded transition-colors ${
                     keyboardLayout === 'remington_cbi'
                       ? 'bg-amber-500 text-slate-950 font-black'
@@ -1398,10 +1443,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setKeyboardLayout('inscript');
-                    handleReset();
-                  }}
+                  onClick={() => handleLayoutChange('inscript')}
                   className={`px-2 py-0.5 rounded transition-colors ${
                     keyboardLayout === 'inscript'
                       ? 'bg-amber-500 text-slate-950 font-black'
@@ -1504,6 +1546,26 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           </div>
         </div>
       </div>
+
+      {layoutLockNotice && (
+        <div
+          id="layout-lock-notice"
+          className="bg-rose-950/80 border-b border-rose-800 px-3 sm:px-4 py-2 flex items-center justify-between gap-3 text-xs text-rose-200"
+          role="alert"
+        >
+          <span>
+            Official Exam mode me test chalte hue Hindi layout lock rehta hai. Layout badalna hai to
+            pehle test reset karo.
+          </span>
+          <button
+            type="button"
+            onClick={() => setLayoutLockNotice(false)}
+            className="px-2 py-0.5 rounded bg-rose-900 hover:bg-rose-800 font-bold shrink-0"
+          >
+            Samajh gaya
+          </button>
+        </div>
+      )}
 
       {/* Solid Blue Horizontal Divider Line */}
       <div className="h-[3px] bg-blue-600 w-full" />
@@ -1797,11 +1859,23 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 type="button"
                 id="exam-submit-button"
                 onClick={handleSubmitClick}
-                className="w-full py-3 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                disabled={isEarlySubmitBlocked}
+                title={
+                  isEarlySubmitBlocked
+                    ? 'Official CPCT: poora passage type karo ya time khatam hone do - early submit band hai'
+                    : 'Submit test'
+                }
+                className="w-full py-3 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#1d4ed8]"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit</span>
               </button>
+              {isEarlySubmitBlocked && (
+                <p id="cpct-early-submit-note" className="text-[10px] text-amber-300 leading-relaxed">
+                  Official CPCT mode: early submit band hai. Poora passage type karo ya time khatam
+                  hone do, tabhi final submit hoga. (Practice Mode me early submit chalega.)
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -1851,7 +1925,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   <span className="font-semibold text-slate-300">Hindi Layout:</span>
                   <select
                     value={keyboardLayout}
-                    onChange={(e) => setKeyboardLayout(e.target.value as HindiKeyboardLayout)}
+                    onChange={(e) => handleLayoutChange(e.target.value as HindiKeyboardLayout)}
                     className="px-2.5 py-1 rounded bg-[#242730] border border-[#374151] text-xs font-bold text-white"
                   >
                     <option value="remington_gail">Remington GAIL (Visual ि)</option>
@@ -1954,13 +2028,49 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         </div>
       )}
 
+      {/* 7B. LAYOUT CHANGE RESET WARNING (Practice mode) */}
+      {pendingLayoutChange && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div
+            id="layout-change-warning"
+            className="w-full max-w-md bg-[#18191d] border border-[#2c2e35] rounded-2xl p-5 shadow-2xl text-slate-200 space-y-4"
+            role="alertdialog"
+            aria-label="Layout change warning"
+          >
+            <h3 className="font-bold text-base text-white">Layout badalne se test reset hoga</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Abhi type kiya hua text aur counters mit jayenge aur test shuru se chalega. Kya aap
+              phir bhi Hindi layout badalna chahte hain?
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                id="layout-change-cancel-btn"
+                onClick={cancelLayoutChange}
+                className="px-4 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold"
+              >
+                Nahi, test jaari rakho
+              </button>
+              <button
+                type="button"
+                id="layout-change-confirm-btn"
+                onClick={confirmLayoutChange}
+                className="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black"
+              >
+                Haan, reset karke badlo
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 8. EARLY SUBMIT CONFIRMATION MODAL */}
       <EarlySubmitModal
         isOpen={showEarlySubmitModal}
         onCancel={() => setShowEarlySubmitModal(false)}
         onConfirm={() => {
           setShowEarlySubmitModal(false);
-          finishTest();
+          if (!isEarlySubmitBlocked) finishTest();
         }}
         remainingSeconds={remainingSeconds}
         typedWords={completedWordsCount}

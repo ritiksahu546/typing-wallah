@@ -113,7 +113,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     return sameLanguage || history[0];
   }, [result.id, language]);
 
-  const wpmDelta = previousAttempt ? metrics.netWpm - previousAttempt.metrics.netWpm : null;
+  const wpmDelta = previousAttempt ? Number((metrics.netWpm - previousAttempt.metrics.netWpm).toFixed(1)) : null;
   const accDelta = previousAttempt ? Number((metrics.accuracy - previousAttempt.metrics.accuracy).toFixed(1)) : null;
 
   const formattedDuration = useMemo(() => {
@@ -412,7 +412,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">
             Accuracy
           </div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">Target: ≥ 90%</div>
+          <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">{examId === 'cpct' ? 'Reference only - CPCT qualifies on NWPM' : 'Practice target: 90%+'}</div>
         </div>
 
         {/* Key Depressions & KDPH */}

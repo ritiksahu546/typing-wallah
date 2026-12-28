@@ -161,8 +161,11 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
   };
 
   const handleWordsChange = (val: number) => {
-    const w = Math.max(0, val);
+    const w = Math.max(0, Number.isFinite(val) ? val : 0);
     setWordsTyped(w);
+    // Mistakes can never exceed the words typed
+    setFullMistakes((prev) => Math.min(prev, w));
+    setHalfMistakes((prev) => Math.min(prev, w));
     if (!manualKeyDepressions) {
       setKeyDepressions(w * 5);
     }
@@ -179,10 +182,13 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
     const totalWords = Math.max(0, wordsTyped);
     const totalChars = Math.max(0, keyDepressions);
 
-    // Total Mistakes
-    const equivalentMistakes = presetConfig.hasHalfMistakes
-      ? fullMistakes + halfMistakes * 0.5
-      : fullMistakes;
+    // Total Mistakes (defensive clamp: mistakes cannot exceed words typed)
+    const equivalentMistakes = Math.min(
+      totalWords,
+      presetConfig.hasHalfMistakes
+        ? fullMistakes + halfMistakes * 0.5
+        : fullMistakes
+    );
 
     // Gross WPM
     const grossWpm = Math.round((totalWords / mins) * 10) / 10;
@@ -193,7 +199,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
     // Error percentage
     const errorPercent =
       totalWords > 0
-        ? Math.round((equivalentMistakes / totalWords) * 1000) / 10
+        ? Math.min(100, Math.round((equivalentMistakes / totalWords) * 1000) / 10)
         : 0;
 
     const accuracy = Math.max(0, Math.round((100 - errorPercent) * 10) / 10);
@@ -435,8 +441,9 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                     id="calc-full-mistakes-input"
                     type="number"
                     min={0}
+                    max={wordsTyped}
                     value={fullMistakes}
-                    onChange={(e) => setFullMistakes(Math.max(0, Number(e.target.value)))}
+                    onChange={(e) => setFullMistakes(Math.min(wordsTyped, Math.max(0, Number(e.target.value) || 0)))}
                     className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white font-mono"
                   />
                   <p className="text-[10px] text-slate-400">
@@ -456,8 +463,9 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                       id="calc-half-mistakes-input"
                       type="number"
                       min={0}
+                      max={wordsTyped}
                       value={halfMistakes}
-                      onChange={(e) => setHalfMistakes(Math.max(0, Number(e.target.value)))}
+                      onChange={(e) => setHalfMistakes(Math.min(wordsTyped, Math.max(0, Number(e.target.value) || 0)))}
                       className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white font-mono"
                     />
                     <p className="text-[10px] text-slate-400">

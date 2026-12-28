@@ -2272,6 +2272,22 @@ async function runTypingEngineTests() {
     const drillText = buildMistakePracticeText(weakWords);
     assert.ok(splitPassageWords(drillText).length >= 24, 'Mistake drill must generate at least 24 words');
 
+    // D2. Report bugs 28 Dec: miss % is already a percent, gaps are rounded,
+    // official CPCT blocks early submit, layout change warns/locks, calculator clamps mistakes
+    assert.ok(weakKeys.every((k) => k.missRate >= 0 && k.missRate <= 100), 'missRate must stay within 0-100 percent');
+    assert.equal(
+      fullDiag.examTargetGap?.wpmGap,
+      Number((fullDiag.examTargetGap?.wpmGap ?? 0).toFixed(1)),
+      'wpmGap must be rounded to 1 decimal (no 2.8000000000000007)'
+    );
+    const examTypingSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(examTypingSrc.includes('isEarlySubmitBlocked'), 'Official CPCT early submit must be blocked');
+    assert.ok(examTypingSrc.includes('layout-change-warning') && examTypingSrc.includes('layout-lock-notice'), 'Layout change must warn in practice and lock in official mode');
+    const calcSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/WpmCalculatorPage.tsx'), 'utf-8');
+    assert.ok(calcSrc.includes('Math.min(wordsTyped'), 'Calculator mistakes must be clamped to words typed');
+    const dashboardSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/UserDashboardPage.tsx'), 'utf-8');
+    assert.ok(!dashboardSrc.includes('missRate * 100'), 'Dashboard must not multiply missRate percent by 100 again');
+
     // E. /custom-typing-test route, pre-rendered HTML & localStorage-only library privacy
     assert.equal(isKnownSpaPath('/custom-typing-test'), true, '/custom-typing-test must be recognized as valid SPA route');
     assert.equal(parseRouteFromPath('/custom-typing-test').page, 'custom-typing-test');

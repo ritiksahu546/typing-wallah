@@ -750,7 +750,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                           key={wk.key}
                           className="px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 text-xs font-bold font-mono"
                         >
-                          {wk.displayKey} ({Math.round(wk.missRate * 100)}% miss)
+                          {wk.displayKey} ({Math.round(wk.missRate)}% miss)
                         </span>
                       ))}
                     </div>
