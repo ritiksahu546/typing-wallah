@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 51 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 53 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -70,7 +70,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'korea-word-processor': 'Korea Word Processor 워드프로세서 (KCCI): written 60 questions/60 minutes plus practical document editing 30 minutes at 80 points, no published keystroke cutoff; practice benchmark 350 keystrokes a minute (타수, about 140 Hangul syllables a minute, 35 WPM equivalent), Dubeolsik layout',
   'korea-itq-hangul': 'Korea ITQ Hangul (KPC): practical-only subjects scored out of 500, Grade A from 400, no published keystroke cutoff; practice benchmark 400 keystrokes a minute (타수, about 160 Hangul syllables a minute, 40 WPM equivalent), Dubeolsik layout',
   'indonesia-cpns-admin': 'Indonesia CPNS Agency Admin (BKN Framework, Instansi SKB): no single national typing exam, typing only where an instansi sets a practical computer test in its petunjuk teknis; practice benchmark 35 WPM Bahasa Indonesia at 95 percent accuracy',
-  'indonesia-court-transcriber': 'Indonesia Court Transcriber (Mahkamah Konstitusi Evidence): mkri.id April 2024 ad hoc transcribers needed at least 350 characters a minute, about 70 WPM equivalent, not a national court standard; practice benchmark 70 WPM Bahasa Indonesia copy typing at 95 percent accuracy, audio planned later'
+  'indonesia-court-transcriber': 'Indonesia Court Transcriber (Mahkamah Konstitusi Evidence): mkri.id April 2024 ad hoc transcribers needed at least 350 characters a minute, about 70 WPM equivalent, not a national court standard; practice benchmark 70 WPM Bahasa Indonesia copy typing at 95 percent accuracy, audio planned later',
+  'italy-concorso-amministrativo': 'Italy Concorso Amministrativo (Bando-Set Practical): no single national typing threshold, every bando sets duration, battute counting and penalties, most concorsi test practical IT and videoscrittura; practice benchmark 200 battute a minute (40 WPM equivalent, 1 parola about 5 battute) Italian at 95 percent accuracy',
+  'italy-assemblea-segreteria': 'Italy Assemblea Segreteria (Bando Evidence): Assemblea Regionale Siciliana 2023 practical copied about 1,340 battute in 5 minutes, two attempts best valid, about 270 battute a minute finish pace, not a national standard; practice benchmark 275 battute a minute (55 WPM equivalent) Italian at 95 percent accuracy'
 };
 
 export interface DetailedMistakes {
@@ -1331,6 +1333,33 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Grade 2 pace met! Net ${Math.round(charsPerMinute)} Japanese characters a minute reaches the Japan ${isBunsho ? 'Bunsho Nyuryoku Speed' : 'Nihongo Wapro Kentei'} Grade 2 standard (${reqCharsPerMinute * 10} characters in 10 minutes). Verify the current syllabus with the Japan Testing Association.`
         : `Net ${Math.round(charsPerMinute)} Japanese characters a minute is below the Grade 2 standard of ${reqCharsPerMinute} characters a minute (${reqCharsPerMinute * 10} in 10 minutes). Train full 10-minute Japanese passages and verify the current syllabus.`;
+      break;
+    }
+
+    case 'italy-concorso-amministrativo':
+    case 'italy-assemblea-segreteria': {
+      // Italy counts battute (keystrokes), not words:
+      // 1 parola is about 5 battute. There is no single
+      // national typing threshold; every bando sets its
+      // own rules. Assemblea evidence: Assemblea
+      // Regionale Siciliana 2023 copied about 1,340
+      // battute in 5 minutes (about 270 battute a
+      // minute finish pace), not a national standard.
+      const isSegreteria = examId === 'italy-assemblea-segreteria';
+      const reqSpeed = isSegreteria ? 55 : 40;
+      const reqBattute = isSegreteria ? 275 : 200;
+      const reqAccuracy = 95;
+      scoringFormulaName = isSegreteria
+        ? 'Italy Assemblea Segreteria (275 Battute a Minute Benchmark, 55 WPM Equivalent, 95 Percent Accuracy, 5-Minute Italian Copy Practice)'
+        : 'Italy Concorso Amministrativo (200 Battute a Minute Benchmark, 40 WPM Equivalent, 95 Percent Accuracy, 5-Minute Italian Copy Practice, No National Threshold)';
+      targetSpeed = reqSpeed;
+      const netWordsItaly = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsItaly / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM (about ${netWpm * 5} battute a minute) at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Italy ${isSegreteria ? 'Assemblea Segreteria' : 'Concorso Amministrativo'} practice benchmark (>= ${reqBattute} battute a minute, >= ${reqAccuracy} percent accuracy). Verify your exact bando; Italy has no single national typing threshold.`
+        : `Net speed ${netWpm} WPM (about ${netWpm * 5} battute a minute) at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqBattute} battute a minute at ${reqAccuracy} percent accuracy. Train full 5-minute Italian passages and verify your exact bando.`;
       break;
     }
 

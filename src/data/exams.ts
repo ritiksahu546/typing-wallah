@@ -2569,5 +2569,94 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with Mahkamah Konstitusi?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official court announcement.' }
     ],
     relatedExams: ['indonesia-cpns-admin', 'australia-court-transcription', 'south-africa-ocj-court-typist']
+  },
+  'italy-concorso-amministrativo': {
+    id: 'italy-concorso-amministrativo',
+    name: 'Italy Concorso Amministrativo',
+    fullName: 'Italy Concorso Amministrativo Typing Practice (Bando-Set Practical, Battute per Minute)',
+    shortTag: 'Italy Concorso',
+    slug: 'italy-concorso-amministrativo',
+    conductedBy: 'Each Italian public administration through its own bando, published on inPA (Portale del Reclutamento)',
+    category: 'international',
+    state: 'Italy',
+    posts: ['Istruttore Amministrativo', 'Assistente Amministrativo', 'Operatore Amministrativo', 'Addetto alla Segreteria'],
+    typingRequired: true,
+    skillTestType: 'No Single National Typing Threshold; Bando-Set Practical IT / Videoscrittura Where Set (5-Minute Practice Format)',
+    overview:
+      'Twenty-second international country on TypingWallah. Honest pattern first: Italy has no single national typing threshold for public concorsi. Every bando writes its own rules, including duration, how battute (keystrokes) are counted, whether spaces count, error penalties, backspace and keyboard layout, and most modern concorsi test practical IT and word processing rather than pure dattilografia. Italy counts battute, not words: one parola is about five battute, and administrative job adverts commonly ask for two hundred to two hundred fifty battute a minute, but the only figure that counts is the one in your exact bando. Practice here uses a five minute Italian format against a forty words per minute benchmark, about two hundred battute a minute, with ninety five percent accuracy and original passages about bandi, protocollo and office records. Italian uses the Latin alphabet with accents and apostrophes on an Italian QWERTY keyboard, so native practice is live now. Note for school ATA graduatorie: an attestato di dattilografia from a public body can earn a point for assistente amministrativo, and an online practice score is not that certificate. Always verify the requirement in your official bando on inPA.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No single national typing threshold; each bando sets its own rules. Practice benchmark here is 200 battute a minute (40 WPM) Italian at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, shown with the battute equivalent (1 parola is about 5 battute), with accuracy at or above 95 percent (practice evaluation against the 200 battute a minute benchmark; no official national cutoff)',
+    passageType: 'Bando, Protocollo and Office Records in Italian (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.inpa.gov.it',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing threshold; every bando sets duration, battute counting, penalties and layout',
+      'Italy counts battute (keystrokes), not words: 1 parola is about 5 battute',
+      'Most modern concorsi test practical IT and videoscrittura rather than pure dattilografia',
+      'Italian 5-minute practice at the 200 battute a minute (40 WPM) / 95 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 200 battute a minute means about 1,000 clean battute, roughly 200 words.',
+      'Keep accuracy at ninety five percent or better; accents, apostrophes, protocol numbers and dates count strictly.',
+      'Aim for 250 clean battute a minute in practice so 200 stays safe under concorso pressure.',
+      'Verify duration, counting and penalties in your exact bando on inPA.'
+    ],
+    faqs: [
+      { question: 'What typing speed does an Italian concorso require?', answer: 'There is no single national typing threshold. Every bando sets its own rules for duration, battute counting, spaces, error penalties and keyboard layout, and many concorsi now test practical IT and word processing instead of pure dattilografia. Administrative adverts commonly mention 200 to 250 battute a minute, but your bando is the only authority.' },
+      { question: 'What are battute and how do they convert to WPM?', answer: 'Battute are keystrokes. Italy measures typing speed in battute per minute rather than words, and one parola is about five battute, so 200 battute a minute is about 40 WPM and 275 battute a minute is about 55 WPM.' },
+      { question: 'Does this practice give an ATA dattilografia certificate?', answer: 'No. For ATA graduatorie an attestato di dattilografia must come from a public body course to earn its point. TypingWallah is an independent free practice simulator, not affiliated with inPA or any Italian administration.' }
+    ],
+    relatedExams: ['italy-assemblea-segreteria', 'france-adjoint-administratif', 'germany-ihk-tastschreiben']
+  },
+  'italy-assemblea-segreteria': {
+    id: 'italy-assemblea-segreteria',
+    name: 'Italy Assemblea Segreteria',
+    fullName: 'Italy Assemblea Coadiutore / Segreteria Typing Practice (Battute Bando Evidence)',
+    shortTag: 'Italy Segreteria',
+    slug: 'italy-assemblea-segreteria',
+    conductedBy: 'Assemblee legislative and each administration or employer through its own bando or announcement',
+    category: 'international',
+    state: 'Italy',
+    posts: ['Coadiutore Parlamentare', 'Segreteria di Direzione', 'Segreteria Legale', 'Segreteria Medica'],
+    typingRequired: true,
+    skillTestType: 'Bando Evidence: Assemblea Regionale Siciliana 2023, About 1,340 Battute in 5 Minutes (5-Minute Practice Format)',
+    overview:
+      'Twenty-second international country on TypingWallah, second Italy profile. Assembly and senior secretarial work is the fastest typing in Italian public and professional life: ordini del giorno, verbali, legal letters and medical documents must be ready quickly and without errors. The concrete bando evidence is the Assemblea Regionale Siciliana 2023 selection, whose practical test asked candidates to copy a text of about one thousand three hundred forty battute in five minutes on an Italian keyboard, with two attempts and the best one valid, a finish pace of about two hundred seventy battute a minute. That figure belonged to that bando and that profile; it is not a national standard, and other public selections have set far lower thresholds with different counting rules. Senior secretarial adverts commonly ask for two hundred fifty to three hundred fifty battute a minute. Practice here uses a five minute Italian format against a fifty five words per minute benchmark, about two hundred seventy five battute a minute, with ninety five percent accuracy and long original passages about assembly work, confidentiality and stamina. Always verify duration, counting and penalties in your exact bando or announcement.',
+    qualifyingEnglishWpm: 55,
+    durationMinutes: 5,
+    accuracyRequirement: 'Bando evidence of about 1,340 battute in 5 minutes (about 270 battute a minute finish pace), not a national standard. Practice benchmark here is 275 battute a minute (55 WPM) Italian at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, shown with the battute equivalent (1 parola is about 5 battute), with accuracy at or above 95 percent (practice evaluation against the 275 battute a minute benchmark from the bando evidence)',
+    passageType: 'Assembly Records, Verbali and Senior Secretarial Work in Italian (original long practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.inpa.gov.it',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Bando evidence: Assemblea Regionale Siciliana 2023, about 1,340 battute copied in 5 minutes, two attempts, best valid',
+      'That is about 270 battute a minute finish pace; it is not a national standard and other bandi set far lower thresholds',
+      'Senior secretarial adverts commonly ask for 250 to 350 battute a minute',
+      'Italian 5-minute practice at the 275 battute a minute (55 WPM) / 95 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 275 battute a minute means about 1,375 clean battute, roughly 275 words.',
+      'Keep accuracy at ninety five percent or better; names, article numbers, dates and accents count strictly.',
+      'Aim above 275 clean battute a minute in practice so the pace stays safe under selection pressure.',
+      'Verify duration, counting and penalties in your exact bando before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed do Italian assembly and secretarial roles need?', answer: 'The concrete bando evidence is the Assemblea Regionale Siciliana 2023 selection: copy about 1,340 battute in 5 minutes on an Italian keyboard, two attempts with the best valid, about 270 battute a minute finish pace. That was that bando, not a national standard. Senior secretarial adverts commonly ask for 250 to 350 battute a minute.' },
+      { question: 'Is Italian typing available here?', answer: 'Yes. Italian uses the Latin alphabet with accents and apostrophes on an Italian QWERTY keyboard, so original long Italian passages about assembly records, verbali and secretarial work are live here, free and without login.' },
+      { question: 'Is TypingWallah affiliated with any Italian assemblea or administration?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official bando, published on inPA for public concorsi.' }
+    ],
+    relatedExams: ['italy-concorso-amministrativo', 'france-greffier-secretariat', 'germany-justiz-schreibkraft']
   }
 };
+

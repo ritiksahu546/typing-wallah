@@ -70,7 +70,9 @@ export type ExamId =
   | 'korea-word-processor'
   | 'korea-itq-hangul'
   | 'indonesia-cpns-admin'
-  | 'indonesia-court-transcriber';
+  | 'indonesia-court-transcriber'
+  | 'italy-concorso-amministrativo'
+  | 'italy-assemblea-segreteria';
 
 export interface ExamInfo {
   id: ExamId;

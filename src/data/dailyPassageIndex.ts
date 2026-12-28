@@ -3341,5 +3341,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 364,
     "isPro": false
+  },
+  {
+    "id": "italy-concorso-ita-01",
+    "title": "Il bando di concorso e la prova pratica di informatica",
+    "language": "english",
+    "examId": "italy-concorso-amministrativo",
+    "targetExams": [
+      "italy-concorso-amministrativo"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "italy-concorso-ita-02",
+    "title": "Protocollo, atti amministrativi e precisione in ufficio",
+    "language": "english",
+    "examId": "italy-concorso-amministrativo",
+    "targetExams": [
+      "italy-concorso-amministrativo"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Pattern",
+    "wordCount": 234,
+    "isPro": false
+  },
+  {
+    "id": "italy-concorso-ita-03",
+    "title": "Cinque minuti a duecento battute per il concorso",
+    "language": "english",
+    "examId": "italy-concorso-amministrativo",
+    "targetExams": [
+      "italy-concorso-amministrativo"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "italy-segreteria-ita-04",
+    "title": "Il coadiutore in assemblea e la prova delle battute",
+    "language": "english",
+    "examId": "italy-assemblea-segreteria",
+    "targetExams": [
+      "italy-assemblea-segreteria"
+    ],
+    "category": "Syllabus",
+    "domain": "Parliamentary Administration",
+    "wordCount": 306,
+    "isPro": false
+  },
+  {
+    "id": "italy-segreteria-ita-05",
+    "title": "Segreteria di direzione, legale e medica ad alta velocità",
+    "language": "english",
+    "examId": "italy-assemblea-segreteria",
+    "targetExams": [
+      "italy-assemblea-segreteria"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 311,
+    "isPro": false
+  },
+  {
+    "id": "italy-segreteria-ita-06",
+    "title": "Resistenza di cinque minuti a duecentosettantacinque battute",
+    "language": "english",
+    "examId": "italy-assemblea-segreteria",
+    "targetExams": [
+      "italy-assemblea-segreteria"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 287,
+    "isPro": false
   }
 ];

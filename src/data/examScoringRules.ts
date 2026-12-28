@@ -946,8 +946,41 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Advert-printed ad hoc figure, not a national standard; verify your exact court announcement.',
     qualifyingSource: 'site_standard'
+  },
+  'italy-concorso-amministrativo': {
+    examId: 'italy-concorso-amministrativo',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact bando, published on inPA (inpa.gov.it) for public concorsi — verify before applying',
+    sourceReference: 'Italy has no single national typing threshold; every bando sets duration, battute counting, whether spaces count, error penalties, backspace and keyboard layout, and most modern concorsi test practical IT and videoscrittura rather than pure dattilografia',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact bando.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No national typing penalty is published; practice here requires 95 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; accents, apostrophes, protocol numbers and dates count strictly in office records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Practice benchmark 200 battute a minute, shown as 40 WPM equivalent (1 parola is about 5 battute), at 95 percent accuracy over 5 minutes; site standard, not an official concorso cutoff.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No single national typing threshold; 200 battute a minute is a practice benchmark, verify your exact bando on inPA.',
+    qualifyingSource: 'site_standard'
+  },
+  'italy-assemblea-segreteria': {
+    examId: 'italy-assemblea-segreteria',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Assemblea Regionale Siciliana 2023 bando evidence and your exact bando — verify before applying',
+    sourceReference: 'The Assemblea Regionale Siciliana 2023 selection practical test asked candidates to copy a text of about 1,340 to 1,360 battute in 5 minutes on an Italian keyboard, two attempts with the best valid, about 270 battute a minute finish pace; that was that bando, not a national standard',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact bando or announcement.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No national typing penalty is published; practice here requires 95 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; names, article numbers, dates and accents count strictly in verbali and secretarial documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Bando evidence about 1,340 battute in 5 minutes, shown as a 275 battute a minute (55 WPM equivalent) practice benchmark at 95 percent accuracy over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Bando-specific evidence, not a national standard; verify your exact bando or announcement.',
+    qualifyingSource: 'site_standard'
   }
-
 
 };
 

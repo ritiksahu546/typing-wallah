@@ -754,11 +754,15 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
                   ? '<li>Bahasa Indonesia Practice Benchmark: 35 WPM, no single national typing exam (agency SKB practical where set)</li>'
                   : exam.id === 'indonesia-court-transcriber'
                     ? '<li>Bahasa Indonesia Practice Benchmark: 350 characters a minute evidence (about 70 WPM), ad hoc figure, not a national standard</li>'
+                  : exam.id === 'italy-concorso-amministrativo'
+                    ? '<li>Italian Practice Benchmark: 200 battute a minute (40 WPM), no single national typing threshold (each bando sets its own rules)</li>'
+                    : exam.id === 'italy-assemblea-segreteria'
+                      ? '<li>Italian Practice Benchmark: 275 battute a minute (55 WPM), Assemblea Regionale Siciliana 2023 bando evidence, not a national standard</li>'
               : `<li>English Qualifying Speed: ${exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'Not Mandatory'}</li>
           <li>Hindi Qualifying Speed: ${exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM (Mangal Unicode)` : 'Not Mandatory'}</li>`}
           <li>Accuracy Requirement: ${escapeHtml(exam.accuracyRequirement)}</li>
           <li>Scoring Method: ${escapeHtml(exam.scoringMethod || (exam.allowedErrorPercent !== undefined ? `Standard 5-char word count (${exam.allowedErrorPercent}% error allowance)` : 'Official NWPM scoring, no separate error limit'))}</li>
-          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? (exam.id.startsWith('japan-') ? 'Japanese IME (romaji or kana input)' : exam.id.startsWith('korea-') ? 'Korean IME (Dubeolsik 두벌식 layout)' : exam.id.startsWith('indonesia-') ? 'Standard QWERTY (Bahasa Indonesia)' : 'Standard English QWERTY') : k).join(', '))}</li>
+          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? (exam.id.startsWith('japan-') ? 'Japanese IME (romaji or kana input)' : exam.id.startsWith('korea-') ? 'Korean IME (Dubeolsik 두벌식 layout)' : exam.id.startsWith('indonesia-') ? 'Standard QWERTY (Bahasa Indonesia)' : exam.id.startsWith('italy-') ? 'Italian QWERTY (accents and apostrophes)' : 'Standard English QWERTY') : k).join(', '))}</li>
         </ul>
       </section>
       <section>
