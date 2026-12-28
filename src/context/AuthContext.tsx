@@ -14,6 +14,7 @@ import {
   SupabaseSession
 } from '../services/supabase';
 import { StorageService } from '../services/storageService';
+import { isAdminEmail } from '../config/adminAccess';
 import { trackEvent } from '../services/analytics';
 import { ExamId, UserProfile } from '../types';
 
@@ -113,6 +114,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
     } catch {
       // No admin document or offline
+    }
+
+    // Platform owner account (verified email allowlist in config/adminAccess).
+    // A revoked/inactive /admins/{uid} document above still wins over this.
+    if (isAdminEmail(fbUser.email, fbUser.emailVerified)) {
+      return true;
     }
 
     try {
@@ -234,8 +241,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  // Supabase session -> app profile. Admin stays Firebase-verified only;
-  // Pro comes from the Supabase entitlements table (server-written).
+  // Supabase session -> app profile. Admin = verified owner email
+  // (config/adminAccess); Pro comes from the Supabase entitlements table
+  // (server-written).
   const syncSupabaseProfile = async (session: SupabaseSession) => {
     const shim = {
       uid: session.user.id,
@@ -261,7 +269,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setCurrentUser(shim);
     setUserProfile(profile);
     setIsGuest(false);
-    setIsAdmin(false);
+    setIsAdmin(isAdminEmail(session.user.email, session.user.emailVerified));
     try {
       localStorage.setItem('typing_wallah_profile', JSON.stringify(profile));
     } catch {
