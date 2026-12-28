@@ -80,7 +80,7 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
         </h1>
 
         <p className="text-sm sm:text-base text-blue-100 max-w-3xl leading-relaxed">
-          Browse the complete structured curriculum across {COURSE_LEVELS.length} progressive levels — from tactile Home Row anchors (Level 1, Lessons 1–{freeLessonsCount} Free) to speed sprints and government exam preparation mocks (Levels 2–11, {proLessonsCount} guided Pro lessons with sequential unlocking).
+          Browse the complete structured curriculum across {COURSE_LEVELS.length} progressive levels — from tactile Home Row anchors (Level 1, Lessons 1–{freeLessonsCount}) to speed sprints and government exam preparation mocks (Levels 2–11, {proLessonsCount} guided lessons). All {totalLessons} lessons are free right now while Pro plans are coming soon; lessons unlock one by one as you complete the previous lesson.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -117,11 +117,11 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
             <strong className="text-2xl font-black text-white tabular-nums">{COURSE_LEVELS.length}</strong>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold block">Free Starter</span>
+            <span className="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold block">Free Starter Lessons</span>
             <strong className="text-2xl font-black text-emerald-300 tabular-nums">{freeLessonsCount}</strong>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-[11px] uppercase tracking-wider text-amber-200 font-semibold block">Sequential Pro</span>
+            <span className="text-[11px] uppercase tracking-wider text-amber-200 font-semibold block">Advanced (Free Now)</span>
             <strong className="text-2xl font-black text-amber-300 tabular-nums">{proLessonsCount}</strong>
           </div>
         </div>
@@ -191,7 +191,7 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
                           {lesson.isPro ? (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
                               <Lock className="w-2.5 h-2.5" aria-hidden="true" />
-                              Pro
+                              Advanced
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">

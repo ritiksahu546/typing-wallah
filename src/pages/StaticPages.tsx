@@ -226,12 +226,12 @@ export const PrivacyPolicyPage: React.FC<StaticPageProps> = ({ onNavigate }) => 
       />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">Privacy Policy</h1>
-        <p className="text-xs text-slate-400">Last Updated: November 2026</p>
+        <p className="text-xs text-slate-400">Last Updated: December 2026</p>
 
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           <h3 className="text-base font-bold text-slate-900 dark:text-white">1. Information Collection</h3>
           <p>
-            Typing Wallah is engineered with privacy as a foundational principle. For guest users, typing attempts, keystroke counts, WPM figures, and history are saved within your device&apos;s browser <strong>LocalStorage</strong>. When you sign in with an account, your test history and progress are synchronized securely with your account profile.
+            Typing Wallah is engineered with privacy as a foundational principle. For guest users, typing attempts, keystroke counts, WPM figures, and history are saved within your device&apos;s browser <strong>LocalStorage</strong>. When you sign in with an account, your test history and progress are synchronized securely with your account profile through <strong>Supabase</strong> (our account and progress database). Older accounts created before December 2026 may still sign in through <strong>Firebase</strong> as a fallback. We store only what your account needs: your name, email address, target exam, lesson progress, and test results.
           </p>
 
           <h3 className="text-base font-bold text-slate-900 dark:text-white">2. Keystroke Logging Protection</h3>
@@ -241,10 +241,10 @@ export const PrivacyPolicyPage: React.FC<StaticPageProps> = ({ onNavigate }) => 
 
           <h3 className="text-base font-bold text-slate-900 dark:text-white">3. Google Analytics 4 &amp; Privacy Controls</h3>
           <p>
-            On our official production website (<strong>{GA4_PRODUCTION_HOSTNAME}</strong>), Typing Wallah uses <strong>Google Analytics 4</strong> (Measurement ID: <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]">{GA4_MEASUREMENT_ID}</code>) strictly when you opt in. Analytics is disabled by default until you grant consent, and is never enabled on local development or preview environments.
+            On our official production website (<strong>{GA4_PRODUCTION_HOSTNAME}</strong>), Typing Wallah uses <strong>Google Analytics 4</strong> (Measurement ID: <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]">{GA4_MEASUREMENT_ID}</code>) with Google Consent Mode. Before you accept, only cookieless, anonymous counting signals are sent and no analytics cookies are stored; custom usage events are sent only after you opt in. If you deny consent, analytics stays fully off. Analytics is never enabled on local development or preview environments, and Do Not Track is respected.
           </p>
           <p>
-            When enabled, we send only aggregated, non-personal product usage signals—such as page paths (without query strings), exam category (<code>exam_type</code>), typing language (<code>typing_language</code>), keyboard layout (<code>keyboard_layout</code>), test duration (<code>test_duration</code>), and aggregate score metrics (<code>wpm</code> and <code>accuracy</code>). We <strong>never</strong> send your name, email address, password, Firebase User ID, or actual typed passage text to Google Analytics, and we disable Google Signals and advertising personalization.
+            When enabled, we send only aggregated, non-personal product usage signals—such as page paths (without query strings), exam category (<code>exam_type</code>), typing language (<code>typing_language</code>), keyboard layout (<code>keyboard_layout</code>), test duration (<code>test_duration</code>), and aggregate score metrics (<code>wpm</code> and <code>accuracy</code>). We <strong>never</strong> send your name, email address, password, account user ID, or actual typed passage text to Google Analytics, and we disable Google Signals and advertising personalization.
           </p>
 
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

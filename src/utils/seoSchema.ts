@@ -217,7 +217,7 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
                   name: `Lesson ${lesson.lessonNumber}: ${lesson.titleEnglish || lesson.title || `Lesson ${lesson.lessonNumber}`}`,
                   description: lesson.description,
                   url: `${origin}/learn-touch-typing?lesson=${lesson.lessonNumber}`,
-                  isAccessibleForFree: !lesson.isPro
+                  isAccessibleForFree: true // all 92 lessons free right now; Pro plans coming soon
                 }))
               };
             })

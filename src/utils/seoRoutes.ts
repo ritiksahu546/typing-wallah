@@ -226,7 +226,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'lessons',
     title: `92 Touch Typing Lessons by Level (Complete Curriculum) | ${TITLE_BRAND}`,
     description:
-      'Browse all 92 touch typing lessons organized across 11 progressive levels from Home Row (Lessons 1-14 free) to 50 WPM government exam preparation.',
+      'Browse all 92 touch typing lessons organized across 11 progressive levels from Home Row to 50 WPM government exam preparation. All 92 lessons are free right now with sequential unlocking.',
     h1: 'All 92 Touch Typing Lessons by Level',
     summary: 'Complete directory of all 92 structured touch typing lessons grouped across 11 progressive levels — from tactile Home Row anchors through speed training and government exam mocks.',
     changefreq: 'weekly',

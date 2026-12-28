@@ -334,7 +334,7 @@ export function getPageSeoMetadata(
     case 'lessons':
       title = `92 Touch Typing Lessons by Level (Complete Curriculum) | ${TITLE_BRAND}`;
       description =
-        'Browse all 92 touch typing lessons organized across 11 progressive levels from Home Row (Lessons 1-14 free) to 50 WPM government exam preparation.';
+        'Browse all 92 touch typing lessons organized across 11 progressive levels from Home Row to 50 WPM government exam preparation. All 92 lessons are free right now with sequential unlocking.';
       break;
     case 'efficiency-test':
       title = `MS Word & MS Excel Efficiency Test Simulator | ${TITLE_BRAND}`;
