@@ -1256,7 +1256,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 175, 'Expected 175 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 209, 'Expected 209 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1563,7 +1563,7 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 174, 'public/sitemap.xml must contain all 174 canonical public URLs (including /lessons, country pages and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 208, 'public/sitemap.xml must contain all 208 canonical public URLs (including /lessons, country pages and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/lessons`), 'Lessons Hub /lessons must appear in sitemap.xml');
@@ -1774,8 +1774,8 @@ async function runTypingEngineTests() {
 
     // Bug #8: Pricing Free tier lists all 47 exam simulators and keeps Pro plans Coming Soon
     assert.ok(
-      FREE_PLAN.features.includes('All 113 Government Exam Simulators'),
-      'Pricing FREE_PLAN must advertise All 113 Government Exam Simulators'
+      FREE_PLAN.features.includes('All 136 Government Exam Simulators'),
+      'Pricing FREE_PLAN must advertise All 136 Government Exam Simulators'
     );
     assert.equal(PAYMENTS_ENABLED, false, 'PAYMENTS_ENABLED must stay false');
 
@@ -1834,7 +1834,7 @@ async function runTypingEngineTests() {
 
     // 3. FAQPage JSON-LD emitted for all 69 exam pages + CPCT portal
     const examIds = Object.keys(EXAMS_DATA) as Array<keyof typeof EXAMS_DATA>;
-    assert.equal(examIds.length, 113, 'Expected 113 exam profiles in EXAMS_DATA');
+    assert.equal(examIds.length, 136, 'Expected 136 exam profiles in EXAMS_DATA');
     for (const examId of examIds) {
       const payload = buildSeoJsonLdPayload({
         page: 'exam-detail',
@@ -1954,7 +1954,7 @@ async function runTypingEngineTests() {
   {
     // A. Per-Exam Scoring Fidelity across all 69 exams
     const allExamIds = Object.keys(EXAMS_DATA) as ExamId[];
-    assert.equal(allExamIds.length, 113, 'Expected exactly 113 government exam simulators');
+    assert.equal(allExamIds.length, 136, 'Expected exactly 136 government exam simulators');
 
     const sampleRef = 'The Union Parliament enacts statutory legislation for administrative governance and public welfare across all Indian states with transparent accounting.';
     const sampleTyped = 'The Union Parliament enacts statutory legislation for administrative governance and public welfare across all indian states with transparent accounting.';
@@ -2494,7 +2494,7 @@ async function runTypingEngineTests() {
 
     // E. Technical SEO, Routes & Prerendering
     assert.equal(STATIC_PUBLIC_ROUTES.length, 26, 'STATIC_PUBLIC_ROUTES must have 26 static routes (including /lessons)');
-    assert.equal(getAllPublicSeoRoutes().length, 175, 'getAllPublicSeoRoutes must return 175 public routes (26 static + 1 countries index + 31 country pages + 113 exams + 4 blogs)');
+    assert.equal(getAllPublicSeoRoutes().length, 209, 'getAllPublicSeoRoutes must return 209 public routes (26 static + 1 countries index + 42 country pages + 136 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -2556,7 +2556,7 @@ async function runTypingEngineTests() {
 
     // B. 69 Exam Simulators & Pre-Exam Instructions Fidelity
     const examKeys = Object.keys(EXAMS_DATA);
-    assert.equal(examKeys.length, 113, 'There must be exactly 113 verified exam simulators');
+    assert.equal(examKeys.length, 136, 'There must be exactly 136 verified exam simulators');
     for (const id of examKeys) {
       const rule = EXAM_SCORING_RULES[id as any];
       assert.ok(rule, `EXAM_SCORING_RULES must contain entry for exam ${id}`);
@@ -3026,8 +3026,8 @@ async function runTypingEngineTests() {
     );
 
     // E. Expanded original passage library integrity (400 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 538, 'Expanded library must have 538 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 538, 'All passage IDs must be unique');
+    assert.equal(PASSAGES_DATA.length, 607, 'Expanded library must have 607 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 607, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3313,8 +3313,8 @@ async function runTypingEngineTests() {
     const distUrls = Array.from(sitemapDistXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
     const publicUrls = Array.from(sitemapPublicXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
 
-    assert.equal(distUrls.length, 174, 'dist/sitemap.xml must contain exactly 174 canonical URLs');
-    assert.equal(publicUrls.length, 174, 'public/sitemap.xml must contain exactly 174 canonical URLs');
+    assert.equal(distUrls.length, 208, 'dist/sitemap.xml must contain exactly 208 canonical URLs');
+    assert.equal(publicUrls.length, 208, 'public/sitemap.xml must contain exactly 208 canonical URLs');
     assert.ok(distUrls.includes(`${SITE_BASE_URL}/lessons`), 'dist/sitemap.xml must include /lessons');
     assert.deepEqual(distUrls, publicUrls, 'dist/sitemap.xml and public/sitemap.xml must match identically');
 
@@ -3426,7 +3426,7 @@ async function runTypingEngineTests() {
     assert.equal(allSchemaLessons.filter((l) => l.isAccessibleForFree).length, 92, '/lessons Course JSON-LD must mark all 92 lessons free while Pro is coming soon');
     assert.equal(allSchemaLessons.filter((l) => !l.isAccessibleForFree).length, 0, '/lessons Course JSON-LD must not mark lessons Pro while all are free');
 
-    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 174 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
+    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 208 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
   }
 
 
@@ -3633,7 +3633,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 538, 'Homepage passage count must be the real 538');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 607, 'Homepage passage count must be the real 607');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -4815,12 +4815,12 @@ async function runTypingEngineTests() {
     // search/selector data, 30-country grid coverage and
     // international exams section. Additive only — hero
     // SEO/CPCT copy and scoring untouched.
-    assert.equal(GLOBAL_COUNTRIES.length, 30, 'Homepage must list 30 international countries');
+    assert.equal(GLOBAL_COUNTRIES.length, 41, 'Homepage must list 41 international countries');
     const allExamsList = Object.values(EXAMS_DATA);
     const intl = allExamsList.filter((e) => e.category === 'international');
-    assert.equal(allExamsList.length, 113, 'Total exam profiles must be 113 (15 Indian + 98 international)');
-    assert.equal(intl.length, 98, 'International exam profiles must be 98');
-    assert.ok(TOTAL_BUILTIN_PASSAGES >= 538, 'Homepage passage stat must be at least 538');
+    assert.equal(allExamsList.length, 136, 'Total exam profiles must be 136 (27 Indian + 109 international)');
+    assert.equal(intl.length, 109, 'International exam profiles must be 109');
+    assert.ok(TOTAL_BUILTIN_PASSAGES >= 607, 'Homepage passage stat must be at least 607');
     const covered = new Set<string>();
     for (const country of GLOBAL_COUNTRIES) {
       const exams = examsForCountry(country, allExamsList);
@@ -4865,7 +4865,7 @@ async function runTypingEngineTests() {
       }
     }
     assert.equal(new Set(depth3.map((p) => p.content)).size, 53, 'Depth3 passage contents must all be unique (original, no repeats)');
-    assert.equal(PASSAGES_DATA.length, 538, 'Library must reach exactly 538 passages');
+    assert.equal(PASSAGES_DATA.length, 607, 'Library must reach exactly 607 passages');
     // Dedicated depth after batch 3: BSSC 22, DSSSB 19, Supreme Court 17.
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'bssc-bihar').length, 22, 'BSSC dedicated passages must be 22');
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'dsssb').length, 19, 'DSSSB dedicated passages must be 19');
@@ -4891,7 +4891,7 @@ async function runTypingEngineTests() {
     assert.deepEqual(searchNames('FPSC'), ['Pakistan'], 'Searching FPSC must find Pakistan');
     assert.ok(searchNames('federal clerk').includes('USA'), 'Multi-word exam search must find USA');
     assert.ok(!searchNames('federal clerk').includes('Malaysia'), 'Multi-word exam search must not false-match Malaysia');
-    assert.deepEqual(searchNames(''), GLOBAL_COUNTRIES.map((c) => c.name), 'Empty search must show all 30 countries');
+    assert.deepEqual(searchNames(''), GLOBAL_COUNTRIES.map((c) => c.name), 'Empty search must show all 41 countries');
     console.log('Test 77 passed: country search word-start matching — USA shows only USA (Malaysia/Setiausaha false positive fixed), aliases and exam search intact');
   }
 
@@ -4902,7 +4902,7 @@ async function runTypingEngineTests() {
     // character exams must use the full passage (no 420-word
     // repeat), and country SEO must name native language/keyboard.
     const intlExams = Object.values(EXAMS_DATA).filter((e) => e.category === 'international');
-    assert.equal(intlExams.length, 98, 'International exams must be 98 after batch 2');
+    assert.equal(intlExams.length, 109, 'International exams must be 109 after major batch');
     for (const exam of intlExams) {
       assert.ok(EXAM_NATIVE_LABELS[exam.id], `${exam.id} must have native display labels`);
       assert.ok(getExamNativeLabels(exam).primaryLanguage.length > 0, `${exam.id} native language label required`);
@@ -4965,7 +4965,7 @@ async function runTypingEngineTests() {
     assert.ok(css80.includes('.tw-stat dt{color:#fff'), 'Stat labels must be white for contrast');
     assert.ok(!home80.includes('text-indigo-100/80'), 'Low-contrast stat label must be gone');
     assert.ok(nav80.includes('tw-nav') && nav80.includes('tw-logo') && nav80.includes('GLOBAL'), 'Navbar prototype style required');
-    assert.ok(foot80.includes('tw-footer') && foot80.includes('India + 30 countries'), 'Footer prototype/global copy required');
+    assert.ok(foot80.includes('tw-footer') && foot80.includes('India + 41 countries'), 'Footer prototype/global copy required');
     console.log('Test 80 passed: frontend polish — hero spacing, stat contrast, navbar/footer prototype');
   }
 
@@ -5016,7 +5016,7 @@ async function runTypingEngineTests() {
     assert.ok(!sec82.includes('showAllCountries'), 'Show-all countries state must be gone');
     assert.ok(sec82.includes('home-country-selector'), 'Select country dropdown must stay');
     assert.ok(sec82.includes('home-country-search-input'), 'Country/exam search must stay');
-    assert.ok(sec82.includes('All Countries (India +'), 'Dropdown must list India + 30 countries');
+    assert.ok(sec82.includes('All Countries (India +'), 'Dropdown must list India + 41 countries');
     assert.ok(sec82.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, countrySearch)'), 'Filter sync must stay: selected country only');
     assert.ok(sec82.includes('internationalExams.slice(0, 3)'), 'Only 3 popular exams on homepage');
     console.log('Test 82 passed: country cards removed, dropdown + search only, filter sync intact');
@@ -5204,13 +5204,13 @@ async function runTypingEngineTests() {
     assert.equal(batch1.length, 36, 'Batch1 must have 36 passages');
     assert.ok(batch1.every((p) => !p.isPro && p.wordCount >= 160 && !p.content.includes('\uFFFD')), 'Batch1 passages free, long, no garble');
     assert.equal(new Set(batch1.map((p) => p.content)).size, 36, 'Batch1 contents unique');
-    assert.equal(Object.values(EXAMS_DATA).length, 113, 'Total exams 113');
-    assert.equal(PASSAGES_DATA.length, 538, 'Total passages 538');
-    console.log('Test 91 passed: Global batch 1, 12 verified profiles, 36 passages, 113 exams / 538 passages');
+    assert.equal(Object.values(EXAMS_DATA).length, 136, 'Total exams 136');
+    assert.equal(PASSAGES_DATA.length, 607, 'Total passages 607');
+    console.log('Test 91 passed: Global batch 1, 12 verified profiles, 36 passages, 136 exams / 607 passages');
   }
   {
     // 92. Global exams batch 2: 32 verified typing-related profiles
-    // in remaining countries, 96 original free passages, 113/538 counts.
+    // in remaining countries, 96 original free passages, 136/607 counts.
     const batch2Ids = ['brazil-oficial-promotoria-mpsp', 'egypt-bpo-customer-support', 'france-secretaire-medical', 'france-stenotypiste-transcription', 'germany-kriminalpolizei-schreibdienst', 'germany-medizinischer-schreibdienst', 'ghana-court-recorder', 'ghana-us-embassy-admin-assistant', 'indonesia-billing-customer-service', 'indonesia-data-entry-specialist', 'ireland-dictaphone-typist', 'ireland-garda-control-room', 'italy-stenodattilografo', 'japan-chat-operator', 'kenya-hansard-reporter', 'kenya-judiciary-qa-transcriber', 'korea-data-entry-clerk', 'malaysia-data-entry-clerk', 'new-zealand-court-reporter', 'new-zealand-fenz-dispatcher', 'nigeria-data-entry-officer', 'nigeria-waec-typewriting', 'singapore-transcript-editor', 'south-africa-data-capturer', 'south-africa-litigation-secretary', 'spain-administrativo-servicios-generales', 'sri-lanka-court-stenographer', 'sri-lanka-management-assistant', 'uae-arabic-legal-typist', 'uae-medical-transcriptionist', 'vietnam-data-entry-operator', 'vietnam-health-records-data-entry'];
     for (const id of batch2Ids) {
       assert.ok(EXAMS_DATA[id as keyof typeof EXAMS_DATA], `Batch2 exam ${id} must exist`);
@@ -5220,9 +5220,9 @@ async function runTypingEngineTests() {
     assert.equal(batch2.length, 96, 'Batch2 must have 96 passages');
     assert.ok(batch2.every((p) => !p.isPro && p.wordCount >= 100 && !p.content.includes('\uFFFD')), 'Batch2 passages free, long, no garble');
     assert.equal(new Set(batch2.map((p) => p.content)).size, 96, 'Batch2 contents unique');
-    assert.equal(Object.values(EXAMS_DATA).length, 113, 'Total exams 113');
-    assert.equal(PASSAGES_DATA.length, 538, 'Total passages 538');
-    console.log('Test 92 passed: Global batch 2, 32 verified profiles, 96 passages, 113 exams / 538 passages');
+    assert.equal(Object.values(EXAMS_DATA).length, 136, 'Total exams 136');
+    assert.equal(PASSAGES_DATA.length, 607, 'Total passages 607');
+    console.log('Test 92 passed: Global batch 2, 32 verified profiles, 96 passages, 136 exams / 607 passages');
   }
   {
     // 93. Nepal asli Nepali + daily passage date-lock.
@@ -5280,9 +5280,9 @@ async function runTypingEngineTests() {
   // Test 94: Country SEO pages — har desh ka alag page exam list ke saath
   {
     const allExams94 = Object.values(EXAMS_DATA);
-    assert.equal(ALL_COUNTRIES.length, 31, 'India + 30 international countries');
+    assert.equal(ALL_COUNTRIES.length, 42, 'India + 41 international countries');
     const slugs94 = ALL_COUNTRIES.map((c) => countrySlug(c));
-    assert.equal(new Set(slugs94).size, 31, 'Har country slug unique ho');
+    assert.equal(new Set(slugs94).size, 42, 'Har country slug unique ho');
     assert.ok(slugs94.includes('india') && slugs94.includes('usa') && slugs94.includes('south-africa') && slugs94.includes('new-zealand') && slugs94.includes('sri-lanka'), 'Slug format sahi ho');
     // Har exam exactly ek country page par aaye, koi exam chhoote nahi
     const seen94 = new Map<string, number>();
@@ -5293,7 +5293,7 @@ async function runTypingEngineTests() {
     }
     assert.equal(seen94.size, allExams94.length, 'Saare exams country pages par cover hon');
     assert.ok([...seen94.values()].every((n) => n === 1), 'Koi exam do country pages par na aaye');
-    assert.equal(examsForCountryAll(INDIA_COUNTRY, allExams94).length, 15, 'India page par 15 Indian exams');
+    assert.equal(examsForCountryAll(INDIA_COUNTRY, allExams94).length, 27, 'India page par 27 Indian exams');
     // Routes + sitemap
     const routes94 = getAllPublicSeoRoutes();
     assert.ok(routes94.some((r) => r.path === '/countries' && r.page === 'countries'), '/countries index route ho');
@@ -5328,9 +5328,22 @@ async function runTypingEngineTests() {
     assert.ok(countryPageSrc94.includes('Practice Free') && countryPageSrc94.includes('Exam Pattern'), 'Country page par exam cards hon');
     const footerSrc94 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
     assert.ok(footerSrc94.includes('footer-all-countries'), 'Footer se countries page link ho');
-    console.log('Test 94 passed: Country SEO pages (31 desh + index, har exam ek page par, sitemap me)');
+    console.log('Test 94 passed: Country SEO pages (42 desh + index, har exam ek page par, sitemap me)');
   }
-  console.log('\nAll 94 automated test suites passed successfully!');
+  // Test 95: Major trending exams batch — India bade exam + 11 naye desh
+  {
+    const majorIds95 = ['epfo-ssa','esic-udc','fci-typist','kvs-jsa','nvs-junior-assistant','drdo-ceptam-admin','rssb-ldc','up-police-computer-operator','mp-esb-group4','haryana-setc-clerk','uksssc-junior-assistant','wbpsc-clerkship','turkey-zabit-katibi','hong-kong-clerical-officer','mauritius-word-processing-operator','trinidad-clerk-typist','jamaica-secretary','fiji-steno-typist','zambia-typist','uganda-stenographer-secretary','tanzania-personal-secretary','guyana-typist-clerk','seychelles-reporter'] as const;
+    for (const id95 of majorIds95) {
+      assert.ok(EXAMS_DATA[id95], `${id95} exam profile ho`);
+      assert.equal(PASSAGES_DATA.filter((p) => p.examId === id95).length, 3, `${id95} ke 3 original passage hon`);
+      assert.ok(EXAMS_DATA[id95].officialSource.startsWith('https://'), `${id95} official source ho`);
+    }
+    assert.equal(Object.values(EXAMS_DATA).length, 136, 'Total exams 136');
+    assert.equal(PASSAGES_DATA.length, 607, 'Total passages 607');
+    assert.equal(GLOBAL_COUNTRIES.length, 41, '41 international countries');
+    console.log('Test 95 passed: Major trending exams, 23 verified profiles, 69 passages, 136 exams / 607 passages / 42 desh');
+  }
+  console.log('\nAll 95 automated test suites passed successfully!');
 
 
 }

@@ -44,7 +44,7 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
   const countriesWithExams = useMemo(
     () => [
       // India first: home country, its 15 exams are the
-      // non-international profiles. Then the 30 international.
+      // non-international profiles. Then the 41 international.
       {
         country: INDIA_COUNTRY,
         exams: allExams.filter((exam) => exam.category !== 'international')

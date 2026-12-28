@@ -216,7 +216,18 @@ export const EXAM_NATIVE_LABELS: Partial<Record<ExamId, ExamNativeLabels>> = {
   'nigeria-data-entry-officer': ENGLISH_QWERTY,
   'nigeria-waec-typewriting': ENGLISH_QWERTY,
   'ghana-court-recorder': ENGLISH_QWERTY,
-  'ghana-us-embassy-admin-assistant': ENGLISH_QWERTY
+  'ghana-us-embassy-admin-assistant': ENGLISH_QWERTY,
+  'turkey-zabit-katibi': { primaryLanguage: 'Turkish (Türkçe)', keyboard: 'Turkish F or Q keyboard', benchmark: '90 correct words in 3 minutes' },
+  'hong-kong-clerical-officer': { primaryLanguage: 'English', keyboard: 'English QWERTY (Chinese input planned later)' },
+  'mauritius-word-processing-operator': ENGLISH_QWERTY,
+  'trinidad-clerk-typist': ENGLISH_QWERTY,
+  'jamaica-secretary': ENGLISH_QWERTY,
+  'fiji-steno-typist': ENGLISH_QWERTY,
+  'zambia-typist': ENGLISH_QWERTY,
+  'uganda-stenographer-secretary': ENGLISH_QWERTY,
+  'tanzania-personal-secretary': ENGLISH_QWERTY,
+  'guyana-typist-clerk': ENGLISH_QWERTY,
+  'seychelles-reporter': ENGLISH_QWERTY
 };
 
 export function getExamNativeLabels(exam: ExamInfo): ExamNativeLabels {

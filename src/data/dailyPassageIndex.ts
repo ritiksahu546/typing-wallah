@@ -7550,5 +7550,902 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Embassy Admin Assistant",
     "wordCount": 228,
     "isPro": false
+  },
+  {
+    "id": "major-epfo-ssa-01",
+    "title": "EPFO SSA Practice 1",
+    "language": "english",
+    "examId": "epfo-ssa",
+    "targetExams": [
+      "epfo-ssa"
+    ],
+    "category": "Syllabus",
+    "domain": "EPFO SSA",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "major-epfo-ssa-02",
+    "title": "EPFO SSA Practice 2",
+    "language": "english",
+    "examId": "epfo-ssa",
+    "targetExams": [
+      "epfo-ssa"
+    ],
+    "category": "Syllabus",
+    "domain": "EPFO SSA",
+    "wordCount": 210,
+    "isPro": false
+  },
+  {
+    "id": "major-epfo-ssa-03",
+    "title": "EPFO SSA Practice 3",
+    "language": "hindi",
+    "examId": "epfo-ssa",
+    "targetExams": [
+      "epfo-ssa"
+    ],
+    "category": "Syllabus",
+    "domain": "EPFO SSA",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-esic-udc-01",
+    "title": "ESIC UDC Practice 1",
+    "language": "english",
+    "examId": "esic-udc",
+    "targetExams": [
+      "esic-udc"
+    ],
+    "category": "Syllabus",
+    "domain": "ESIC UDC",
+    "wordCount": 219,
+    "isPro": false
+  },
+  {
+    "id": "major-esic-udc-02",
+    "title": "ESIC UDC Practice 2",
+    "language": "english",
+    "examId": "esic-udc",
+    "targetExams": [
+      "esic-udc"
+    ],
+    "category": "Syllabus",
+    "domain": "ESIC UDC",
+    "wordCount": 209,
+    "isPro": false
+  },
+  {
+    "id": "major-esic-udc-03",
+    "title": "ESIC UDC Practice 3",
+    "language": "hindi",
+    "examId": "esic-udc",
+    "targetExams": [
+      "esic-udc"
+    ],
+    "category": "Syllabus",
+    "domain": "ESIC UDC",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-fci-typist-01",
+    "title": "FCI Typist / Steno Grade II Practice 1",
+    "language": "english",
+    "examId": "fci-typist",
+    "targetExams": [
+      "fci-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "FCI Typist",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "major-fci-typist-02",
+    "title": "FCI Typist / Steno Grade II Practice 2",
+    "language": "english",
+    "examId": "fci-typist",
+    "targetExams": [
+      "fci-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "FCI Typist",
+    "wordCount": 210,
+    "isPro": false
+  },
+  {
+    "id": "major-fci-typist-03",
+    "title": "FCI Typist / Steno Grade II Practice 3",
+    "language": "hindi",
+    "examId": "fci-typist",
+    "targetExams": [
+      "fci-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "FCI Typist",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-kvs-jsa-01",
+    "title": "KVS Junior Secretariat Assistant Practice 1",
+    "language": "english",
+    "examId": "kvs-jsa",
+    "targetExams": [
+      "kvs-jsa"
+    ],
+    "category": "Syllabus",
+    "domain": "KVS JSA",
+    "wordCount": 219,
+    "isPro": false
+  },
+  {
+    "id": "major-kvs-jsa-02",
+    "title": "KVS Junior Secretariat Assistant Practice 2",
+    "language": "english",
+    "examId": "kvs-jsa",
+    "targetExams": [
+      "kvs-jsa"
+    ],
+    "category": "Syllabus",
+    "domain": "KVS JSA",
+    "wordCount": 209,
+    "isPro": false
+  },
+  {
+    "id": "major-kvs-jsa-03",
+    "title": "KVS Junior Secretariat Assistant Practice 3",
+    "language": "hindi",
+    "examId": "kvs-jsa",
+    "targetExams": [
+      "kvs-jsa"
+    ],
+    "category": "Syllabus",
+    "domain": "KVS JSA",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-nvs-junior-assistant-01",
+    "title": "NVS Junior Assistant Practice 1",
+    "language": "english",
+    "examId": "nvs-junior-assistant",
+    "targetExams": [
+      "nvs-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "NVS Junior Assistant",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "major-nvs-junior-assistant-02",
+    "title": "NVS Junior Assistant Practice 2",
+    "language": "english",
+    "examId": "nvs-junior-assistant",
+    "targetExams": [
+      "nvs-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "NVS Junior Assistant",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "major-nvs-junior-assistant-03",
+    "title": "NVS Junior Assistant Practice 3",
+    "language": "hindi",
+    "examId": "nvs-junior-assistant",
+    "targetExams": [
+      "nvs-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "NVS Junior Assistant",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-drdo-ceptam-admin-01",
+    "title": "DRDO CEPTAM Admin Assistant Practice 1",
+    "language": "english",
+    "examId": "drdo-ceptam-admin",
+    "targetExams": [
+      "drdo-ceptam-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "DRDO CEPTAM",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "major-drdo-ceptam-admin-02",
+    "title": "DRDO CEPTAM Admin Assistant Practice 2",
+    "language": "english",
+    "examId": "drdo-ceptam-admin",
+    "targetExams": [
+      "drdo-ceptam-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "DRDO CEPTAM",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "major-drdo-ceptam-admin-03",
+    "title": "DRDO CEPTAM Admin Assistant Practice 3",
+    "language": "hindi",
+    "examId": "drdo-ceptam-admin",
+    "targetExams": [
+      "drdo-ceptam-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "DRDO CEPTAM",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-rssb-ldc-01",
+    "title": "Rajasthan RSSB LDC / Junior Assistant Practice 1",
+    "language": "english",
+    "examId": "rssb-ldc",
+    "targetExams": [
+      "rssb-ldc"
+    ],
+    "category": "Syllabus",
+    "domain": "RSSB LDC",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "major-rssb-ldc-02",
+    "title": "Rajasthan RSSB LDC / Junior Assistant Practice 2",
+    "language": "english",
+    "examId": "rssb-ldc",
+    "targetExams": [
+      "rssb-ldc"
+    ],
+    "category": "Syllabus",
+    "domain": "RSSB LDC",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "major-rssb-ldc-03",
+    "title": "Rajasthan RSSB LDC / Junior Assistant Practice 3",
+    "language": "hindi",
+    "examId": "rssb-ldc",
+    "targetExams": [
+      "rssb-ldc"
+    ],
+    "category": "Syllabus",
+    "domain": "RSSB LDC",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-up-police-computer-operator-01",
+    "title": "UP Police Computer Operator Grade A Practice 1",
+    "language": "english",
+    "examId": "up-police-computer-operator",
+    "targetExams": [
+      "up-police-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "UP Police Computer Operator",
+    "wordCount": 219,
+    "isPro": false
+  },
+  {
+    "id": "major-up-police-computer-operator-02",
+    "title": "UP Police Computer Operator Grade A Practice 2",
+    "language": "english",
+    "examId": "up-police-computer-operator",
+    "targetExams": [
+      "up-police-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "UP Police Computer Operator",
+    "wordCount": 209,
+    "isPro": false
+  },
+  {
+    "id": "major-up-police-computer-operator-03",
+    "title": "UP Police Computer Operator Grade A Practice 3",
+    "language": "hindi",
+    "examId": "up-police-computer-operator",
+    "targetExams": [
+      "up-police-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "UP Police Computer Operator",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-mp-esb-group4-01",
+    "title": "MP ESB Group 4 Assistant Grade-3 / Steno Practice 1",
+    "language": "english",
+    "examId": "mp-esb-group4",
+    "targetExams": [
+      "mp-esb-group4"
+    ],
+    "category": "Syllabus",
+    "domain": "MP ESB Group 4",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "major-mp-esb-group4-02",
+    "title": "MP ESB Group 4 Assistant Grade-3 / Steno Practice 2",
+    "language": "english",
+    "examId": "mp-esb-group4",
+    "targetExams": [
+      "mp-esb-group4"
+    ],
+    "category": "Syllabus",
+    "domain": "MP ESB Group 4",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "major-mp-esb-group4-03",
+    "title": "MP ESB Group 4 Assistant Grade-3 / Steno Practice 3",
+    "language": "hindi",
+    "examId": "mp-esb-group4",
+    "targetExams": [
+      "mp-esb-group4"
+    ],
+    "category": "Syllabus",
+    "domain": "MP ESB Group 4",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-haryana-setc-clerk-01",
+    "title": "Haryana SETC Clerk Typing Practice 1",
+    "language": "english",
+    "examId": "haryana-setc-clerk",
+    "targetExams": [
+      "haryana-setc-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Haryana SETC",
+    "wordCount": 216,
+    "isPro": false
+  },
+  {
+    "id": "major-haryana-setc-clerk-02",
+    "title": "Haryana SETC Clerk Typing Practice 2",
+    "language": "english",
+    "examId": "haryana-setc-clerk",
+    "targetExams": [
+      "haryana-setc-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Haryana SETC",
+    "wordCount": 206,
+    "isPro": false
+  },
+  {
+    "id": "major-haryana-setc-clerk-03",
+    "title": "Haryana SETC Clerk Typing Practice 3",
+    "language": "hindi",
+    "examId": "haryana-setc-clerk",
+    "targetExams": [
+      "haryana-setc-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Haryana SETC",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-uksssc-junior-assistant-01",
+    "title": "UKSSSC Junior Assistant Practice 1",
+    "language": "hindi",
+    "examId": "uksssc-junior-assistant",
+    "targetExams": [
+      "uksssc-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "UKSSSC Junior Assistant",
+    "wordCount": 111,
+    "isPro": false
+  },
+  {
+    "id": "major-uksssc-junior-assistant-02",
+    "title": "UKSSSC Junior Assistant Practice 2",
+    "language": "hindi",
+    "examId": "uksssc-junior-assistant",
+    "targetExams": [
+      "uksssc-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "UKSSSC Junior Assistant",
+    "wordCount": 93,
+    "isPro": false
+  },
+  {
+    "id": "major-uksssc-junior-assistant-03",
+    "title": "UKSSSC Junior Assistant Practice 3",
+    "language": "hindi",
+    "examId": "uksssc-junior-assistant",
+    "targetExams": [
+      "uksssc-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "UKSSSC Junior Assistant",
+    "wordCount": 81,
+    "isPro": false
+  },
+  {
+    "id": "major-wbpsc-clerkship-01",
+    "title": "WBPSC Clerkship Practice 1",
+    "language": "english",
+    "examId": "wbpsc-clerkship",
+    "targetExams": [
+      "wbpsc-clerkship"
+    ],
+    "category": "Syllabus",
+    "domain": "WBPSC Clerkship",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "major-wbpsc-clerkship-02",
+    "title": "WBPSC Clerkship Practice 2",
+    "language": "english",
+    "examId": "wbpsc-clerkship",
+    "targetExams": [
+      "wbpsc-clerkship"
+    ],
+    "category": "Syllabus",
+    "domain": "WBPSC Clerkship",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "major-wbpsc-clerkship-03",
+    "title": "WBPSC Clerkship Practice 3",
+    "language": "english",
+    "examId": "wbpsc-clerkship",
+    "targetExams": [
+      "wbpsc-clerkship"
+    ],
+    "category": "Syllabus",
+    "domain": "WBPSC Clerkship",
+    "wordCount": 224,
+    "isPro": false
+  },
+  {
+    "id": "major-turkey-zabit-katibi-01",
+    "title": "Türkiye Zabıt Kâtibi (Court Clerk) Practice 1",
+    "language": "english",
+    "examId": "turkey-zabit-katibi",
+    "targetExams": [
+      "turkey-zabit-katibi"
+    ],
+    "category": "Syllabus",
+    "domain": "Zabıt Kâtibi",
+    "wordCount": 116,
+    "isPro": false
+  },
+  {
+    "id": "major-turkey-zabit-katibi-02",
+    "title": "Türkiye Zabıt Kâtibi (Court Clerk) Practice 2",
+    "language": "english",
+    "examId": "turkey-zabit-katibi",
+    "targetExams": [
+      "turkey-zabit-katibi"
+    ],
+    "category": "Syllabus",
+    "domain": "Zabıt Kâtibi",
+    "wordCount": 108,
+    "isPro": false
+  },
+  {
+    "id": "major-turkey-zabit-katibi-03",
+    "title": "Türkiye Zabıt Kâtibi (Court Clerk) Practice 3",
+    "language": "english",
+    "examId": "turkey-zabit-katibi",
+    "targetExams": [
+      "turkey-zabit-katibi"
+    ],
+    "category": "Syllabus",
+    "domain": "Zabıt Kâtibi",
+    "wordCount": 103,
+    "isPro": false
+  },
+  {
+    "id": "major-hong-kong-clerical-officer-01",
+    "title": "Hong Kong Assistant Clerical Officer Practice 1",
+    "language": "english",
+    "examId": "hong-kong-clerical-officer",
+    "targetExams": [
+      "hong-kong-clerical-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "HK Clerical Officer",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "major-hong-kong-clerical-officer-02",
+    "title": "Hong Kong Assistant Clerical Officer Practice 2",
+    "language": "english",
+    "examId": "hong-kong-clerical-officer",
+    "targetExams": [
+      "hong-kong-clerical-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "HK Clerical Officer",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "major-hong-kong-clerical-officer-03",
+    "title": "Hong Kong Assistant Clerical Officer Practice 3",
+    "language": "english",
+    "examId": "hong-kong-clerical-officer",
+    "targetExams": [
+      "hong-kong-clerical-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "HK Clerical Officer",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "major-mauritius-word-processing-operator-01",
+    "title": "Mauritius Word Processing Operator Practice 1",
+    "language": "english",
+    "examId": "mauritius-word-processing-operator",
+    "targetExams": [
+      "mauritius-word-processing-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Word Processing Operator",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "major-mauritius-word-processing-operator-02",
+    "title": "Mauritius Word Processing Operator Practice 2",
+    "language": "english",
+    "examId": "mauritius-word-processing-operator",
+    "targetExams": [
+      "mauritius-word-processing-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Word Processing Operator",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "major-mauritius-word-processing-operator-03",
+    "title": "Mauritius Word Processing Operator Practice 3",
+    "language": "english",
+    "examId": "mauritius-word-processing-operator",
+    "targetExams": [
+      "mauritius-word-processing-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Word Processing Operator",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "major-trinidad-clerk-typist-01",
+    "title": "Trinidad and Tobago Clerk Typist Practice 1",
+    "language": "english",
+    "examId": "trinidad-clerk-typist",
+    "targetExams": [
+      "trinidad-clerk-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Clerk Typist",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "major-trinidad-clerk-typist-02",
+    "title": "Trinidad and Tobago Clerk Typist Practice 2",
+    "language": "english",
+    "examId": "trinidad-clerk-typist",
+    "targetExams": [
+      "trinidad-clerk-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Clerk Typist",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "major-trinidad-clerk-typist-03",
+    "title": "Trinidad and Tobago Clerk Typist Practice 3",
+    "language": "english",
+    "examId": "trinidad-clerk-typist",
+    "targetExams": [
+      "trinidad-clerk-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Clerk Typist",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "major-jamaica-secretary-01",
+    "title": "Jamaica Secretary (OPS/SS 2) Practice 1",
+    "language": "english",
+    "examId": "jamaica-secretary",
+    "targetExams": [
+      "jamaica-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Jamaica Secretary",
+    "wordCount": 216,
+    "isPro": false
+  },
+  {
+    "id": "major-jamaica-secretary-02",
+    "title": "Jamaica Secretary (OPS/SS 2) Practice 2",
+    "language": "english",
+    "examId": "jamaica-secretary",
+    "targetExams": [
+      "jamaica-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Jamaica Secretary",
+    "wordCount": 206,
+    "isPro": false
+  },
+  {
+    "id": "major-jamaica-secretary-03",
+    "title": "Jamaica Secretary (OPS/SS 2) Practice 3",
+    "language": "english",
+    "examId": "jamaica-secretary",
+    "targetExams": [
+      "jamaica-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Jamaica Secretary",
+    "wordCount": 222,
+    "isPro": false
+  },
+  {
+    "id": "major-fiji-steno-typist-01",
+    "title": "Fiji Steno Typist / Typist Practice 1",
+    "language": "english",
+    "examId": "fiji-steno-typist",
+    "targetExams": [
+      "fiji-steno-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Fiji Steno Typist",
+    "wordCount": 216,
+    "isPro": false
+  },
+  {
+    "id": "major-fiji-steno-typist-02",
+    "title": "Fiji Steno Typist / Typist Practice 2",
+    "language": "english",
+    "examId": "fiji-steno-typist",
+    "targetExams": [
+      "fiji-steno-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Fiji Steno Typist",
+    "wordCount": 206,
+    "isPro": false
+  },
+  {
+    "id": "major-fiji-steno-typist-03",
+    "title": "Fiji Steno Typist / Typist Practice 3",
+    "language": "english",
+    "examId": "fiji-steno-typist",
+    "targetExams": [
+      "fiji-steno-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Fiji Steno Typist",
+    "wordCount": 222,
+    "isPro": false
+  },
+  {
+    "id": "major-zambia-typist-01",
+    "title": "Zambia Typist (NPA / Judiciary) Practice 1",
+    "language": "english",
+    "examId": "zambia-typist",
+    "targetExams": [
+      "zambia-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Zambia Typist",
+    "wordCount": 216,
+    "isPro": false
+  },
+  {
+    "id": "major-zambia-typist-02",
+    "title": "Zambia Typist (NPA / Judiciary) Practice 2",
+    "language": "english",
+    "examId": "zambia-typist",
+    "targetExams": [
+      "zambia-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Zambia Typist",
+    "wordCount": 206,
+    "isPro": false
+  },
+  {
+    "id": "major-zambia-typist-03",
+    "title": "Zambia Typist (NPA / Judiciary) Practice 3",
+    "language": "english",
+    "examId": "zambia-typist",
+    "targetExams": [
+      "zambia-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Zambia Typist",
+    "wordCount": 222,
+    "isPro": false
+  },
+  {
+    "id": "major-uganda-stenographer-secretary-01",
+    "title": "Uganda Stenographer Secretary Practice 1",
+    "language": "english",
+    "examId": "uganda-stenographer-secretary",
+    "targetExams": [
+      "uganda-stenographer-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Uganda Stenographer Secretary",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "major-uganda-stenographer-secretary-02",
+    "title": "Uganda Stenographer Secretary Practice 2",
+    "language": "english",
+    "examId": "uganda-stenographer-secretary",
+    "targetExams": [
+      "uganda-stenographer-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Uganda Stenographer Secretary",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "major-uganda-stenographer-secretary-03",
+    "title": "Uganda Stenographer Secretary Practice 3",
+    "language": "english",
+    "examId": "uganda-stenographer-secretary",
+    "targetExams": [
+      "uganda-stenographer-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Uganda Stenographer Secretary",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "major-tanzania-personal-secretary-01",
+    "title": "Tanzania Personal Secretary Practice 1",
+    "language": "english",
+    "examId": "tanzania-personal-secretary",
+    "targetExams": [
+      "tanzania-personal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Tanzania Personal Secretary",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "major-tanzania-personal-secretary-02",
+    "title": "Tanzania Personal Secretary Practice 2",
+    "language": "english",
+    "examId": "tanzania-personal-secretary",
+    "targetExams": [
+      "tanzania-personal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Tanzania Personal Secretary",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "major-tanzania-personal-secretary-03",
+    "title": "Tanzania Personal Secretary Practice 3",
+    "language": "english",
+    "examId": "tanzania-personal-secretary",
+    "targetExams": [
+      "tanzania-personal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Tanzania Personal Secretary",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "major-guyana-typist-clerk-01",
+    "title": "Guyana Typist Clerk I Practice 1",
+    "language": "english",
+    "examId": "guyana-typist-clerk",
+    "targetExams": [
+      "guyana-typist-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Guyana Typist Clerk",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "major-guyana-typist-clerk-02",
+    "title": "Guyana Typist Clerk I Practice 2",
+    "language": "english",
+    "examId": "guyana-typist-clerk",
+    "targetExams": [
+      "guyana-typist-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Guyana Typist Clerk",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "major-guyana-typist-clerk-03",
+    "title": "Guyana Typist Clerk I Practice 3",
+    "language": "english",
+    "examId": "guyana-typist-clerk",
+    "targetExams": [
+      "guyana-typist-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Guyana Typist Clerk",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "major-seychelles-reporter-01",
+    "title": "Seychelles Reporter (Curatelle Office) Practice 1",
+    "language": "english",
+    "examId": "seychelles-reporter",
+    "targetExams": [
+      "seychelles-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Seychelles Reporter",
+    "wordCount": 216,
+    "isPro": false
+  },
+  {
+    "id": "major-seychelles-reporter-02",
+    "title": "Seychelles Reporter (Curatelle Office) Practice 2",
+    "language": "english",
+    "examId": "seychelles-reporter",
+    "targetExams": [
+      "seychelles-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Seychelles Reporter",
+    "wordCount": 206,
+    "isPro": false
+  },
+  {
+    "id": "major-seychelles-reporter-03",
+    "title": "Seychelles Reporter (Curatelle Office) Practice 3",
+    "language": "english",
+    "examId": "seychelles-reporter",
+    "targetExams": [
+      "seychelles-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Seychelles Reporter",
+    "wordCount": 222,
+    "isPro": false
   }
 ];

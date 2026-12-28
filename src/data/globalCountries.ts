@@ -1,7 +1,7 @@
 import { ExamInfo } from '../types';
 
 /**
- * The 30 international countries live on TypingWallah (plus India).
+ * The 41 international countries live on TypingWallah (plus India).
  * `stateMatch` is matched against ExamInfo.state for international exams,
  * e.g. "Punjab, Pakistan" and "California, United States" end with the
  * country name, so an endsWith check groups every profile exactly once.
@@ -14,7 +14,7 @@ export interface GlobalCountry {
 }
 
 /** India is the home country: shown first in the grid, but not counted
- * in the 30 international countries. Its exams are the non-international
+ * in the 41 international countries. Its exams are the non-international
  * profiles. */
 export const INDIA_COUNTRY: GlobalCountry = {
   name: 'India',
@@ -53,7 +53,18 @@ export const GLOBAL_COUNTRIES: GlobalCountry[] = [
   { name: 'Kenya', flag: '🇰🇪', stateMatch: 'Kenya' },
   { name: 'Nigeria', flag: '🇳🇬', stateMatch: 'Nigeria' },
   { name: 'Ghana', flag: '🇬🇭', stateMatch: 'Ghana' },
-  { name: 'Egypt', flag: '🇪🇬', stateMatch: 'Egypt' }
+  { name: 'Egypt', flag: '🇪🇬', stateMatch: 'Egypt' },
+  { name: 'Türkiye', flag: '🇹🇷', stateMatch: 'Türkiye', aliases: ['Turkey'] },
+  { name: 'Hong Kong', flag: '🇭🇰', stateMatch: 'Hong Kong' },
+  { name: 'Mauritius', flag: '🇲🇺', stateMatch: 'Mauritius' },
+  { name: 'Trinidad and Tobago', flag: '🇹🇹', stateMatch: 'Trinidad and Tobago' },
+  { name: 'Jamaica', flag: '🇯🇲', stateMatch: 'Jamaica' },
+  { name: 'Fiji', flag: '🇫🇯', stateMatch: 'Fiji' },
+  { name: 'Zambia', flag: '🇿🇲', stateMatch: 'Zambia' },
+  { name: 'Uganda', flag: '🇺🇬', stateMatch: 'Uganda' },
+  { name: 'Tanzania', flag: '🇹🇿', stateMatch: 'Tanzania' },
+  { name: 'Guyana', flag: '🇬🇾', stateMatch: 'Guyana' },
+  { name: 'Seychelles', flag: '🇸🇨', stateMatch: 'Seychelles' }
 ];
 
 export function examsForCountry(country: GlobalCountry, exams: ExamInfo[]): ExamInfo[] {
@@ -62,7 +73,7 @@ export function examsForCountry(country: GlobalCountry, exams: ExamInfo[]): Exam
   );
 }
 
-/** India + the 30 international countries, India first. */
+/** India + the 41 international countries, India first. */
 export const ALL_COUNTRIES: GlobalCountry[] = [INDIA_COUNTRY, ...GLOBAL_COUNTRIES];
 
 /** URL slug for a country page: "South Africa" -> "south-africa", "USA" -> "usa". */
@@ -127,7 +138,7 @@ export function matchesCountrySearch(
       ...searchWords(exam.shortTag)
     ])
   ];
-  return queryWords.every((q) => words.some((word) => word.startsWith(q)));
+  return queryWords.every((q) => words.some((word) => (q.length <= 2 ? word === q : word.startsWith(q))));
 }
 
 /** Extra search words so common country names find their exams even
@@ -160,7 +171,7 @@ export function matchesExamSearch(exam: ExamInfo, query: string): boolean {
     ...searchWords(exam.conductedBy),
     ...examAliasWords(exam)
   ];
-  return queryWords.every((q) => words.some((word) => word.startsWith(q)));
+  return queryWords.every((q) => words.some((word) => (q.length <= 2 ? word === q : word.startsWith(q))));
 }
 
 /** Country an exam belongs to: India for Indian profiles, else the

@@ -132,7 +132,30 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'nigeria-data-entry-officer': "Nigeria Data Entry Officer: advert-set data entry officer at least 40 WPM with high accuracy, no national standard; practice benchmark 40 WPM English",
   'nigeria-waec-typewriting': "Nigeria WAEC Typewriting: WAEC WASSCE Typewriting syllabus document production at 40 WPM with a 5-minute speed and accuracy test; practice benchmark 40 WPM English",
   'ghana-court-recorder': "Ghana Court Recorder: Judicial Service advert court recorder typing speed 50 WPM, advert-set; practice benchmark 50 WPM English copy",
-  'ghana-us-embassy-admin-assistant': "Ghana U.S. Embassy Admin Assistant: U.S. Embassy Accra vacancy able to type 40 WPM, employer-set not a Ghana national standard; practice benchmark 40 WPM English"
+  'ghana-us-embassy-admin-assistant': "Ghana U.S. Embassy Admin Assistant: U.S. Embassy Accra vacancy able to type 40 WPM, employer-set not a Ghana national standard; practice benchmark 40 WPM English",
+  "epfo-ssa": "epfo-ssa: published benchmark 35 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "esic-udc": "esic-udc: published benchmark 35 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "fci-typist": "fci-typist: published benchmark 40 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "kvs-jsa": "kvs-jsa: published benchmark 35 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "nvs-junior-assistant": "nvs-junior-assistant: published benchmark 35 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "drdo-ceptam-admin": "drdo-ceptam-admin: published benchmark 35 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "rssb-ldc": "rssb-ldc: published benchmark 18 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "up-police-computer-operator": "up-police-computer-operator: published benchmark 30 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "mp-esb-group4": "mp-esb-group4: published benchmark 30 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "haryana-setc-clerk": "haryana-setc-clerk: published benchmark 30 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "uksssc-junior-assistant": "uksssc-junior-assistant: published benchmark 14 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "wbpsc-clerkship": "wbpsc-clerkship: published benchmark 20 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "turkey-zabit-katibi": "turkey-zabit-katibi: published benchmark 30 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "hong-kong-clerical-officer": "hong-kong-clerical-officer: published benchmark 30 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "mauritius-word-processing-operator": "mauritius-word-processing-operator: published benchmark 25 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "trinidad-clerk-typist": "trinidad-clerk-typist: published benchmark 45 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "jamaica-secretary": "jamaica-secretary: published benchmark 40 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "fiji-steno-typist": "fiji-steno-typist: published benchmark 40 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "zambia-typist": "zambia-typist: published benchmark 45 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "uganda-stenographer-secretary": "uganda-stenographer-secretary: published benchmark 40 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "tanzania-personal-secretary": "tanzania-personal-secretary: published benchmark 60 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "guyana-typist-clerk": "guyana-typist-clerk: published benchmark 35 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice",
+  "seychelles-reporter": "seychelles-reporter: published benchmark 45 WPM, notice/advert-set; practice Net WPM at 95 percent accuracy target, verify exact notice"
 };
 
 export interface DetailedMistakes {
@@ -1682,8 +1705,31 @@ export function calculateExamScore(
     case 'nigeria-waec-typewriting':
     case 'ghana-court-recorder':
     case 'ghana-us-embassy-admin-assistant':
+    case 'epfo-ssa':
+    case 'esic-udc':
+    case 'fci-typist':
+    case 'kvs-jsa':
+    case 'nvs-junior-assistant':
+    case 'drdo-ceptam-admin':
+    case 'rssb-ldc':
+    case 'up-police-computer-operator':
+    case 'mp-esb-group4':
+    case 'haryana-setc-clerk':
+    case 'uksssc-junior-assistant':
+    case 'wbpsc-clerkship':
+    case 'turkey-zabit-katibi':
+    case 'hong-kong-clerical-officer':
+    case 'mauritius-word-processing-operator':
+    case 'trinidad-clerk-typist':
+    case 'jamaica-secretary':
+    case 'fiji-steno-typist':
+    case 'zambia-typist':
+    case 'uganda-stenographer-secretary':
+    case 'tanzania-personal-secretary':
+    case 'guyana-typist-clerk':
+    case 'seychelles-reporter':
     {
-      const reqMapBatch2: Record<string, [number, number]> = { 'sri-lanka-court-stenographer': [25, 95], 'sri-lanka-management-assistant': [30, 95], 'malaysia-data-entry-clerk': [50, 95], 'uae-arabic-legal-typist': [60, 95], 'uae-medical-transcriptionist': [60, 98], 'singapore-transcript-editor': [50, 99], 'ireland-garda-control-room': [40, 95], 'ireland-dictaphone-typist': [50, 95], 'new-zealand-court-reporter': [70, 98], 'new-zealand-fenz-dispatcher': [45, 95], 'south-africa-data-capturer': [45, 97], 'south-africa-litigation-secretary': [60, 95], 'egypt-bpo-customer-support': [35, 95], 'germany-kriminalpolizei-schreibdienst': [40, 95], 'germany-medizinischer-schreibdienst': [30, 98], 'france-secretaire-medical': [40, 98], 'france-stenotypiste-transcription': [42, 98], 'italy-stenodattilografo': [50, 95], 'spain-administrativo-servicios-generales': [54, 95], 'brazil-oficial-promotoria-mpsp': [33, 95], 'japan-chat-operator': [20, 95], 'korea-data-entry-clerk': [20, 95], 'indonesia-data-entry-specialist': [50, 90], 'indonesia-billing-customer-service': [40, 95], 'vietnam-data-entry-operator': [28, 95], 'vietnam-health-records-data-entry': [50, 98], 'kenya-hansard-reporter': [30, 98], 'kenya-judiciary-qa-transcriber': [30, 98], 'nigeria-data-entry-officer': [40, 98], 'nigeria-waec-typewriting': [40, 95], 'ghana-court-recorder': [50, 98], 'ghana-us-embassy-admin-assistant': [40, 95] };
+      const reqMapBatch2: Record<string, [number, number]> = { 'sri-lanka-court-stenographer': [25, 95], 'sri-lanka-management-assistant': [30, 95], 'malaysia-data-entry-clerk': [50, 95], 'uae-arabic-legal-typist': [60, 95], 'uae-medical-transcriptionist': [60, 98], 'singapore-transcript-editor': [50, 99], 'ireland-garda-control-room': [40, 95], 'ireland-dictaphone-typist': [50, 95], 'new-zealand-court-reporter': [70, 98], 'new-zealand-fenz-dispatcher': [45, 95], 'south-africa-data-capturer': [45, 97], 'south-africa-litigation-secretary': [60, 95], 'egypt-bpo-customer-support': [35, 95], 'germany-kriminalpolizei-schreibdienst': [40, 95], 'germany-medizinischer-schreibdienst': [30, 98], 'france-secretaire-medical': [40, 98], 'france-stenotypiste-transcription': [42, 98], 'italy-stenodattilografo': [50, 95], 'spain-administrativo-servicios-generales': [54, 95], 'brazil-oficial-promotoria-mpsp': [33, 95], 'japan-chat-operator': [20, 95], 'korea-data-entry-clerk': [20, 95], 'indonesia-data-entry-specialist': [50, 90], 'indonesia-billing-customer-service': [40, 95], 'vietnam-data-entry-operator': [28, 95], 'vietnam-health-records-data-entry': [50, 98], 'kenya-hansard-reporter': [30, 98], 'kenya-judiciary-qa-transcriber': [30, 98], 'nigeria-data-entry-officer': [40, 98], 'nigeria-waec-typewriting': [40, 95], 'ghana-court-recorder': [50, 98], 'ghana-us-embassy-admin-assistant': [40, 95], 'epfo-ssa': [35, 95], 'esic-udc': [35, 95], 'fci-typist': [40, 95], 'kvs-jsa': [35, 95], 'nvs-junior-assistant': [35, 95], 'drdo-ceptam-admin': [35, 95], 'rssb-ldc': [18, 95], 'up-police-computer-operator': [30, 95], 'mp-esb-group4': [30, 95], 'haryana-setc-clerk': [30, 95], 'uksssc-junior-assistant': [14, 95], 'wbpsc-clerkship': [20, 95], 'turkey-zabit-katibi': [30, 95], 'hong-kong-clerical-officer': [30, 95], 'mauritius-word-processing-operator': [25, 95], 'trinidad-clerk-typist': [45, 95], 'jamaica-secretary': [40, 95], 'fiji-steno-typist': [40, 95], 'zambia-typist': [45, 95], 'uganda-stenographer-secretary': [40, 95], 'tanzania-personal-secretary': [60, 95], 'guyana-typist-clerk': [35, 95], 'seychelles-reporter': [45, 95] };
       const [reqSpeedB2, reqAccuracyB2] = reqMapBatch2[examId] ?? [40, 95];
       scoringFormulaName = `Global Batch 2 Practice Benchmark (${reqSpeedB2} WPM, ${reqAccuracyB2} Percent Accuracy Target, 5-Minute Copy Practice, Verify Exact Notice)`;
       targetSpeed = reqSpeedB2;

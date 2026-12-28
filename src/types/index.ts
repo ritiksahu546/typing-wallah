@@ -132,7 +132,30 @@ export type ExamId =
   | 'nigeria-data-entry-officer'
   | 'nigeria-waec-typewriting'
   | 'ghana-court-recorder'
-  | 'ghana-us-embassy-admin-assistant';
+  | 'ghana-us-embassy-admin-assistant'
+  | 'epfo-ssa'
+  | 'esic-udc'
+  | 'fci-typist'
+  | 'kvs-jsa'
+  | 'nvs-junior-assistant'
+  | 'drdo-ceptam-admin'
+  | 'rssb-ldc'
+  | 'up-police-computer-operator'
+  | 'mp-esb-group4'
+  | 'haryana-setc-clerk'
+  | 'uksssc-junior-assistant'
+  | 'wbpsc-clerkship'
+  | 'turkey-zabit-katibi'
+  | 'hong-kong-clerical-officer'
+  | 'mauritius-word-processing-operator'
+  | 'trinidad-clerk-typist'
+  | 'jamaica-secretary'
+  | 'fiji-steno-typist'
+  | 'zambia-typist'
+  | 'uganda-stenographer-secretary'
+  | 'tanzania-personal-secretary'
+  | 'guyana-typist-clerk'
+  | 'seychelles-reporter';
 
 export interface ExamInfo {
   id: ExamId;
