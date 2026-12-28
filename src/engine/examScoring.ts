@@ -88,7 +88,19 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'ghana-civil-service-secretary': 'Ghana Civil Service Secretary (Advert-Assessed): Government Secretarial School secretarial class; public service secretary adverts have printed typing speed 50 w.p.m. with typing skills assessment; practice benchmark 50 WPM English at 95 percent accuracy, shorthand separate, practice is not a certificate, Twi/Ga/Ewe planned later',
   'ghana-typist-records-assistant': 'Ghana Typist / Records Assistant (Advert-Set): no verified official grade figure claimed, secretary level 50 w.p.m.; practice benchmark 40 WPM English at 95 percent accuracy, Twi/Ga/Ewe planned later',
   'egypt-admin-data-entry': 'Egypt Admin / Data Entry (Advert-Set): no verified national typing figure claimed, adverts ask good speed with high accuracy plus Arabic and English; practice benchmark 40 WPM English at 95 percent accuracy, Arabic planned later, practice is not a certificate',
-  'egypt-bilingual-secretary-executive-assistant': 'Egypt Bilingual Secretary / Executive Assistant (Employer-Set): fluent Arabic and English commonly required, no verified national figure claimed; practice benchmark 45 WPM English at 95 percent accuracy, Arabic planned later'
+  'egypt-bilingual-secretary-executive-assistant': 'Egypt Bilingual Secretary / Executive Assistant (Employer-Set): fluent Arabic and English commonly required, no verified national figure claimed; practice benchmark 45 WPM English at 95 percent accuracy, Arabic planned later',
+  'usa-911-dispatcher': 'USA 911 Dispatcher (Agency-Set): no national standard, published minimums commonly 30-45 net WPM and many agencies 40; practice benchmark 40 WPM English at 95 percent accuracy, audio/CAD modules separate, practice is not a certificate',
+  'uk-legal-secretary': 'UK Legal Secretary (Employer-Set): no national exam, law-firm adverts commonly 60-70 WPM audio/copy typing; practice benchmark 60 WPM English copy at 95 percent accuracy, dictation separate and audio planned later',
+  'canada-911-call-taker': 'Canada 911 Call Taker (Centre-Set): published minimums 35-45 WPM, most centres 40, RCMP 40 net WPM with under 5 percent errors; practice benchmark 40 WPM English at 95 percent accuracy, CritiCall modules separate',
+  'canada-medical-transcriptionist': 'Canada Medical Transcriptionist (Employer-Set): health-authority postings commonly keyboard 60 WPM with approved program and experience; practice benchmark 60 WPM English copy at 95 percent accuracy, dictation separate',
+  'australia-triple-zero-call-taker': 'Australia Triple Zero Call Taker (Service-Set): Triple Zero Victoria minimum 40 WPM, other published standards 30-40 WPM at 95 percent accuracy; practice benchmark 40 WPM English at 95 percent, listening/CAD separate',
+  'pakistan-court-stenographer': 'Pakistan Court Stenographer (Advertisement-Set): commonly shorthand 80 WPM plus English typing 40 WPM, senior posts higher; practice benchmark typing 40 WPM at 95 percent accuracy, shorthand separate, Urdu planned later',
+  'pakistan-data-entry-operator': 'Pakistan Data Entry Operator (Advertisement-Set): commonly minimum 40 WPM, ECP also asks Urdu typing; practice benchmark 40 WPM English at 95 percent accuracy, Urdu planned later',
+  'bangladesh-data-entry-operator': 'Bangladesh Data Entry Operator (Circular-Set): commonly Bangla 20 WPM plus English 20 WPM with Standard Aptitude Test; practice benchmark English 20 WPM at 95 percent accuracy target, Bangla planned later',
+  'bangladesh-stenographer-computer-operator': 'Bangladesh Stenographer (Circular-Set): Grade 13 shorthand Bangla 50 / English 80 with typing 25 / 30 WPM; practice benchmark English typing 30 WPM at 95 percent accuracy, shorthand and Bangla separate',
+  'nepal-computer-operator': 'Nepal Computer Operator (Official Syllabus): Devanagari 200 words and English 225 words in 5 minutes each, full marks 35 correct WPM Devanagari and 40 English, correct WPM formula',
+  'nepal-rastra-bank-typist': 'Nepal Rastra Bank Typist (Official Syllabus): Devanagari and English typing 5 marks / 5 minutes each, full marks above 35 correct WPM Devanagari and above 40 English',
+  'philippines-court-stenographer': 'Philippines Court Stenographer (Notice-Set): stenography commonly 80-120 WPM with transcription typing about 40 WPM, CSC exam under review; practice benchmark typing 40 WPM at 95 percent accuracy, shorthand separate'
 };
 
 export interface DetailedMistakes {
@@ -1565,6 +1577,39 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercentEg.toFixed(1)} percent accuracy reaches the Egypt ${isSecretaryEg ? 'Bilingual Secretary / Executive Assistant' : 'Admin / Data Entry'} practice benchmark (>= ${reqSpeedEg} WPM, >= ${reqAccuracyEg} percent accuracy). Arabic typing is planned later and this practice is not a certificate; verify your exact advert.`
         : `Net speed ${netWpm} WPM at ${accuracyPercentEg.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeedEg} WPM at ${reqAccuracyEg} percent accuracy. Train full 5-minute English passages, protect names, dates and numbers, and verify your exact advert.`;
+      break;
+    }
+
+    // Global exams batch 1 (29 Dec 2026): 12 verified
+    // typing-related profiles across big countries.
+    // Benchmarks are notice/advert based, disclosed on
+    // each exam page; shorthand/audio/native parts are
+    // separate where the real post requires them.
+    case 'usa-911-dispatcher':
+    case 'uk-legal-secretary':
+    case 'canada-911-call-taker':
+    case 'canada-medical-transcriptionist':
+    case 'australia-triple-zero-call-taker':
+    case 'pakistan-court-stenographer':
+    case 'pakistan-data-entry-operator':
+    case 'bangladesh-data-entry-operator':
+    case 'bangladesh-stenographer-computer-operator':
+    case 'nepal-computer-operator':
+    case 'nepal-rastra-bank-typist':
+    case 'philippines-court-stenographer':
+    {
+      const reqMapBatch1: Record<string, number> = { 'usa-911-dispatcher': 40, 'uk-legal-secretary': 60, 'canada-911-call-taker': 40, 'canada-medical-transcriptionist': 60, 'australia-triple-zero-call-taker': 40, 'pakistan-court-stenographer': 40, 'pakistan-data-entry-operator': 40, 'bangladesh-data-entry-operator': 20, 'bangladesh-stenographer-computer-operator': 30, 'nepal-computer-operator': 40, 'nepal-rastra-bank-typist': 40, 'philippines-court-stenographer': 40 };
+      const reqSpeedB1 = reqMapBatch1[examId] ?? 40;
+      const reqAccuracyB1 = 95;
+      scoringFormulaName = `Global Batch 1 Practice Benchmark (${reqSpeedB1} WPM English, 95 Percent Accuracy, 5-Minute Copy Practice, Verify Exact Notice)`;
+      targetSpeed = reqSpeedB1;
+      const netWordsB1 = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsB1 / safeElapsedMinutes)) : 0;
+      const accuracyPercentB1 = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeedB1 && accuracyPercentB1 >= reqAccuracyB1;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercentB1.toFixed(1)} percent accuracy reaches the practice benchmark (>= ${reqSpeedB1} WPM, >= 95 percent accuracy). Verify your exact notice; shorthand, dictation, audio or native-language parts are separate where required.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercentB1.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeedB1} WPM at 95 percent accuracy. Train full 5-minute passages and verify your exact notice.`;
       break;
     }
 

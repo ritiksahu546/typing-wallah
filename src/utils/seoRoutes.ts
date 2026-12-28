@@ -304,9 +304,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (69 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (81 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 54 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer and Vietnam Văn Thư Hành Chính Văn Phòng and Thư Ký Y Khoa and Kenya PSC Office Administrator and Secretary Copy Typist and Nigeria Confidential Secretary and Typist Secretariat Assistant and Ghana Civil Service Secretary and Typist Records Assistant and Egypt Admin Data Entry and Bilingual Secretary Executive Assistant.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 66 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer and Vietnam Văn Thư Hành Chính Văn Phòng and Thư Ký Y Khoa and Kenya PSC Office Administrator and Secretary Copy Typist and Nigeria Confidential Secretary and Typist Secretariat Assistant and Ghana Civil Service Secretary and Typist Records Assistant and Egypt Admin Data Entry and Bilingual Secretary Executive Assistant.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -336,9 +336,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'pricing',
     title: `Practice Plans & Free Access | ${TITLE_BRAND}`,
     description:
-      'Access free typing tests for 69 government exam simulators across India and 30 international countries, plus 92 touch-typing lessons, with no payment required.',
+      'Access free typing tests for 81 government exam simulators across India and 30 international countries, plus 92 touch-typing lessons, with no payment required.',
     h1: 'Practice Plans for Every Aspirant',
-    summary: 'All core typing practice tests, 69 exam simulators across India and 30 international countries, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
+    summary: 'All core typing practice tests, 81 exam simulators across India and 30 international countries, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
     changefreq: 'monthly',
     priority: '0.70',
     breadcrumbs: [
@@ -596,7 +596,31 @@ const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
   'egypt-admin-data-entry':
     'Agency-set admin and data entry work with no verified national typing figure claimed, adverts ask good speed with high accuracy plus Arabic and English, 40 WPM English practice benchmark at 95 percent accuracy, Arabic planned later (verify your exact advert)',
   'egypt-bilingual-secretary-executive-assistant':
-    'Employer-set bilingual secretary work with no verified national typing figure claimed, fluent Arabic and English commonly required, 45 WPM English practice benchmark at 95 percent accuracy, Arabic planned later and practice here is not a certificate (verify your exact advert)'
+    'Employer-set bilingual secretary work with no verified national typing figure claimed, fluent Arabic and English commonly required, 45 WPM English practice benchmark at 95 percent accuracy, Arabic planned later and practice here is not a certificate (verify your exact advert)',
+  'usa-911-dispatcher':
+    'agency-set 911 dispatch work, no national standard, published minimums commonly 30-45 net WPM, 40 WPM English practice benchmark at 95 percent accuracy, audio and CAD modules separate (verify your exact agency announcement)',
+  'uk-legal-secretary':
+    'employer-set legal secretary work, adverts commonly 60-70 WPM audio and copy typing, 60 WPM English copy practice benchmark at 95 percent accuracy, dictation separate (verify your exact advert)',
+  'canada-911-call-taker':
+    'centre-set 911 work, published minimums 35-45 WPM, RCMP 40 net WPM with under 5 percent errors, 40 WPM English practice benchmark at 95 percent accuracy (verify your exact centre posting)',
+  'canada-medical-transcriptionist':
+    'employer-set medical transcription, health postings commonly keyboard 60 WPM, 60 WPM English copy practice benchmark at 95 percent accuracy, dictation separate (verify your exact posting)',
+  'australia-triple-zero-call-taker':
+    'service-set Triple Zero work, Triple Zero Victoria minimum 40 WPM, 40 WPM English practice benchmark at 95 percent accuracy, listening and CAD separate (verify your exact service)',
+  'pakistan-court-stenographer':
+    'advertisement-set court stenographer work, commonly shorthand 80 WPM plus typing 40 WPM, typing practice benchmark 40 WPM English at 95 percent accuracy, shorthand separate (verify your exact advertisement)',
+  'pakistan-data-entry-operator':
+    'advertisement-set data entry work, commonly minimum 40 WPM with Urdu ability asked in ECP recruitment, 40 WPM English practice benchmark at 95 percent accuracy (verify your exact advertisement)',
+  'bangladesh-data-entry-operator':
+    'circular-set data entry work, commonly Bangla 20 WPM plus English 20 WPM, English practice benchmark 20 WPM at 95 percent accuracy target, Bangla planned later (verify your exact circular)',
+  'bangladesh-stenographer-computer-operator':
+    'circular-set stenographer work, shorthand Bangla 50 and English 80 with typing 25 and 30 WPM, English typing practice benchmark 30 WPM at 95 percent accuracy (verify your exact circular)',
+  'nepal-computer-operator':
+    'official syllabus computer operator test, Devanagari 200 words and English 225 words in 5 minutes, full marks 35 correct WPM Devanagari and 40 English (verify your vacancy notice)',
+  'nepal-rastra-bank-typist':
+    'official NRB syllabus typist practical, Devanagari and English typing 5 minutes each, full marks above 35 correct WPM Devanagari and above 40 English (verify current vacancy)',
+  'philippines-court-stenographer':
+    'notice-set court stenographer work, stenography commonly 80-120 WPM with transcription typing about 40 WPM, typing practice benchmark 40 WPM at 95 percent accuracy (verify current notice)'
 };
 
 export function buildExamSeoDescription(examId: ExamId): string {

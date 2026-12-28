@@ -88,7 +88,19 @@ export type ExamId =
   | 'ghana-civil-service-secretary'
   | 'ghana-typist-records-assistant'
   | 'egypt-admin-data-entry'
-  | 'egypt-bilingual-secretary-executive-assistant';
+  | 'egypt-bilingual-secretary-executive-assistant'
+  | 'usa-911-dispatcher'
+  | 'uk-legal-secretary'
+  | 'canada-911-call-taker'
+  | 'canada-medical-transcriptionist'
+  | 'australia-triple-zero-call-taker'
+  | 'pakistan-court-stenographer'
+  | 'pakistan-data-entry-operator'
+  | 'bangladesh-data-entry-operator'
+  | 'bangladesh-stenographer-computer-operator'
+  | 'nepal-computer-operator'
+  | 'nepal-rastra-bank-typist'
+  | 'philippines-court-stenographer';
 
 export interface ExamInfo {
   id: ExamId;

@@ -5732,5 +5732,473 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 176,
     "isPro": false
+  },
+  {
+    "id": "batch1-usa-911-dispatcher-01",
+    "title": "Emergency Call Notes and Accurate Addresses",
+    "language": "english",
+    "examId": "usa-911-dispatcher",
+    "targetExams": [
+      "usa-911-dispatcher"
+    ],
+    "category": "Syllabus",
+    "domain": "911",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "batch1-usa-911-dispatcher-02",
+    "title": "Listening, Typing and Staying Calm",
+    "language": "english",
+    "examId": "usa-911-dispatcher",
+    "targetExams": [
+      "usa-911-dispatcher"
+    ],
+    "category": "Syllabus",
+    "domain": "911",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "batch1-usa-911-dispatcher-03",
+    "title": "Names, Numbers and Locations Under Pressure",
+    "language": "english",
+    "examId": "usa-911-dispatcher",
+    "targetExams": [
+      "usa-911-dispatcher"
+    ],
+    "category": "Syllabus",
+    "domain": "911",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "batch1-uk-legal-secretary-01",
+    "title": "Legal Correspondence and Case Files",
+    "language": "english",
+    "examId": "uk-legal-secretary",
+    "targetExams": [
+      "uk-legal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Legal Secretary",
+    "wordCount": 221,
+    "isPro": false
+  },
+  {
+    "id": "batch1-uk-legal-secretary-02",
+    "title": "Dictation Discipline and Document Accuracy",
+    "language": "english",
+    "examId": "uk-legal-secretary",
+    "targetExams": [
+      "uk-legal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Legal Secretary",
+    "wordCount": 234,
+    "isPro": false
+  },
+  {
+    "id": "batch1-uk-legal-secretary-03",
+    "title": "Court Dates, Clients and Confidential Records",
+    "language": "english",
+    "examId": "uk-legal-secretary",
+    "targetExams": [
+      "uk-legal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Legal Secretary",
+    "wordCount": 224,
+    "isPro": false
+  },
+  {
+    "id": "batch1-canada-911-call-taker-01",
+    "title": "Emergency Calls Across Canadian Communities",
+    "language": "english",
+    "examId": "canada-911-call-taker",
+    "targetExams": [
+      "canada-911-call-taker"
+    ],
+    "category": "Syllabus",
+    "domain": "911 Call Taker",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "batch1-canada-911-call-taker-02",
+    "title": "Addresses, Phone Numbers and Clear Notes",
+    "language": "english",
+    "examId": "canada-911-call-taker",
+    "targetExams": [
+      "canada-911-call-taker"
+    ],
+    "category": "Syllabus",
+    "domain": "911 Call Taker",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "batch1-canada-911-call-taker-03",
+    "title": "Calm Communication in Both Official Languages",
+    "language": "english",
+    "examId": "canada-911-call-taker",
+    "targetExams": [
+      "canada-911-call-taker"
+    ],
+    "category": "Syllabus",
+    "domain": "911 Call Taker",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "batch1-canada-medical-transcriptionist-01",
+    "title": "Medical Reports and Careful Terminology",
+    "language": "english",
+    "examId": "canada-medical-transcriptionist",
+    "targetExams": [
+      "canada-medical-transcriptionist"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Transcriptionist",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "batch1-canada-medical-transcriptionist-02",
+    "title": "Imaging, Clinics and Accurate Records",
+    "language": "english",
+    "examId": "canada-medical-transcriptionist",
+    "targetExams": [
+      "canada-medical-transcriptionist"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Transcriptionist",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch1-canada-medical-transcriptionist-03",
+    "title": "Patient Safety Begins With Correct Words",
+    "language": "english",
+    "examId": "canada-medical-transcriptionist",
+    "targetExams": [
+      "canada-medical-transcriptionist"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Transcriptionist",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "batch1-australia-triple-zero-call-taker-01",
+    "title": "Triple Zero Calls and Clear Locations",
+    "language": "english",
+    "examId": "australia-triple-zero-call-taker",
+    "targetExams": [
+      "australia-triple-zero-call-taker"
+    ],
+    "category": "Syllabus",
+    "domain": "Triple Zero",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "batch1-australia-triple-zero-call-taker-02",
+    "title": "Police, Fire and Ambulance Notes",
+    "language": "english",
+    "examId": "australia-triple-zero-call-taker",
+    "targetExams": [
+      "australia-triple-zero-call-taker"
+    ],
+    "category": "Syllabus",
+    "domain": "Triple Zero",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "batch1-australia-triple-zero-call-taker-03",
+    "title": "Accuracy When Every Second Matters",
+    "language": "english",
+    "examId": "australia-triple-zero-call-taker",
+    "targetExams": [
+      "australia-triple-zero-call-taker"
+    ],
+    "category": "Syllabus",
+    "domain": "Triple Zero",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "batch1-pakistan-court-stenographer-01",
+    "title": "Judgments, Orders and Court Records",
+    "language": "english",
+    "examId": "pakistan-court-stenographer",
+    "targetExams": [
+      "pakistan-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "batch1-pakistan-court-stenographer-02",
+    "title": "Dictation, Transcription and Deadlines",
+    "language": "english",
+    "examId": "pakistan-court-stenographer",
+    "targetExams": [
+      "pakistan-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "batch1-pakistan-court-stenographer-03",
+    "title": "Case Files and Careful Legal Language",
+    "language": "english",
+    "examId": "pakistan-court-stenographer",
+    "targetExams": [
+      "pakistan-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "batch1-pakistan-data-entry-operator-01",
+    "title": "Election Records and Digital Registers",
+    "language": "english",
+    "examId": "pakistan-data-entry-operator",
+    "targetExams": [
+      "pakistan-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "batch1-pakistan-data-entry-operator-02",
+    "title": "Paper Forms to Accurate Databases",
+    "language": "english",
+    "examId": "pakistan-data-entry-operator",
+    "targetExams": [
+      "pakistan-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "batch1-pakistan-data-entry-operator-03",
+    "title": "Names, Identity Numbers and Checking",
+    "language": "english",
+    "examId": "pakistan-data-entry-operator",
+    "targetExams": [
+      "pakistan-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "batch1-bangladesh-data-entry-operator-01",
+    "title": "Government Registers and Citizen Records",
+    "language": "english",
+    "examId": "bangladesh-data-entry-operator",
+    "targetExams": [
+      "bangladesh-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch1-bangladesh-data-entry-operator-02",
+    "title": "Accurate Entry, Careful Checking",
+    "language": "english",
+    "examId": "bangladesh-data-entry-operator",
+    "targetExams": [
+      "bangladesh-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "batch1-bangladesh-data-entry-operator-03",
+    "title": "From Paper Forms to Digital Files",
+    "language": "english",
+    "examId": "bangladesh-data-entry-operator",
+    "targetExams": [
+      "bangladesh-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 221,
+    "isPro": false
+  },
+  {
+    "id": "batch1-bangladesh-stenographer-computer-operator-01",
+    "title": "Office Notes, Dictation and Transcription",
+    "language": "english",
+    "examId": "bangladesh-stenographer-computer-operator",
+    "targetExams": [
+      "bangladesh-stenographer-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenographer",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "batch1-bangladesh-stenographer-computer-operator-02",
+    "title": "Ministry Correspondence Without Errors",
+    "language": "english",
+    "examId": "bangladesh-stenographer-computer-operator",
+    "targetExams": [
+      "bangladesh-stenographer-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenographer",
+    "wordCount": 221,
+    "isPro": false
+  },
+  {
+    "id": "batch1-bangladesh-stenographer-computer-operator-03",
+    "title": "Shorthand Speed Built on Accuracy",
+    "language": "english",
+    "examId": "bangladesh-stenographer-computer-operator",
+    "targetExams": [
+      "bangladesh-stenographer-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenographer",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch1-nepal-computer-operator-01",
+    "title": "Computer Systems in Public Offices",
+    "language": "english",
+    "examId": "nepal-computer-operator",
+    "targetExams": [
+      "nepal-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Computer Operator",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "batch1-nepal-computer-operator-02",
+    "title": "Data Entry With Speed and Care",
+    "language": "english",
+    "examId": "nepal-computer-operator",
+    "targetExams": [
+      "nepal-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Computer Operator",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "batch1-nepal-computer-operator-03",
+    "title": "Digital Services for Citizens",
+    "language": "english",
+    "examId": "nepal-computer-operator",
+    "targetExams": [
+      "nepal-computer-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Computer Operator",
+    "wordCount": 223,
+    "isPro": false
+  },
+  {
+    "id": "batch1-nepal-rastra-bank-typist-01",
+    "title": "Central Bank Records and Reports",
+    "language": "english",
+    "examId": "nepal-rastra-bank-typist",
+    "targetExams": [
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "NRB Typist",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch1-nepal-rastra-bank-typist-02",
+    "title": "Accurate Typing in a Bank Office",
+    "language": "english",
+    "examId": "nepal-rastra-bank-typist",
+    "targetExams": [
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "NRB Typist",
+    "wordCount": 221,
+    "isPro": false
+  },
+  {
+    "id": "batch1-nepal-rastra-bank-typist-03",
+    "title": "Documents, Design and Compilation",
+    "language": "english",
+    "examId": "nepal-rastra-bank-typist",
+    "targetExams": [
+      "nepal-rastra-bank-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "NRB Typist",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "batch1-philippines-court-stenographer-01",
+    "title": "Court Hearings and Faithful Transcripts",
+    "language": "english",
+    "examId": "philippines-court-stenographer",
+    "targetExams": [
+      "philippines-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 220,
+    "isPro": false
+  },
+  {
+    "id": "batch1-philippines-court-stenographer-02",
+    "title": "Testimony, Orders and Deadlines",
+    "language": "english",
+    "examId": "philippines-court-stenographer",
+    "targetExams": [
+      "philippines-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "batch1-philippines-court-stenographer-03",
+    "title": "Accuracy in Every Word of Record",
+    "language": "english",
+    "examId": "philippines-court-stenographer",
+    "targetExams": [
+      "philippines-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 217,
+    "isPro": false
   }
 ];

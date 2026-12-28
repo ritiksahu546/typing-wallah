@@ -172,7 +172,19 @@ export const EXAM_NATIVE_LABELS: Partial<Record<ExamId, ExamNativeLabels>> = {
   'ghana-civil-service-secretary': ENGLISH_QWERTY,
   'ghana-typist-records-assistant': ENGLISH_QWERTY,
   'egypt-admin-data-entry': ENGLISH_QWERTY,
-  'egypt-bilingual-secretary-executive-assistant': ENGLISH_QWERTY
+  'egypt-bilingual-secretary-executive-assistant': ENGLISH_QWERTY,
+  'usa-911-dispatcher': ENGLISH_QWERTY,
+  'uk-legal-secretary': ENGLISH_QWERTY,
+  'canada-911-call-taker': ENGLISH_QWERTY,
+  'canada-medical-transcriptionist': ENGLISH_QWERTY,
+  'australia-triple-zero-call-taker': ENGLISH_QWERTY,
+  'pakistan-court-stenographer': ENGLISH_QWERTY,
+  'pakistan-data-entry-operator': ENGLISH_QWERTY,
+  'bangladesh-data-entry-operator': ENGLISH_QWERTY,
+  'bangladesh-stenographer-computer-operator': ENGLISH_QWERTY,
+  'nepal-computer-operator': { primaryLanguage: 'English', devanagariLanguage: 'Nepali (Devanagari)', keyboard: 'English QWERTY / Devanagari Unicode (GAIL / InScript)' },
+  'nepal-rastra-bank-typist': { primaryLanguage: 'English', devanagariLanguage: 'Nepali (Devanagari)', keyboard: 'English QWERTY / Devanagari Unicode (GAIL / InScript)' },
+  'philippines-court-stenographer': ENGLISH_QWERTY
 };
 
 export function getExamNativeLabels(exam: ExamInfo): ExamNativeLabels {
