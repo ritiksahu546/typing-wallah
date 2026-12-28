@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
-import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch } from '../data/globalCountries';
+import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch, filterExamsByCountryAndSearch } from '../data/globalCountries';
 import { TOTAL_BUILTIN_PASSAGES } from '../data/homeSummary';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
@@ -16,6 +16,8 @@ interface GlobalCountriesSectionProps {
     passageId?: string
   ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
+  selectedCountry: string;
+  onSelectCountry: (country: string) => void;
 }
 
 /**
@@ -32,10 +34,12 @@ const POPULAR_COUNTRIES = [
 
 export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
   onStartTest,
-  onNavigate
+  onNavigate,
+  selectedCountry,
+  onSelectCountry
 }) => {
   const [countrySearch, setCountrySearch] = useState<string>('');
-  const [selectedCountry, setSelectedCountry] = useState<string>('all');
+  const setSelectedCountry = onSelectCountry;
   const [showAllCountries, setShowAllCountries] = useState<boolean>(false);
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
@@ -82,11 +86,14 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
     );
   }, [orderedCountries, countrySearch, showAllCountries, selectedCountry]);
 
+  // Filter sync: selected country ke sirf usi ke exams; search usi
+  // selection ke andar filter karta hai, purane exams stale nahi rehte.
   const selectedExams = useMemo(() => {
-    if (selectedCountry === 'all') return internationalExams.slice(0, 3);
-    const found = countriesWithExams.find(({ country }) => country.name === selectedCountry);
-    return found ? found.exams : [];
-  }, [selectedCountry, internationalExams, countriesWithExams]);
+    if (selectedCountry === 'all' && !countrySearch.trim()) {
+      return internationalExams.slice(0, 3);
+    }
+    return filterExamsByCountryAndSearch(allExams, selectedCountry, countrySearch);
+  }, [selectedCountry, countrySearch, internationalExams, allExams]);
 
   const handleAnchorNav = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -232,10 +239,26 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
       {/* International exams for the selected country */}
       <div className="space-y-3">
         <h3 className="font-black text-lg text-[#0b1f3a] dark:text-white tracking-tight">
-          {selectedCountry === 'all'
-            ? `Popular International Exams (${internationalExams.length} total)`
-            : `${selectedCountry} Typing Exams`}
+          {selectedCountry !== 'all'
+            ? `${selectedCountry} Typing Exams (${selectedExams.length})`
+            : countrySearch.trim()
+              ? `Search Results (${selectedExams.length})`
+              : `Popular International Exams (${internationalExams.length} total)`}
         </h3>
+        {selectedExams.length === 0 ? (
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+            {selectedCountry !== 'all'
+              ? `${selectedCountry} me "${countrySearch}" se koi exam nahi mila.`
+              : `No exams matched "${countrySearch}".`}{' '}
+            <button
+              type="button"
+              onClick={() => { setCountrySearch(''); setSelectedCountry('all'); }}
+              className="font-bold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+            >
+              Filter clear karo
+            </button>
+          </div>
+        ) : null}
         <div id="global-international-exams" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {selectedExams.map((exam) => {
             const defaultLang: 'english' | 'hindi' = exam.qualifyingEnglishWpm

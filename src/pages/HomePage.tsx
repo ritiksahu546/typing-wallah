@@ -37,7 +37,7 @@ import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLa
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
 import { GlobalCountriesSection } from '../components/GlobalCountriesSection';
-import { GLOBAL_COUNTRIES, matchesExamSearch } from '../data/globalCountries';
+import { GLOBAL_COUNTRIES, filterExamsByCountryAndSearch } from '../data/globalCountries';
 
 const PastePassageModal = lazy(() =>
   import('../components/PastePassageModal').then((m) => ({ default: m.PastePassageModal }))
@@ -81,6 +81,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
   const [quickDuration, setQuickDuration] = useState<number>(300);
   const [examSearch, setExamSearch] = useState<string>('');
   const [examCategory, setExamCategory] = useState<'all' | ExamCategory>('all');
+  const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [isPasteModalOpen, setIsPasteModalOpen] = useState<boolean>(false);
 
   const todayChallenge = useMemo(() => getDailyChallenge(getTodayDateString(), DAILY_PASSAGE_INDEX), []);
@@ -88,14 +89,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
 
+  // Country filter sync: jo desh upar select kiya, neeche sirf usi
+  // ke exams; search usi selection ke andar chalta hai.
   const filteredExams = useMemo(() => {
-    // Same word-start search logic as /exams (matchesExamSearch), so
-    // "USA" does not match Malaysia's Setiausaha exam on the homepage.
-    return allExams.filter((exam) => {
-      if (examCategory !== 'all' && exam.category !== examCategory) return false;
-      return matchesExamSearch(exam, examSearch);
-    });
-  }, [allExams, examSearch, examCategory]);
+    return filterExamsByCountryAndSearch(allExams, selectedCountry, examSearch).filter(
+      (exam) => examCategory === 'all' || exam.category === examCategory
+    );
+  }, [allExams, examSearch, examCategory, selectedCountry]);
 
   const handleAnchorNav = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -367,7 +367,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20 pt-4 sm:pt-6">
         {/* 2. TYPINGWALLAH GLOBAL — 30 COUNTRIES */}
-        <GlobalCountriesSection onStartTest={onStartTest} onNavigate={onNavigate} />
+        <GlobalCountriesSection onStartTest={onStartTest} onNavigate={onNavigate} selectedCountry={selectedCountry} onSelectCountry={setSelectedCountry} />
 
         {/* 3. PRACTICE OPTIONS CARDS (8 CARDS) */}
         <section id="practice-options-section" className="space-y-6">
@@ -639,6 +639,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
+
+          {selectedCountry !== 'all' && (
+            <div className="flex items-center gap-2 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+              <span className="px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800">
+                {selectedCountry} ke {filteredExams.length} exams dikh rahe hain
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedCountry('all')}
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer"
+              >
+                Sab desh dikhao ✕
+              </button>
+            </div>
+          )}
 
           {/* Search & Category Filters */}
           <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">

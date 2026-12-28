@@ -86,7 +86,7 @@ import {
 import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
-import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch, matchesExamSearch } from '../../data/globalCountries';
+import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam } from '../../data/globalCountries';
 import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels } from '../../data/examNativeLabels';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
@@ -5026,7 +5026,7 @@ async function runTypingEngineTests() {
     assert.ok(sim83.includes("removeItem('tw_explicit_launch')"), 'Explicit flag must be one-shot so reload restore still works');
     assert.ok(sim83.includes('draft.examId !== initialExamId'), 'Draft from another exam must not override explicit exam launch');
     const home83 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    assert.ok(home83.includes('matchesExamSearch(exam, examSearch)'), 'Homepage must use /exams search logic');
+    assert.ok(home83.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, examSearch)'), 'Homepage must use /exams search logic via country filter helper');
     assert.ok(!home83.includes('fullName.toLowerCase().includes'), 'Homepage substring search must be gone');
     const all83 = Object.values(EXAMS_DATA);
     const usa83 = all83.filter((e) => matchesExamSearch(e, 'USA'));
@@ -5034,7 +5034,26 @@ async function runTypingEngineTests() {
     console.log('Test 83 passed: explicit launch overrides draft, homepage search = /exams logic');
   }
 
-  console.log('\nAll 83 automated test suites passed successfully!');
+  {
+    // 84. Country filter sync: jo desh select, sirf usi ke exams;
+    // search selection ke andar, stale exams nahi.
+    const all82 = Object.values(EXAMS_DATA);
+    const usa82 = filterExamsByCountryAndSearch(all82, 'USA', '');
+    assert.ok(usa82.length >= 2 && usa82.every((e) => countryNameForExam(e) === 'USA'), 'USA select par sirf USA exams');
+    assert.equal(filterExamsByCountryAndSearch(all82, 'USA', 'Japan').length, 0, 'USA select + Japan search = khaali, stale USA nahi');
+    assert.ok(filterExamsByCountryAndSearch(all82, 'Japan', '').every((e) => countryNameForExam(e) === 'Japan'), 'Japan select par sirf Japan');
+    assert.ok(filterExamsByCountryAndSearch(all82, 'India', '').length >= 15, 'India select par Indian exams');
+    assert.ok(filterExamsByCountryAndSearch(all82, 'India', '').every((e) => e.category !== 'international'), 'India me international nahi');
+    assert.ok(filterExamsByCountryAndSearch(all82, 'all', 'South Korea').length === 2, 'All + South Korea search = 2 Korea exams');
+    assert.ok(!filterExamsByCountryAndSearch(all82, 'all', 'USA').some((e) => e.id.startsWith('malaysia')), 'All + USA search me Malaysia nahi');
+    const home82 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(home82.includes('selectedCountry={selectedCountry}') && home82.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, examSearch)'), 'Homepage exam list country filter se sync honi chahiye');
+    const sec82 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
+    assert.ok(sec82.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, countrySearch)'), 'Global section exams search se sync hone chahiye');
+    console.log('Test 84 passed: country filter sync — select kiya desh hi dikhe, search usi ke andar');
+  }
+
+  console.log('\nAll 84 automated test suites passed successfully!');
 
 
 }

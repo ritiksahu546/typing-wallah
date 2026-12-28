@@ -133,3 +133,31 @@ export function matchesExamSearch(exam: ExamInfo, query: string): boolean {
   ];
   return queryWords.every((q) => words.some((word) => word.startsWith(q)));
 }
+
+/** Country an exam belongs to: India for Indian profiles, else the
+ * international country whose stateMatch ends the exam state. */
+export function countryNameForExam(exam: ExamInfo): string {
+  if (exam.category !== 'international') return INDIA_COUNTRY.name;
+  const found = GLOBAL_COUNTRIES.find((c) => exam.state.endsWith(c.stateMatch));
+  return found ? found.name : 'International';
+}
+
+/**
+ * Homepage country filter + search, kept in sync: when a country is
+ * selected, ONLY that country's exams show, and the search text then
+ * filters inside that country (searching "Japan" while USA is
+ * selected shows nothing instead of stale USA exams). With no country
+ * selected ('all'), search runs across every exam.
+ */
+export function filterExamsByCountryAndSearch(
+  exams: ExamInfo[],
+  selectedCountry: string,
+  query: string
+): ExamInfo[] {
+  const inCountry =
+    selectedCountry === 'all'
+      ? exams
+      : exams.filter((exam) => countryNameForExam(exam) === selectedCountry);
+  if (!query.trim()) return inCountry;
+  return inCountry.filter((exam) => matchesExamSearch(exam, query));
+}
