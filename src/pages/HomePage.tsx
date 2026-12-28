@@ -116,30 +116,31 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
   return (
     <div
       id="homepage-root"
-      className="w-full max-w-full overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-16 lg:pb-20"
+      className="w-full max-w-full overflow-x-hidden tw-page-bg dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-16 lg:pb-20"
     >
       {/* 1. HERO + INTERACTIVE QUICK TYPING TEST (RIGHT SIDE ON DESKTOP) */}
       <section
         id="hero-section"
-        className="w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-16"
+        className="w-full pt-4 pb-10 sm:pt-6 sm:pb-12"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+         <div className="tw-hero relative overflow-hidden rounded-[28px] text-white px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Headline, Subheading, CTAs, Real Platform Highlights */}
             <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 border border-blue-200/80 dark:border-blue-800 text-[#0b1f3a] dark:text-blue-200 text-xs font-bold">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden="true" />
-                <span>Free practice mode • No login required • India + {GLOBAL_COUNTRIES.length} countries</span>
+              <div className="tw-eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-indigo-100 uppercase">
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" aria-hidden="true" />
+                <span>The Global Typing Exam Platform • India + {GLOBAL_COUNTRIES.length} countries</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0b1f3a] dark:text-white leading-[1.1]">
-                Type faster. Get exam-ready.
-                <span className="block text-lg sm:text-2xl font-bold text-blue-700 dark:text-blue-400 mt-2">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.05]">
+                Type faster. <span className="tw-hl">Get exam-ready.</span>
+                <span className="block text-lg sm:text-2xl font-bold text-indigo-100 mt-3">
                   Free Hindi &amp; English Typing Test
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-indigo-100/90 leading-relaxed max-w-xl">
                 Free Hindi and English typing practice for CPCT, SSC, Railway and government exams — now with typing exams from {GLOBAL_COUNTRIES.length} countries worldwide.
               </p>
 
@@ -155,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                       quickLang === 'hindi' ? quickHindiLayout : undefined
                     )
                   }
-                  className="px-6 py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm sm:text-base shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-full bg-white hover:bg-indigo-50 text-indigo-700 font-black text-sm sm:text-base shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
                   <span>Start Free Test</span>
@@ -165,7 +166,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                   id="hero-explore-exams-cta"
                   href={getPathForRoute('exams')}
                   onClick={(e) => handleAnchorNav(e, 'exams')}
-                  className="px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0b1f3a] dark:text-white font-bold text-sm sm:text-base border border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base border border-white/30 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Explore Exams</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -173,22 +174,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               </div>
 
               {/* Honest built-in platform facts (zero fake user/rating numbers) */}
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 max-w-lg">
-                <div>
-                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Exam Profiles</dt>
-                  <dd className="text-xl font-black text-[#0b1f3a] dark:text-white tabular-nums">{allExams.length}</dd>
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-xl">
+                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px] font-semibold text-indigo-100/80">Exam Profiles</dt>
+                  <dd className="text-2xl font-black text-white tabular-nums">{allExams.length}</dd>
                 </div>
-                <div>
-                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Passages</dt>
-                  <dd className="text-xl font-black text-[#0b1f3a] dark:text-white tabular-nums">{TOTAL_BUILTIN_PASSAGES}</dd>
+                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px] font-semibold text-indigo-100/80">Passages</dt>
+                  <dd className="text-2xl font-black text-white tabular-nums">{TOTAL_BUILTIN_PASSAGES}</dd>
                 </div>
-                <div>
-                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Countries</dt>
-                  <dd className="text-xl font-black text-[#0b1f3a] dark:text-white tabular-nums">{GLOBAL_COUNTRIES.length}+</dd>
+                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px] font-semibold text-indigo-100/80">Countries</dt>
+                  <dd className="text-2xl font-black text-white tabular-nums">{GLOBAL_COUNTRIES.length}+</dd>
                 </div>
-                <div>
-                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Course Lessons</dt>
-                  <dd className="text-xl font-black text-[#0b1f3a] dark:text-white tabular-nums">{TOTAL_BUILTIN_LESSONS}</dd>
+                <div className="rounded-2xl bg-white/12 border border-white/20 px-3 py-2.5 backdrop-blur-sm">
+                  <dt className="text-[11px] font-semibold text-indigo-100/80">Course Lessons</dt>
+                  <dd className="text-2xl font-black text-white tabular-nums">{TOTAL_BUILTIN_LESSONS}</dd>
                 </div>
               </dl>
             </div>
@@ -197,7 +198,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <div className="lg:col-span-6">
               <div
                 id="quick-typing-test-card"
-                className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4"
+                className="tw-card rounded-[18px] bg-white dark:bg-slate-950 border border-white/40 dark:border-slate-800 p-4 sm:p-6 space-y-4 text-slate-900 dark:text-slate-100"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                   <div>
@@ -346,7 +347,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                         quickLang === 'hindi' ? quickHindiLayout : undefined
                       )
                     }
-                    className="flex-1 py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="tw-primary flex-1 py-3 px-4 rounded-full hover:opacity-95 text-white font-bold text-sm transition-opacity flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Play className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
                     <span>Start {quickDuration / 60}-Min Test</span>
@@ -365,10 +366,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               </div>
             </div>
           </div>
+         </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20 pt-12 sm:pt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20 pt-4 sm:pt-6">
         {/* 2. TYPINGWALLAH GLOBAL — 30 COUNTRIES */}
         <GlobalCountriesSection onStartTest={onStartTest} onNavigate={onNavigate} />
 
@@ -561,10 +563,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
         {/* 3. DAILY TYPING CHALLENGE (LIVE INTERACTIVE 5-MINUTE SETS) */}
         <section
           id="daily-challenge-section"
-          className="rounded-2xl bg-[#0b1f3a] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-blue-900/60 shadow-lg"
+          className="tw-banner rounded-[24px] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
         >
           <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-800/80 text-blue-100 text-[11px] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider">
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Aaj Ka Free Passage · {todayChallenge.formattedDate}</span>
               {dailyStreak > 0 && (
@@ -577,10 +579,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
               Roz Ek Naya Free Passage — 5-Minute Daily Drill
             </h2>
-            <p className="text-sm text-blue-100/90 leading-relaxed">
+            <p className="text-sm text-orange-50/95 leading-relaxed">
               Har din ek naya free Hindi aur English passage, poori free library se date ke hisaab se chuna gaya — bina login, bina paise. Practice karo, streak banao, privacy browser me hi rehti hai.
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-blue-200">
+            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-orange-50">
               <span className="flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                 English: {todayChallenge.english.title}
@@ -605,7 +607,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               type="button"
               id="home-start-daily-english"
               onClick={() => onStartTest(todayChallenge.english.examId, 'english', 300, undefined, todayChallenge.english.passageId)}
-              className="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white border border-blue-500/60 font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
+              className="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/40 font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
               <span>English Free Passage</span>
@@ -614,7 +616,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               id="home-open-daily-hub"
               href={getPathForRoute('daily-challenge')}
               onClick={(e) => handleAnchorNav(e, 'daily-challenge')}
-              className="px-4 py-3 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-blue-200 hover:text-white border border-blue-700/60 font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
             >
               <span>Full Hub</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

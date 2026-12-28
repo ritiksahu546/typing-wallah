@@ -65,3 +65,14 @@
 .typing-cursor {
   animation: blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* TypingWallah Global prototype design (typingwallah-global.html) */
+.tw-hero{background:linear-gradient(135deg,#3730a3,#4f46e5 45%,#7c3aed);box-shadow:0 24px 60px rgba(31,38,90,.16)}
+.tw-hl{background:linear-gradient(90deg,#fde68a,#fca5a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tw-eyebrow{font-size:12px;font-weight:850;letter-spacing:3px}
+.tw-banner{background:linear-gradient(120deg,#b45309,#ea580c 55%,#db2777);box-shadow:0 24px 60px rgba(31,38,90,.16)}
+.tw-card{box-shadow:0 10px 30px rgba(31,38,90,.08)}
+.tw-card:hover{box-shadow:0 24px 60px rgba(31,38,90,.16)}
+.tw-primary{background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.tw-page-bg{background:linear-gradient(180deg,#eceffd,#f4f6fc 340px)}
+.dark .tw-page-bg{background:transparent}

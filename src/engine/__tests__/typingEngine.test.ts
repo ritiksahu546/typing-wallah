@@ -4930,7 +4930,24 @@ async function runTypingEngineTests() {
     console.log('Test 78 passed: native international labels, Japan full-passage character limit, country SEO native language/keyboard');
   }
 
-  console.log('\nAll 78 automated test suites passed successfully!');
+  {
+    // 79. Prototype frontend: live homepage uses the
+    // typingwallah-global.html design (indigo gradient hero,
+    // orange daily banner, choose-your-country cards) while
+    // SEO H1 text stays unchanged.
+    const home79 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    const css79 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    const global79 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
+    assert.ok(css79.includes('linear-gradient(135deg,#3730a3,#4f46e5 45%,#7c3aed)'), 'Prototype hero gradient required');
+    assert.ok(css79.includes('linear-gradient(120deg,#b45309,#ea580c 55%,#db2777)'), 'Prototype daily banner gradient required');
+    assert.ok(home79.includes('tw-hero') && home79.includes('tw-banner'), 'Homepage must use prototype hero/banner');
+    assert.ok(home79.includes('Type faster.') && home79.includes('Get exam-ready.') && home79.includes('Free Hindi &amp; English Typing Test'), 'SEO H1 text must stay');
+    assert.ok(global79.includes('Choose your country'), 'Prototype country heading required');
+    assert.ok(global79.includes('rounded-[18px]'), 'Prototype card radius required');
+    console.log('Test 79 passed: prototype global frontend on live homepage, SEO H1 unchanged');
+  }
+
+  console.log('\nAll 79 automated test suites passed successfully!');
 
 
 }
