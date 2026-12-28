@@ -55,7 +55,9 @@ import {
   Search,
   BookOpen,
   X,
-  ClipboardPaste
+  ClipboardPaste,
+  Maximize2,
+  Minimize2
 } from 'lucide-react';
 
 interface AuthenticExamTypingProps {
@@ -129,6 +131,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
   const [showKeyboardMap, setShowKeyboardMap] = useState<boolean>(false);
+  // Focus Mode: sirf passage, typing box, timer aur stats - baaki sab chhupa.
+  const [isFocusMode, setIsFocusMode] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem('tw_focus_mode') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [showEarlySubmitModal, setShowEarlySubmitModal] = useState<boolean>(false);
   const [pendingLayoutChange, setPendingLayoutChange] = useState<HindiKeyboardLayout | null>(null);
   const [layoutLockNotice, setLayoutLockNotice] = useState<boolean>(false);
@@ -830,6 +840,51 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
   }, [dailyChallengeContext, activePassage.id]);
 
+  // Focus Mode on/off: preference yaad rakho, body scroll band karo taaki
+  // peeche ka page (guide/SEO section) scroll na ho, Esc se bahar niklo.
+  const toggleFocusMode = useCallback(() => {
+    setIsFocusMode((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('tw_focus_mode', next ? '1' : '0');
+      } catch {
+        // storage band ho to bhi focus mode chalega
+      }
+      return next;
+    });
+    requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+  }, []);
+
+  useEffect(() => {
+    if (!isFocusMode) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      const modalOpen =
+        isSettingsOpen ||
+        showKeyboardMap ||
+        showEarlySubmitModal ||
+        isPasteModalOpen ||
+        pendingLayoutChange !== null ||
+        activeResult !== null;
+      if (e.key === 'Escape' && !modalOpen) toggleFocusMode();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [
+    isFocusMode,
+    toggleFocusMode,
+    isSettingsOpen,
+    showKeyboardMap,
+    showEarlySubmitModal,
+    isPasteModalOpen,
+    pendingLayoutChange,
+    activeResult
+  ]);
+
   // Hindi layout change: locked during a running Official Exam test;
   // in Practice mode warn first because switching resets the current test.
   const handleLayoutChange = (nextLayout: HindiKeyboardLayout) => {
@@ -1183,10 +1238,27 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       : 'text-base leading-normal';
 
   return (
-    <div className="min-h-screen bg-[#121316] text-[#e5e7eb] flex flex-col font-sans select-none">
+    <div
+      id="typing-focus-root"
+      data-focus-mode={isFocusMode ? 'on' : 'off'}
+      className={`bg-[#121316] text-[#e5e7eb] flex flex-col font-sans select-none ${
+        isFocusMode ? 'fixed inset-0 z-[60] h-[100dvh] overflow-hidden' : 'min-h-screen'
+      }`}
+    >
       {/* 1. TOP HEADER NAVIGATION BAR */}
       <header className="bg-[#18191d] border-b border-[#2c2e35] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-20">
         {/* Left Controls: Back, Exam Selector, Passage Dropdown, Word Length, Word Limit, Categories */}
+        {isFocusMode ? (
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-black shrink-0">
+              Focus Mode
+            </span>
+            <span className="text-xs font-semibold text-slate-200 truncate">
+              {currentExam.shortTag || currentExam.name} •{' '}
+              {language === 'english' ? 'English' : 'Hindi'} • {activePassage.title}
+            </span>
+          </div>
+        ) : (
         <div className="flex flex-wrap items-center gap-2">
           {/* Back Button */}
           <button
@@ -1415,6 +1487,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             ))}
           </div>
         </div>
+        )}
 
         {/* Right Controls: Pause/Resume, Reset Button & Settings Button */}
         <div className="flex items-center gap-2">
@@ -1466,19 +1539,47 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <RotateCcw className="w-4 h-4" />
           </button>
 
-          {/* Settings Button */}
+          {/* Focus Mode Toggle */}
           <button
             type="button"
-            onClick={() => setIsSettingsOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-slate-200 flex items-center gap-1.5 transition-colors"
+            id="focus-mode-toggle-btn"
+            onClick={toggleFocusMode}
+            aria-pressed={isFocusMode}
+            title={
+              isFocusMode
+                ? 'Focus Mode band karo (Esc)'
+                : 'Focus Mode: sirf passage, typing box, timer aur stats'
+            }
+            className={`px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-bold flex items-center gap-1.5 transition-colors ${
+              isFocusMode
+                ? 'bg-blue-600 hover:bg-blue-700 border-blue-500 text-white'
+                : 'bg-[#242730] hover:bg-[#2f3340] border-[#374151] text-slate-200'
+            }`}
           >
-            <Settings className="w-3.5 h-3.5 text-slate-300" />
-            <span>Settings</span>
+            {isFocusMode ? (
+              <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            <span>{isFocusMode ? 'Exit Focus' : 'Focus Mode'}</span>
           </button>
+
+          {/* Settings Button (Focus Mode me chhupa) */}
+          {!isFocusMode && (
+            <button
+              type="button"
+              onClick={() => setIsSettingsOpen(true)}
+              className="px-3 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-slate-200 flex items-center gap-1.5 transition-colors"
+            >
+              <Settings className="w-3.5 h-3.5 text-slate-300" />
+              <span>Settings</span>
+            </button>
+          )}
         </div>
       </header>
 
-      {/* 2. SECTIONS SUB-BAR */}
+      {/* 2. SECTIONS SUB-BAR (Focus Mode me chhupa, timer stats strip me) */}
+      {!isFocusMode && (
       <div className="bg-[#141519] border-b border-[#2c2e35] px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-400 font-semibold">Sections</span>
@@ -1667,6 +1768,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           </div>
         </div>
       </div>
+      )}
 
       {layoutLockNotice && (
         <div
@@ -1691,7 +1793,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       {/* Solid Blue Horizontal Divider Line */}
       <div className="h-[3px] bg-blue-600 w-full" />
 
-      {/* 3. QUESTION TYPE BAR */}
+      {/* 3. QUESTION TYPE BAR (Focus Mode me chhupa) */}
+      {!isFocusMode && (
       <div className="bg-[#18191d] px-4 py-1.5 border-b border-[#2c2e35] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
         <div className="flex items-center gap-2">
           <span className="font-semibold text-slate-300">Question Type: Typing</span>
@@ -1706,11 +1809,60 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         </div>
         <span className="font-mono text-slate-300">{targetWords.length} words</span>
       </div>
+      )}
 
       {/* 4. MAIN WORKSPACE: SPLIT SCREEN (TOP REFERENCE BOX + BOTTOM TYPING TEXTAREA) + RIGHT SIDEBAR */}
       <div className="flex-1 flex overflow-hidden relative">
         {/* Main Typing Workspace */}
-        <div className="flex-1 flex flex-col p-3 sm:p-4 gap-3 overflow-y-auto">
+        <div
+          className={`flex-1 flex flex-col p-3 sm:p-4 gap-3 overflow-y-auto w-full ${
+            isFocusMode ? 'max-w-5xl mx-auto' : ''
+          }`}
+        >
+          {/* Focus Mode stats strip: timer + live ginati, sidebar ki jagah */}
+          {isFocusMode && (
+            <div
+              id="focus-stats-strip"
+              className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center shrink-0"
+              aria-label="Live typing stats"
+            >
+              <div
+                className={`p-2 rounded-lg border ${
+                  remainingSeconds < 60
+                    ? 'bg-rose-950/80 border-rose-800 animate-pulse'
+                    : 'bg-[#242730] border-blue-900/60'
+                }`}
+              >
+                <span className="text-[9px] text-slate-400 uppercase block font-semibold">Time Left</span>
+                <span className="font-mono font-bold text-base text-blue-300">
+                  {formatTime(remainingSeconds)}
+                </span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#242730] border border-[#374151]">
+                <span className="text-[9px] text-slate-400 uppercase block font-semibold">Net WPM</span>
+                <span className="font-mono font-bold text-base text-blue-400">{netWpm}</span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#242730] border border-[#374151]">
+                <span className="text-[9px] text-slate-400 uppercase block font-semibold">Gross</span>
+                <span className="font-mono font-bold text-base text-slate-200">{grossWpm}</span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#242730] border border-[#374151]">
+                <span className="text-[9px] text-slate-400 uppercase block font-semibold">Accuracy</span>
+                <span className="font-mono font-bold text-base text-emerald-400">{accuracy}%</span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#242730] border border-[#374151]">
+                <span className="text-[9px] text-slate-400 uppercase block font-semibold">Words</span>
+                <span className="font-mono font-bold text-base text-white">
+                  {completedWordsCount}/{totalWordsCount}
+                </span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#242730] border border-[#374151]">
+                <span className="text-[9px] text-slate-400 uppercase block font-semibold">Errors</span>
+                <span className="font-mono font-bold text-base text-rose-400">{errorCount}</span>
+              </div>
+            </div>
+          )}
+
           {/* Backspace Warning Notice */}
           {backspaceWarning && (
             <div className="p-2 bg-rose-950/80 border border-rose-700 text-rose-200 text-xs rounded-lg flex items-center gap-2 animate-bounce">
@@ -1734,7 +1886,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           {/* Upper Box: Reference Passage (Scrollable, word-by-word evaluation) */}
           <div
             ref={passageBoxRef}
-            className="flex-1 min-h-[220px] max-h-[340px] scroll-mt-24 bg-[#1b1c20] border border-[#2c2e35] rounded-xl p-4 sm:p-5 overflow-y-auto shadow-inner relative flex flex-col"
+            className={`flex-1 scroll-mt-24 bg-[#1b1c20] border border-[#2c2e35] rounded-xl p-4 sm:p-5 overflow-y-auto shadow-inner relative flex flex-col ${
+              isFocusMode ? 'min-h-0' : 'min-h-[220px] max-h-[340px]'
+            }`}
           >
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">
               <span>Reference Passage (मूल पाठ)</span>
@@ -1784,7 +1938,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           </div>
 
           {/* Lower Box: Real Typing Textarea where candidate types */}
-          <div className="flex-1 min-h-[220px] max-h-[340px] bg-[#1b1c20] border border-[#2c2e35] focus-within:border-blue-500 rounded-xl p-4 sm:p-5 shadow-inner relative flex flex-col transition-colors">
+          <div
+            className={`flex-1 bg-[#1b1c20] border border-[#2c2e35] focus-within:border-blue-500 rounded-xl p-4 sm:p-5 shadow-inner relative flex flex-col transition-colors ${
+              isFocusMode ? 'min-h-0' : 'min-h-[220px] max-h-[340px]'
+            }`}
+          >
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">
               <span>Typing Area (अभ्यर्थी टंकण क्षेत्र)</span>
               <span className="text-[10px] text-slate-500 font-mono">
@@ -1831,7 +1989,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         </div>
 
         {/* Mobile/Tablet Backdrop when Sidebar Drawer is open */}
-        {isSidebarOpen && (
+        {!isFocusMode && isSidebarOpen && (
           <div
             className="fixed inset-0 bg-black/60 z-30 lg:hidden"
             onClick={() => setIsSidebarOpen(false)}
@@ -1839,7 +1997,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           />
         )}
 
-        {/* Toggle Button for Right Sidebar (< / >) */}
+        {/* Toggle Button for Right Sidebar (< / >) - Focus Mode me chhupa */}
+        {!isFocusMode && (
         <button
           type="button"
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -1852,8 +2011,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         >
           {isSidebarOpen ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
         </button>
+        )}
 
-        {/* 5. RIGHT SIDEBAR: CANDIDATE PROFILE, OFFICIAL COUNT TABLE, INSTRUCTIONS, SUBMIT BUTTON */}
+        {/* 5. RIGHT SIDEBAR: CANDIDATE PROFILE, OFFICIAL COUNT TABLE, INSTRUCTIONS, SUBMIT BUTTON (Focus Mode me chhupa) */}
+        {!isFocusMode && (
         <div
           className={`bg-[#18191d] border-l border-[#2c2e35] transition-all duration-200 flex flex-col fixed lg:static inset-y-0 right-0 z-40 lg:z-10 ${
             isSidebarOpen ? 'w-[280px] sm:w-[300px] p-4 shadow-2xl lg:shadow-none' : 'w-0 overflow-hidden p-0 border-l-0'
@@ -2005,6 +2166,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             </div>
           )}
         </div>
+        )}
       </div>
 
       {/* 6. SETTINGS MODAL */}

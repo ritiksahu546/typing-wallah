@@ -3650,7 +3650,21 @@ async function runTypingEngineTests() {
     console.log('✓ Test 41 passed: garble guard, prerender/meta sync, KrutiDev live copy, Try Again scroll');
   }
 
-  console.log('\nAll 41 automated test suites passed successfully!');
+  {
+    // 42. Focus Mode: sirf passage, typing box, timer aur stats
+    const engineSrc42 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(engineSrc42.includes('id="focus-mode-toggle-btn"'), 'Focus Mode toggle button must exist in the header');
+    assert.ok(engineSrc42.includes('id="focus-stats-strip"'), 'Focus Mode must show a slim stats strip (timer/WPM/accuracy/words/errors)');
+    assert.ok(engineSrc42.includes("data-focus-mode={isFocusMode ? 'on' : 'off'}"), 'Root must expose focus state');
+    assert.ok(engineSrc42.includes("'fixed inset-0 z-[60] h-[100dvh] overflow-hidden'"), 'Focus Mode must cover the whole screen so guide/SEO content stays hidden');
+    assert.ok(engineSrc42.includes("window.localStorage.getItem('tw_focus_mode')"), 'Focus preference must persist across visits');
+    assert.ok(engineSrc42.includes("e.key === 'Escape' && !modalOpen"), 'Esc must exit Focus Mode (but not while a modal is open)');
+    assert.ok(engineSrc42.includes('{!isFocusMode && ('), 'Header selectors, sections bar, question bar and sidebar must hide in Focus Mode');
+    assert.ok(engineSrc42.includes('Exit Focus'), 'Focus Mode must have a clear exit label');
+    console.log('✓ Test 42 passed: Focus Mode toggle, stats strip, Esc exit, persisted preference');
+  }
+
+  console.log('\nAll 42 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {
