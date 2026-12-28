@@ -383,6 +383,42 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       ])}`;
   }
 
+  if (route.page === 'pdf-library') {
+    return `
+      <section>
+        <h2>Free Typing Practice PDFs for CPCT and Government Exams</h2>
+        <p>Download free typing practice material from TypingWallah without creating an account. The library contains CPCT English practice passages, CPCT Hindi Mangal practice passages, a keyboard practice chart for home-row training, and a thirty day typing plan that builds speed and accuracy step by step. Every file is original practice material prepared for aspirants, and the same passages can be attempted as live timed mocks inside the simulator so that printable practice and measured practice stay connected.</p>
+        <ul>
+          <li><strong>CPCT English Passages PDF:</strong> Formal office and examination vocabulary for fifteen minute English practice at the thirty net words per minute target.</li>
+          <li><strong>CPCT Hindi Mangal Passages:</strong> Devanagari passages for Remington GAIL and InScript practice at the twenty net words per minute Hindi target, printable through the browser for correct rendering.</li>
+          <li><strong>Keyboard Practice Chart:</strong> Home row, top row and bottom row finger positions for learners who want to stop looking at the keys.</li>
+          <li><strong>Thirty Day Practice Plan:</strong> A daily routine that moves from accuracy drills to full examination length mocks without panic or wasted sessions.</li>
+        </ul>
+        <p>Printed passages help candidates practise away from the screen, share material with a study group, and mark difficult words by hand. Timed online mocks then measure net speed, mistakes, backspaces and accuracy honestly. Use both together: read and drill the printed passage slowly, attempt it under the timer, review the mistake report, and repeat the weak words until they become automatic.</p>
+      </section>
+      <section>
+        <h2>How to Use These PDFs</h2>
+        <ul>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Typing Test Portal</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/passages'))}">Exam Typing Passage Library</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">Launch Timed Typing Test Simulator</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exams'))}">View All ${Object.keys(EXAMS_DATA).length} Government Exam Simulators</a></li>
+        </ul>
+      </section>
+      ${renderFaqSectionHtml('Free Typing PDFs Frequently Asked Questions', [
+        {
+          question: 'Are these typing PDFs really free?',
+          answer:
+            'Yes. The CPCT passage PDFs, keyboard chart and thirty day plan are free to download without login, and the same practice is available as timed online mocks.'
+        },
+        {
+          question: 'Can I share these PDFs with my study group?',
+          answer:
+            'Yes, share them with fellow aspirants for practice. The passages are original TypingWallah practice material, not official examination papers.'
+        }
+      ])}`;
+  }
+
   if (route.page === 'passages') {
     return `
       <section>

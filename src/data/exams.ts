@@ -1199,5 +1199,69 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       }
     ],
     relatedExams: ['usa-federal-clerk', 'bangladesh-bpsc', 'state-gov']
+  },
+  'sri-lanka-stenographer': {
+    id: 'sri-lanka-stenographer',
+    name: 'Sri Lanka Stenographer',
+    fullName: 'Sri Lanka Labour Tribunal Stenographer Computer Typewriting Test (Management Assistant Non-Technical Service)',
+    shortTag: 'Sri Lanka',
+    slug: 'sri-lanka-stenographer',
+    conductedBy: 'Ministry of Justice, Prison Affairs and Constitutional Reforms, Sri Lanka (Labour Tribunals)',
+    category: 'international',
+    state: 'Sri Lanka',
+    posts: [
+      'Labour Tribunal Stenographer (English Medium)',
+      'Labour Tribunal Stenographer (Sinhala Medium)',
+      'Labour Tribunal Stenographer (Tamil Medium)',
+      'Management Assistant Non-Technical Service'
+    ],
+    typingRequired: true,
+    skillTestType: 'Computer Typewriting Practical Test: English approx. 600 Words in 20 Minutes at 30 WPM (Shorthand Separate)',
+    overview:
+      'Fifth international country on TypingWallah. This profile follows a verified official gazette pattern instead of a generic country claim: the Ministry of Justice Labour Tribunal Stenographer recruitment notice dated 2 May 2023 sets English computer typewriting at approximately 600 words in 20 minutes at a speed of 30 words per minute, carrying 100 marks with a 40 percent pass mark. The same notice sets Sinhala/Tamil computer typewriting at approximately 400 words in 20 minutes at 20 words per minute, with shorthand tested separately (English 120 WPM dictation for five minutes; Sinhala/Tamil 90 WPM). Practice here is English typewriting with full-length original passages; Sinhala and Tamil typing layouts are planned later. Other Sri Lankan posts, including Management Service Officer and Management Assistant recruitments, set their own rules in each gazette notice, so always verify your own notice before practice.',
+    qualifyingEnglishWpm: 30,
+    durationMinutes: 20,
+    accuracyRequirement: 'English typewriting approx. 600 words in 20 minutes at 30 WPM; practical paper 100 marks, pass mark 40 percent (2023 Labour Tribunal Stenographer notice)',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes (practice evaluation against the 30 WPM / 20-minute benchmark; official marks are awarded by the designated authority)',
+    passageType: 'Labour Tribunal Records, Public Administration, Citizen Service (original full-length practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.moj.gov.lk',
+    notificationDate: '2023-05-02',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'English computer typewriting: approximately 600 words in 20 minutes at 30 WPM (100 marks, pass mark 40 percent)',
+      'Sinhala/Tamil computer typewriting: approximately 400 words in 20 minutes at 20 WPM (100 marks, pass mark 40 percent)',
+      'Shorthand is separate: English dictation 120 WPM for five minutes; Sinhala/Tamil dictation 90 WPM for five minutes',
+      'Candidates sit the practical test in the same language medium as their application',
+      'English practice is live here with full-length passages; Sinhala/Tamil layouts are planned later'
+    ],
+    instructions: [
+      'Practise the full 20 minutes; a short sprint does not prove endurance at 30 WPM.',
+      'Aim for 35 clean WPM in practice so the 30 WPM benchmark stays safe under pressure.',
+      'Train shorthand dictation separately; this simulator practises computer typewriting.',
+      'Verify speed, duration, medium and marks in your own gazette notice; other Sri Lankan posts differ.'
+    ],
+    faqs: [
+      {
+        question: 'What is the Sri Lanka Labour Tribunal Stenographer typing pattern?',
+        answer: 'In the 2023 Ministry of Justice notice, English computer typewriting is approximately 600 words in 20 minutes at 30 words per minute, carrying 100 marks with a 40 percent pass mark. Sinhala/Tamil typewriting is approximately 400 words in 20 minutes at 20 WPM.'
+      },
+      {
+        question: 'Is shorthand part of this typing test?',
+        answer: 'Shorthand is a separate practical subject in that notice: English dictation at 120 WPM for five minutes, and Sinhala/Tamil dictation at 90 WPM for five minutes. This simulator practises the computer typewriting part.'
+      },
+      {
+        question: 'Are Sinhala and Tamil typing available here?',
+        answer: 'Not yet. English typewriting practice is live with full-length original passages; Sinhala (Wijesekara/Unicode) and Tamil layouts are planned as a later phase. Your gazette notice states the medium you must sit.'
+      },
+      {
+        question: 'Is TypingWallah affiliated with the Ministry of Justice, Sri Lanka?',
+        answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules, dates and pattern in your official gazette notice.'
+      }
+    ],
+    relatedExams: ['usa-federal-clerk', 'bangladesh-bpsc', 'state-gov']
   }
 };
+

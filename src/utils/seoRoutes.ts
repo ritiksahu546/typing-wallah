@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (21 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (22 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice official typing speed cutoffs and error rules for 15 Indian and 6 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC and USA Federal Clerk / California.',
+      'Practice official typing speed cutoffs and error rules for 15 Indian and 7 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC and USA Federal Clerk / California and Sri Lanka Stenographer.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -486,7 +486,7 @@ export const PRIVATE_NOINDEX_ROUTES: PrivateNoindexRoute[] = [
 export function buildExamSeoTitle(examId: ExamId): string {
   const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
   if (exam.id === 'cpct') {
-    return `MP CPCT Typing Test Jan 2027 — Pattern, Speed & Scoring | ${TITLE_BRAND}`;
+    return `MP CPCT Exam Pattern & Scoring Rules — Typing Test Jan 2027 | ${TITLE_BRAND}`;
   }
   return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
 }
@@ -505,6 +505,8 @@ export function buildExamSeoDescription(examId: ExamId): string {
       ? 'OPM standard with three or fewer errors, and official scoring'
       : exam.id === 'usa-california'
         ? 'CalHR proctored-certificate benchmark, free practice scoring'
+        : exam.id === 'sri-lanka-stenographer'
+          ? 'official gazette pattern (approx. 600 words, 40 percent pass mark), free practice scoring'
         : exam.allowedErrorPercent !== undefined
           ? `${exam.allowedErrorPercent}% error limit, and official scoring`
           : 'exam-pattern scoring and free practice';

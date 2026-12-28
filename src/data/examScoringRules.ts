@@ -435,6 +435,23 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Minimum 40 WPM on a 5-minute proctored certificate test, honoured for four years (CalHR). Practice here is not a certificate.',
     qualifyingSource: 'official'
+  },
+  'sri-lanka-stenographer': {
+    examId: 'sri-lanka-stenographer',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Ministry of Justice Labour Tribunal Stenographer Notice, 2 May 2023 (moj.gov.lk) — verify your gazette notice',
+    sourceReference: 'Recruitment to the Post of Labour Tribunal Stenographer (Open Basis) 2023: English computer typewriting approximately 600 words in 20 minutes at 30 WPM, 100 marks, pass mark 40 percent; Sinhala/Tamil approximately 400 words in 20 minutes at 20 WPM; shorthand separate (English 120 WPM, Sinhala/Tamil 90 WPM dictation for five minutes)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; the notice defines speed, duration and marks, not centre software, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation; official marks are awarded by the designated authority).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 30 WPM over 20 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'English typewriting approx. 600 words / 20 minutes at 30 WPM, 100 marks, 40 percent pass mark; Sinhala/Tamil approx. 400 words / 20 minutes at 20 WPM; shorthand separate.',
+    qualifyingSource: 'official'
   }
 };
 

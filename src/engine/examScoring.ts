@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 21 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 22 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -40,7 +40,8 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'pakistan-ppsc': 'Pakistan PPSC (Advertisement-specific): Junior Clerk about 25 WPM English on computer; Net WPM site-standard evaluation',
   'bangladesh-bpsc': 'Bangladesh BPSC (Circular-specific): Computer Operator/Stenotypist about 30 WPM English and 25 WPM Bangla; Office Assistant about 20 WPM in both; Net WPM site-standard evaluation',
   'usa-federal-clerk': 'USA Federal Clerk (OPM Standard): 40 WPM on a 5-minute sample with three or fewer errors',
-  'usa-california': 'USA California (CalHR): minimum 40 WPM on a 5-minute proctored certificate test, honoured four years; practice here is not a certificate'
+  'usa-california': 'USA California (CalHR): minimum 40 WPM on a 5-minute proctored certificate test, honoured four years; practice here is not a certificate',
+  'sri-lanka-stenographer': 'Sri Lanka Labour Tribunal Stenographer (Ministry of Justice Notice 2023): English typewriting approx. 600 words in 20 minutes at 30 WPM, 100 marks, 40 percent pass; Sinhala/Tamil approx. 400 words at 20 WPM; shorthand separate'
 };
 
 export interface DetailedMistakes {
@@ -940,6 +941,23 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice target met! Net speed ${netWpm} WPM reaches the California 40 WPM benchmark. Official proof still needs a 5-minute proctored certificate; this practice score is not a certificate.`
         : `Net speed ${netWpm} WPM is below the California benchmark of ${reqSpeed} WPM. Keep training on full 5-minute passages before booking a proctored certificate test.`;
+      break;
+    }
+
+    case 'sri-lanka-stenographer': {
+      // Ministry of Justice Labour Tribunal Stenographer notice (2023):
+      // English computer typewriting approx. 600 words in 20 minutes at
+      // 30 WPM, 100 marks, 40 percent pass mark. Sinhala/Tamil approx.
+      // 400 words at 20 WPM; shorthand is a separate practical subject.
+      scoringFormulaName = 'Sri Lanka Stenographer Typewriting (30 WPM, 20 Minutes, Approx. 600 Words)';
+      const reqSpeed = 30;
+      targetSpeed = reqSpeed;
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM reaches the Sri Lanka English typewriting benchmark (>= ${reqSpeed} WPM over 20 minutes). Shorthand and Sinhala/Tamil mediums are separate; verify your gazette notice.`
+        : `Net speed ${netWpm} WPM is below the Sri Lanka English typewriting benchmark of ${reqSpeed} WPM over 20 minutes. Build endurance on full-length passages and verify your gazette notice.`;
       break;
     }
 

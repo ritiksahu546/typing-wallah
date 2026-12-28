@@ -8,7 +8,6 @@ import {
   MIN_PASTED_PASSAGE_WORDS,
   validatePastedPassage
 } from '../utils/customPassage';
-import { parsePassageFile } from '../utils/filePassageParser';
 import { getActiveHindiLayouts, HINDI_LAYOUT_REGISTRY } from '../engine/hindiKeyboards';
 import { StorageService } from '../services/storageService';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -123,6 +122,7 @@ export const CustomTypingTestPage: React.FC<CustomTypingTestPageProps> = ({
     setErrorMsg(null);
 
     try {
+      const { parsePassageFile } = await import('../utils/filePassageParser');
       const parsed = await parsePassageFile(file);
       if (!parsed.isValid) {
         setErrorMsg(parsed.error || 'Failed to extract text from file.');

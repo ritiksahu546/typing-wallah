@@ -40,7 +40,8 @@ export type ExamId =
   | 'pakistan-ppsc'
   | 'bangladesh-bpsc'
   | 'usa-federal-clerk'
-  | 'usa-california';
+  | 'usa-california'
+  | 'sri-lanka-stenographer';
 
 export interface ExamInfo {
   id: ExamId;

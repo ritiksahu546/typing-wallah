@@ -7,7 +7,6 @@ import {
   MIN_PASTED_PASSAGE_WORDS,
   validatePastedPassage
 } from '../utils/customPassage';
-import { parsePassageFile } from '../utils/filePassageParser';
 import { splitPassageWords } from '../utils/passageLength';
 import { StorageService } from '../services/storageService';
 import {
@@ -69,6 +68,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
     setErrorMessage(null);
 
     try {
+      const { parsePassageFile } = await import('../utils/filePassageParser');
       const parsed = await parsePassageFile(file);
       if (!parsed.isValid) {
         setErrorMessage(parsed.error || 'Failed to extract text from document.');

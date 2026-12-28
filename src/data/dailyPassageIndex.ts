@@ -2087,5 +2087,47 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Service",
     "wordCount": 221,
     "isPro": false
+  },
+  {
+    "id": "sri-lanka-eng-01",
+    "title": "The Labour Tribunal Stenographer",
+    "language": "english",
+    "examId": "sri-lanka-stenographer",
+    "targetExams": [
+      "sri-lanka-stenographer",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 655,
+    "isPro": false
+  },
+  {
+    "id": "sri-lanka-eng-02",
+    "title": "Public Records and Citizen Service",
+    "language": "english",
+    "examId": "sri-lanka-stenographer",
+    "targetExams": [
+      "sri-lanka-stenographer",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 661,
+    "isPro": false
+  },
+  {
+    "id": "sri-lanka-eng-03",
+    "title": "Twenty Minutes of Steady Accuracy",
+    "language": "english",
+    "examId": "sri-lanka-stenographer",
+    "targetExams": [
+      "sri-lanka-stenographer",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 668,
+    "isPro": false
   }
 ];

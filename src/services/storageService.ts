@@ -1201,7 +1201,7 @@ export const StorageService = {
   // --- Daily Challenge & Streak Tracking (Browser LocalStorage Only) ---
   // =========================================================================
 
-  getDailyChallengeState(): DailyChallengeState {
+  getDailyChallengeState(referenceDate: string = getTodayDateString()): DailyChallengeState {
     const defaultState: DailyChallengeState = {
       currentStreak: 0,
       bestStreak: 0,
@@ -1216,7 +1216,7 @@ export const StorageService = {
       if (!parsed || typeof parsed !== 'object') return defaultState;
 
       // Check if streak was broken (last completed was before yesterday)
-      const today = getTodayDateString();
+      const today = referenceDate;
       const yesterday = getYesterdayDateString(today);
       let streak = Number(parsed.currentStreak || 0);
       if (
@@ -1241,7 +1241,9 @@ export const StorageService = {
   recordDailyChallengeCompletion(
     entry: Omit<DailyChallengeEntry, 'completedAt'>
   ): { state: DailyChallengeState; streakIncremented: boolean; isNewPersonalBest: boolean } {
-    const current = this.getDailyChallengeState();
+    // Streak maths must be relative to the challenge date being recorded,
+    // not the wall-clock today (backfilled/next-day entries otherwise reset).
+    const current = this.getDailyChallengeState(entry.date);
     const completedAt = Date.now();
 
     // Check existing entry for same date + language so retries preserve personal best & increment attempts
