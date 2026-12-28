@@ -78,6 +78,8 @@ export function getPathForRoute(
       return '/hindi-font-converter';
     case 'wpm-calculator':
       return '/wpm-calculator';
+    case 'pdf-library':
+      return '/free-typing-pdfs';
     case 'cpct':
     case 'cpct-portal':
       return '/mp-cpct-typing-test';
@@ -128,6 +130,7 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   if (clean === '/custom-typing-test') return { page: 'custom-typing-test' };
   if (clean === '/daily-challenge') return { page: 'daily-challenge' };
   if (clean === '/passages') return { page: 'passages' };
+  if (clean === '/free-typing-pdfs') return { page: 'pdf-library' };
   if (clean === '/practice') return { page: 'practice' };
   if (clean === '/mock-tests') return { page: 'mock-tests' };
   if (clean === '/english-typing-test' || clean === '/english-typing') return { page: 'english-typing' };

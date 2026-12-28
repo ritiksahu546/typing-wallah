@@ -126,6 +126,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  id="footer-nav-pdf-library"
+                  {...makeLinkProps('pdf-library')}
+                  className="hover:text-blue-400 transition-colors text-left"
+                >
+                  Free Typing PDFs (CPCT)
+                </a>
+              </li>
+              <li>
+                <a
                   id="footer-nav-efficiency-test"
                   {...makeLinkProps('efficiency-test')}
                   className="hover:text-blue-400 transition-colors text-left"

@@ -363,6 +363,7 @@ export type ActivePage =
   | 'privacy'
   | 'terms'
   | 'font-converter'
+  | 'pdf-library'
   | 'wpm-calculator'
   | 'seo-page'
   | '404';

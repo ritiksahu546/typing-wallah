@@ -110,6 +110,22 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     ]
   },
   {
+    path: '/free-typing-pdfs',
+    page: 'pdf-library',
+    title: `Free Typing PDFs \u2014 CPCT Hindi & English Practice Passages | ${TITLE_BRAND}`,
+    description:
+      'Download free CPCT Hindi (Mangal) and English typing practice passage PDFs, keyboard practice chart and 30-day typing plan. No login needed - share with your study group.',
+    h1: 'Free Typing PDF Library',
+    summary:
+      'Free downloadable CPCT Hindi and English typing practice passage PDFs, keyboard practice chart and 30-day practice plan from TypingWallah, with live timed mocks for the same passages.',
+    changefreq: 'weekly',
+    priority: '0.85',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Free Typing PDFs', path: '/free-typing-pdfs' }
+    ]
+  },
+  {
     path: '/mp-cpct-typing-test',
     page: 'cpct',
     title: `MP CPCT Typing Test Jan 2027 — Free Mock Test & Practice | ${TITLE_BRAND}`,

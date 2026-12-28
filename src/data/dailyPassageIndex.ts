@@ -1344,5 +1344,303 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पर्यावरण एवं स्वास्थ्य",
     "wordCount": 192,
     "isPro": false
+  },
+  {
+    "id": "cpct-eng-01",
+    "title": "Computer Fundamentals for CPCT",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Computer Fundamentals",
+    "wordCount": 158,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-02",
+    "title": "Digital Services in Madhya Pradesh",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Governance",
+    "wordCount": 145,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-03",
+    "title": "Safe Use of the Internet",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "Internet & Safety",
+    "wordCount": 130,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-04",
+    "title": "Official Correspondence and Noting",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "high-court"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Work",
+    "wordCount": 128,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-05",
+    "title": "Accuracy in Data Entry Work",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-cgl-dest",
+      "rrb-ntpc"
+    ],
+    "category": "Daily",
+    "domain": "Typing Fundamentals",
+    "wordCount": 134,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-06",
+    "title": "Geography of Madhya Pradesh",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Madhya Pradesh GK",
+    "wordCount": 141,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-07",
+    "title": "Basics of the Indian Constitution",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Polity",
+    "wordCount": 130,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-08",
+    "title": "Protecting Our Environment",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "rrb-ntpc",
+      "state-gov"
+    ],
+    "category": "Current Affairs",
+    "domain": "Environment",
+    "wordCount": 133,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-09",
+    "title": "Public Health and Cleanliness",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Current Affairs",
+    "domain": "Health",
+    "wordCount": 128,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-10",
+    "title": "Agriculture and Rural Livelihoods",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "Agriculture",
+    "wordCount": 130,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-01",
+    "title": "कंप्यूटर का परिचय",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "कंप्यूटर मूल बातें",
+    "wordCount": 132,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-02",
+    "title": "मध्य प्रदेश का परिचय",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "मध्य प्रदेश सामान्य ज्ञान",
+    "wordCount": 126,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-03",
+    "title": "डिजिटल सरकारी सेवाएँ",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "ई-गवर्नेंस",
+    "wordCount": 136,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-04",
+    "title": "कार्यालयीन पत्राचार",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "high-court"
+    ],
+    "category": "Syllabus",
+    "domain": "कार्यालय कार्य",
+    "wordCount": 136,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-05",
+    "title": "टंकण में शुद्धता का महत्व",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "टंकण मूल बातें",
+    "wordCount": 130,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-06",
+    "title": "भारतीय संविधान की मूल बातें",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "राजव्यवस्था",
+    "wordCount": 131,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-07",
+    "title": "पर्यावरण संरक्षण",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "rrb-ntpc",
+      "state-gov"
+    ],
+    "category": "Current Affairs",
+    "domain": "पर्यावरण",
+    "wordCount": 126,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-08",
+    "title": "जन स्वास्थ्य और स्वच्छता",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Current Affairs",
+    "domain": "स्वास्थ्य",
+    "wordCount": 131,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-09",
+    "title": "कृषि और ग्रामीण आजीविका",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "कृषि",
+    "wordCount": 127,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-10",
+    "title": "इंटरनेट का सुरक्षित उपयोग",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "इंटरनेट और सुरक्षा",
+    "wordCount": 135,
+    "isPro": false
   }
 ];

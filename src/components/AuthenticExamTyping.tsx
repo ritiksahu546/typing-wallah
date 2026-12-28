@@ -236,17 +236,32 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
   }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode, initialPassageId]);
 
-  // Restore saved Resume Practice draft when triggered from Dashboard/Coach (separate from Daily Challenge)
+  // Restore saved practice draft: from Dashboard/Coach, OR automatically
+  // after a page refresh of a running test (same-tab marker / reload
+  // navigation), so typed progress is never lost on refresh.
   useEffect(() => {
     if (typeof window === 'undefined' || dailyChallengeContext) return;
     try {
-      const shouldResume = window.sessionStorage.getItem('tw_resume_draft') === '1';
-      if (!shouldResume) return;
       const draft = StorageService.getResumeDraft();
+      if (!draft || draft.typedText.trim().length < 3) return;
+      const fromDashboard = window.sessionStorage.getItem('tw_resume_draft') === '1';
+      const sameTabActive =
+        window.sessionStorage.getItem('tw_active_draft_passage') === draft.passageId;
+      const navEntry = performance.getEntriesByType('navigation')[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      const isReload = navEntry?.type === 'reload';
+      const draftFresh = Date.now() - (draft.savedAt || 0) < 24 * 60 * 60 * 1000;
+      if (!fromDashboard && !(draftFresh && (sameTabActive || isReload))) return;
       window.sessionStorage.removeItem('tw_resume_draft');
-      if (!draft) return;
 
-      if (draft.passageId === selectedPassageId || isUserPastedPassageId(draft.passageId)) {
+      const draftPassageKnown =
+        isUserPastedPassageId(draft.passageId) ||
+        PASSAGES_DATA.some((p) => p.id === draft.passageId);
+      if (draftPassageKnown) {
+        if (!isUserPastedPassageId(draft.passageId)) {
+          setSelectedPassageId(draft.passageId);
+        }
         if (isUserPastedPassageId(draft.passageId)) {
           const savedPasted =
             StorageService.findUserPastedPassageById(draft.passageId) ||
@@ -693,6 +708,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const flushDraftSnapshot = useCallback((overrideElapsed?: number) => {
     const snap = draftSnapshotRef.current;
     if (!snap || !snap.canSave) return;
+    try {
+      // Same-tab marker: survives a page refresh so the running test can
+      // auto-restore its progress instead of starting from zero.
+      window.sessionStorage.setItem('tw_active_draft_passage', snap.passageId);
+    } catch { /* non-fatal */ }
     StorageService.saveResumeDraft({
       examId: snap.examId,
       language: snap.language,

@@ -63,6 +63,9 @@ const EnglishTypingPage = lazy(() =>
 const HindiFontConverterPage = lazy(() =>
   import('./pages/HindiFontConverterPage').then((m) => ({ default: m.HindiFontConverterPage }))
 );
+const PdfLibraryPage = lazy(() =>
+  import('./pages/PdfLibraryPage').then((m) => ({ default: m.PdfLibraryPage }))
+);
 const WpmCalculatorPage = lazy(() =>
   import('./pages/WpmCalculatorPage').then((m) => ({ default: m.WpmCalculatorPage }))
 );
@@ -396,7 +399,8 @@ function AppContent() {
             />
           )}
 
-          {activePage === 'wpm-calculator' && (
+          {activePage === 'pdf-library' && <PdfLibraryPage onNavigate={handleNavigate} />}
+        {activePage === 'wpm-calculator' && (
             <WpmCalculatorPage
               onNavigate={handleNavigate}
               onStartTest={handleStartTest}
