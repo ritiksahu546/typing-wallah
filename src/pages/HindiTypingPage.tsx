@@ -51,7 +51,7 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
         </h1>
 
         <p className="text-sm sm:text-base text-amber-100 max-w-3xl leading-relaxed">
-          The ultimate Hindi typing training simulator. Practice on authentic government exam passages with complete support for both <strong>Remington GAIL</strong> (typewriter keyboard) and <strong>InScript</strong> (Government of India standard) layouts on Mangal font.
+          The ultimate Hindi typing training simulator. Practice on authentic government exam passages with complete support for <strong>Remington GAIL</strong> (typewriter keyboard), <strong>InScript</strong> (Government of India standard) and <strong>Kruti Dev 010</strong> key positions on Mangal Unicode font.
         </p>
 
         {/* Quick Launch & Layout Controls */}
@@ -101,6 +101,15 @@ export const HindiTypingPage: React.FC<HindiTypingPageProps> = ({
                 }`}
               >
                 InScript
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayout('krutidev')}
+                className={`px-3 py-1.5 rounded-lg transition-all ${
+                  layout === 'krutidev' ? 'bg-amber-500 text-slate-950 shadow-xs' : 'text-slate-600'
+                }`}
+              >
+                Kruti Dev 010
               </button>
             </div>
           </div>

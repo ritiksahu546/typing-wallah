@@ -2195,7 +2195,8 @@ async function runTypingEngineTests() {
     const modalSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/PastePassageModal.tsx'), 'utf-8').toLowerCase();
     const utilSrc = fs.readFileSync(path.join(process.cwd(), 'src/utils/customPassage.ts'), 'utf-8').toLowerCase();
     const storageSrc = fs.readFileSync(path.join(process.cwd(), 'src/services/storageService.ts'), 'utf-8');
-    assert.ok(!modalSrc.includes('krutidev') && !modalSrc.includes('kruti dev'), 'PastePassageModal must not claim KrutiDev support');
+    assert.ok(modalSrc.includes('krutidev'), 'PastePassageModal must offer verified Kruti Dev 010 layout');
+    assert.ok(!modalSrc.includes('devlys'), 'PastePassageModal must not claim DevLys support');
     assert.ok(!utilSrc.includes('krutidev') && !utilSrc.includes('kruti dev'), 'customPassage.ts must not claim KrutiDev support');
     assert.ok(storageSrc.includes('USER_PASTED_PASSAGE') && storageSrc.includes('isUserPastedPassageId(result.passageId)'), 'StorageService must isolate user-pasted passages and block Firestore result sync');
 
@@ -2215,18 +2216,36 @@ async function runTypingEngineTests() {
 
   // Test 30: Sprint 2 — Layout Verification/Gating, Remington GAIL/CBI, Diagnostics, Custom Library, IME/Pause Guards & Result Page Upgrades
   {
-    // A. Hindi layout registry separation & strict gating of unverified legacy ANSI layouts
+    // A. Hindi layout registry: Kruti Dev 010 positions verified via converter mapping
+    // (Unicode output); DevLys 010 remains strictly gated.
     const activeLayouts = getActiveHindiLayouts().map((l) => l.id);
     assert.deepEqual(
       activeLayouts.sort(),
-      ['inscript', 'remington_cbi', 'remington_gail'],
-      'Only verified Mangal Unicode layouts (remington_gail, remington_cbi, inscript) may be active'
+      ['inscript', 'krutidev', 'remington_cbi', 'remington_gail'],
+      'Verified layouts (remington_gail, remington_cbi, inscript, krutidev) may be active'
     );
-    const krutiMeta = HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'krutidev_010');
+    const krutiMeta = HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'krutidev');
     const devlysMeta = HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'devlys_010');
-    assert.ok(krutiMeta && krutiMeta.verified === false && krutiMeta.availability === 'pending_verification', 'Kruti Dev 010 must remain gated');
+    assert.ok(krutiMeta && krutiMeta.verified === true && krutiMeta.availability === 'active', 'Kruti Dev 010 layout must be active');
     assert.ok(devlysMeta && devlysMeta.verified === false && devlysMeta.availability === 'pending_verification', 'DevLys 010 must remain gated');
-    assert.equal(translatePhysicalKeyToHindi('d', false, 'krutidev'), null, 'Unverified krutidev must return null instead of wrong characters');
+    // Kruti Dev 010 key positions (converter mapping): d=क, f=ि, '=श्, .=ण्, `=ृ, Shift+0=द्ध
+    assert.equal(translatePhysicalKeyToHindi('d', false, 'krutidev'), 'क');
+    assert.equal(translatePhysicalKeyToHindi('f', false, 'krutidev'), 'ि');
+    assert.equal(translatePhysicalKeyToHindi("'", false, 'krutidev'), 'श्');
+    assert.equal(translatePhysicalKeyToHindi('.', false, 'krutidev'), 'ण्');
+    assert.equal(translatePhysicalKeyToHindi('`', false, 'krutidev'), 'ृ');
+    assert.equal(translatePhysicalKeyToHindi('0', true, 'krutidev'), 'द्ध');
+    assert.equal(translatePhysicalKeyToHindi('z', true, 'krutidev'), 'र्');
+    // Visual order typing, matching converter output for the same key sequences
+    assert.equal(transliterateNewInputToHindi('', 'fd', 'krutidev'), 'कि');
+    assert.equal(transliterateNewInputToHindi('', '[k', 'krutidev'), 'ख');
+    assert.equal(transliterateNewInputToHindi('', '[kk', 'krutidev'), 'खा');
+    assert.equal(transliterateNewInputToHindi('', 'Hkkjr', 'krutidev'), 'भारत');
+    assert.equal(transliterateNewInputToHindi('', 'laLd`fr', 'krutidev'), 'संस्कृति');
+    assert.equal(transliterateNewInputToHindi('', 'le`)', 'krutidev'), 'समृद्ध');
+    assert.equal(transliterateNewInputToHindi('', 'O;fDr', 'krutidev'), 'व्यक्ति');
+    assert.equal(transliterateNewInputToHindi('', 'dks', 'krutidev'), 'को');
+    assert.equal(transliterateNewInputToHindi('', "ns'k", 'krutidev'), 'देश');
     assert.equal(REMINGTON_CBI_KEYMAP.d.normal, 'क', 'Remington CBI shares verified Remington key positions');
 
     // B. Remington GAIL visual reordering (`ि` & `र्`) vs Remington CBI strict logical order
@@ -2313,7 +2332,8 @@ async function runTypingEngineTests() {
     assert.ok(typingSrc2.includes('visibilitychange'), 'Timer must resync immediately on visibilitychange');
     assert.ok(typingSrc2.includes(".normalize('NFC')"), 'Word highlight comparison must normalize NFC');
     assert.ok(typingSrc2.includes('remington_cbi'), 'Active Hindi layout selector must support Remington CBI');
-    assert.ok(!typingSrc2.includes('<option value="krutidev">') && !typingSrc2.includes('<option value="devlys">'), 'Unverified layouts must not appear in active selector');
+    assert.ok(typingSrc2.includes('<option value="krutidev">'), 'Verified Kruti Dev 010 must appear in active selector');
+    assert.ok(!typingSrc2.includes('<option value="devlys">'), 'Unverified DevLys must not appear in active selector');
 
     // G. ResultModal diagnostics & privacy-first shareable card checks
     const resultSrc2 = fs.readFileSync(path.join(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
@@ -2913,12 +2933,13 @@ async function runTypingEngineTests() {
     const autoEnglish = convertHindiFontDetailed('Hello World', 'kruti_to_unicode', { sourceEncoding: 'auto' });
     assert.equal(autoEnglish.output, 'Hello World', 'Auto Kruti Dev converter must NOT scramble normal English');
 
-    // C. Honest Hindi layout gating (Kruti Dev / DevLys remain strictly gated)
+    // C. Hindi layout verification: Kruti Dev 010 positions verified (Unicode output),
+    // DevLys 010 remains strictly gated.
     assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'remington_gail')?.verified, true);
     assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'remington_cbi')?.verified, true);
     assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'inscript')?.verified, true);
-    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'krutidev_010')?.verified, false, 'Kruti Dev 010 live typing must stay gated without verified fonts');
-    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'devlys_010')?.verified, false, 'DevLys 010 live typing must stay gated without verified fonts');
+    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'krutidev')?.verified, true, 'Kruti Dev 010 layout verified via converter mapping');
+    assert.equal(HINDI_LAYOUT_REGISTRY.find((l) => l.id === 'devlys_010')?.verified, false, 'DevLys 010 live typing must stay gated');
 
     // D. Hardened DOCX & PDF Parser Tests (magic bytes, XML entities, zip archive extraction, encrypted PDF)
     assert.equal(decodeXmlEntities('A &amp; B &lt;C&gt; &quot;D&quot; &apos;E&apos; &#x0915; &#65;'), 'A & B <C> "D" \'E\' क A');

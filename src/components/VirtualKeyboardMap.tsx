@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { HindiKeyboardLayout } from '../types';
 import { Keyboard, HelpCircle, X } from 'lucide-react';
-import { REMINGTON_GAIL_KEYMAP, REMINGTON_CBI_KEYMAP, INSCRIPT_KEYMAP } from '../engine/hindiKeyboards';
+import { REMINGTON_GAIL_KEYMAP, REMINGTON_CBI_KEYMAP, INSCRIPT_KEYMAP, KRUTIDEV_KEYMAP } from '../engine/hindiKeyboards';
 
 interface Props {
   layout: 'standard' | HindiKeyboardLayout;
@@ -32,6 +32,8 @@ export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
       ? REMINGTON_CBI_KEYMAP
       : layout === 'inscript'
       ? INSCRIPT_KEYMAP
+      : layout === 'krutidev'
+      ? KRUTIDEV_KEYMAP
       : null;
 
   const rows = PHYSICAL_ROWS.map((row) =>
@@ -58,6 +60,8 @@ export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
       ? 'Remington CBI (Mangal Unicode — Logical ि)'
       : layout === 'inscript'
       ? 'InScript (BIS IS 13194 Devanagari Standard)'
+      : layout === 'krutidev'
+      ? 'Kruti Dev 010 (Unicode output — Visual ि)'
       : 'Standard English QWERTY';
 
   return (
@@ -136,6 +140,8 @@ export const VirtualKeyboardMap: React.FC<Props> = ({ layout, onClose }) => {
               ? 'Visual order: press f (ि) before consonant (e.g. f + d = कि), or use native OS Hindi IME.'
               : layout === 'remington_cbi'
               ? 'Logical order: press consonant before f (ि) (e.g. d + f = कि), or use native OS Hindi IME.'
+              : layout === 'krutidev'
+              ? 'Kruti Dev order: press f (ि) before consonant (f + d = कि), half letter + k for full letter ([ + k = ख, [ + k + k = खा), Shift+z for reph after the letter.'
               : 'Use built-in virtual converter or native OS Hindi IME (InScript / Remington) for input.'}
           </span>
         </div>

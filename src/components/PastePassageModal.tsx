@@ -117,7 +117,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
       setLanguage(initialLanguage);
     }
     setLayout(
-      initialLayout === 'inscript' || initialLayout === 'remington_cbi'
+      initialLayout === 'inscript' || initialLayout === 'remington_cbi' || initialLayout === 'krutidev'
         ? initialLayout
         : 'remington_gail'
     );
@@ -295,7 +295,7 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
                     <Keyboard className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
                     <span>Mangal Keyboard Layout</span>
                   </label>
-                  <div className="grid grid-cols-3 gap-1 bg-[#121316] p-1 rounded-xl border border-[#2c2e35]">
+                  <div className="grid grid-cols-4 gap-1 bg-[#121316] p-1 rounded-xl border border-[#2c2e35]">
                     <button
                       id="paste-layout-remington-btn"
                       type="button"
@@ -331,6 +331,18 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
                       }`}
                     >
                       InScript
+                    </button>
+                    <button
+                      id="paste-layout-krutidev-btn"
+                      type="button"
+                      onClick={() => setLayout('krutidev')}
+                      className={`py-2 px-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                        layout === 'krutidev'
+                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50'
+                          : 'text-slate-300 hover:text-white hover:bg-[#242730]'
+                      }`}
+                    >
+                      Kruti Dev
                     </button>
                   </div>
                 </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ExamId, Language, HindiKeyboardLayout, Passage, TestResultRecord, TypingMetrics } from '../types';
 import { calculateTypingMetrics, ExamScoreResult, splitGraphemes } from '../engine/metrics';
-import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
+import { translatePhysicalKeyToHindi, transliterateNewInputToHindi, applyRemingtonGailInsertion } from '../engine/hindiKeyboards';
 import { QWERTY_FINGER_MAP } from '../data/touchTypingData';
 import { playTypingFeedbackSound } from '../utils/soundEffects';
 import {
@@ -293,10 +293,13 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
       if (converted) {
         e.preventDefault();
         setTypedText((prev) => {
-          if (prev.length <= targetText.length + 20) {
-            return prev + converted;
+          if (prev.length > targetText.length + 20) {
+            return prev;
           }
-          return prev;
+          if (keyboardLayout === 'remington_gail' || keyboardLayout === 'krutidev') {
+            return applyRemingtonGailInsertion(prev, converted, '').text;
+          }
+          return prev + converted;
         });
       }
     }
@@ -639,7 +642,7 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
               <span className="capitalize">{passage.difficulty.replace('_', ' ')}</span>
               <span>•</span>
               <span className="font-mono text-[10px]">
-                {isHindi ? `Hindi (${keyboardLayout === 'remington_gail' ? 'Remington GAIL' : 'InScript'})` : 'English QWERTY'}
+                {isHindi ? `Hindi (${keyboardLayout === 'remington_gail' ? 'Remington GAIL' : keyboardLayout === 'remington_cbi' ? 'Remington CBI' : keyboardLayout === 'krutidev' ? 'Kruti Dev 010' : 'InScript'})` : 'English QWERTY'}
               </span>
               {disableBackspace && (
                 <span className="bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 px-1.5 py-0.5 rounded font-bold text-[10px]">
