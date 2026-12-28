@@ -1247,7 +1247,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 49, 'Expected 49 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 51, 'Expected 51 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1809,7 +1809,7 @@ async function runTypingEngineTests() {
 
     // 3. FAQPage JSON-LD emitted for all 15 exam pages + CPCT portal
     const examIds = Object.keys(EXAMS_DATA) as Array<keyof typeof EXAMS_DATA>;
-    assert.equal(examIds.length, 19, 'Expected 19 exam profiles in EXAMS_DATA');
+    assert.equal(examIds.length, 21, 'Expected 21 exam profiles in EXAMS_DATA');
     for (const examId of examIds) {
       const payload = buildSeoJsonLdPayload({
         page: 'exam-detail',
@@ -2469,7 +2469,7 @@ async function runTypingEngineTests() {
 
     // E. Technical SEO, Routes & Prerendering
     assert.equal(STATIC_PUBLIC_ROUTES.length, 25, 'STATIC_PUBLIC_ROUTES must have 25 static routes (including /lessons)');
-    assert.equal(getAllPublicSeoRoutes().length, 49, 'getAllPublicSeoRoutes must return 49 public routes (26 static + 19 exams + 4 blogs)');
+    assert.equal(getAllPublicSeoRoutes().length, 51, 'getAllPublicSeoRoutes must return 51 public routes (26 static + 21 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -3001,8 +3001,8 @@ async function runTypingEngineTests() {
     );
 
     // E. Expanded original passage library integrity (113 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 131, 'Expanded library must have 131 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 131, 'All passage IDs must be unique');
+    assert.equal(PASSAGES_DATA.length, 137, 'Expanded library must have 137 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 137, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3607,7 +3607,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 131, 'Homepage passage count must be the real 131');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 137, 'Homepage passage count must be the real 137');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -3619,7 +3619,7 @@ async function runTypingEngineTests() {
     assert.ok(navbarSrc40.includes('id="dropdown-tool-free-pdfs"'), 'Free Typing PDFs must be in the main Tools menu');
     assert.ok(navbarSrc40.includes('id="mobile-nav-free-pdfs"'), 'Free Typing PDFs must be in the mobile menu');
     assert.ok(navbarSrc40.includes("makeLinkProps('pdf-library')"), 'PDF menu links must route to pdf-library');
-    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 131, PDF in main menu');
+    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 137, PDF in main menu');
   }
 
   {
@@ -3731,7 +3731,36 @@ async function runTypingEngineTests() {
     console.log('✓ Test 45 passed: Bangladesh BPSC profile, 6 original passages, SEO route');
   }
 
-  console.log('\nAll 45 automated test suites passed successfully!');
+  {
+    // 46. USA Federal Clerk + California: chautha international desh (Global Phase 4)
+    const fed = EXAMS_DATA['usa-federal-clerk'];
+    const cal = EXAMS_DATA['usa-california'];
+    assert.ok(fed && cal, 'USA Federal Clerk and California profiles must exist');
+    assert.equal(fed.category, 'international');
+    assert.equal(cal.category, 'international');
+    assert.equal(fed.qualifyingEnglishWpm, 40, 'OPM federal standard is 40 WPM');
+    assert.equal(fed.durationMinutes, 5, 'OPM sample is 5 minutes');
+    assert.ok(fed.overview.includes('three or fewer errors'), 'Federal overview must state the 3-error limit');
+    assert.ok(fed.officialSource.includes('opm.gov'), 'Federal official source must be opm.gov');
+    assert.equal(cal.qualifyingEnglishWpm, 40, 'CalHR minimum is 40 WPM');
+    assert.equal(cal.durationMinutes, 5, 'CalHR certificate test is 5 minutes');
+    assert.ok(cal.overview.includes('proctored'), 'California overview must state proctored certificate');
+    assert.ok(cal.overview.includes('not itself an acceptable California typing certificate'), 'California overview must disclose practice is not a certificate');
+    assert.ok(cal.officialSource.includes('calcareers.ca.gov'), 'California official source must be CalCareers');
+    const usaPassages = PASSAGES_DATA.filter((p) => p.id.startsWith('usa-eng-'));
+    assert.equal(usaPassages.length, 6, 'USA batch must have 6 original passages');
+    for (const p of usaPassages) {
+      assert.equal(p.language, 'english', 'USA batch is English');
+      assert.ok(p.wordCount >= 200, `USA passage ${p.id} must cover 5 min at 40 WPM (>=200 words), got ${p.wordCount}`);
+      assert.ok(!p.isPro, 'USA passages must be free (guest-first differentiator)');
+      assert.ok(p.targetExams.includes('usa-federal-clerk') && p.targetExams.includes('usa-california'), 'USA passages must serve both USA profiles');
+    }
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/exam/usa-federal-clerk'), 'USA Federal Clerk SEO route must exist');
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/exam/usa-california'), 'USA California SEO route must exist');
+    console.log('✓ Test 46 passed: USA Federal Clerk + California profiles, 6 original passages, SEO routes');
+  }
+
+  console.log('\nAll 46 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {

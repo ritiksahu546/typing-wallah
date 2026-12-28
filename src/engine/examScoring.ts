@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 19 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 21 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -38,7 +38,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'nepal-lok-sewa': 'Nepal Lok Sewa (Official Syllabus): Correct WPM = (Typed - Wrong Words) / 5 min; full marks 25 Devanagari / 30 English correct WPM',
   'pakistan-fpsc': 'Pakistan FPSC (Advertisement-specific): LDC/UDC about 30 WPM English; Stenotypist about 40 WPM typing + 80 WPM shorthand; Net WPM site-standard evaluation',
   'pakistan-ppsc': 'Pakistan PPSC (Advertisement-specific): Junior Clerk about 25 WPM English on computer; Net WPM site-standard evaluation',
-  'bangladesh-bpsc': 'Bangladesh BPSC (Circular-specific): Computer Operator/Stenotypist about 30 WPM English and 25 WPM Bangla; Office Assistant about 20 WPM in both; Net WPM site-standard evaluation'
+  'bangladesh-bpsc': 'Bangladesh BPSC (Circular-specific): Computer Operator/Stenotypist about 30 WPM English and 25 WPM Bangla; Office Assistant about 20 WPM in both; Net WPM site-standard evaluation',
+  'usa-federal-clerk': 'USA Federal Clerk (OPM Standard): 40 WPM on a 5-minute sample with three or fewer errors',
+  'usa-california': 'USA California (CalHR): minimum 40 WPM on a 5-minute proctored certificate test, honoured four years; practice here is not a certificate'
 };
 
 export interface DetailedMistakes {
@@ -904,6 +906,40 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Net speed ${netWpm} WPM meets the Bangladesh Computer Operator English benchmark (>= ${reqSpeed} WPM). Bangla typing (about 25 WPM) and shorthand, if any, are separate; verify your circular.`
         : `Net speed ${netWpm} WPM is below the Bangladesh Computer Operator English benchmark of ${reqSpeed} WPM. Office Assistant posts commonly need about 20 WPM; verify your circular for the exact requirement.`;
+      break;
+    }
+
+    case 'usa-federal-clerk': {
+      // US OPM standard: 40 WPM on a 5-minute sample with three or
+      // fewer errors (Clerk-Typist GS-2 to GS-4, Office Automation
+      // Clerk/Assistant any grade).
+      scoringFormulaName = 'USA Federal Clerk OPM Standard (40 WPM, 5 Minutes, Max 3 Errors)';
+      const reqSpeed = 40;
+      targetSpeed = reqSpeed;
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      const errorWords = mistakesDetail.totalMistakes;
+      isQualified = netWpm >= reqSpeed && errorWords <= 3;
+      qualificationReason = isQualified
+        ? `Qualified! Net speed ${netWpm} WPM with ${errorWords} mistake word(s) meets the OPM federal standard (>= ${reqSpeed} WPM, three or fewer errors). Verify proof rules in your USAJobs announcement.`
+        : netWpm < reqSpeed
+          ? `Net speed ${netWpm} WPM is below the OPM federal standard of ${reqSpeed} WPM on a 5-minute sample.`
+          : `Speed is enough, but ${errorWords} mistake word(s) exceed the OPM limit of three or fewer errors in the 5-minute sample. Slow down and protect accuracy.`;
+      break;
+    }
+
+    case 'usa-california': {
+      // CalHR: minimum 40 WPM from a 5-minute proctored certificate
+      // test, honoured four years. This simulator is practice only.
+      scoringFormulaName = 'USA California CalHR Practice (40 WPM, 5 Minutes, Proctored Certificate Required)';
+      const reqSpeed = 40;
+      targetSpeed = reqSpeed;
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed;
+      qualificationReason = isQualified
+        ? `Practice target met! Net speed ${netWpm} WPM reaches the California 40 WPM benchmark. Official proof still needs a 5-minute proctored certificate; this practice score is not a certificate.`
+        : `Net speed ${netWpm} WPM is below the California benchmark of ${reqSpeed} WPM. Keep training on full 5-minute passages before booking a proctored certificate test.`;
       break;
     }
 

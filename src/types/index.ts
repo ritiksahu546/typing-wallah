@@ -38,7 +38,9 @@ export type ExamId =
   | 'nepal-lok-sewa'
   | 'pakistan-fpsc'
   | 'pakistan-ppsc'
-  | 'bangladesh-bpsc';
+  | 'bangladesh-bpsc'
+  | 'usa-federal-clerk'
+  | 'usa-california';
 
 export interface ExamInfo {
   id: ExamId;

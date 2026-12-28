@@ -33,7 +33,7 @@ export interface ExamScoringRuleSpec {
 }
 
 /**
- * Per-Exam Scoring Fidelity Matrix for all 19 Government Exam Simulators.
+ * Per-Exam Scoring Fidelity Matrix for all 21 Government Exam Simulators.
  *
  * Honesty Principle:
  * - Rules explicitly published in official recruitment notifications / rulebooks
@@ -401,6 +401,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Computer Operator / Stenotypist about 30 WPM English and 25 WPM Bangla; Office Assistant about 20 WPM in both (circular-specific).',
     qualifyingSource: 'site_standard'
+  },
+  'usa-federal-clerk': {
+    examId: 'usa-federal-clerk',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'US OPM Clerical Qualification Standard (opm.gov) — verify your USAJobs announcement',
+    sourceReference: 'OPM group qualification standard for clerical and administrative support positions: Clerk-Typist GS-2 to GS-4 and Office Automation Clerk/Assistant at any grade require 40 WPM based on a five minute sample with three or fewer errors; proof by performance test, authorised certificate, or self-certification an agency may verify; results accepted for three years',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; the OPM standard defines speed and errors, not centre software, so train to finish almost error-free.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words; the federal standard allows three or fewer errors in the 5-minute sample.',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard evaluation of the error limit).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; qualified at >= 40 WPM with three or fewer mistake words.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: '40 WPM on a 5-minute sample with three or fewer errors (OPM standard).',
+    qualifyingSource: 'official'
+  },
+  'usa-california': {
+    examId: 'usa-california',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'CalHR Typing Certification Requirements (calcareers.ca.gov) — verify your class specification',
+    sourceReference: 'CalHR: typing certification required for California state civil service clerical positions such as Office Assistant (Typing) and Office Technician (Typing); departments honour certificates issued within the last four years from a five minute proctored test with a minimum of 40 WPM; unproctored or shorter tests are not accepted',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; your proctored certificate provider sets test conditions, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (site standard practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice target >= 40 WPM over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Minimum 40 WPM on a 5-minute proctored certificate test, honoured for four years (CalHR). Practice here is not a certificate.',
+    qualifyingSource: 'official'
   }
 };
 

@@ -2003,5 +2003,89 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 200,
     "isPro": false
+  },
+  {
+    "id": "usa-eng-01",
+    "title": "The Federal Clerk Typist",
+    "language": "english",
+    "examId": "usa-federal-clerk",
+    "targetExams": [
+      "usa-federal-clerk",
+      "usa-california"
+    ],
+    "category": "Syllabus",
+    "domain": "Federal Office Work",
+    "wordCount": 214,
+    "isPro": false
+  },
+  {
+    "id": "usa-eng-02",
+    "title": "Five Minutes and Three Errors",
+    "language": "english",
+    "examId": "usa-federal-clerk",
+    "targetExams": [
+      "usa-federal-clerk",
+      "usa-california"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "usa-eng-03",
+    "title": "Office Automation in Public Service",
+    "language": "english",
+    "examId": "usa-federal-clerk",
+    "targetExams": [
+      "usa-federal-clerk",
+      "usa-california"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Governance",
+    "wordCount": 211,
+    "isPro": false
+  },
+  {
+    "id": "usa-eng-04",
+    "title": "California Office Assistant Typing",
+    "language": "english",
+    "examId": "usa-california",
+    "targetExams": [
+      "usa-california",
+      "usa-federal-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "State Office Work",
+    "wordCount": 205,
+    "isPro": false
+  },
+  {
+    "id": "usa-eng-05",
+    "title": "Preparing for the Proctored Certificate",
+    "language": "english",
+    "examId": "usa-california",
+    "targetExams": [
+      "usa-california",
+      "usa-federal-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 213,
+    "isPro": false
+  },
+  {
+    "id": "usa-eng-06",
+    "title": "Accuracy Is a Public Duty",
+    "language": "english",
+    "examId": "usa-california",
+    "targetExams": [
+      "usa-california",
+      "usa-federal-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Service",
+    "wordCount": 221,
+    "isPro": false
   }
 ];

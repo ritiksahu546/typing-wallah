@@ -1076,5 +1076,128 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       }
     ],
     relatedExams: ['pakistan-fpsc', 'nepal-lok-sewa', 'state-gov']
+  },
+
+  'usa-federal-clerk': {
+    id: 'usa-federal-clerk',
+    name: 'USA Federal Clerk',
+    fullName: 'US Federal Clerk-Typist / Office Automation Typing Test (OPM Standard)',
+    shortTag: 'USA Federal',
+    slug: 'usa-federal-clerk',
+    conductedBy: 'US Office of Personnel Management (OPM) standard; hiring federal agencies',
+    category: 'international',
+    state: 'United States',
+    posts: [
+      'Clerk-Typist (GS-2 to GS-4)',
+      'Office Automation Clerk',
+      'Office Automation Assistant',
+      'Positions titled (Typing) or (Office Automation)'
+    ],
+    typingRequired: true,
+    skillTestType: 'English Typing Proficiency: 40 WPM on a 5-Minute Sample with Three or Fewer Errors',
+    overview:
+      'Fourth international country on TypingWallah. The US Office of Personnel Management (OPM) qualification standard for clerical and administrative support positions requires 40 words per minute for Clerk-Typist positions at GS-2 to GS-4 and for Office Automation Clerk and Assistant positions at any grade, measured on a five minute sample with three or fewer errors. Applicants may prove proficiency by a performance test, a certificate from an authorised organisation, or self-certification that an agency may verify; test results and certificates are accepted for three years. Always verify the exact requirement in your USAJobs announcement. Practice here is free and guest-first; it is not an official OPM test or certificate.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: '40 WPM on a 5-minute sample with three or fewer errors (OPM standard)',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, qualified only at >= 40 WPM with three or fewer mistake words in this simulator',
+    passageType: 'Federal Office Work, Office Automation, Public Service Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.opm.gov',
+    notificationDate: '2026-01-01',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Clerk-Typist GS-2 to GS-4: 40 WPM typing proficiency (OPM standard)',
+      'Office Automation Clerk/Assistant at any grade: 40 WPM',
+      'Measured on a 5-minute sample with three or fewer errors',
+      'Proof by performance test, authorised certificate, or self-certification an agency may verify; results accepted for three years',
+      'Exact duties and requirements are in your USAJobs announcement'
+    ],
+    instructions: [
+      'Practise full 5-minute passages; a 1-minute score does not prove the federal standard.',
+      'Count errors honestly: three or fewer mistake words is the target, not just 40 WPM.',
+      'Aim for 45 clean WPM in practice so test-day nerves do not drop you below 40.',
+      'Read your USAJobs announcement for the exact proof the hiring agency accepts.'
+    ],
+    faqs: [
+      {
+        question: 'What typing speed does a US federal clerk typist need?',
+        answer: 'The OPM standard is 40 words per minute for Clerk-Typist (GS-2 to GS-4) and Office Automation Clerk/Assistant positions, measured on a five minute sample with three or fewer errors.'
+      },
+      {
+        question: 'How can I prove federal typing proficiency?',
+        answer: 'OPM allows a performance test, a certificate of proficiency from an authorised organisation, or self-certification that the hiring agency may verify. Test results and certificates are accepted for three years; check your announcement.'
+      },
+      {
+        question: 'Does this practice give me an official certificate?',
+        answer: 'No. TypingWallah is an independent free practice simulator, not affiliated with OPM or any federal agency. Use it to train, then follow the proof method in your USAJobs announcement.'
+      }
+    ],
+    relatedExams: ['usa-california', 'bangladesh-bpsc', 'state-gov']
+  },
+
+  'usa-california': {
+    id: 'usa-california',
+    name: 'California Civil Service',
+    fullName: 'California Office Assistant (Typing) / Office Technician (Typing) Certificate Test',
+    shortTag: 'California',
+    slug: 'usa-california',
+    conductedBy: 'California Department of Human Resources (CalHR) / CalCareers',
+    category: 'international',
+    state: 'California, United States',
+    posts: [
+      'Office Assistant (Typing)',
+      'Office Technician (Typing)',
+      'Secretary (typing classifications)'
+    ],
+    typingRequired: true,
+    skillTestType: 'English Typing Certificate: 40 WPM, 5-Minute Proctored Test (CalHR)',
+    overview:
+      'California state civil service typing classifications such as Office Assistant (Typing) and Office Technician (Typing) require the ability to type at not less than 40 words per minute from ordinary manuscript, printed, or typewritten material. CalHR requires a typing certificate from a five minute test proctored in person or virtually, issued within the last four years, with a minimum of 40 WPM. Unproctored or shorter tests are not accepted, so free practice here builds your skill but is not itself an acceptable California typing certificate. Verify the exact requirement in the class specification and job posting on CalCareers.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'Minimum 40 WPM on a 5-minute proctored test; certificate honoured for four years (CalHR)',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes (practice evaluation; official proof is a proctored certificate)',
+    passageType: 'California State Office Work, Certificates, Public Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://calcareers.ca.gov/CalHRPublic/GeneralInfo/TypingCertification.aspx',
+    notificationDate: '2026-01-01',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Office Assistant (Typing) / Office Technician (Typing): not less than 40 WPM',
+      'Certificate test must be 5 minutes and proctored in person or virtually',
+      'Departments honour certificates issued within the last four years',
+      'Unproctored or under-5-minute certificates are not accepted by CalHR',
+      'Exact speed is in the class specification on CalCareers'
+    ],
+    instructions: [
+      'Train on full 5-minute passages until 40 WPM is comfortable with a safety margin.',
+      'Book a proctored test for the actual certificate; home practice scores are training only.',
+      'Check the class specification: some classifications, such as Legal Secretary, ask for a higher speed.',
+      'Keep your certificate and note its issue date; it is honoured for four years.'
+    ],
+    faqs: [
+      {
+        question: 'What typing speed does California Office Assistant (Typing) need?',
+        answer: 'Not less than 40 words per minute from ordinary manuscript, printed, or typewritten material, proved by a typing certificate that meets CalHR requirements.'
+      },
+      {
+        question: 'What makes a California typing certificate acceptable?',
+        answer: 'CalHR requires a five minute test, proctored in person or virtually, showing a minimum of 40 WPM, issued within the last four years. Unproctored or shorter tests are not accepted.'
+      },
+      {
+        question: 'Can I use my TypingWallah score as the certificate?',
+        answer: 'No. This is free unproctored practice to build skill. For the certificate, take a supervised test through a state agency, job centre, college, or other accepted proctored provider listed for your posting.'
+      },
+      {
+        question: 'Is TypingWallah affiliated with CalHR or CalCareers?',
+        answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and postings at calcareers.ca.gov.'
+      }
+    ],
+    relatedExams: ['usa-federal-clerk', 'bangladesh-bpsc', 'state-gov']
   }
 };
