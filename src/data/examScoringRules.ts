@@ -452,8 +452,26 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'English typewriting approx. 600 words / 20 minutes at 30 WPM, 100 marks, 40 percent pass mark; Sinhala/Tamil approx. 400 words / 20 minutes at 20 WPM; shorthand separate.',
     qualifyingSource: 'official'
+  },
+  'canada-federal-secretary': {
+    examId: 'canada-federal-secretary',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'Government of Canada Secretary Classification Description (ont-sat-ths.tpsgc-pwgsc.gc.ca) — verify your GC Jobs poster',
+    sourceReference: 'Minimum typing level for all secretaries is forty (40) words per minute with a maximum 5 percent error rate (CGSB standard as amended in the Secretary classification description); duration and assessment format are set by each department job poster',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; the classification sets speed and error rate, not centre software, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with error rate <= 5 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Minimum 40 WPM, maximum 5 percent error rate for secretaries; duration/format per GC Jobs poster; bilingual posts may require French.',
+    qualifyingSource: 'official'
   }
 };
+
 
 export function getExamScoringRule(examId?: ExamId | 'general'): ExamScoringRuleSpec | null {
   if (!examId || examId === 'general') return null;

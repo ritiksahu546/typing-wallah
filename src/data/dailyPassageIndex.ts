@@ -2129,5 +2129,47 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 668,
     "isPro": false
+  },
+  {
+    "id": "canada-eng-01",
+    "title": "The Federal Secretary",
+    "language": "english",
+    "examId": "canada-federal-secretary",
+    "targetExams": [
+      "canada-federal-secretary",
+      "usa-federal-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "canada-eng-02",
+    "title": "Records, Correspondence and Service",
+    "language": "english",
+    "examId": "canada-federal-secretary",
+    "targetExams": [
+      "canada-federal-secretary",
+      "usa-federal-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 212,
+    "isPro": false
+  },
+  {
+    "id": "canada-eng-03",
+    "title": "Five Minutes at Forty Words",
+    "language": "english",
+    "examId": "canada-federal-secretary",
+    "targetExams": [
+      "canada-federal-secretary",
+      "usa-federal-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 216,
+    "isPro": false
   }
 ];

@@ -303,7 +303,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (22 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (23 Exam Simulators) | ${TITLE_BRAND}`,
     description:
       'Practice official typing speed cutoffs and error rules for 15 Indian and 7 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC and USA Federal Clerk / California and Sri Lanka Stenographer.',
     h1: 'Government Typing Exam Simulators',
@@ -507,6 +507,8 @@ export function buildExamSeoDescription(examId: ExamId): string {
         ? 'CalHR proctored-certificate benchmark, free practice scoring'
         : exam.id === 'sri-lanka-stenographer'
           ? 'official gazette pattern (approx. 600 words, 40 percent pass mark), free practice scoring'
+          : exam.id === 'canada-federal-secretary'
+            ? 'Government of Canada secretary benchmark (max 5 percent errors), free practice scoring'
         : exam.allowedErrorPercent !== undefined
           ? `${exam.allowedErrorPercent}% error limit, and official scoring`
           : 'exam-pattern scoring and free practice';

@@ -1262,6 +1262,51 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       }
     ],
     relatedExams: ['usa-federal-clerk', 'bangladesh-bpsc', 'state-gov']
+  },
+  'canada-federal-secretary': {
+    id: 'canada-federal-secretary',
+    name: 'Canada Federal Secretary',
+    fullName: 'Canada Federal Secretary / Clerical Typing Assessment (Government of Canada)',
+    shortTag: 'Canada',
+    slug: 'canada-federal-secretary',
+    conductedBy: 'Government of Canada departments via GC Jobs (Public Service Commission of Canada)',
+    category: 'international',
+    state: 'Canada',
+    posts: ['Secretary (Federal Department)', 'Administrative Assistant', 'Clerical and Regulatory (CR) Support Roles'],
+    typingRequired: true,
+    skillTestType: 'Secretarial Typing Assessment: Minimum 40 WPM, Maximum 5 Percent Error Rate (5-Minute Practice Format)',
+    overview:
+      'Sixth international country on TypingWallah. The Government of Canada Secretary classification description (Public Services and Procurement Canada) sets the minimum typing level for all secretaries at forty words per minute with a maximum five percent error rate. Canada has no single national typing exam: each department sets assessment duration and format in its GC Jobs poster, and bilingual positions may also require French typing. Practice here uses a five-minute English format against the 40 WPM / 5 percent error benchmark; French typing practice is planned later. Always verify the exact requirement in your own job poster before practice.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    allowedErrorPercent: 5,
+    accuracyRequirement: 'Minimum 40 WPM with maximum 5 percent error rate (Government of Canada Secretary classification description); duration and format set by each GC Jobs poster',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with error rate at or below 5 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Federal Office Correspondence, Records and Citizen Service (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://ont-sat-ths.tpsgc-pwgsc.gc.ca',
+    notificationDate: '2025-09-18',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Minimum typing level for secretaries: 40 words per minute, maximum 5 percent error rate',
+      'No single national typing exam; each department sets duration and format in its GC Jobs poster',
+      'Bilingual positions may also require French typing at the stated level',
+      'English 5-minute practice is live here; French typing is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep errors at or below five percent; accuracy is part of the benchmark, not an extra.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify speed, duration, language and format in your own GC Jobs poster; postings differ.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Canada federal secretary need?', answer: 'The Government of Canada Secretary classification description sets the minimum typing level for all secretaries at forty words per minute with a maximum five percent error rate. Individual job posters can state higher requirements.' },
+      { question: 'Is there one official Canada typing exam?', answer: 'No. Departments assess candidates through their own hiring process on GC Jobs, and each poster states the requirement. This page is independent practice against the published 40 WPM / 5 percent error benchmark.' },
+      { question: 'Is French typing available here?', answer: 'Not yet. English practice is live; French typing practice is planned as a later phase. Bilingual postings state their language requirement in the poster.' },
+      { question: 'Is TypingWallah affiliated with the Government of Canada?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and dates in your official GC Jobs poster.' }
+    ],
+    relatedExams: ['usa-federal-clerk', 'usa-california', 'sri-lanka-stenographer']
   }
 };
-
