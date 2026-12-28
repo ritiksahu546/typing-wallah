@@ -83,6 +83,44 @@ export function createInitialWordState(paragraphs: WordParagraphInit[]): WordPar
   }));
 }
 
+export interface WordReplaceAllResult {
+  paragraphs: WordParagraphState[];
+  replacementCount: number;
+  notice: string;
+}
+
+/**
+ * Case-insensitive literal Find & Replace across all Word paragraphs.
+ * The count and notice are computed synchronously from the current
+ * paragraphs (never inside a React state updater, which runs later and
+ * would leave the notice reading a stale count of 0).
+ */
+export function replaceAllInWordParagraphs(
+  paragraphs: WordParagraphState[],
+  findText: string,
+  replaceText: string
+): WordReplaceAllResult {
+  const needle = findText.trim();
+  if (!needle) {
+    return { paragraphs, replacementCount: 0, notice: '' };
+  }
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(escaped, 'gi');
+  let replacementCount = 0;
+  const nextParagraphs = paragraphs.map((paragraph) => {
+    const matches = paragraph.text.match(regex);
+    if (!matches) return paragraph;
+    replacementCount += matches.length;
+    // Function replacer keeps `$&`-style sequences in replaceText literal.
+    return { ...paragraph, text: paragraph.text.replace(regex, () => replaceText) };
+  });
+  const notice =
+    replacementCount > 0
+      ? `Replaced ${replacementCount} occurrence${replacementCount === 1 ? '' : 's'}.`
+      : `No matches found for "${needle}".`;
+  return { paragraphs: nextParagraphs, replacementCount, notice };
+}
+
 export function createInitialExcelState(paper: ExcelPaper): Record<string, ExcelCellState> {
   const grid: Record<string, ExcelCellState> = {};
   for (let row = 1; row <= paper.rowCount; row++) {
