@@ -3017,9 +3017,9 @@ async function runTypingEngineTests() {
       'Keep'
     );
 
-    // E. Expanded original passage library integrity (347 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 347, 'Expanded library must have 347 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 347, 'All passage IDs must be unique');
+    // E. Expanded original passage library integrity (400 passages, zero duplicate IDs)
+    assert.equal(PASSAGES_DATA.length, 400, 'Expanded library must have 400 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 400, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3624,7 +3624,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 347, 'Homepage passage count must be the real 347');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 400, 'Homepage passage count must be the real 400');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -3636,7 +3636,7 @@ async function runTypingEngineTests() {
     assert.ok(navbarSrc40.includes('id="dropdown-tool-free-pdfs"'), 'Free Typing PDFs must be in the main Tools menu');
     assert.ok(navbarSrc40.includes('id="mobile-nav-free-pdfs"'), 'Free Typing PDFs must be in the mobile menu');
     assert.ok(navbarSrc40.includes("makeLinkProps('pdf-library')"), 'PDF menu links must route to pdf-library');
-    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 347, PDF in main menu');
+    console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 400, PDF in main menu');
   }
 
   {
@@ -4811,7 +4811,7 @@ async function runTypingEngineTests() {
     const intl = allExamsList.filter((e) => e.category === 'international');
     assert.equal(allExamsList.length, 69, 'Total exam profiles must be 69 (15 Indian + 54 international)');
     assert.equal(intl.length, 54, 'International exam profiles must be 54');
-    assert.ok(TOTAL_BUILTIN_PASSAGES >= 347, 'Homepage passage stat must be at least 347');
+    assert.ok(TOTAL_BUILTIN_PASSAGES >= 400, 'Homepage passage stat must be at least 400');
     const covered = new Set<string>();
     for (const country of GLOBAL_COUNTRIES) {
       const exams = examsForCountry(country, allExamsList);
@@ -4833,7 +4833,38 @@ async function runTypingEngineTests() {
     console.log('Test 75 passed: TypingWallah Global homepage — 30 countries, 54 international exams covered exactly once, 69 total exams, country search/selector/grid/section present');
   }
 
-  console.log('\nAll 75 automated test suites passed successfully!');
+
+  {
+    // 76. India depth batch 3 (earning phase): +53 original free
+    // passages BSSC / DSSSB / Supreme Court JCA, completing the
+    // 400-passage library target. Additive only.
+    const depth3 = PASSAGES_DATA.filter((p) => p.id.startsWith('depth3-'));
+    assert.equal(depth3.length, 53, 'India depth batch 3 must have 53 original passages');
+    assert.equal(depth3.filter((p) => p.examId === 'bssc-bihar').length, 18, 'BSSC depth3 must be 18 passages');
+    assert.equal(depth3.filter((p) => p.examId === 'dsssb').length, 18, 'DSSSB depth3 must be 18 passages');
+    assert.equal(depth3.filter((p) => p.examId === 'supreme-court-jca').length, 17, 'Supreme Court depth3 must be 17 passages');
+    assert.equal(depth3.filter((p) => p.language === 'hindi').length, 18, 'Depth3 batch must have 18 Hindi passages');
+    assert.equal(depth3.filter((p) => p.language === 'english').length, 35, 'Depth3 batch must have 35 English passages');
+    assert.ok(depth3.filter((p) => p.examId === 'supreme-court-jca').every((p) => p.language === 'english'), 'Supreme Court JCA is English-only, depth3 SC passages must all be English');
+    for (const p of depth3) {
+      const minWords = p.language === 'hindi' ? 120 : 160;
+      assert.ok(p.wordCount >= minWords, `Depth3 passage ${p.id} must be >=${minWords} words, got ${p.wordCount}`);
+      assert.ok(!p.isPro, 'Depth3 passages must be free (guest-first differentiator)');
+      assert.ok(!p.content.includes('\uFFFD'), `Depth3 passage ${p.id} must have no garble`);
+      if (p.language === 'hindi') {
+        assert.ok(/[\u0900-\u097F]/.test(p.content), `Hindi depth3 passage ${p.id} must contain Devanagari`);
+      }
+    }
+    assert.equal(new Set(depth3.map((p) => p.content)).size, 53, 'Depth3 passage contents must all be unique (original, no repeats)');
+    assert.equal(PASSAGES_DATA.length, 400, 'Library must reach exactly 400 passages');
+    // Dedicated depth after batch 3: BSSC 22, DSSSB 19, Supreme Court 17.
+    assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'bssc-bihar').length, 22, 'BSSC dedicated passages must be 22');
+    assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'dsssb').length, 19, 'DSSSB dedicated passages must be 19');
+    assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'supreme-court-jca').length, 17, 'Supreme Court dedicated passages must be 17');
+    console.log('Test 76 passed: India depth batch 3 +53 original free passages (BSSC 18, DSSSB 18, Supreme Court 17 English), 400 total target complete, Hindi/English mix, no garble, additive only');
+  }
+
+  console.log('\nAll 76 automated test suites passed successfully!');
 
 
 }

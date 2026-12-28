@@ -4937,5 +4937,800 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "न्यायपालिका",
     "wordCount": 175,
     "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-01",
+    "title": "Administration in Bihar",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "high-court"
+    ],
+    "category": "Syllabus",
+    "domain": "Bihar",
+    "wordCount": 192,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-02",
+    "title": "Agriculture and Farmers of Bihar",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "Agriculture",
+    "wordCount": 190,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-03",
+    "title": "Education and the Youth of Bihar",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Education",
+    "wordCount": 178,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-04",
+    "title": "Public Health Services in Bihar",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "dsssb"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Health",
+    "wordCount": 181,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-05",
+    "title": "Flood Management and Relief Work",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "Disaster Management",
+    "wordCount": 187,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-06",
+    "title": "Panchayats and Village Development",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "Rural Development",
+    "wordCount": 175,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-07",
+    "title": "Digital Services and Online Certificates",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "dsssb",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Governance",
+    "wordCount": 175,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-08",
+    "title": "Women Self Help Groups",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "Women Empowerment",
+    "wordCount": 176,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-eng-09",
+    "title": "Preparing for the BSSC Typing Test",
+    "language": "english",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "Typing Fundamentals",
+    "wordCount": 182,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-01",
+    "title": "बिहार का प्रशासन",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "high-court"
+    ],
+    "category": "Syllabus",
+    "domain": "बिहार",
+    "wordCount": 141,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-02",
+    "title": "बिहार की कृषि और किसान",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "कृषि",
+    "wordCount": 138,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-03",
+    "title": "शिक्षा और बिहार के युवा",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "शिक्षा",
+    "wordCount": 134,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-04",
+    "title": "जन स्वास्थ्य सेवाएँ",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "dsssb"
+    ],
+    "category": "Syllabus",
+    "domain": "जन स्वास्थ्य",
+    "wordCount": 145,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-05",
+    "title": "बाढ़ प्रबंधन और राहत कार्य",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "आपदा प्रबंधन",
+    "wordCount": 157,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-06",
+    "title": "पंचायत और ग्राम विकास",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "ग्रामीण विकास",
+    "wordCount": 148,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-07",
+    "title": "डिजिटल सेवा और ऑनलाइन प्रमाण पत्र",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "dsssb",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "ई-शासन",
+    "wordCount": 147,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-08",
+    "title": "महिला स्वयं सहायता समूह",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "महिला सशक्तिकरण",
+    "wordCount": 151,
+    "isPro": false
+  },
+  {
+    "id": "depth3-bssc-hin-09",
+    "title": "बीएसएससी टंकण परीक्षा की तैयारी",
+    "language": "hindi",
+    "examId": "bssc-bihar",
+    "targetExams": [
+      "bssc-bihar",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "टंकण मूलभूत",
+    "wordCount": 155,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-01",
+    "title": "Administration of Delhi",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "Delhi",
+    "wordCount": 178,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-02",
+    "title": "Metro and Public Transport in Delhi",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "rrb-ntpc",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Transport",
+    "wordCount": 177,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-03",
+    "title": "Air Pollution and Clean Environment",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Environment",
+    "wordCount": 175,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-04",
+    "title": "Municipal Services in the Capital",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "Municipal Services",
+    "wordCount": 170,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-05",
+    "title": "Government Schools of Delhi",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "bssc-bihar"
+    ],
+    "category": "Syllabus",
+    "domain": "Education",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-06",
+    "title": "Hospitals and Health Services in Delhi",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Health",
+    "wordCount": 170,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-07",
+    "title": "Water Supply and Conservation",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "Water",
+    "wordCount": 177,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-08",
+    "title": "E-Governance and Citizen Services",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "bssc-bihar",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Governance",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-eng-09",
+    "title": "Preparing for the DSSSB Typing Test",
+    "language": "english",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "Typing Fundamentals",
+    "wordCount": 179,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-01",
+    "title": "दिल्ली का प्रशासन",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "delhi-police-hcm"
+    ],
+    "category": "Syllabus",
+    "domain": "दिल्ली",
+    "wordCount": 147,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-02",
+    "title": "मेट्रो और सार्वजनिक परिवहन",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "rrb-ntpc",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "परिवहन",
+    "wordCount": 137,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-03",
+    "title": "वायु प्रदूषण और स्वच्छ पर्यावरण",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "पर्यावरण",
+    "wordCount": 140,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-04",
+    "title": "राजधानी में नगर सेवाएँ",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "नगर सेवाएँ",
+    "wordCount": 143,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-05",
+    "title": "दिल्ली के सरकारी विद्यालय",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "bssc-bihar"
+    ],
+    "category": "Syllabus",
+    "domain": "शिक्षा",
+    "wordCount": 138,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-06",
+    "title": "दिल्ली में अस्पताल और स्वास्थ्य सेवा",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "जन स्वास्थ्य",
+    "wordCount": 140,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-07",
+    "title": "जल आपूर्ति और संरक्षण",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "state-gov",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "जल",
+    "wordCount": 135,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-08",
+    "title": "ई-शासन और नागरिक सेवा",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "bssc-bihar",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "ई-शासन",
+    "wordCount": 146,
+    "isPro": false
+  },
+  {
+    "id": "depth3-dsssb-hin-09",
+    "title": "डीएसएसएसबी टंकण परीक्षा की तैयारी",
+    "language": "hindi",
+    "examId": "dsssb",
+    "targetExams": [
+      "dsssb",
+      "cpct",
+      "state-gov"
+    ],
+    "category": "Daily",
+    "domain": "टंकण मूलभूत",
+    "wordCount": 148,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-01",
+    "title": "Role of the Supreme Court of India",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 180,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-02",
+    "title": "The Constitution and Its Values",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Constitution",
+    "wordCount": 178,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-03",
+    "title": "Fundamental Rights of Citizens",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Constitution",
+    "wordCount": 170,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-04",
+    "title": "Independence of the Judiciary",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "dsssb"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 175,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-05",
+    "title": "Public Interest Litigation",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 168,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-06",
+    "title": "Work of the Court Registry",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "cpct"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-07",
+    "title": "E-Filing and Digital Courts",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "dsssb"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Courts",
+    "wordCount": 166,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-08",
+    "title": "Legal Aid and Access to Justice",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Legal Aid",
+    "wordCount": 173,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-09",
+    "title": "Precedent and Consistency in Law",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "ssc-chsl"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 170,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-10",
+    "title": "Judicial Review of Government Action",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Constitution",
+    "wordCount": 172,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-11",
+    "title": "Federalism and Centre State Relations",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "Constitution",
+    "wordCount": 166,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-12",
+    "title": "Separation of Powers",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "bssc-bihar"
+    ],
+    "category": "Syllabus",
+    "domain": "Constitution",
+    "wordCount": 169,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-13",
+    "title": "Accuracy in Court Orders",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "cpct"
+    ],
+    "category": "Daily",
+    "domain": "Court Administration",
+    "wordCount": 178,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-14",
+    "title": "Duties of a Junior Court Assistant",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "dsssb"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 173,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-15",
+    "title": "Preparing for the Supreme Court Typing Test",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "cpct",
+      "high-court"
+    ],
+    "category": "Daily",
+    "domain": "Typing Fundamentals",
+    "wordCount": 175,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-16",
+    "title": "Mediation and Alternative Dispute Resolution",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 167,
+    "isPro": false
+  },
+  {
+    "id": "depth3-sc-eng-17",
+    "title": "Justice for the Common Citizen",
+    "language": "english",
+    "examId": "supreme-court-jca",
+    "targetExams": [
+      "supreme-court-jca",
+      "high-court",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary",
+    "wordCount": 176,
+    "isPro": false
   }
 ];
