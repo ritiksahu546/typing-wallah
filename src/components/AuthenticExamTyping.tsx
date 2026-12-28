@@ -42,6 +42,7 @@ import { VirtualKeyboardMap } from './VirtualKeyboardMap';
 import { EarlySubmitModal } from './EarlySubmitModal';
 import { PastePassageModal, StartPastedPassagePayload } from './PastePassageModal';
 import { buildUserPastedPassage, isUserPastedPassageId } from '../utils/customPassage';
+import { DAILY_COMPETITION_SESSION_KEY, serializeDailyCompetition } from '../utils/dailyChallenge';
 import {
   ArrowLeft,
   RotateCcw,
@@ -198,7 +199,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // Draft restore must run at most once per mount: the effect below
   // depends on selectedPassageId, and without this guard an old saved
   // draft kept overriding a freshly started session.
-  const draftRestoreAttemptedRef = useRef<boolean>(false);
+  const draftRestoreAttemptedRef = useRef<string | null>(null);
   const keystrokeIntervalsRef = useRef<number[]>([]);
   const lastKeystrokeAtRef = useRef<number | null>(null);
   const pasteEventsRef = useRef<number>(0);
@@ -274,21 +275,42 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // navigation), so typed progress is never lost on refresh.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (draftRestoreAttemptedRef.current) return;
-    draftRestoreAttemptedRef.current = true;
+    // Restore ek baar per session-key: pehle boolean guard pehli koshish
+    // par hi band ho jata tha — agar us pal context/draft match na ho
+    // (intermittent Hindi refresh bug) to baad me sahi context aane par
+    // bhi restore kabhi nahi hota tha. Ab blocked koshish guard nahi
+    // lagati; sirf final faisla (restore / explicit normal launch) lagata hai.
+    const restoreKey = dailyChallengeContext
+      ? `daily:${dailyChallengeContext.challengeId}:${dailyChallengeContext.date}`
+      : 'normal';
+    if (draftRestoreAttemptedRef.current === restoreKey) return;
     try {
       const draft = StorageService.getResumeDraft();
-      if (!draft || draft.typedText.trim().length < 3) return;
+      if (!draft || draft.typedText.trim().length < 1) return;
       const fromDashboard = window.sessionStorage.getItem('tw_resume_draft') === '1';
       const explicitLaunch = window.sessionStorage.getItem('tw_explicit_launch') === '1';
-      // Consume the one-shot flag so a later reload can still restore.
-      window.sessionStorage.removeItem('tw_explicit_launch');
-      if (explicitLaunch && !fromDashboard) return;
       // Daily draft sirf usi competition context me restore ho; bina
       // context ke use normal practice bana kar score galat nahi karna.
       const draftDaily = draft.dailyChallengeContext;
-      if (draftDaily && (!dailyChallengeContext || draftDaily.challengeId !== dailyChallengeContext.challengeId || draftDaily.date !== dailyChallengeContext.date)) return;
+      const dailyDraftMatches = Boolean(
+        dailyChallengeContext &&
+          draftDaily &&
+          draftDaily.challengeId === dailyChallengeContext.challengeId &&
+          draftDaily.date === dailyChallengeContext.date &&
+          draftDaily.language === dailyChallengeContext.language &&
+          draft.passageId === dailyChallengeContext.passageId
+      );
+      if (draftDaily && !dailyDraftMatches) return;
       if (dailyChallengeContext && !draftDaily) return;
+      // Consume the one-shot flag so a later reload can still restore.
+      window.sessionStorage.removeItem('tw_explicit_launch');
+      // Explicit fresh launch purane normal draft ko override karega,
+      // lekin wahi Daily Competition dobara khulna/refresh hona usi
+      // attempt ka resume hai — use explicit flag se block nahi karna.
+      if (explicitLaunch && !fromDashboard && !dailyDraftMatches) {
+        draftRestoreAttemptedRef.current = restoreKey;
+        return;
+      }
       const sameTabActive =
         window.sessionStorage.getItem('tw_active_draft_passage') === draft.passageId;
       const navEntry = performance.getEntriesByType('navigation')[0] as
@@ -296,11 +318,15 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         | undefined;
       const isReload = navEntry?.type === 'reload';
       const draftFresh = Date.now() - (draft.savedAt || 0) < 24 * 60 * 60 * 1000;
-      if (!fromDashboard && !(draftFresh && (sameTabActive || isReload))) return;
+      // Matching daily context khud saboot hai ki ye wahi competition hai;
+      // same-tab marker / reload type kabhi-kabhi nahi milta (tab restore),
+      // isliye daily restore un par nirbhar nahi rahega.
+      if (!dailyDraftMatches && !fromDashboard && !(draftFresh && (sameTabActive || isReload))) return;
       // A deliberately opened new session (explicit passage/exam in
       // the route) wins over a stale draft from another session;
       // only reload/dashboard resume may restore the old draft.
       if (
+        !dailyDraftMatches &&
         !fromDashboard &&
         !isReload &&
         ((initialPassageId && draft.passageId !== initialPassageId) ||
@@ -308,6 +334,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       ) {
         return;
       }
+      draftRestoreAttemptedRef.current = restoreKey;
       window.sessionStorage.removeItem('tw_resume_draft');
 
       const draftPassageKnown =
@@ -987,6 +1014,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     const testInProgress = isActive && !isFinished && typedText.trim().length > 0;
     if (!testInProgress) {
       setKeyboardLayout(nextLayout);
+      if (dailyChallengeContext) {
+        try {
+          window.sessionStorage.setItem(
+            DAILY_COMPETITION_SESSION_KEY,
+            serializeDailyCompetition(dailyChallengeContext, nextLayout)
+          );
+        } catch { /* non-fatal */ }
+      }
       handleReset();
       return;
     }
@@ -1023,7 +1058,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     const canSave =
       !isFinished &&
       !activeResult &&
-      typedText.trim().length >= 3;
+      typedText.trim().length >= 1;
     draftSnapshotRef.current = {
       examId: selectedExamId,
       language,
@@ -1040,6 +1075,17 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       canSave,
       dailyChallengeContext: dailyChallengeContext || undefined
     };
+    // Daily Competition: 3-second interval ka intezaar mat karo. Hindi
+    // me kuch keystrokes ke baad turant refresh ho to purana snapshot
+    // pagehide par save hokar progress kho sakta tha; ab typed text
+    // badalte hi (800ms throttle) draft localStorage me chala jata hai.
+    if (
+      dailyChallengeContext &&
+      canSave &&
+      Date.now() - lastDraftSavedAtRef.current >= 800
+    ) {
+      flushDraftSnapshot();
+    }
   }, [
     typedText,
     elapsedSeconds,
@@ -1055,12 +1101,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     scoringMode,
     wordLimit,
     backspaceCount,
-    keystrokesCount
+    keystrokesCount,
+    flushDraftSnapshot
   ]);
 
   // Throttled autosave (never canceled by the 250ms timer) + immediate flush on tab hide / page exit
   useEffect(() => {
-    if (isFinished || activeResult || typedText.trim().length < 3) return;
+    if (isFinished || activeResult || typedText.trim().length < 1) return;
     const now = Date.now();
     if (now - lastDraftSavedAtRef.current >= 2500) {
       flushDraftSnapshot();
@@ -1085,7 +1132,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     isFinished,
     activeResult,
     dailyChallengeContext,
-    typedText.trim().length >= 3,
+    typedText.trim().length >= 1,
     flushDraftSnapshot
   ]);
 

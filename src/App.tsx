@@ -124,12 +124,33 @@ function AppContent() {
   const initialRoute = parseRouteFromPath(window.location.pathname);
   // Refresh par Daily Competition restore: context sessionStorage me hai,
   // sirf typing-test route par aur sirf aaj ki date par wapas aata hai.
-  const restoredDaily = (() => {
+  // Intermittent bug: kabhi-kabhi (tab restore / PWA relaunch / SW reload)
+  // sessionStorage kho jata tha, tab context null hokar Hindi daily bhi
+  // normal English test ban jata tha aur draft restore block ho jata tha.
+  // Isliye reload par draft (localStorage) ke andar saved aaj ka daily
+  // context bhi fallback hai. useState initializer: har render par naya
+  // context object nahi banta, warna simulator sync effect dobara chalta tha.
+  const [restoredDaily] = useState(() => {
     if (initialRoute.page !== 'typing-test') return null;
     try {
-      return parseDailyCompetition(window.sessionStorage.getItem(DAILY_COMPETITION_SESSION_KEY), getTodayDateString());
+      const fromSession = parseDailyCompetition(
+        window.sessionStorage.getItem(DAILY_COMPETITION_SESSION_KEY),
+        getTodayDateString()
+      );
+      if (fromSession) return fromSession;
+      const navEntry = performance.getEntriesByType('navigation')[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      if (navEntry?.type !== 'reload') return null;
+      const draft = StorageService.getResumeDraft();
+      const draftDaily = draft?.dailyChallengeContext;
+      if (!draft || !draftDaily || draftDaily.date !== getTodayDateString()) return null;
+      return parseDailyCompetition(
+        serializeDailyCompetition(draftDaily, draft.layout),
+        getTodayDateString()
+      );
     } catch { return null; }
-  })();
+  });
 
   const [activePage, setActivePage] = useState<ActivePage>(initialRoute.page);
   const [selectedExamId, setSelectedExamId] = useState<ExamId>(restoredDaily?.context.examId || initialRoute.examId || 'cpct');

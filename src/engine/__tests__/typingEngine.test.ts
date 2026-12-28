@@ -5171,7 +5171,26 @@ async function runTypingEngineTests() {
     assert.ok(!/create policy[^;]*for (insert|update|delete)/.test(sql88), 'Client write policy bilkul nahi — fake score band');
     console.log('Test 89 passed: leaderboard poora Supabase, server-verified publish, client write band');
   }
-  console.log('\nAll 89 automated test suites passed successfully!');
+  {
+    // 90. Hindi daily refresh intermittent: session kho jaye / explicit
+    // flag bacha ho / same-tab marker na mile, tab bhi matching daily
+    // draft restore ho. Blocked pehli koshish guard band na kare.
+    const ctx89 = { challengeId: 'dc-hin-2026-12-29-depth3-bssc-hin-01', date: '2026-12-29', language: 'hindi' as const, passageId: 'depth3-bssc-hin-01', examId: 'bssc-bihar' as const, durationSeconds: 300, targetWpm: 20 };
+    assert.equal(parseDailyCompetition(serializeDailyCompetition(ctx89, 'krutidev'), '2026-12-29')?.layout, 'krutidev', 'KrutiDev layout refresh par GAIL na ban jaye');
+    assert.equal(parseDailyCompetition(serializeDailyCompetition(ctx89, 'remington_cbi'), '2026-12-29')?.context.language, 'hindi', 'Hindi context restore ho');
+    const app89 = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf-8');
+    assert.ok(app89.includes("navEntry?.type !== 'reload'") && app89.includes('draft?.dailyChallengeContext'), 'Session kho jaye to reload par draft se daily context fallback');
+    assert.ok(app89.includes('const [restoredDaily] = useState'), 'Restored context identity stable, har render naya object nahi');
+    const sim89 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim89.includes('dailyDraftMatches'), 'Matching daily draft pehchana jaye');
+    assert.ok(sim89.includes('explicitLaunch && !fromDashboard && !dailyDraftMatches'), 'Explicit flag matching daily resume ko block na kare');
+    assert.ok(sim89.includes("draftRestoreAttemptedRef.current === restoreKey"), 'Restore guard session-key wise, blocked koshish band na kare');
+    assert.ok(!sim89.includes('draftRestoreAttemptedRef.current = true'), 'Purana boolean guard wapas na aaye');
+    assert.ok(sim89.includes('Date.now() - lastDraftSavedAtRef.current >= 800'), 'Daily draft typed text par turant save ho, 3s interval ka intezaar nahi');
+    assert.ok(sim89.includes('serializeDailyCompetition(dailyChallengeContext, nextLayout)'), 'Layout badle to session layout bhi update ho');
+    console.log('Test 90 passed: Hindi daily refresh intermittent fix, matching draft hamesha restore');
+  }
+  console.log('\nAll 90 automated test suites passed successfully!');
 
 
 }

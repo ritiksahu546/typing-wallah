@@ -377,7 +377,10 @@ export function parseDailyCompetition(raw: string | null, todayStr: string): Per
     if (c.language !== 'english' && c.language !== 'hindi') return null;
     if (!Number.isFinite(c.durationSeconds) || c.durationSeconds <= 0) return null;
     if (!Number.isFinite(c.targetWpm) || c.targetWpm <= 0) return null;
-    const layout = parsed.layout === 'remington_cbi' || parsed.layout === 'inscript' ? parsed.layout : 'remington_gail';
+    const layout =
+      parsed.layout === 'remington_cbi' || parsed.layout === 'inscript' || parsed.layout === 'krutidev'
+        ? parsed.layout
+        : 'remington_gail';
     return { context: c, layout };
   } catch { return null; }
 }
