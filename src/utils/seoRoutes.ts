@@ -327,7 +327,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     title: buildExamsSeoTitle(),
     description: buildExamsSeoDescription(),
     h1: 'Government Typing Exam Simulators',
-    summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
+    summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for major clerical, court, police and data-entry typing exams across 42 countries.',
     changefreq: 'weekly',
     priority: '0.90',
     breadcrumbs: [
@@ -386,7 +386,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     description:
       'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB NTPC, MP CPCT, High Court, and state clerical typing tests.',
     h1: 'About Typing Wallah',
-    summary: 'Typing Wallah is an independent online typing practice and test preparation platform built for Indian competitive examination candidates preparing for government computer skill tests.',
+    summary: 'Typing Wallah is an independent online typing practice and test preparation platform built for candidates in India and 41 other countries preparing for government and employer typing tests.',
     changefreq: 'monthly',
     priority: '0.60',
     breadcrumbs: [
