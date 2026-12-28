@@ -112,14 +112,14 @@ const KRUTI_TO_UNICODE_MAP: [string, string][] = [
   ['³', 'ङ'],
   ['\u0950', 'ॐ'],
 
-  // Nukta consonants
-  ['d`', 'क़'],
-  ['[k`', 'ख़'],
-  ['x`', 'ग़'],
-  ['t`', 'ज़'],
-  ['M`', 'ड़'],
-  ['<`', 'ढ़'],
-  ['Q`', 'फ़'],
+  // Nukta consonants (nukta sign is `+` in Kruti Dev 010; backtick is the ृ matra)
+  ['d+', 'क़'],
+  ['[k+', 'ख़'],
+  ['x+', 'ग़'],
+  ['t+', 'ज़'],
+  ['M+', 'ड़'],
+  ['<+', 'ढ़'],
+  ['Q+', 'फ़'],
 
   // Complex conjuncts & ligatures with ra-padden / reph
   ['Vª', 'ट्र'],
@@ -137,6 +137,7 @@ const KRUTI_TO_UNICODE_MAP: [string, string][] = [
   ['lz', 'स्र'],
   ['nz', 'द्र'],
   ['gz', 'ह्र'],
+  [')', 'द्ध'],
 
   // Vowels (NOTE: `,s` -> `ऐ` MUST come before `,` -> `ए` and `s` -> `े`!)
   ['vks', 'ओ'],
@@ -234,7 +235,7 @@ const KRUTI_TO_UNICODE_MAP: [string, string][] = [
   ['W', 'ँ'],
   ['%', 'ः'],
   ['~', '्'],
-  ['`', '़'],
+  ['`', 'ृ'],
   ['+', '़'],
 
   // Punctuation
@@ -285,13 +286,13 @@ const UNICODE_TO_KRUTI_MAP: [string, string][] = [
   ['ऋ', '\\'],
 
   // Nukta consonants
-  ['क़', 'd`'],
-  ['ख़', '[k`'],
-  ['ग़', 'x`'],
-  ['ज़', 't`'],
-  ['ड़', 'M`'],
-  ['ढ़', '<`'],
-  ['फ़', 'Q`'],
+  ['क़', 'd+'],
+  ['ख़', '[k+'],
+  ['ग़', 'x+'],
+  ['ज़', 't+'],
+  ['ड़', 'M+'],
+  ['ढ़', '<+'],
+  ['फ़', 'Q+'],
 
   // Complex conjuncts (MUST come before constituent half/full letters)
   ['ट्र', 'Vª'],
@@ -309,6 +310,7 @@ const UNICODE_TO_KRUTI_MAP: [string, string][] = [
   ['स्र', 'lz'],
   ['द्र', 'nz'],
   ['ह्र', 'gz'],
+  ['द्ध', ')'],
   ['क्ष्', '{'],
   ['क्ष', '{k'],
   ['ज्ञ', 'K'],
@@ -381,13 +383,14 @@ const UNICODE_TO_KRUTI_MAP: [string, string][] = [
   ['ी', 'h'],
   ['ु', 'q'],
   ['ू', 'w'],
+  ['ृ', '`'],
   ['े', 's'],
   ['ै', 'S'],
   ['ं', 'a'],
   ['ँ', '¡'],
   ['ः', '%'],
   ['्', '~'],
-  ['़', '`'],
+  ['़', '+'],
 
   // Devanagari numerals -> ASCII
   ['०', '0'],
@@ -504,7 +507,7 @@ function convertSingleKrutiTokenToUnicode(
 
   // 3. Transpose chhoti 'i' after following consonant/conjunct cluster
   text = text.replace(
-    new RegExp(`${MARKER_CHHOTI_I}((?:[क-हक़-य़ङ]्)*[क-हक़-य़ङ])`, 'g'),
+    new RegExp(`${MARKER_CHHOTI_I}((?:[क-हक़-य़ङ]्)*[क-हक़-य़ङ][़]?)`, 'g'),
     '$1ि'
   );
   text = text.replace(new RegExp(MARKER_CHHOTI_I, 'g'), 'ि');
@@ -560,8 +563,12 @@ export function krutiDevToUnicode(
       return part;
     }
 
-    // Strip leading/trailing standard brackets around a Kruti token
-    const match = part.match(/^([()]+)?([\s\S]*?)([()!?]+)?$/);
+    // Strip leading/trailing standard brackets around a Kruti token.
+    // A trailing `)` is the द्ध conjunct (e.g. `le`)` = समृद्ध), not a closing
+    // bracket, unless the token also opened with `(`.
+    const match = part.startsWith('(')
+      ? part.match(/^([()]+)?([\s\S]*?)([()!?]+)?$/)
+      : part.match(/^([()]+)?([\s\S]*?)([!?]+)?$/);
     if (match) {
       const lead = match[1] || '';
       const core = match[2] || '';
@@ -605,7 +612,7 @@ export function unicodeToKrutiDev(source: string): string {
 
     let seg = part;
     // 1. Move chhoti 'ि' before the consonant/conjunct cluster
-    seg = seg.replace(/([क-हक़-य़ङ](?:्[क-हक़-य़ङ])*)ि/g, 'f$1');
+    seg = seg.replace(/([क-हक़-य़ङ](?:्[क-हक़-य़ङ])*[़]?)ि/g, 'f$1');
 
     // 2. Transpose reph 'र्' after the consonant/matra cluster (but NOT inside half-ra conjunct `र्` at word end)
     seg = seg.replace(/र्([क-हक़-य़ङ](?:[ाीुूृेैोौंँः़]*))/g, '$1Z');

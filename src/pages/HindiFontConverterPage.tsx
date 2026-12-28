@@ -33,7 +33,7 @@ interface HindiFontConverterPageProps {
 }
 
 const SAMPLE_KRUTI_DEV =
-  'Hkkjr ,d egku ns\'k gSA ;gka fofo/krk esa ,drk dh vuwBh fe\'kky ns[kus dks feyrh gSA gekjh laLd`fr izkphu ,oa le`) gSA';
+  'Hkkjr ,d egku ns\'k gSA ;gka fofo/krk esa ,drk dh vuwBh felky ns[kus dks feyrh gSA gekjh laLd`fr izkphu ,oa le`) gSA';
 
 const SAMPLE_UNICODE =
   'भारत एक महान देश है। यहां विविधता में एकता की अनूठी मिसाल देखने को मिलती है। हमारी संस्कृति प्राचीन एवं समृद्ध है।';

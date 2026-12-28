@@ -31,6 +31,7 @@ import {
   createInitialWordState,
   EfficiencyEvaluationResult,
   evaluateWordPaper,
+  replaceAllInWordParagraphs,
   WordParagraphState,
 } from '../../engine/efficiencyEvaluator';
 
@@ -139,26 +140,13 @@ export const WordSimulator: React.FC<WordSimulatorProps> = ({
 
   const handleReplaceAll = (e: React.FormEvent) => {
     e.preventDefault();
-    const needle = findText.trim();
-    if (!needle) return;
-    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(escaped, 'gi');
-    let count = 0;
-    setParagraphs((prev) =>
-      prev.map((p) => {
-        const matches = p.text.match(regex);
-        if (matches) {
-          count += matches.length;
-          return { ...p, text: p.text.replace(regex, replaceText) };
-        }
-        return p;
-      })
-    );
-    setReplaceNotice(
-      count > 0
-        ? `Replaced ${count} occurrence${count === 1 ? '' : 's'}.`
-        : `No matches found for "${needle}".`
-    );
+    if (!findText.trim()) return;
+    // Count synchronously from current paragraphs: reading a counter mutated
+    // inside a setParagraphs updater showed "No matches found" even after a
+    // successful replace, because React runs the updater later.
+    const result = replaceAllInWordParagraphs(paragraphs, findText, replaceText);
+    setParagraphs(result.paragraphs);
+    setReplaceNotice(result.notice);
   };
 
   const handleReset = () => {

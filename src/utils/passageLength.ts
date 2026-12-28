@@ -51,3 +51,34 @@ export function getRecommendedWordLimitForDuration(durationSeconds: number): Wor
   if (durationSeconds <= 600) return '420';
   return 'all';
 }
+
+/**
+ * Typed/pending word counts for the live word counter.
+ * A word counts as completed once a space follows it — except the final
+ * passage word, which needs no trailing space: once it is typed in full it
+ * is completed, so pending reaches 0 instead of sticking at 1.
+ */
+export function getWordCounterCounts(
+  typedText: string,
+  targetWords: string[]
+): { completedWordsCount: number; pendingWordsCount: number; totalWordsCount: number } {
+  const totalWordsCount = targetWords.length;
+  const typedWords = splitPassageWords(typedText);
+  let completedWordsCount = 0;
+  if (typedWords.length > 0) {
+    const finalWordTypedInFull =
+      totalWordsCount > 0 &&
+      typedWords.length >= totalWordsCount &&
+      typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1];
+    completedWordsCount =
+      /\s$/.test(typedText) || finalWordTypedInFull
+        ? typedWords.length
+        : typedWords.length - 1;
+  }
+  completedWordsCount = Math.min(Math.max(0, completedWordsCount), totalWordsCount);
+  return {
+    completedWordsCount,
+    pendingWordsCount: totalWordsCount - completedWordsCount,
+    totalWordsCount,
+  };
+}
