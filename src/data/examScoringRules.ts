@@ -571,6 +571,23 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-screened speed commonly 30-50 WPM by account type; no single industry standard; verify with your recruiter.',
     qualifyingSource: 'site_standard'
+  },
+  'uae-admin-document-controller': {
+    examId: 'uae-admin-document-controller',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Employer advertisements (no single national typing exam) — verify your exact post',
+    sourceReference: 'No single national test; UAE administration and data entry posts commonly 35-45 WPM English, typist and typing centre posts commonly 40-50 WPM, premium bilingual listings more, Arabic around 30 WPM where required; practice benchmark here is 40 WPM English at 95 percent accuracy over 5 minutes (Arabic planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; employers set speed, accuracy and languages, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); names and document numbers count strictly in real transactions.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-tested speed commonly 35-50 WPM English where tested; no single national typing exam; verify your advertisement.',
+    qualifyingSource: 'site_standard'
   }
 };
 

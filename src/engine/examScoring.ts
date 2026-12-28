@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 29 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 30 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -48,7 +48,8 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'australia-aps-admin': 'Australia APS Admin (Agency Selection): most APS roles do not test typing, admin roles that do commonly expect 40-60 WPM in the APSJobs job pack; no single national test, practice benchmark 40 WPM at 95 percent accuracy',
   'australia-court-transcription': 'Australia Court Transcription (Court/Contractor Selection): SA Audio Reporter 70-80 WPM at 98 percent accuracy, NSW Sound Reporter minimum 50 WPM, contractors commonly 75 WPM; no single national test, practice benchmark 70 WPM at 98 percent accuracy',
   'philippines-govt-clerk': 'Philippines Govt Clerk (Agency Hiring): CSC exam itself has no typing module, agencies/LGUs that test clerk and encoder hiring commonly use 30-40 WPM; practice benchmark 35 WPM at 95 percent accuracy',
-  'philippines-bpo': 'Philippines BPO (Employer Screen): no single industry standard, voice 30-35 WPM, chat/email 40-50 WPM, data entry 35-50 WPM; practice benchmark 40 WPM at 95 percent accuracy'
+  'philippines-bpo': 'Philippines BPO (Employer Screen): no single industry standard, voice 30-35 WPM, chat/email 40-50 WPM, data entry 35-50 WPM; practice benchmark 40 WPM at 95 percent accuracy',
+  'uae-admin-document-controller': 'UAE Admin / Document Controller (Employer Hiring): no single national typing exam, administration/data entry commonly 35-45 WPM English, typist posts commonly 40-50 WPM, Arabic around 30 WPM where bilingual; practice benchmark 40 WPM English at 95 percent accuracy, Arabic planned later'
 };
 
 export interface DetailedMistakes {
@@ -1055,6 +1056,26 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the ${isClerk ? 'government clerk' : 'BPO'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact ${isClerk ? 'vacancy notice; the CSC exam itself has no typing module' : 'account requirement with your recruiter; there is no single industry standard'}.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact ${isClerk ? 'vacancy notice' : 'account requirement'}.`;
+      break;
+    }
+
+    case 'uae-admin-document-controller': {
+      // UAE has no single national typing exam. Administration and
+      // data entry posts commonly ask 35-45 WPM English, typist and
+      // typing centre posts commonly state 40-50 WPM, and bilingual
+      // roles may also test Arabic at around 30 WPM. Arabic practice
+      // is planned later; benchmark here is a site standard.
+      const reqSpeed = 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = 'UAE Admin / Document Controller (40 WPM English Benchmark, 95 Percent Accuracy, 5-Minute Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsUae = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsUae / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the UAE admin / document controller English practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact advertisement; there is no single national typing exam and bilingual roles may also test Arabic.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact advertisement.`;
       break;
     }
 

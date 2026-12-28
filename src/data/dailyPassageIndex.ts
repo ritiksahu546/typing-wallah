@@ -2405,5 +2405,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 285,
     "isPro": false
+  },
+  {
+    "id": "uae-admin-eng-01",
+    "title": "The Document Controller in the Emirates",
+    "language": "english",
+    "examId": "uae-admin-document-controller",
+    "targetExams": [
+      "uae-admin-document-controller"
+    ],
+    "category": "Syllabus",
+    "domain": "Document Control",
+    "wordCount": 242,
+    "isPro": false
+  },
+  {
+    "id": "uae-admin-eng-02",
+    "title": "Amer, Tasheel and the Typing Centre",
+    "language": "english",
+    "examId": "uae-admin-document-controller",
+    "targetExams": [
+      "uae-admin-document-controller"
+    ],
+    "category": "Syllabus",
+    "domain": "Government Transactions",
+    "wordCount": 232,
+    "isPro": false
+  },
+  {
+    "id": "uae-admin-eng-03",
+    "title": "Records, Revisions and Approval Stamps",
+    "language": "english",
+    "examId": "uae-admin-document-controller",
+    "targetExams": [
+      "uae-admin-document-controller"
+    ],
+    "category": "Syllabus",
+    "domain": "Document Control",
+    "wordCount": 234,
+    "isPro": false
+  },
+  {
+    "id": "uae-admin-eng-04",
+    "title": "A Bilingual Office, an English Keyboard",
+    "language": "english",
+    "examId": "uae-admin-document-controller",
+    "targetExams": [
+      "uae-admin-document-controller"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 235,
+    "isPro": false
+  },
+  {
+    "id": "uae-admin-eng-05",
+    "title": "Data Entry, Logistics and Customs Documents",
+    "language": "english",
+    "examId": "uae-admin-document-controller",
+    "targetExams": [
+      "uae-admin-document-controller"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "uae-admin-eng-06",
+    "title": "Five Minutes at Forty Words",
+    "language": "english",
+    "examId": "uae-admin-document-controller",
+    "targetExams": [
+      "uae-admin-document-controller"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 267,
+    "isPro": false
   }
 ];

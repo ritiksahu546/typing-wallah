@@ -1579,6 +1579,51 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any BPO company?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the exact requirement with your recruiter.' }
     ],
     relatedExams: ['philippines-govt-clerk', 'uk-police-call-handler', 'canada-federal-secretary']
+  },
+  'uae-admin-document-controller': {
+    id: 'uae-admin-document-controller',
+    name: 'UAE Admin / Document Controller',
+    fullName: 'UAE Administrative Clerk / Document Controller / Typist Typing Assessment (Employer Hiring)',
+    shortTag: 'UAE Admin',
+    slug: 'uae-admin-document-controller',
+    conductedBy: 'Individual UAE federal, emirate and private employers (no single national typing exam)',
+    category: 'international',
+    state: 'UAE',
+    posts: ['Administrative Clerk', 'Document Controller', 'Typist', 'Data Entry Operator', 'PRO Assistant'],
+    typingRequired: true,
+    skillTestType: 'Employer Clerical Typing Assessment: Commonly 35-50 WPM English Where Tested (5-Minute Practice Format)',
+    overview:
+      'Tenth international country on TypingWallah. The United Arab Emirates has no single national typing exam for administrative roles, so each federal, emirate and private employer sets its own requirement. Administration and data entry posts commonly ask thirty five to forty five words per minute in English, typist and typing centre posts commonly state forty to fifty, and a small number of premium bilingual listings ask for sixty. Many roles are bilingual and also expect Arabic typing at around thirty words per minute. Practice here uses a five minute English format against a forty words per minute benchmark with ninety five percent accuracy. Arabic typing practice is planned later; English practice is live now, so no Arabic claim is made here. Always verify the exact speed and languages in the advertisement for your post.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'Employer-tested speed commonly 35-50 WPM English where tested (no single national typing exam); practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Document Control, Government Transactions and Data Entry (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://u.ae/en',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; each employer sets its own requirement',
+      'Administration and data entry commonly ask 35 to 45 words per minute in English',
+      'Typist and typing centre posts commonly state 40 to 50; premium bilingual listings ask more',
+      'English 5-minute practice at the 40 WPM benchmark is live here; Arabic practice is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; one wrong digit can reject a transaction.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify speed and languages in your advertisement; bilingual roles may also test Arabic.'
+    ],
+    faqs: [
+      { question: 'What typing speed do UAE admin and document controller jobs need?', answer: 'It depends on the employer. Administration and data entry posts commonly ask thirty five to forty five words per minute in English, typist posts commonly state forty to fifty, and premium bilingual listings ask for more. The advertisement for the exact post is the authority.' },
+      { question: 'Is there one official UAE typing exam?', answer: 'No. Federal, emirate and private employers assess candidates through their own hiring, sometimes with a live test at interview. This page is independent practice against a forty words per minute benchmark.' },
+      { question: 'Is Arabic typing available here?', answer: 'Not yet. English practice is live to build speed and stamina; Arabic typing practice is planned as a later phase. Many UAE roles are bilingual, so check whether your post also tests Arabic at around thirty words per minute.' },
+      { question: 'Is TypingWallah affiliated with any UAE government body?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official advertisement.' }
+    ],
+    relatedExams: ['philippines-bpo', 'australia-aps-admin', 'usa-federal-clerk']
   }
 };
 
