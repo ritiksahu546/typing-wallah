@@ -1925,5 +1925,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 203,
     "isPro": false
+  },
+  {
+    "id": "bangladesh-eng-01",
+    "title": "Computer Operator in a Government Office",
+    "language": "english",
+    "examId": "bangladesh-bpsc",
+    "targetExams": [
+      "bangladesh-bpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Work",
+    "wordCount": 193,
+    "isPro": false
+  },
+  {
+    "id": "bangladesh-eng-02",
+    "title": "The Standard Aptitude Test",
+    "language": "english",
+    "examId": "bangladesh-bpsc",
+    "targetExams": [
+      "bangladesh-bpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 195,
+    "isPro": false
+  },
+  {
+    "id": "bangladesh-eng-03",
+    "title": "Digital Services for Citizens",
+    "language": "english",
+    "examId": "bangladesh-bpsc",
+    "targetExams": [
+      "bangladesh-bpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "E-Governance",
+    "wordCount": 194,
+    "isPro": false
+  },
+  {
+    "id": "bangladesh-eng-04",
+    "title": "Office Assistant and the Record Room",
+    "language": "english",
+    "examId": "bangladesh-bpsc",
+    "targetExams": [
+      "bangladesh-bpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "District Administration",
+    "wordCount": 189,
+    "isPro": false
+  },
+  {
+    "id": "bangladesh-eng-05",
+    "title": "Stenotypist Cum Computer Operator",
+    "language": "english",
+    "examId": "bangladesh-bpsc",
+    "targetExams": [
+      "bangladesh-bpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenography",
+    "wordCount": 190,
+    "isPro": false
+  },
+  {
+    "id": "bangladesh-eng-06",
+    "title": "Reading the Circular Before Practice",
+    "language": "english",
+    "examId": "bangladesh-bpsc",
+    "targetExams": [
+      "bangladesh-bpsc"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 200,
+    "isPro": false
   }
 ];

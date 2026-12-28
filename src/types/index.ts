@@ -37,7 +37,8 @@ export type ExamId =
   | 'autonomous-inst'
   | 'nepal-lok-sewa'
   | 'pakistan-fpsc'
-  | 'pakistan-ppsc';
+  | 'pakistan-ppsc'
+  | 'bangladesh-bpsc';
 
 export interface ExamInfo {
   id: ExamId;

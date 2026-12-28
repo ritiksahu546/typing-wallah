@@ -33,7 +33,7 @@ export interface ExamScoringRuleSpec {
 }
 
 /**
- * Per-Exam Scoring Fidelity Matrix for all 18 Government Exam Simulators.
+ * Per-Exam Scoring Fidelity Matrix for all 19 Government Exam Simulators.
  *
  * Honesty Principle:
  * - Rules explicitly published in official recruitment notifications / rulebooks
@@ -383,6 +383,23 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes.',
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Junior Clerk (BS-11) about 25 WPM English on computer (advertisement-specific).',
+    qualifyingSource: 'site_standard'
+  },
+  'bangladesh-bpsc': {
+    examId: 'bangladesh-bpsc',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Bangladesh Government Circular Pattern (bpsc.gov.bd) — verify your circular',
+    sourceReference: 'Bangladesh government computer personnel circulars commonly list Computer Operator / Stenotypist typing of at least 30 WPM English and 25 WPM Bangla with a Standard Aptitude Test; Office Assistant commonly 20 WPM in both; exact rules are circular-specific',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; centre software rules vary by circular, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (site standard evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Computer Operator / Stenotypist about 30 WPM English and 25 WPM Bangla; Office Assistant about 20 WPM in both (circular-specific).',
     qualifyingSource: 'site_standard'
   }
 };

@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 18 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 19 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -37,7 +37,8 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'autonomous-inst': 'AIIMS & Autonomous JAA (Site Standard NTA Pattern): >=35 WPM (10,500 KDPH Eng) / >=30 WPM (Hin), <=7% error',
   'nepal-lok-sewa': 'Nepal Lok Sewa (Official Syllabus): Correct WPM = (Typed - Wrong Words) / 5 min; full marks 25 Devanagari / 30 English correct WPM',
   'pakistan-fpsc': 'Pakistan FPSC (Advertisement-specific): LDC/UDC about 30 WPM English; Stenotypist about 40 WPM typing + 80 WPM shorthand; Net WPM site-standard evaluation',
-  'pakistan-ppsc': 'Pakistan PPSC (Advertisement-specific): Junior Clerk about 25 WPM English on computer; Net WPM site-standard evaluation'
+  'pakistan-ppsc': 'Pakistan PPSC (Advertisement-specific): Junior Clerk about 25 WPM English on computer; Net WPM site-standard evaluation',
+  'bangladesh-bpsc': 'Bangladesh BPSC (Circular-specific): Computer Operator/Stenotypist about 30 WPM English and 25 WPM Bangla; Office Assistant about 20 WPM in both; Net WPM site-standard evaluation'
 };
 
 export interface DetailedMistakes {
@@ -886,6 +887,23 @@ export function calculateExamScore(
           ? `Net speed ${netWpm} WPM meets the FPSC LDC/UDC benchmark (>= ${reqSpeed} WPM). Stenotypist posts need about 40 WPM typing; verify your advertisement.`
           : `Net speed ${netWpm} WPM meets the PPSC Junior Clerk benchmark (>= ${reqSpeed} WPM). Verify your advertisement.`
         : `Net speed ${netWpm} WPM is below the ${isFpsc ? 'FPSC LDC/UDC' : 'PPSC Junior Clerk'} benchmark of ${reqSpeed} WPM. Verify your advertisement for the exact requirement.`;
+      break;
+    }
+
+    case 'bangladesh-bpsc': {
+      // Bangladesh BPSC / government computer personnel: speeds are
+      // circular-specific. Baseline target: Computer Operator /
+      // Stenotypist English 30 WPM (Bangla 25 WPM; Office Assistant
+      // about 20 WPM in both). Net WPM site-standard evaluation.
+      scoringFormulaName = 'Bangladesh BPSC Net WPM (Computer Operator English 30 WPM)';
+      const reqSpeed = 30;
+      targetSpeed = reqSpeed;
+      const netWords = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed;
+      qualificationReason = isQualified
+        ? `Net speed ${netWpm} WPM meets the Bangladesh Computer Operator English benchmark (>= ${reqSpeed} WPM). Bangla typing (about 25 WPM) and shorthand, if any, are separate; verify your circular.`
+        : `Net speed ${netWpm} WPM is below the Bangladesh Computer Operator English benchmark of ${reqSpeed} WPM. Office Assistant posts commonly need about 20 WPM; verify your circular for the exact requirement.`;
       break;
     }
 

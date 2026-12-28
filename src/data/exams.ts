@@ -1012,5 +1012,69 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       }
     ],
     relatedExams: ['pakistan-fpsc', 'nepal-lok-sewa', 'state-gov']
+  },
+
+  'bangladesh-bpsc': {
+    id: 'bangladesh-bpsc',
+    name: 'Bangladesh BPSC',
+    fullName: 'Bangladesh Public Service Commission (BPSC) / Government Computer Operator & Stenotypist Typing Test',
+    shortTag: 'BPSC BD',
+    slug: 'bangladesh-bpsc',
+    conductedBy: 'Bangladesh Public Service Commission (BPSC) and recruiting ministries / departments',
+    category: 'international',
+    state: 'Bangladesh',
+    posts: [
+      'Computer Operator',
+      'Stenotypist-cum-Computer Operator',
+      'Office Assistant-cum-Computer Typist',
+      'Data Entry / Control Operator'
+    ],
+    typingRequired: true,
+    skillTestType: 'English Typing Skill Test (circular-specific duration, commonly 5-10 Minutes; Bangla typing planned later)',
+    overview:
+      'Third international country on TypingWallah. Bangladesh government computer personnel circulars commonly ask Computer Operator and Stenotypist-cum-Computer Operator candidates for typing of at least 30 words per minute in English and 25 words per minute in Bangla, with a Standard Aptitude Test in the relevant subject. Office Assistant-cum-Computer Typist posts commonly ask for about 20 WPM in both Bangla and English. Exact speed, duration, shorthand requirement and backspace rules are set in each circular, so always verify your own circular at bpsc.gov.bd and the recruiting department notice. Practice here is English typing; Bangla typing practice is planned later.',
+    qualifyingEnglishWpm: 30,
+    durationMinutes: 10,
+    accuracyRequirement: 'Circular-specific: Computer Operator / Stenotypist commonly 30 WPM English and 25 WPM Bangla; Office Assistant commonly 20 WPM in both; high accuracy expected',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes (site standard evaluation; verify circular rules)',
+    passageType: 'Ministry Office Work, Digital Services, District Administration (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://bpsc.gov.bd',
+    notificationDate: '2019-01-01',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Computer Operator: English typing at least 30 WPM and Bangla 25 WPM (circular-specific), plus Standard Aptitude Test',
+      'Stenotypist-cum-Computer Operator: typing about 30 WPM English / 25 WPM Bangla, plus shorthand as stated in the circular',
+      'Office Assistant-cum-Computer Typist: commonly about 20 WPM in Bangla and English',
+      'Duration and backspace rules are set by the circular/centre; practise 5 and 10 minutes here',
+      'English practice is live here; Bangla typing practice is planned later'
+    ],
+    instructions: [
+      'Read your circular first: post, grade, speed, shorthand and aptitude-test rules come from that notice.',
+      'Aim 5 WPM above your post target so examination pressure does not drop you below it.',
+      'Practise official English vocabulary: memo numbers, dates, designations and punctuation.',
+      'Stenotypist candidates must train shorthand dictation separately; this simulator practises the typing part.'
+    ],
+    faqs: [
+      {
+        question: 'What typing speed does a Bangladesh Computer Operator need?',
+        answer: 'Government circulars commonly ask for at least 30 WPM in English and 25 WPM in Bangla, with a Standard Aptitude Test. The exact requirement is always in your own circular.'
+      },
+      {
+        question: 'What speed does an Office Assistant-cum-Computer Typist need?',
+        answer: 'Office Assistant-cum-Computer Typist circulars commonly ask for about 20 WPM in both Bangla and English. Confirm the figure in your circular before practice.'
+      },
+      {
+        question: 'Is Bangla typing available here for Bangladesh posts?',
+        answer: 'Not yet. English typing practice is live; Bangla typing (Bijoy/Avro/Unicode layouts) is planned as a later phase. Your circular will state whether Bangla typing is tested and on which layout.'
+      },
+      {
+        question: 'Is TypingWallah affiliated with BPSC Bangladesh?',
+        answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules, dates and pattern at bpsc.gov.bd and in your recruitment circular.'
+      }
+    ],
+    relatedExams: ['pakistan-fpsc', 'nepal-lok-sewa', 'state-gov']
   }
 };

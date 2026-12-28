@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (18 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (19 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice official typing speed cutoffs and error rules for 15 Indian and 3 international government exams including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC and PPSC.',
+      'Practice official typing speed cutoffs and error rules for 15 Indian and 4 international government exams including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC and Bangladesh BPSC.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
