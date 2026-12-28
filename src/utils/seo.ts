@@ -203,6 +203,8 @@ export function getBreadcrumbsForRoute(
       return [home, { label: 'Daily Challenge', path: '/daily-challenge' }];
     case 'passages':
       return [home, { label: 'Passage Library', path: '/passages' }];
+    case 'pdf-library':
+      return [home, { label: 'Free Typing PDFs', path: '/free-typing-pdfs' }];
     case 'exam-detail': {
       const exam = examId ? EXAMS_DATA[examId] : EXAMS_DATA.cpct;
       return [home, { label: 'Govt Exams', path: '/exams' }, { label: exam?.name || 'Exam', path: getPathForRoute(page, examId) }];
@@ -295,6 +297,11 @@ export function getPageSeoMetadata(
       title = `Exam Typing Passage Library — Curated Hindi & English Papers | ${TITLE_BRAND}`;
       description =
         'Browse and practice curated Hindi (Mangal Unicode) and English typing passages for SSC, MP CPCT, RRB, and High Court exams with 1 to 15-minute timers.';
+      break;
+    case 'pdf-library':
+      title = `Free Typing PDFs \u2014 CPCT Hindi & English Practice Passages | ${TITLE_BRAND}`;
+      description =
+        'Download free CPCT Hindi (Mangal) and English typing practice passage PDFs, keyboard practice chart and 30-day typing plan. No login needed - share with your study group.';
       break;
     case 'practice':
       title = `Practice Mode Typing Session | ${TITLE_BRAND}`;

@@ -1642,5 +1642,125 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "इंटरनेट और सुरक्षा",
     "wordCount": 135,
     "isPro": false
+  },
+  {
+    "id": "cpct-eng-long-01",
+    "title": "CPCT English Long Mock 1 (15 Minute, 600+ Words)",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 695,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-long-02",
+    "title": "CPCT English Long Mock 2 (15 Minute, 600+ Words)",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-chsl",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 662,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-long-03",
+    "title": "CPCT English Long Mock 3 (15 Minute, 600+ Words)",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-cgl-dest",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 677,
+    "isPro": false
+  },
+  {
+    "id": "cpct-eng-long-04",
+    "title": "CPCT English Long Mock 4 (15 Minute, 600+ Words)",
+    "language": "english",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "ssc-cgl-dest",
+      "rrb-ntpc"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 680,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-long-01",
+    "title": "CPCT Hindi Long Mock 1 (15 Minute, 400+ Shabd)",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 463,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-long-02",
+    "title": "CPCT Hindi Long Mock 2 (15 Minute, 400+ Shabd)",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "state-gov",
+      "upsssc"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 467,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-long-03",
+    "title": "CPCT Hindi Long Mock 3 (15 Minute, 400+ Shabd)",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "rrb-ntpc",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 453,
+    "isPro": false
+  },
+  {
+    "id": "cpct-hin-long-04",
+    "title": "CPCT Hindi Long Mock 4 (15 Minute, 400+ Shabd)",
+    "language": "hindi",
+    "examId": "cpct",
+    "targetExams": [
+      "cpct",
+      "rrb-ntpc",
+      "state-gov"
+    ],
+    "category": "Syllabus",
+    "domain": "CPCT Long Mock",
+    "wordCount": 458,
+    "isPro": false
   }
 ];

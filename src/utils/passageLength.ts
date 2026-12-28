@@ -1,4 +1,4 @@
-export type WordLimitOption = 'all' | '100' | '200' | '300' | '420';
+export type WordLimitOption = 'all' | '100' | '200' | '300' | '420' | '450' | '650';
 
 /**
  * Splits a passage into clean whitespace-delimited words.
@@ -44,12 +44,18 @@ export function buildPassageWords(
  * Maps a selected test duration (seconds) to an appropriate passage word count so
  * changing duration from 1 min up to 15 min scales the passage length realistically.
  */
-export function getRecommendedWordLimitForDuration(durationSeconds: number): WordLimitOption {
+export function getRecommendedWordLimitForDuration(
+  durationSeconds: number,
+  language?: string
+): WordLimitOption {
   if (durationSeconds <= 60) return '100';
   if (durationSeconds <= 180) return '200';
   if (durationSeconds <= 300) return '300';
   if (durationSeconds <= 600) return '420';
-  return 'all';
+  // 15-minute official tests (e.g. CPCT): English target 30 NWPM needs a
+  // 600-750 word passage, Hindi target 20 NWPM needs 400-500 words, so the
+  // passage does not run out before the timer.
+  return language === 'hindi' ? '450' : '650';
 }
 
 /**

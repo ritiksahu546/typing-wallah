@@ -190,3 +190,89 @@ export const CPCT_PASSAGES_BATCH: Passage[] = [
       'इंटरनेट अध्ययन, बैंकिंग, संचार और सरकारी कार्य के लिए शक्तिशाली साधन है, किंतु इसका उपयोग सावधानी से करना चाहिए। मजबूत पासवर्ड किसी के साथ साझा नहीं करना चाहिए और एक ही पासवर्ड प्रत्येक वेबसाइट पर प्रयोग नहीं करना चाहिए। व्यक्तिगत जानकारी दर्ज करने से पहले वेबसाइट का पता अवश्य जाँचें, क्योंकि नकली पृष्ठ प्रायः वास्तविक पोर्टल की बनावट की नकल करते हैं। पुरस्कार, नौकरी अथवा तत्काल धनवापसी का वादा करने वाले संदिग्ध संदेश सामान्यतः धन और पहचान चुराने के लिए भेजे गए धोखे होते हैं। कंप्यूटर को अद्यतन रखना, विश्वसनीय अनुप्रयोगों का प्रयोग करना और अज्ञात संलग्नकों से बचना व्यक्तिगत तथा कार्यालयीन आंकड़ों की रक्षा करता है। सरकारी कार्यालयों में संचालक प्रतिदिन नागरिक अभिलेख संभालते हैं, इसलिए साइबर जागरूकता वैकल्पिक नहीं है। सावधान संचालक लिंक जाँचता है और कार्य के बाद लॉग आउट करता है।'
   }
 ];
+
+/**
+ * CPCT Long Passages (15-minute official mock): English 600-750 words,
+ * Hindi 400-500 words, taaki 15 minute ke timer me passage khatm na ho
+ * (English 30 NWPM, Hindi 20 NWPM target). Har long passage upar wale
+ * original CPCT passages ke alag-alag paragraphs ko jodkar bana hai -
+ * ek passage ke andar koi paragraph repeat nahi hota, aur ye PYQ ya
+ * kisi competitor se copy nahi hai.
+ */
+const cpctById = new Map(CPCT_PASSAGES_BATCH.map((p) => [p.id, p]));
+function joinCpct(ids: string[], extra = ''): string {
+  const parts = ids.map((id) => cpctById.get(id)?.content || '').filter(Boolean);
+  if (extra) parts.push(extra);
+  return parts.join(' ');
+}
+
+export const CPCT_LONG_PASSAGES: Passage[] = [
+  {
+    id: 'cpct-eng-long-01', passageNumber: 106, title: 'CPCT English Long Mock 1 (15 Minute, 600+ Words)',
+    language: 'english', difficulty: 'medium', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'ssc-chsl', 'state-gov'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-eng-01', 'cpct-eng-02', 'cpct-eng-03', 'cpct-eng-04', 'cpct-eng-05'])
+  },
+  {
+    id: 'cpct-eng-long-02', passageNumber: 107, title: 'CPCT English Long Mock 2 (15 Minute, 600+ Words)',
+    language: 'english', difficulty: 'medium', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'ssc-chsl', 'state-gov'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-eng-06', 'cpct-eng-07', 'cpct-eng-08', 'cpct-eng-09', 'cpct-eng-10'])
+  },
+  {
+    id: 'cpct-eng-long-03', passageNumber: 108, title: 'CPCT English Long Mock 3 (15 Minute, 600+ Words)',
+    language: 'english', difficulty: 'hard', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'ssc-cgl-dest', 'rrb-ntpc'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-eng-02', 'cpct-eng-04', 'cpct-eng-06', 'cpct-eng-08', 'cpct-eng-10'])
+  },
+  {
+    id: 'cpct-eng-long-04', passageNumber: 109, title: 'CPCT English Long Mock 4 (15 Minute, 600+ Words)',
+    language: 'english', difficulty: 'hard', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'ssc-cgl-dest', 'rrb-ntpc'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-eng-01', 'cpct-eng-03', 'cpct-eng-05', 'cpct-eng-07', 'cpct-eng-09'])
+  },
+  {
+    id: 'cpct-hin-long-01', passageNumber: 110, title: 'CPCT Hindi Long Mock 1 (15 Minute, 400+ Shabd)',
+    language: 'hindi', difficulty: 'medium', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'state-gov', 'upsssc'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-hin-01', 'cpct-hin-02', 'cpct-hin-03'],
+      'परीक्षा भवन में शांत मन और स्थिर गति ही सफलता की कुंजी है। अभ्यर्थी को प्रत्येक शब्द ध्यान से पढ़कर सही कुंजी दबानी चाहिए, क्योंकि शीघ्रता में की गई त्रुटियाँ शुद्ध गति घटा देती हैं। नियमित अभ्यास, सही बैठने की मुद्रा और कुंजीपटल को देखे बिना टंकण करने की आदत धीरे-धीरे आत्मविश्वास बढ़ाती है। अंतिम दिनों में नए विषयों के बजाय पुराने अभ्यास की पुनरावृत्ति अधिक लाभदायक रहती है।')
+  },
+  {
+    id: 'cpct-hin-long-02', passageNumber: 111, title: 'CPCT Hindi Long Mock 2 (15 Minute, 400+ Shabd)',
+    language: 'hindi', difficulty: 'medium', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'state-gov', 'upsssc'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-hin-04', 'cpct-hin-05', 'cpct-hin-06'],
+      'सरकारी कार्यालयों में प्रत्येक अभिलेख नागरिक के अधिकार से जुड़ा होता है, इसलिए संचालक की सावधानी अत्यंत आवश्यक है। नाम, जन्मतिथि, पता और आवेदन संख्या दर्ज करते समय एक-एक अक्षर जाँचना चाहिए। कार्य पूर्ण होने के बाद अभिलेख सुरक्षित रखना और गोपनीय जानकारी किसी अनधिकृत व्यक्ति को न देना भी संचालक का कर्तव्य है। अनुशासन और ईमानदारी से किया गया कार्य ही प्रशासन पर जनता का विश्वास बनाए रखता है।')
+  },
+  {
+    id: 'cpct-hin-long-03', passageNumber: 112, title: 'CPCT Hindi Long Mock 3 (15 Minute, 400+ Shabd)',
+    language: 'hindi', difficulty: 'hard', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'rrb-ntpc', 'state-gov'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-hin-07', 'cpct-hin-08', 'cpct-hin-09'],
+      'ग्रामीण क्षेत्रों में डिजिटल सेवा केंद्रों ने नागरिकों की अनेक कठिनाइयाँ दूर की हैं। अब प्रमाण पत्र, छात्रवृत्ति आवेदन और भूमि अभिलेख के लिए दूर शहर जाने की आवश्यकता नहीं रहती। इन केंद्रों पर कार्य करने वाले युवाओं के लिए हिंदी और अंग्रेजी दोनों भाषाओं में शुद्ध टंकण अनिवार्य कौशल है। जो अभ्यर्थी प्रतिदिन अभ्यास करता है, वह परीक्षा में भी और वास्तविक कार्य में भी सफल होता है।')
+  },
+  {
+    id: 'cpct-hin-long-04', passageNumber: 113, title: 'CPCT Hindi Long Mock 4 (15 Minute, 400+ Shabd)',
+    language: 'hindi', difficulty: 'hard', isPro: false, examId: 'cpct',
+    targetExams: ['cpct', 'rrb-ntpc', 'state-gov'], category: 'Syllabus',
+    domain: 'CPCT Long Mock', syllabusTopic: '15-Minute Official Practice', isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: joinCpct(['cpct-hin-02', 'cpct-hin-05', 'cpct-hin-10'],
+      'कंप्यूटर दक्षता केवल परीक्षा उत्तीर्ण करने का साधन नहीं, बल्कि रोजगार का स्थायी आधार है। बैंक, न्यायालय, विद्यालय और निजी संस्थान सभी जगह प्रशिक्षित संचालकों की मांग बढ़ रही है। अभ्यर्थी को टंकण के साथ-साथ पत्र लेखन, तालिका निर्माण और प्रस्तुति तैयार करने का भी अभ्यास करना चाहिए। निरंतर सीखने की प्रवृत्ति ही व्यक्ति को समय के साथ आगे बढ़ाती है और अवसरों के द्वार खोलती है।')
+  }
+];

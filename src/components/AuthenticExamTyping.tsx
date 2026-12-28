@@ -98,7 +98,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [wordLimit, setWordLimit] = useState<WordLimitOption>(() =>
     isUserPastedPassageId(initialPassageId)
       ? 'all'
-      : getRecommendedWordLimitForDuration(initialDuration)
+      : getRecommendedWordLimitForDuration(initialDuration, initialLanguage)
   );
   const [userPastedPassage, setUserPastedPassage] = useState<Passage | null>(() => {
     if (isUserPastedPassageId(initialPassageId)) {
@@ -219,7 +219,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       return;
     }
 
-    setWordLimit(getRecommendedWordLimitForDuration(initialDuration));
+    setWordLimit(getRecommendedWordLimitForDuration(initialDuration, initialLanguage));
     const customList = StorageService.getCustomPassages().filter((p) => p.language === initialLanguage);
     const allForLang = [...customList, ...PASSAGES_DATA.filter((p) => p.language === initialLanguage)];
     if (initialPassageId) {
@@ -280,17 +280,29 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           draft.wordLimit ||
             (isUserPastedPassageId(draft.passageId)
               ? 'all'
-              : getRecommendedWordLimitForDuration(draft.durationSeconds))
+              : getRecommendedWordLimitForDuration(draft.durationSeconds, draft.language))
         );
         setTypedText(draft.typedText);
-        setElapsedSeconds(draft.elapsedSeconds);
-        accumulatedElapsedRef.current = draft.elapsedSeconds;
+        // Official Exam mode: asli exam me timer rukta nahi. Refresh ke
+        // dauraan beeta samay bhi elapsed me judta hai (real-time clock),
+        // aur test paused nahi, chalta hua restore hota hai. Samay poora
+        // ho gaya ho to elapsed duration par cap hokar test finish hoga.
+        // Practice mode pehle jaisa paused restore hota hai (Resume button).
+        const isOfficialRestore = draft.scoringMode === 'exam' && !fromDashboard;
+        const awaySeconds = isOfficialRestore
+          ? Math.max(0, (Date.now() - (draft.savedAt || Date.now())) / 1000)
+          : 0;
+        const restoredElapsed = Math.min(
+          draft.durationSeconds,
+          draft.elapsedSeconds + awaySeconds
+        );
+        setElapsedSeconds(restoredElapsed);
+        accumulatedElapsedRef.current = restoredElapsed;
         startTimeRef.current = null;
         setBackspaceCount(draft.backspaceCount || 0);
         setKeystrokesCount(draft.keystrokesCount ?? draft.typedText.length);
-        // MUST be both active and paused so the Resume button is visible and functional
         setIsActive(true);
-        setIsPaused(true);
+        setIsPaused(!isOfficialRestore);
         if (inputRef.current) {
           inputRef.current.value = draft.typedText;
         }
@@ -1347,6 +1359,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <option value="200">200w</option>
             <option value="300">300w</option>
             <option value="420">420w</option>
+            <option value="450">450w (Hindi 15m)</option>
+            <option value="650">650w (English 15m)</option>
             <option value="all">All</option>
           </select>
 
@@ -1568,7 +1582,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 const nextDuration = Number(e.target.value);
                 setDurationSeconds(nextDuration);
                 if (!isUserPastedPassageId(activePassage.id)) {
-                  setWordLimit(getRecommendedWordLimitForDuration(nextDuration));
+                  setWordLimit(getRecommendedWordLimitForDuration(nextDuration, language));
                 }
                 handleReset();
               }}

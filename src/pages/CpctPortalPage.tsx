@@ -62,8 +62,8 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
 
   // Aaj ka free CPCT passage (roz date ke hisaab se badalta hai, free pool se)
   const todayStr = getTodayDateString();
-  const dailyHindiPassage = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'hindi', todayStr, 'cpct');
-  const dailyEnglishPassage = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'english', todayStr, 'cpct');
+  const dailyHindiPassage = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'hindi', todayStr, 'cpct', 500, 400);
+  const dailyEnglishPassage = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'english', todayStr, 'cpct', 750, 600);
 
   const cpctInfo = EXAMS_DATA['cpct'];
   const cpctPassages = PASSAGES_DATA.filter(

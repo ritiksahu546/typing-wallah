@@ -240,12 +240,22 @@ export function getDailyFreePassage<T extends DailyFreePassageCandidate>(
   language: Language,
   dateStr: string = getTodayDateString(),
   examId?: ExamId,
-  maxWords?: number
+  maxWords?: number,
+  minWords?: number
 ): T | null {
   let freePool = passages.filter((p) => p.language === language && !p.isPro);
-  if (maxWords) {
-    const sized = freePool.filter((p) => p.wordCount <= maxWords);
-    if (sized.length >= 7) freePool = sized;
+  if (maxWords || minWords) {
+    // Sized pool (e.g. CPCT 15-min exact: English 600-750, Hindi 400-500).
+    // Prefer exam-tagged passages inside the size band; fall back to any
+    // free passage in band, then to the full pool if the band is empty.
+    const inBand = (p: T) =>
+      (!maxWords || p.wordCount <= maxWords) && (!minWords || p.wordCount >= minWords);
+    const examSized = examId
+      ? freePool.filter((p) => inBand(p) && (p.examId === examId || p.targetExams?.includes(examId)))
+      : [];
+    const sized = freePool.filter(inBand);
+    if (examSized.length > 0) freePool = examSized;
+    else if (sized.length >= 7 || (minWords && sized.length > 0)) freePool = sized;
   }
   if (freePool.length === 0) return null;
   const examPool = examId
