@@ -2795,5 +2795,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 279,
     "isPro": false
+  },
+  {
+    "id": "new-zealand-admin-eng-01",
+    "title": "Public Service Administration in Aotearoa",
+    "language": "english",
+    "examId": "new-zealand-public-service-admin",
+    "targetExams": [
+      "new-zealand-public-service-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 240,
+    "isPro": false
+  },
+  {
+    "id": "new-zealand-admin-eng-02",
+    "title": "Records and Registers in a Council Office",
+    "language": "english",
+    "examId": "new-zealand-public-service-admin",
+    "targetExams": [
+      "new-zealand-public-service-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Records Management",
+    "wordCount": 244,
+    "isPro": false
+  },
+  {
+    "id": "new-zealand-admin-eng-03",
+    "title": "Five Minutes at Forty Words in New Zealand",
+    "language": "english",
+    "examId": "new-zealand-public-service-admin",
+    "targetExams": [
+      "new-zealand-public-service-admin"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 238,
+    "isPro": false
+  },
+  {
+    "id": "new-zealand-medical-eng-01",
+    "title": "Medical Secretary Work in Health New Zealand",
+    "language": "english",
+    "examId": "new-zealand-health-medical-secretary",
+    "targetExams": [
+      "new-zealand-health-medical-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Administration",
+    "wordCount": 304,
+    "isPro": false
+  },
+  {
+    "id": "new-zealand-medical-eng-02",
+    "title": "Transcription Accuracy Under Deadline",
+    "language": "english",
+    "examId": "new-zealand-health-medical-secretary",
+    "targetExams": [
+      "new-zealand-health-medical-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Administration",
+    "wordCount": 270,
+    "isPro": false
+  },
+  {
+    "id": "new-zealand-medical-eng-03",
+    "title": "Five Minutes at Fifty Words in a Hospital Office",
+    "language": "english",
+    "examId": "new-zealand-health-medical-secretary",
+    "targetExams": [
+      "new-zealand-health-medical-secretary"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 300,
+    "isPro": false
   }
 ];

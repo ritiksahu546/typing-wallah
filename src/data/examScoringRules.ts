@@ -707,8 +707,43 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-set audio typing commonly 50-60+ WPM; no national exam; verify your specification.',
     qualifyingSource: 'site_standard'
+  },
+  'new-zealand-public-service-admin': {
+    examId: 'new-zealand-public-service-admin',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'NZ Government Jobs position descriptions (no national typing test) — verify your position description',
+    sourceReference: 'No national typing test; ministries, Crown entities, councils and Health New Zealand recruit separately and any skills test is stated in the position description, admin employers commonly look for 40-55 WPM where typing is checked; practice benchmark here is 40 WPM English at 95 percent accuracy over 5 minutes (te reo Maori planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; registers and letters must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); reference numbers and dates count strictly in real records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No national typing test; verify the requirement in your position description on NZ Government Jobs.',
+    qualifyingSource: 'site_standard'
+  },
+  'new-zealand-health-medical-secretary': {
+    examId: 'new-zealand-health-medical-secretary',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Health New Zealand (Te Whatu Ora) position descriptions (employer-set, no national exam) — verify your position description',
+    sourceReference: 'Advert-printed examples: 50 WPM or more essential for Clinical Administration Support at Nelson Hospital, at least 60 WPM at 95 percent accuracy for Medical Secretary at Palmerston North Hospital; practice benchmark here is 50 WPM English copy typing at 95 percent accuracy over 5 minutes (audio practice planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; medicine names, dates and record numbers must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); names, dates and figures count strictly in real medical records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 50 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-set, advert-printed 50-60 WPM examples; no national exam; verify your position description.',
+    qualifyingSource: 'site_standard'
   }
 };
+
 
 
 

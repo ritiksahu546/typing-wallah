@@ -1940,7 +1940,95 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with the HSE?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official job specification.' }
     ],
     relatedExams: ['ireland-public-service-clerical', 'uk-nhs-medical-secretary', 'australia-court-transcription']
+  },
+  'new-zealand-public-service-admin': {
+    id: 'new-zealand-public-service-admin',
+    name: 'New Zealand Public Service Admin',
+    fullName: 'New Zealand Public Service Administrator Typing Practice',
+    shortTag: 'NZ Admin',
+    slug: 'new-zealand-public-service-admin',
+    conductedBy: 'Ministries, Crown entities, councils and Health New Zealand recruit separately; roles advertised on NZ Government Jobs (jobs.govt.nz)',
+    category: 'international',
+    state: 'New Zealand',
+    posts: ['Administrator', 'Office Support', 'Team Support', 'Council Admin Officer'],
+    typingRequired: true,
+    skillTestType: 'No National Typing Test, Agency and Recruiter Set (5-Minute Practice Format)',
+    overview:
+      'Fifteenth international country on TypingWallah. Honest pattern first: New Zealand has no national typing test. Ministries, Crown entities, councils and Te Whatu Ora (Health New Zealand) recruit for themselves, public sector roles appear on NZ Government Jobs, and any skills test is stated in the position description for the exact role, so that document is always the authority. Recruitment agencies commonly run a short online typing and data entry exercise for shortlisted applicants. The daily admin work still rewards a fast accurate keyboard: drafting letters, updating registers, organising meetings, processing applications, and answering public enquiries. Where New Zealand admin and office support employers do check typing, expectations commonly sit between forty and fifty five words per minute. Practice here uses a five minute English format against a forty words per minute benchmark with ninety five percent accuracy, with New Zealand English spelling in the passages. Te reo Maori practice is planned later and is never claimed here; English copy practice is live now. Always verify the requirement and closing date in your official position description on NZ Government Jobs.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No national typing test; each agency sets its own requirement in the position description, admin employers commonly look for 40-55 WPM where typing is checked; practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Public Service Administration, Records and Correspondence (original practice passages, New Zealand English spelling)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.jobs.govt.nz',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No national typing test; each agency sets its own requirement',
+      'Position description on NZ Government Jobs is the authority for your role',
+      'Admin and office support employers commonly look for 40 to 55 WPM where typing is checked',
+      'English 5-minute practice at the 40 WPM benchmark is live here; te reo Maori is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; registers and letters must be exact.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify the requirement and closing date in your official position description.'
+    ],
+    faqs: [
+      { question: 'Is there a New Zealand public service typing test?', answer: 'There is no national typing test. Each ministry, Crown entity, council and health entity recruits separately, and any skills test is stated in the position description on NZ Government Jobs. Recruitment agencies commonly run a short online typing and data entry exercise for shortlisted applicants.' },
+      { question: 'What typing speed do New Zealand admin jobs expect?', answer: 'Where typing is checked, admin and office support employers commonly look for around forty to fifty five words per minute. Practice here uses forty words per minute at ninety five percent accuracy as the benchmark, with training a little faster for margin.' },
+      { question: 'Is te reo Maori typing available here?', answer: 'Not yet. English copy practice with New Zealand English spelling is live now; te reo Maori practice is planned as a later phase, so no claim is made for it here.' },
+      { question: 'Is TypingWallah affiliated with the New Zealand Government?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official position description on NZ Government Jobs.' }
+    ],
+    relatedExams: ['new-zealand-health-medical-secretary', 'australia-aps-admin', 'ireland-public-service-clerical']
+  },
+  'new-zealand-health-medical-secretary': {
+    id: 'new-zealand-health-medical-secretary',
+    name: 'New Zealand Health Medical Secretary',
+    fullName: 'New Zealand Health Medical Secretary and Transcriptionist Typing Practice',
+    shortTag: 'NZ Medical Secretary',
+    slug: 'new-zealand-health-medical-secretary',
+    conductedBy: 'Health New Zealand (Te Whatu Ora) hospitals and health employers; each position description sets its own expectation',
+    category: 'international',
+    state: 'New Zealand',
+    posts: ['Medical Secretary', 'Clinical Administration Support', 'Transcriptionist', 'Clinic Secretary'],
+    typingRequired: true,
+    skillTestType: 'Employer-Set Typing, Advert-Printed 50-60 WPM Examples (5-Minute Copy Practice Format)',
+    overview:
+      'Fifteenth international country on TypingWallah, second New Zealand profile. Health New Zealand medical secretary and clinical administration employers print real typing expectations in their position descriptions. A Clinical Administration Support role at Nelson Hospital called a typing speed of fifty words per minute or more essential, with a computer skills assessment for preferred applicants. A Medical Secretary position description at Palmerston North Hospital asked for proven keyboard skills of at least sixty words per minute with ninety five percent accuracy, or the ability to reach that standard within three months. There is no national medical secretary typing examination in New Zealand, and each hospital or health employer sets its own expectation, so the position description for your exact role is the authority. Accuracy carries real weight: a wrong medicine name, a transposed date, or a letter sent to the wrong address can harm a patient journey. Practice here uses a five minute English copy format against a fifty words per minute benchmark with ninety five percent accuracy, the lower printed example, and training toward fifty five builds a margin for dense terminology. Audio practice is planned as a later phase and is never claimed as live today; copy practice builds the keyboard half of the skill now. An online practice score is preparation only, not an employer certificate. Always verify the requirement in the official position description for your exact role.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'No national exam; advert-printed examples include 50 WPM or more essential (Nelson Hospital) and at least 60 WPM at 95 percent accuracy (Palmerston North Hospital); practice benchmark here is 50 WPM copy typing at 95 percent accuracy, audio planned later',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 50 WPM benchmark)',
+    passageType: 'Medical Clinic Letters and Transcription (original practice passages, New Zealand English spelling)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.jobs.govt.nz',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No national typing exam; each employer sets its own expectation',
+      'Advert-printed examples: 50 WPM or more essential, and at least 60 WPM at 95 percent accuracy',
+      'Medicine names, dates, record numbers and addresses must be exact',
+      'English 5-minute copy practice at the 50 WPM benchmark is live here; audio practice is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean words.',
+      'Keep accuracy at ninety five percent or better; names, dates and figures must match.',
+      'Aim for 55 clean WPM in practice so 50 stays safe with dense terminology.',
+      'Verify the requirement in the official position description for your exact role.'
+    ],
+    faqs: [
+      { question: 'What typing speed do New Zealand medical secretary jobs expect?', answer: 'Printed Health New Zealand examples include fifty words per minute or more as an essential skill for clinical administration support, and at least sixty words per minute with ninety five percent accuracy for a medical secretary role. Practice here uses fifty words per minute copy typing at ninety five percent accuracy as the floor benchmark.' },
+      { question: 'Is there one New Zealand medical secretary typing examination?', answer: 'No. There is no national typing examination for medical secretary roles; each hospital or health employer sets its own expectation in the position description. This page builds the real keyboard skill against the printed range.' },
+      { question: 'Is audio typing practice available here?', answer: 'Not yet. Copy practice is live now and builds speed and accuracy on medical vocabulary; audio practice is planned as a later phase, so no claim is made for it here.' },
+      { question: 'Is TypingWallah affiliated with Health New Zealand?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official position description on NZ Government Jobs.' }
+    ],
+    relatedExams: ['new-zealand-public-service-admin', 'uk-nhs-medical-secretary', 'ireland-hse-medical-legal-secretary']
   }
 };
-
-

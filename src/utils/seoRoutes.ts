@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (37 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (39 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 22 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 24 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -537,6 +537,10 @@ export function buildExamSeoDescription(examId: ExamId): string {
                                       ? 'employer-expected 35-50 WPM benchmark, free practice scoring (no national typing standard; verify your publicjobs booklet)'
                                       : exam.id === 'ireland-hse-medical-legal-secretary'
                                         ? 'employer-expected 50-60+ WPM audio typing benchmark, free copy practice scoring (no national exam)'
+                                        : exam.id === 'new-zealand-public-service-admin'
+                                          ? 'employer-expected 40-55 WPM benchmark, free practice scoring (no national typing test; verify your position description)'
+                                          : exam.id === 'new-zealand-health-medical-secretary'
+                                            ? 'advert-printed 50-60 WPM benchmark, free copy practice scoring (no national exam; verify your position description)'
         : exam.allowedErrorPercent !== undefined
           ? `${exam.allowedErrorPercent}% error limit, and official scoring`
           : 'exam-pattern scoring and free practice';
