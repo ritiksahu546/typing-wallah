@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 47 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 49 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -66,7 +66,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'france-adjoint-administratif': 'France Adjoint Administratif (Concours Bureautique): no published typing speed, territorial épreuve pratique de bureautique 15 minutes coefficient 1 checking word processing, spreadsheet and IT; practice benchmark 40 WPM French at 95 percent accuracy, AZERTY recommended',
   'france-greffier-secretariat': 'France Greffier / Secrétariat (Employer-Set): no single national exam, secretarial employers commonly expect 45-60 WPM accuracy first; practice benchmark 50 WPM French copy typing at 95 percent accuracy, AZERTY recommended',
   'japan-nihongo-wapro-kentei': 'Japan Nihongo Wapro Kentei (Official): 10-minute speed test counted in Japanese characters, Grade 2 = 500 characters with 3 deducted per mistake, plus 20-minute document-making test; practice benchmark Grade 2 (50 characters a minute, 10 WPM equivalent), spaced-phrase passages',
-  'japan-bunsho-nyuryoku-speed': 'Japan Bunsho Nyuryoku Speed (Official): 10-minute pure input test certified by net characters, Grade 2 = 600 net characters with 1 deducted per error; practice benchmark Grade 2 (60 characters a minute, 12 WPM equivalent), spaced-phrase passages'
+  'japan-bunsho-nyuryoku-speed': 'Japan Bunsho Nyuryoku Speed (Official): 10-minute pure input test certified by net characters, Grade 2 = 600 net characters with 1 deducted per error; practice benchmark Grade 2 (60 characters a minute, 12 WPM equivalent), spaced-phrase passages',
+  'korea-word-processor': 'Korea Word Processor 워드프로세서 (KCCI): written 60 questions/60 minutes plus practical document editing 30 minutes at 80 points, no published keystroke cutoff; practice benchmark 350 keystrokes a minute (타수, about 140 Hangul syllables a minute, 35 WPM equivalent), Dubeolsik layout',
+  'korea-itq-hangul': 'Korea ITQ Hangul (KPC): practical-only subjects scored out of 500, Grade A from 400, no published keystroke cutoff; practice benchmark 400 keystrokes a minute (타수, about 160 Hangul syllables a minute, 40 WPM equivalent), Dubeolsik layout'
 };
 
 export interface DetailedMistakes {
@@ -1327,6 +1329,40 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Grade 2 pace met! Net ${Math.round(charsPerMinute)} Japanese characters a minute reaches the Japan ${isBunsho ? 'Bunsho Nyuryoku Speed' : 'Nihongo Wapro Kentei'} Grade 2 standard (${reqCharsPerMinute * 10} characters in 10 minutes). Verify the current syllabus with the Japan Testing Association.`
         : `Net ${Math.round(charsPerMinute)} Japanese characters a minute is below the Grade 2 standard of ${reqCharsPerMinute} characters a minute (${reqCharsPerMinute * 10} in 10 minutes). Train full 10-minute Japanese passages and verify the current syllabus.`;
+      break;
+    }
+
+    case 'korea-word-processor':
+    case 'korea-itq-hangul': {
+      // Korea counts keystrokes per minute (타수), not words.
+      // Neither the KCCI Word Processor qualification nor KPC
+      // ITQ publishes a keystroke cutoff, so these are honest
+      // practice benchmarks: 350타/min safe pace for the
+      // 30-minute Word Processor practical, 400타/min office
+      // pace for ITQ. Keystrokes are estimated as Hangul
+      // syllables typed times 2.48 (average Dubeolsik
+      // keystrokes per syllable), spaces excluded, with
+      // incorrect syllables deducted first.
+      const isItq = examId === 'korea-itq-hangul';
+      const reqKeystrokesPerMinute = isItq ? 400 : 350;
+      const reqAccuracy = 95;
+      scoringFormulaName = isItq
+        ? 'Korea ITQ Hangul (400 Keystrokes a Minute Practice Benchmark, No Published Official Cutoff)'
+        : 'Korea Word Processor 워드프로세서 (350 Keystrokes a Minute Practice Benchmark, No Published Official Cutoff)';
+      targetSpeed = reqKeystrokesPerMinute / 10;
+      const typedSyllables = normTyped.replace(/\s/g, '').length;
+      const netSyllables = Math.max(0, typedSyllables - incorrectChars);
+      const keystrokesPerMinute = canScoreSpeed
+        ? (netSyllables * 2.48) / safeElapsedMinutes
+        : 0;
+      netWpm = Math.round(keystrokesPerMinute / 10);
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified =
+        keystrokesPerMinute >= reqKeystrokesPerMinute &&
+        accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Estimated ${Math.round(keystrokesPerMinute)} keystrokes a minute (타수) at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Korea ${isItq ? 'ITQ Hangul' : 'Word Processor'} practice benchmark (${reqKeystrokesPerMinute}타/min). Neither exam publishes an official keystroke cutoff; verify the current syllabus.`
+        : `Estimated ${Math.round(keystrokesPerMinute)} keystrokes a minute (타수) at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqKeystrokesPerMinute}타/min at ${reqAccuracy} percent accuracy. Train full 5-minute Korean passages on the Dubeolsik layout.`;
       break;
     }
 

@@ -878,6 +878,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'official',
     qualifyingSummary: 'Official Grade 2 standard 600 net characters in 10 minutes; verify the current syllabus.',
     qualifyingSource: 'official'
+  },
+  'korea-word-processor': {
+    examId: 'korea-word-processor',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Korea Chamber of Commerce and Industry Word Processor syllabus — verify the current syllabus',
+    sourceReference: 'National technical qualification: written 60 questions in 60 minutes (40 or more per subject, average 60 or more), practical one document edited in 30 minutes in Hangul or MS Word at 80 points or more; no published keystroke (타수) cutoff, practice benchmark here 350 keystrokes a minute',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; in the real practical, accuracy and document functions together decide the 80-point pass.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No official keystroke penalty is published; practice here requires 95 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong phrases as mistake words; numbers and proper nouns count strictly in office documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Practice benchmark 350 keystrokes a minute (타수, about 140 Hangul syllables a minute, shown as 35 WPM equivalent); keystrokes estimated as syllables typed times 2.48.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No published official keystroke cutoff; 350타/min is a safe-pace practice benchmark, verify the current syllabus.',
+    qualifyingSource: 'site_standard'
+  },
+  'korea-itq-hangul': {
+    examId: 'korea-itq-hangul',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Korea Productivity Center ITQ syllabus — verify the current syllabus',
+    sourceReference: 'Practical-only nationally recognised private certification: each subject scored out of 500, Grade C from 200, Grade B from 300, Grade A from 400, OA Master for Grade A in three subjects; no published keystroke (타수) cutoff, practice benchmark here 400 keystrokes a minute',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; in the real practical, document functions and finishing in time decide the grade.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No official keystroke penalty is published; practice here requires 95 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong phrases as mistake words; numbers and proper nouns count strictly in office documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Practice benchmark 400 keystrokes a minute (타수, about 160 Hangul syllables a minute, shown as 40 WPM equivalent); keystrokes estimated as syllables typed times 2.48.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No published official keystroke cutoff; 400타/min is a site-standard practice benchmark, verify the current syllabus.',
+    qualifyingSource: 'site_standard'
   }
 
 

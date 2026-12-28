@@ -66,7 +66,9 @@ export type ExamId =
   | 'france-adjoint-administratif'
   | 'france-greffier-secretariat'
   | 'japan-nihongo-wapro-kentei'
-  | 'japan-bunsho-nyuryoku-speed';
+  | 'japan-bunsho-nyuryoku-speed'
+  | 'korea-word-processor'
+  | 'korea-itq-hangul';
 
 export interface ExamInfo {
   id: ExamId;

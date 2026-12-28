@@ -3185,5 +3185,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 176,
     "isPro": false
+  },
+  {
+    "id": "korea-word-processor-kor-01",
+    "title": "워드프로세서 자격시험의 구성과 합격 기준",
+    "language": "english",
+    "examId": "korea-word-processor",
+    "targetExams": [
+      "korea-word-processor"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 245,
+    "isPro": false
+  },
+  {
+    "id": "korea-word-processor-kor-02",
+    "title": "공문서 작성과 두벌식 자판 연습",
+    "language": "english",
+    "examId": "korea-word-processor",
+    "targetExams": [
+      "korea-word-processor"
+    ],
+    "category": "Syllabus",
+    "domain": "Business Documents",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "korea-word-processor-kor-03",
+    "title": "분당 삼백오십 타를 목표로 하는 연습",
+    "language": "english",
+    "examId": "korea-word-processor",
+    "targetExams": [
+      "korea-word-processor"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 251,
+    "isPro": false
+  },
+  {
+    "id": "korea-itq-hangul-kor-01",
+    "title": "ITQ 한글 자격과 등급 기준",
+    "language": "english",
+    "examId": "korea-itq-hangul",
+    "targetExams": [
+      "korea-itq-hangul"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 242,
+    "isPro": false
+  },
+  {
+    "id": "korea-itq-hangul-kor-02",
+    "title": "사무 문서와 숫자의 정확성",
+    "language": "english",
+    "examId": "korea-itq-hangul",
+    "targetExams": [
+      "korea-itq-hangul"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry",
+    "wordCount": 248,
+    "isPro": false
+  },
+  {
+    "id": "korea-itq-hangul-kor-03",
+    "title": "분당 사백 타를 목표로 하는 연습",
+    "language": "english",
+    "examId": "korea-itq-hangul",
+    "targetExams": [
+      "korea-itq-hangul"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 245,
+    "isPro": false
   }
 ];

@@ -2391,7 +2391,95 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with the Japan Testing Association?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the syllabus, dates and fees with the Japan Testing Association.' }
     ],
     relatedExams: ['japan-nihongo-wapro-kentei', 'france-greffier-secretariat', 'germany-justiz-schreibkraft']
+  },
+  'korea-word-processor': {
+    id: 'korea-word-processor',
+    name: 'Korea Word Processor (워드프로세서)',
+    fullName: 'Korea Word Processor National Qualification Practice (350 Keystrokes a Minute Benchmark)',
+    shortTag: 'Korea Word Processor',
+    slug: 'korea-word-processor',
+    conductedBy: 'Korea Chamber of Commerce and Industry (대한상공회의소, KCCI)',
+    category: 'international',
+    state: 'Korea',
+    posts: ['Office administration (사무직)', 'Public institution clerk', 'Data entry operator', 'Secretary'],
+    typingRequired: true,
+    skillTestType: 'Written 60 Questions in 60 Minutes + Practical Document Editing 30 Minutes, 80 Points to Pass (No Published Keystroke Cutoff)',
+    overview:
+      'Twentieth international country on TypingWallah, and Korea counts typing in keystrokes per minute (타수), not words: one Hangul syllable takes two to four keystrokes on the standard Dubeolsik (두벌식) layout, about 2.48 on average. The Word Processor (워드프로세서) is a single-grade national technical qualification run by the Korea Chamber of Commerce and Industry. The written test has 60 questions in 60 minutes across word-processing terms and functions, PC operating systems, and computers and information use, passing at 40 or more in each subject with an average of 60 or more. The practical test edits one given document in 30 minutes in Hangul or MS Word and passes at 80 points or more. There is no published keystroke (타수) cutoff: finishing the document inside the time is the real test, so practice here targets a safe pace of 350 keystrokes a minute, about 140 Hangul syllables a minute, with original Korean passages. That benchmark is a practice expectation, not an official rule. Type with a Korean IME on the Dubeolsik layout and always verify the current syllabus, dates and fees with the Korea Chamber of Commerce and Industry.',
+    qualifyingEnglishWpm: 35,
+    durationMinutes: 5,
+    accuracyRequirement: 'No published official keystroke cutoff; practical pass is 80 points for one document edited in 30 minutes. Practice benchmark here is 350 keystrokes a minute (타수) at 95 percent accuracy, shown as 35 WPM equivalent',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Official: written 40 per subject and 60 average, practical document editing 80 points in 30 minutes, no published keystroke cutoff; practice evaluation here estimates keystrokes as Hangul syllables typed times 2.48 against the 350타/min benchmark',
+    passageType: 'Official documents and office Korean (original Korean practice passages, Dubeolsik layout)',
+    freeOrPro: 'free',
+    officialSource: 'https://license.korcham.net',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Written test: 60 questions in 60 minutes, 40 or more in each subject and average 60 or more to pass',
+      'Practical test: edit one document in 30 minutes in Hangul or MS Word, 80 points or more to pass',
+      'No published keystroke (타수) cutoff; finishing the document in time is the real test',
+      'Korean practice at a safe-pace 350 keystrokes a minute benchmark is live here; Dubeolsik (두벌식) layout with a Korean IME'
+    ],
+    instructions: [
+      'Practise the full five minutes; 350 keystrokes a minute is about 140 Hangul syllables a minute.',
+      'Use a Korean IME on the standard Dubeolsik (두벌식) layout and type the spaces between phrases as shown.',
+      'Keep mistakes low; editing speed and document functions matter together in the real practical test.',
+      'Verify the current syllabus, dates and fees with the Korea Chamber of Commerce and Industry before applying.'
+    ],
+    faqs: [
+      { question: 'What is the Korea Word Processor typing standard?', answer: 'There is no published keystroke (타수) cutoff. The written test is 60 questions in 60 minutes, passing at 40 or more in each subject with an average of 60 or more, and the practical test edits one document in 30 minutes in Hangul or MS Word, passing at 80 points or more. Finishing the document inside the time is the real test.' },
+      { question: 'Why is Korean typing counted in keystrokes (타수)?', answer: 'One Hangul syllable takes two to four keystrokes on the standard Dubeolsik layout, about 2.48 on average, so Korea measures keystrokes per minute rather than finished syllables or words. This simulator estimates your keystrokes as syllables typed times 2.48.' },
+      { question: 'Why does the benchmark show 35 WPM?', answer: '350 keystrokes a minute is about 140 Hangul syllables a minute, shown here as a 35 WPM equivalent for comparison with other exams. The keystroke pace is the figure that matters, and it is a practice benchmark, not an official cutoff.' },
+      { question: 'Is TypingWallah affiliated with the Korea Chamber of Commerce and Industry?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the syllabus, dates and fees with the Korea Chamber of Commerce and Industry.' }
+    ],
+    relatedExams: ['korea-itq-hangul', 'japan-nihongo-wapro-kentei', 'germany-ihk-tastschreiben']
+  },
+  'korea-itq-hangul': {
+    id: 'korea-itq-hangul',
+    name: 'Korea ITQ Hangul (ITQ 한글)',
+    fullName: 'Korea ITQ Hangul Office Certification Practice (400 Keystrokes a Minute Benchmark)',
+    shortTag: 'Korea ITQ',
+    slug: 'korea-itq-hangul',
+    conductedBy: 'Korea Productivity Center (한국생산성본부, KPC)',
+    category: 'international',
+    state: 'Korea',
+    posts: ['Office administration (사무직)', 'Public enterprise clerk', 'Data entry operator', 'OA Master candidate'],
+    typingRequired: true,
+    skillTestType: 'Practical-Only Certification, Each Subject Scored out of 500, Grade A from 400 (No Published Keystroke Cutoff)',
+    overview:
+      'Twentieth international country on TypingWallah, second Korea profile. ITQ (Information Technology Qualification) run by the Korea Productivity Center is a practical-only, nationally recognised private certification of office software skills, with subjects including Hangul, Excel and PowerPoint. Each subject is scored out of 500: Grade C from 200 points, Grade B from 300 and Grade A from 400, and Grade A in three subjects earns the OA Master certification. The Hangul subject tests document writing with styles, tables and charts, formulas and drawing tools inside a time limit. There is no published keystroke (타수) cutoff, so practice here targets 400 keystrokes a minute, about 160 Hangul syllables a minute, with original Korean passages including numbers and proper nouns. That benchmark is a site standard for comfortable office pace, not an official rule. Korea counts typing in keystrokes per minute because one Hangul syllable takes about 2.48 keystrokes on the standard Dubeolsik (두벌식) layout. Type with a Korean IME and always verify the current syllabus, dates and fees with the Korea Productivity Center.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No published official keystroke cutoff; ITQ grades are points out of 500 (Grade C 200, Grade B 300, Grade A 400). Practice benchmark here is 400 keystrokes a minute (타수) at 95 percent accuracy, shown as 40 WPM equivalent',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Official: practical-only subjects scored out of 500, Grade A from 400, no published keystroke cutoff; practice evaluation here estimates keystrokes as Hangul syllables typed times 2.48 against the 400타/min benchmark',
+    passageType: 'Office documents, numbers and proper nouns (original Korean practice passages, Dubeolsik layout)',
+    freeOrPro: 'free',
+    officialSource: 'https://license.kpc.or.kr',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Practical-only certification; subjects include Hangul, Excel and PowerPoint, each scored out of 500',
+      'Grade C from 200 points, Grade B from 300, Grade A from 400; Grade A in three subjects earns OA Master',
+      'No published keystroke (타수) cutoff; document functions and finishing in time decide the grade',
+      'Korean practice at a 400 keystrokes a minute benchmark is live here; Dubeolsik (두벌식) layout with a Korean IME'
+    ],
+    instructions: [
+      'Practise the full five minutes; 400 keystrokes a minute is about 160 Hangul syllables a minute.',
+      'Use a Korean IME on the standard Dubeolsik (두벌식) layout and type the spaces between phrases as shown.',
+      'Keep mistakes low; numbers and proper nouns count strictly in office documents.',
+      'Verify the current syllabus, dates and fees with the Korea Productivity Center before applying.'
+    ],
+    faqs: [
+      { question: 'What is the Korea ITQ Hangul standard?', answer: 'ITQ is practical-only and each subject is scored out of 500: Grade C from 200 points, Grade B from 300 and Grade A from 400, with OA Master for Grade A in three subjects. There is no published keystroke (타수) cutoff; document functions and finishing inside the time decide the grade.' },
+      { question: 'How is ITQ different from the Word Processor qualification?', answer: 'The Word Processor (워드프로세서) is a national technical qualification from the Korea Chamber of Commerce and Industry with a written test plus a 30-minute practical. ITQ from the Korea Productivity Center is practical-only across several office subjects and is graded A, B or C by points.' },
+      { question: 'Why does the benchmark show 40 WPM?', answer: '400 keystrokes a minute is about 160 Hangul syllables a minute, shown here as a 40 WPM equivalent for comparison with other exams. The keystroke pace is the figure that matters, and it is a practice benchmark, not an official cutoff.' },
+      { question: 'Is TypingWallah affiliated with the Korea Productivity Center?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the syllabus, dates and fees with the Korea Productivity Center.' }
+    ],
+    relatedExams: ['korea-word-processor', 'japan-bunsho-nyuryoku-speed', 'france-greffier-secretariat']
   }
-
-
 };
