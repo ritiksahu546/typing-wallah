@@ -810,6 +810,42 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     qualifyingSummary: 'Employer-expected 250-350 Anschläge/min; no single national exam; verify your Ausschreibung.',
     qualifyingSource: 'site_standard'
   }
+  ,
+  'france-adjoint-administratif': {
+    examId: 'france-adjoint-administratif',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Centres de gestion and ministries (no published typing speed) — verify your avis de concours',
+    sourceReference: 'France publishes no typing speed for the adjoint administratif concours; the territorial épreuve pratique de bureautique runs 15 minutes at coefficient 1 and checks word processing, spreadsheets and information technology, with no words per minute figure in its published definition; practice benchmark here is 40 WPM French at 95 percent accuracy over 5 minutes, AZERTY recommended',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; accents, capitals and dossier references must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation, accent and punctuation slips count as half mistakes in this simulator (site standard); French accents count strictly in real documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No published typing speed; verify the épreuves in your avis de concours.',
+    qualifyingSource: 'site_standard'
+  },
+  'france-greffier-secretariat': {
+    examId: 'france-greffier-secretariat',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Ministère de la Justice, juridictions, hôpitaux and cabinets (employer-set, no single national exam) — verify your avis or annonce',
+    sourceReference: 'Secretarial employers commonly expect 45-60 WPM, court and medical secretarial work at the accuracy-first end; practice benchmark here is 50 WPM French copy typing at 95 percent accuracy over 5 minutes, AZERTY recommended',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; names, dates, dossier references and deadlines must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation, accent and punctuation slips count as half mistakes in this simulator (site standard); names, dates and figures count strictly in real court and medical documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 50 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-expected 45-60 WPM; no single national exam; verify your avis or annonce.',
+    qualifyingSource: 'site_standard'
+  }
+
 };
 
 

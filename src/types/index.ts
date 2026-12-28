@@ -62,7 +62,9 @@ export type ExamId =
   | 'saudi-admin-data-entry'
   | 'saudi-bilingual-secretary-document-controller'
   | 'germany-ihk-tastschreiben'
-  | 'germany-justiz-schreibkraft';
+  | 'germany-justiz-schreibkraft'
+  | 'france-adjoint-administratif'
+  | 'france-greffier-secretariat';
 
 export interface ExamInfo {
   id: ExamId;

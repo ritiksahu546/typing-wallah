@@ -3029,5 +3029,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 270,
     "isPro": false
+  },
+  {
+    "id": "france-adjoint-fra-01",
+    "title": "Adjoint administratif et épreuve de bureautique en France",
+    "language": "english",
+    "examId": "france-adjoint-administratif",
+    "targetExams": [
+      "france-adjoint-administratif"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "france-adjoint-fra-02",
+    "title": "Le courrier administratif et la précision des accents",
+    "language": "english",
+    "examId": "france-adjoint-administratif",
+    "targetExams": [
+      "france-adjoint-administratif"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Pattern",
+    "wordCount": 238,
+    "isPro": false
+  },
+  {
+    "id": "france-adjoint-fra-03",
+    "title": "Cinq minutes d’entraînement pour le concours",
+    "language": "english",
+    "examId": "france-adjoint-administratif",
+    "targetExams": [
+      "france-adjoint-administratif"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "france-greffier-fra-01",
+    "title": "Greffier et secrétariat judiciaire en France",
+    "language": "english",
+    "examId": "france-greffier-secretariat",
+    "targetExams": [
+      "france-greffier-secretariat"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 276,
+    "isPro": false
+  },
+  {
+    "id": "france-greffier-fra-02",
+    "title": "Délais, dossiers et secrétariat médical",
+    "language": "english",
+    "examId": "france-greffier-secretariat",
+    "targetExams": [
+      "france-greffier-secretariat"
+    ],
+    "category": "Syllabus",
+    "domain": "Legal & Medical Office",
+    "wordCount": 271,
+    "isPro": false
+  },
+  {
+    "id": "france-greffier-fra-03",
+    "title": "Cinq minutes à cinquante mots pour le greffe",
+    "language": "english",
+    "examId": "france-greffier-secretariat",
+    "targetExams": [
+      "france-greffier-secretariat"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 266,
+    "isPro": false
   }
 ];

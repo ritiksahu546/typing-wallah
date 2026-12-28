@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (43 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (45 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 28 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 30 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -491,6 +491,61 @@ export function buildExamSeoTitle(examId: ExamId): string {
   return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
 }
 
+const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
+  'usa-federal-clerk':
+    'OPM standard with three or fewer errors, and official scoring',
+  'usa-california':
+    'CalHR proctored-certificate benchmark, free practice scoring',
+  'sri-lanka-stenographer':
+    'official gazette pattern (approx. 600 words, 40 percent pass mark), free practice scoring',
+  'canada-federal-secretary':
+    'Government of Canada secretary benchmark (max 5 percent errors), free practice scoring',
+  'uk-nhs-medical-secretary':
+    'trust-advertised 50-60 WPM benchmark, free practice scoring (no single national test)',
+  'uk-police-call-handler':
+    'force-published 26-35 WPM benchmark, free practice scoring (no single national test)',
+  'australia-aps-admin':
+    'agency-advertised 40-60 WPM benchmark, free practice scoring (no single national test)',
+  'australia-court-transcription':
+    'employer-published 50-80 WPM benchmark at 98 percent accuracy, free practice scoring (no single national test)',
+  'philippines-govt-clerk':
+    'agency-tested 30-40 WPM benchmark, free practice scoring (CSC exam itself has no typing module)',
+  'philippines-bpo':
+    'employer-screened 35-50 WPM benchmark, free practice scoring (no single industry standard)',
+  'uae-admin-document-controller':
+    'employer-tested 35-50 WPM benchmark, free practice scoring (no single national test, Arabic planned later)',
+  'malaysia-spa-pembantu-tadbir':
+    '30 WPM Bahasa Melayu + English benchmark, free practice scoring (SPA sets no typing speed to apply; JPA transcript 20 WPM, max 4% errors)',
+  'south-africa-dpsa-admin':
+    'advert-set 35-55 WPM benchmark, free practice scoring (no single national test; verify your DPSA circular)',
+  'south-africa-ocj-court-typist':
+    'advert-printed 35 WPM benchmark, free practice scoring (OCJ Typist, Grade 12; verify your circular)',
+  'singapore-public-service-admin':
+    'agency-set 40-50 WPM benchmark, free practice scoring (no centralised test; verify your Careers@Gov posting)',
+  'singapore-banking-customer-ops':
+    'employer-preferred 50-60 WPM benchmark, free practice scoring (no single industry exam)',
+  'ireland-public-service-clerical':
+    'employer-expected 35-50 WPM benchmark, free practice scoring (no national typing standard; verify your publicjobs booklet)',
+  'ireland-hse-medical-legal-secretary':
+    'employer-expected 50-60+ WPM audio typing benchmark, free copy practice scoring (no national exam)',
+  'new-zealand-public-service-admin':
+    'employer-expected 40-55 WPM benchmark, free practice scoring (no national typing test; verify your position description)',
+  'new-zealand-health-medical-secretary':
+    'advert-printed 50-60 WPM benchmark, free copy practice scoring (no national exam; verify your position description)',
+  'saudi-admin-data-entry':
+    'employer-expected 35-40 WPM benchmark, free practice scoring (no published national standard; verify your job advertisement)',
+  'saudi-bilingual-secretary-document-controller':
+    'employer-expected 40-50 WPM English benchmark, free copy practice scoring (no published national standard; Arabic planned later)',
+  'germany-ihk-tastschreiben':
+    'IHK 10-Minuten-Abschrift tradition, 200 Anschläge/min benchmark, free German copy practice scoring (no single national exam; verify your Prüfungsordnung)',
+  'germany-justiz-schreibkraft':
+    'employer-expected 250-350 Anschläge/min benchmark, free German copy practice scoring (no single national exam; verify your Ausschreibung)',
+  'france-adjoint-administratif':
+    'concours bureautique honesty, no published WPM, 40 WPM French practice benchmark (verify your avis de concours)',
+  'france-greffier-secretariat':
+    'employer-expected 50 WPM French benchmark, free copy practice scoring (no single national exam; verify your avis)'
+};
+
 export function buildExamSeoDescription(examId: ExamId): string {
   const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
   if (exam.id === 'cpct') {
@@ -501,57 +556,10 @@ export function buildExamSeoDescription(examId: ExamId): string {
   if (exam.qualifyingHindiWpm) speedParts.push(`${exam.id === 'nepal-lok-sewa' ? 'Devanagari (Nepali)' : 'Hindi'} ${exam.qualifyingHindiWpm} WPM`);
   const speedSummary = speedParts.length > 0 ? speedParts.join(' & ') : `${exam.durationMinutes}-minute skill test`;
   const errorSummary =
-    exam.id === 'usa-federal-clerk'
-      ? 'OPM standard with three or fewer errors, and official scoring'
-      : exam.id === 'usa-california'
-        ? 'CalHR proctored-certificate benchmark, free practice scoring'
-        : exam.id === 'sri-lanka-stenographer'
-          ? 'official gazette pattern (approx. 600 words, 40 percent pass mark), free practice scoring'
-          : exam.id === 'canada-federal-secretary'
-            ? 'Government of Canada secretary benchmark (max 5 percent errors), free practice scoring'
-            : exam.id === 'uk-nhs-medical-secretary'
-              ? 'trust-advertised 50-60 WPM benchmark, free practice scoring (no single national test)'
-              : exam.id === 'uk-police-call-handler'
-                ? 'force-published 26-35 WPM benchmark, free practice scoring (no single national test)'
-                : exam.id === 'australia-aps-admin'
-                  ? 'agency-advertised 40-60 WPM benchmark, free practice scoring (no single national test)'
-                  : exam.id === 'australia-court-transcription'
-                    ? 'employer-published 50-80 WPM benchmark at 98 percent accuracy, free practice scoring (no single national test)'
-                    : exam.id === 'philippines-govt-clerk'
-                      ? 'agency-tested 30-40 WPM benchmark, free practice scoring (CSC exam itself has no typing module)'
-                      : exam.id === 'philippines-bpo'
-                        ? 'employer-screened 35-50 WPM benchmark, free practice scoring (no single industry standard)'
-                        : exam.id === 'uae-admin-document-controller'
-                          ? 'employer-tested 35-50 WPM benchmark, free practice scoring (no single national test, Arabic planned later)'
-                          : exam.id === 'malaysia-spa-pembantu-tadbir'
-                            ? '30 WPM Bahasa Melayu + English benchmark, free practice scoring (SPA sets no typing speed to apply; JPA transcript 20 WPM, max 4% errors)'
-                            : exam.id === 'south-africa-dpsa-admin'
-                              ? 'advert-set 35-55 WPM benchmark, free practice scoring (no single national test; verify your DPSA circular)'
-                              : exam.id === 'south-africa-ocj-court-typist'
-                                ? 'advert-printed 35 WPM benchmark, free practice scoring (OCJ Typist, Grade 12; verify your circular)'
-                                : exam.id === 'singapore-public-service-admin'
-                                  ? 'agency-set 40-50 WPM benchmark, free practice scoring (no centralised test; verify your Careers@Gov posting)'
-                                  : exam.id === 'singapore-banking-customer-ops'
-                                    ? 'employer-preferred 50-60 WPM benchmark, free practice scoring (no single industry exam)'
-                                    : exam.id === 'ireland-public-service-clerical'
-                                      ? 'employer-expected 35-50 WPM benchmark, free practice scoring (no national typing standard; verify your publicjobs booklet)'
-                                      : exam.id === 'ireland-hse-medical-legal-secretary'
-                                        ? 'employer-expected 50-60+ WPM audio typing benchmark, free copy practice scoring (no national exam)'
-                                        : exam.id === 'new-zealand-public-service-admin'
-                                          ? 'employer-expected 40-55 WPM benchmark, free practice scoring (no national typing test; verify your position description)'
-                                          : exam.id === 'new-zealand-health-medical-secretary'
-                                            ? 'advert-printed 50-60 WPM benchmark, free copy practice scoring (no national exam; verify your position description)'
-                                            : exam.id === 'saudi-admin-data-entry'
-                                              ? 'employer-expected 35-40 WPM benchmark, free practice scoring (no published national standard; verify your job advertisement)'
-                                              : exam.id === 'saudi-bilingual-secretary-document-controller'
-                                                ? 'employer-expected 40-50 WPM English benchmark, free copy practice scoring (no published national standard; Arabic planned later)'
-                                                : exam.id === 'germany-ihk-tastschreiben'
-                                                  ? 'IHK 10-Minuten-Abschrift tradition, 200 Anschläge/min benchmark, free German copy practice scoring (no single national exam; verify your Prüfungsordnung)'
-                                                  : exam.id === 'germany-justiz-schreibkraft'
-                                                    ? 'employer-expected 250-350 Anschläge/min benchmark, free German copy practice scoring (no single national exam; verify your Ausschreibung)'
-        : exam.allowedErrorPercent !== undefined
-          ? `${exam.allowedErrorPercent}% error limit, and official scoring`
-          : 'exam-pattern scoring and free practice';
+    EXAM_SEO_ERROR_SUMMARY[exam.id] ??
+    (exam.allowedErrorPercent !== undefined
+      ? `${exam.allowedErrorPercent}% error limit, and official scoring`
+      : 'exam-pattern scoring and free practice');
   return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test: ${speedSummary}, ${errorSummary} on ${SITE_NAME}.`;
 }
 

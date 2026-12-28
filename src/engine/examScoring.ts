@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 43 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 45 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -62,7 +62,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'saudi-admin-data-entry': 'Saudi Arabia Admin / Data Entry (Employer-Expected): no published national typing standard verified, advertisements including on Jadarat state their own requirement, admin and data entry employers commonly expect 35-40 WPM; practice benchmark 40 WPM English at 95 percent accuracy, Arabic planned later',
   'saudi-bilingual-secretary-document-controller': 'Saudi Bilingual Secretary / Document Controller (Employer-Expected): no published national standard verified, bilingual roles commonly expect 40-50 WPM English with 95 percent accuracy alongside Arabic; practice benchmark 45 WPM English copy typing at 95 percent accuracy, Arabic planned later',
   'germany-ihk-tastschreiben': 'Germany IHK Tastschreiben / Büromanagement (10-Minuten-Abschrift Tradition): no single national typing exam, counted in Anschläge per minute with strict error quotient, IHK München floor 1,200 Anschläge in 10 minutes at most 0.36 percent errors on PC, office employers commonly expect 200-250 Anschläge/min; practice benchmark 40 WPM (about 200 Anschläge/min) German copy typing at 95 percent accuracy, QWERTZ recommended',
-  'germany-justiz-schreibkraft': 'Germany Justiz / Schreibkraft (Employer-Set): no single national exam, Justiz and Kanzlei employers commonly expect 250-350 Anschläge/min at very high accuracy; practice benchmark 50 WPM (about 250 Anschläge/min) German copy typing at 95 percent accuracy, QWERTZ recommended'
+  'germany-justiz-schreibkraft': 'Germany Justiz / Schreibkraft (Employer-Set): no single national exam, Justiz and Kanzlei employers commonly expect 250-350 Anschläge/min at very high accuracy; practice benchmark 50 WPM (about 250 Anschläge/min) German copy typing at 95 percent accuracy, QWERTZ recommended',
+  'france-adjoint-administratif': 'France Adjoint Administratif (Concours Bureautique): no published typing speed, territorial épreuve pratique de bureautique 15 minutes coefficient 1 checking word processing, spreadsheet and IT; practice benchmark 40 WPM French at 95 percent accuracy, AZERTY recommended',
+  'france-greffier-secretariat': 'France Greffier / Secrétariat (Employer-Set): no single national exam, secretarial employers commonly expect 45-60 WPM accuracy first; practice benchmark 50 WPM French copy typing at 95 percent accuracy, AZERTY recommended'
 };
 
 export interface DetailedMistakes {
@@ -1269,6 +1271,31 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Germany ${isJustiz ? 'Justiz / Schreibkraft' : 'IHK Tastschreiben / Büromanagement'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact Prüfungsordnung or Ausschreibung; Germany has no single national typing exam.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute German passages and verify your exact Prüfungsordnung or Ausschreibung.`;
+      break;
+    }
+
+    case 'france-adjoint-administratif':
+    case 'france-greffier-secretariat': {
+      // France: no published typing speed for the adjoint
+      // administratif concours (territorial bureautique test is
+      // 15 minutes, coefficient 1, office software aptitude).
+      // Secretarial employers commonly expect 45-60 WPM.
+      // Benchmarks here are site standards; French copy
+      // practice live, AZERTY recommended.
+      const isGreffier = examId === 'france-greffier-secretariat';
+      const reqSpeed = isGreffier ? 50 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isGreffier
+        ? 'France Greffier / Secrétariat (50 WPM Benchmark, 95 Percent Accuracy, 5-Minute French Copy Practice)'
+        : 'France Adjoint Administratif Bureautique (40 WPM Benchmark, 95 Percent Accuracy, 5-Minute French Copy Practice, No Published Official WPM)';
+      targetSpeed = reqSpeed;
+      const netWordsFrance = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsFrance / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the France ${isGreffier ? 'Greffier / Secrétariat' : 'Adjoint Administratif'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact avis de concours; France publishes no official typing speed for this concours.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute French passages and verify your exact avis de concours.`;
       break;
     }
 

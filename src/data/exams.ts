@@ -2211,4 +2211,96 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
     ],
     relatedExams: ['germany-ihk-tastschreiben', 'south-africa-ocj-court-typist', 'australia-court-transcription']
   }
+  ,
+  'france-adjoint-administratif': {
+    id: 'france-adjoint-administratif',
+    name: 'France Adjoint Administratif (Bureautique)',
+    fullName: 'France Adjoint Administratif Concours Bureautique Practice (No Published Typing Speed)',
+    shortTag: 'France Adjoint',
+    slug: 'france-adjoint-administratif',
+    conductedBy: 'Centres de gestion (territorial) and ministries (state) run separate concours; each avis de concours sets its own épreuves',
+    category: 'international',
+    state: 'France',
+    posts: ['Adjoint administratif territorial', 'Adjoint administratif d’État', 'Agent d’accueil', 'Secrétaire de mairie'],
+    typingRequired: true,
+    skillTestType: 'Épreuve Pratique de Bureautique, 15 Minutes, No Published WPM (5-Minute French Practice Format)',
+    overview:
+      'Eighteenth international country on TypingWallah, and the honest pattern matters more than the benchmark. France publishes no typing speed for the adjoint administratif concours. The territorial practical office test, the épreuve pratique de bureautique, runs fifteen minutes at coefficient one and checks aptitude in word processing, spreadsheets and information technology; no words per minute figure appears in its published definition, and thresholds sold by private preparation courses are not in the official texts. The state concours is organised separately, so the avis de concours for your exact session is always the authority. That does not make the keyboard irrelevant, because a slow candidate loses precious time on simple instructions, and employers who do test typing commonly look for about forty to sixty words per minute for secretarial roles. Practice here uses original French passages in a five minute format against a forty words per minute benchmark at ninety five percent accuracy, so accents, capitals and French punctuation never become the obstacle. An AZERTY keyboard is recommended so the accented letters sit where French training expects them. Always verify the épreuves in your official avis de concours.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No published typing speed for the adjoint administratif concours; territorial épreuve pratique de bureautique is 15 minutes at coefficient 1 (word processing, spreadsheet, IT); practice benchmark here is 40 WPM French at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM French benchmark; no official WPM exists)',
+    passageType: 'Concours bureautique, courrier administratif and accents AZERTY (original French practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.concours-territorial.fr',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No published typing speed for the adjoint administratif concours; beware invented thresholds',
+      'Territorial épreuve pratique de bureautique: 15 minutes, coefficient 1, word processing, spreadsheet and IT',
+      'State and territorial concours are organised separately; your avis de concours is the authority',
+      'French 5-minute practice at the 40 WPM benchmark is live here; AZERTY keyboard recommended'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean French words with accents.',
+      'Keep accuracy at ninety five percent or better; names, dates and dossier references must match.',
+      'Use an AZERTY keyboard if you can, so accented letters sit in the French positions.',
+      'Verify the épreuves in your official avis de concours; no official WPM exists.'
+    ],
+    faqs: [
+      { question: 'Is there a France adjoint administratif typing speed?', answer: 'No published typing speed exists for this concours. The territorial practical office test runs fifteen minutes at coefficient one and checks word processing, spreadsheets and information technology, with no words per minute figure in its published definition. Your avis de concours is the authority.' },
+      { question: 'Why practise at 40 WPM then?', answer: 'Because a slow keyboard still costs time on simple instructions, and employers who test typing commonly look for about forty to sixty words per minute for secretarial roles. Forty words per minute French at ninety five percent accuracy is a training benchmark here, not an official threshold.' },
+      { question: 'Is French typing practice available here?', answer: 'Yes. Original French passages with accents are live now, because French uses Latin script. An AZERTY keyboard is recommended so the keys match French training.' },
+      { question: 'Is TypingWallah affiliated with the French administration?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the épreuves in your official avis de concours.' }
+    ],
+    relatedExams: ['france-greffier-secretariat', 'germany-ihk-tastschreiben', 'ireland-public-service-clerical']
+  },
+  'france-greffier-secretariat': {
+    id: 'france-greffier-secretariat',
+    name: 'France Greffier / Secrétariat Judiciaire & Médical',
+    fullName: 'France Greffier, Secrétariat Judiciaire and Secrétariat Médical Typing Practice',
+    shortTag: 'France Greffier',
+    slug: 'france-greffier-secretariat',
+    conductedBy: 'Ministère de la Justice, juridictions, hôpitaux and cabinets recruit separately; each avis or annonce sets its own requirement',
+    category: 'international',
+    state: 'France',
+    posts: ['Greffier des services judiciaires', 'Secrétaire judiciaire', 'Secrétaire médical', 'Assistant juridique'],
+    typingRequired: true,
+    skillTestType: 'Employer-Set Secretarial Typing, French Copy Practice Live (5-Minute Practice Format)',
+    overview:
+      'Eighteenth international country on TypingWallah, second France profile. A greffier or a judicial or medical secretary writes where every word can carry consequences: hearing records and procès-verbaux, summonses and decisions, medical reports and patient letters, deadline registers and case files. Names, dates, dossier references and amounts must be exact, because one wrong character can send a summons to the wrong person, misstate a treatment or lose a procedural deadline. Honest pattern first: no single national typing exam stands behind these roles. The Ministry of Justice, courts, hospitals and private cabinets recruit separately and each avis de concours or job advertisement sets its own requirement, so that document is always the authority for your exact post. Where employers print expectations, secretarial roles commonly look for about forty five to sixty words per minute, and court and medical secretarial work sits at the accuracy first end of that range, alongside legal or medical vocabulary and stamina for long dictation. Practice here uses original French passages in a five minute format against a fifty words per minute benchmark at ninety five percent accuracy, inside the commonly expected range, with training toward fifty five building a margin for dense legal and medical text. An AZERTY keyboard is recommended. An online practice score is preparation only, not an employer certificate. Always verify the requirement in the official avis or annonce for your exact role.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'No single national typing exam; secretarial employers commonly expect 45-60 WPM, court and medical secretarial at the accuracy-first end; practice benchmark here is 50 WPM French copy typing at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 50 WPM French benchmark)',
+    passageType: 'Procès-verbaux, comptes rendus and délais de procédure (original French practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.justice.gouv.fr',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; each avis de concours or annonce sets its own requirement',
+      'Secretarial employers commonly expect 45 to 60 WPM; court and medical work is accuracy first',
+      'Names, dates, dossier references, amounts in euros and procedural deadlines must be exact',
+      'French 5-minute copy practice at the 50 WPM benchmark is live here; AZERTY recommended'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean French words with accents.',
+      'Keep accuracy at ninety five percent or better; names, dates and references must match.',
+      'Aim for 55 clean WPM in practice so 50 stays safe with dense legal or medical text.',
+      'Verify the requirement in the official avis de concours or annonce for your exact role.'
+    ],
+    faqs: [
+      { question: 'What typing speed do French greffier and secretarial jobs expect?', answer: 'Secretarial employers commonly look for about forty five to sixty words per minute, with court and medical secretarial work at the accuracy first end. Practice here uses fifty words per minute French copy typing at ninety five percent accuracy as the benchmark.' },
+      { question: 'Is there one France greffier typing examination?', answer: 'No single national typing exam was verified for these roles; the Ministry of Justice, courts, hospitals and cabinets recruit separately and each avis or annonce sets its own requirement. This page builds the real keyboard skill against the commonly expected range.' },
+      { question: 'Is French typing practice available here?', answer: 'Yes. Original French passages with accents, legal and medical vocabulary, and deadline and dossier context are live now. An AZERTY keyboard is recommended.' },
+      { question: 'Is TypingWallah affiliated with the French Ministry of Justice?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official avis de concours or annonce.' }
+    ],
+    relatedExams: ['france-adjoint-administratif', 'germany-justiz-schreibkraft', 'south-africa-ocj-court-typist']
+  }
+
 };
