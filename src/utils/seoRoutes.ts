@@ -50,7 +50,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'typing-test',
     title: `Free Online Typing Test — Hindi & English Govt Exam Practice | ${TITLE_BRAND}`,
     description:
-      'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.',
+      'Free Hindi (Mangal — Remington GAIL, InScript & Kruti Dev) aur English typing test for MP CPCT, SSC CHSL aur govt exams. 1–15 min timers, live Net WPM, accuracy aur mistake breakdown — bina login practice karo.',
     h1: 'Online Government Exam Typing Test Simulator',
     summary:
       'Practice timed English (QWERTY) and Hindi (Mangal Remington GAIL & InScript) typing tests or paste your own custom passage privately in your browser with official Gross WPM, Net WPM, KDPH, and Full/Half mistake evaluation.',
@@ -395,7 +395,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'privacy',
     title: `Privacy Policy & Data Protection | ${TITLE_BRAND}`,
     description:
-      'Read how Typing Wallah keeps keystrokes inside browser memory, protects Firebase account data, and handles opt-in analytics consent.',
+      'Read how Typing Wallah keeps keystrokes inside browser memory, protects Supabase account data, and handles Google Analytics consent mode.',
     h1: 'Privacy Policy',
     summary: 'How Typing Wallah protects your typing history, keystroke privacy, local storage records, and signed-in account data.',
     changefreq: 'monthly',

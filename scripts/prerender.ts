@@ -807,7 +807,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       const itemsHtml = levelLessons
         .map((lesson) => {
           const lessonUrl = toCanonicalUrl(baseUrl, `/learn-touch-typing?lesson=${lesson.lessonNumber}`);
-          const accessLabel = lesson.isPro ? 'Pro' : 'Free';
+          const accessLabel = lesson.isPro ? 'Advanced (Free Now)' : 'Free Starter';
           return `<li><a href="${escapeHtml(lessonUrl)}">Lesson ${lesson.lessonNumber}: ${escapeHtml(lesson.titleEnglish)}</a> (${accessLabel} — ${lesson.targetWpm} WPM, ${lesson.minAccuracy}% accuracy, ${lesson.durationSeconds}s) — ${escapeHtml(lesson.description)}</li>`;
         })
         .join('');
@@ -822,7 +822,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     return `
       <section>
         <h2>Curriculum Overview (${totalLessons} Lessons Across ${COURSE_LEVELS.length} Levels)</h2>
-        <p>Total Lessons: <strong>${totalLessons}</strong> | Levels: <strong>${COURSE_LEVELS.length}</strong> | Free Starter (Level 1): <strong>${freeCount}</strong> | Sequential Pro (Levels 2–${COURSE_LEVELS.length}): <strong>${proCount}</strong>.</p>
+        <p>Total Lessons: <strong>${totalLessons}</strong> | Levels: <strong>${COURSE_LEVELS.length}</strong> | All ${totalLessons} lessons are free right now while Pro plans are coming soon; lessons unlock one by one as you master each skill (Free Starter: <strong>${freeCount}</strong> | Advanced, free now: <strong>${proCount}</strong>).</p>
         <nav aria-label="Course Levels">${jumpNav}</nav>
       </section>
       ${groupedSections}`;
@@ -847,7 +847,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
             <tr><td>English Qualifying Speed</td><td><strong>${cpct.qualifyingEnglishWpm} WPM</strong> (15 minutes actual test + 5-minute mock trial)</td></tr>
             <tr><td>Hindi Qualifying Speed</td><td><strong>${cpct.qualifyingHindiWpm} WPM</strong> (15 minutes Mangal Unicode actual test + 10-minute mock trial)</td></tr>
             <tr><td>MCQ Written Section</td><td>75 Multiple-Choice Questions (75 minutes) covering IT, MS Office &amp; reasoning</td></tr>
-            <tr><td>Supported Hindi Layouts</td><td>${escapeHtml(cpct.supportedKeyboards.join(', '))}</td></tr>
+            <tr><td>Supported Hindi Layouts</td><td>Remington GAIL &amp; InScript (Mangal Unicode)</td></tr>
             <tr><td>Backspace &amp; Editing</td><td>Backspace is permitted; only exactly correct words count towards NWPM, incorrect words earn no net speed</td></tr>
             <tr><td>Scoring Formula</td><td>${escapeHtml(cpct.scoringMethod || cpct.accuracyRequirement)}</td></tr>
             <tr><td>Scorecard Scaled Score</td><td>English: 30–40 NWPM = 50%, 41–50 = 60%, 51–60 = 70%, 61–70 = 80%, 71–80 = 90%, 81+ = 100%. Hindi: 20–25 NWPM = 50%, 26–30 = 60%, 31–35 = 70%, 36–40 = 80%, 41–50 = 90%, 51+ = 100%. No letter grades and no separate accuracy/error % cutoff.</td></tr>
@@ -930,10 +930,10 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
   if (route.page === 'privacy') {
     return `
       <section>
-        <h2>Privacy, Keystroke Protection &amp; Opt-In Google Analytics 4</h2>
-        <p>Typing Wallah evaluates keystrokes inside browser memory and never transmits names, emails, passwords, Firebase User IDs, or typed passage text to external analytics providers.</p>
-        <p>On www.typingwallah.co.in, optional Google Analytics 4 (G-WRWX7VVTMR) is disabled by default until you explicitly opt in, and collects only non-personal usage metrics (exam type, typing language, keyboard layout, test duration, WPM, and accuracy).</p>
-        <p>Signed-in accounts use Firebase Authentication and Firestore to store personal test results and learning progress under user-scoped security rules. You can revoke analytics consent or sign out at any time.</p>
+        <h2>Privacy, Keystroke Protection &amp; Google Analytics Consent Mode</h2>
+        <p>Typing Wallah evaluates keystrokes inside browser memory and never transmits names, emails, passwords, account user IDs, or typed passage text to external analytics providers.</p>
+        <p>On www.typingwallah.co.in, Google Analytics 4 (G-WRWX7VVTMR) runs in consent mode: before you accept, only cookieless anonymous counting happens; cookies and custom events (exam type, typing language, keyboard layout, test duration, WPM, accuracy) start only after you accept, denying turns analytics fully off, and Do Not Track is respected.</p>
+        <p>Signed-in accounts sync through Supabase (new accounts) with Firebase as fallback for older accounts, storing personal test results and learning progress under user-scoped security rules. You can revoke analytics consent or sign out at any time.</p>
       </section>`;
   }
 

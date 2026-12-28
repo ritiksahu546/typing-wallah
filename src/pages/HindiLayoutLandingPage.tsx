@@ -236,7 +236,7 @@ export const HindiLayoutLandingPage: React.FC<HindiLayoutLandingPageProps> = ({
       <section className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-5 flex items-start gap-3 text-xs sm:text-sm text-amber-950 dark:text-amber-100">
         <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
         <p>
-          <strong>Legacy Font Honesty Notice:</strong> Live Kruti Dev 010 and DevLys 010 ANSI typing are intentionally gated until legally licensed font assets and full Alt-code conjunct verification are complete. To practice legacy passages today, convert them cleanly into Mangal Unicode using our{' '}
+          <strong>Legacy Font Note:</strong> Kruti Dev 010 typing is live with verified mapping and Mangal Unicode output (Hindi test me layout chuno). DevLys 010 abhi gated hai jab tak uski mapping verify nahi hoti. Legacy passages ko Mangal Unicode me badalne ke liye hamara{' '}
           <button
             type="button"
             onClick={() => onNavigate('font-converter')}

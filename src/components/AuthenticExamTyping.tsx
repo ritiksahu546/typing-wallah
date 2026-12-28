@@ -807,7 +807,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
     if (inputRef.current) {
       inputRef.current.value = '';
-      inputRef.current.focus();
+      // Try Again / reset ke baad page typing area par wapas lao (result
+      // modal band hone par page neeche SEO section me atka rehta tha).
+      const inputEl = inputRef.current;
+      requestAnimationFrame(() => {
+        inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        inputEl.focus({ preventScroll: true });
+      });
     }
   }, [dailyChallengeContext, activePassage.id]);
 

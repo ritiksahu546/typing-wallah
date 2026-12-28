@@ -281,7 +281,7 @@ export function getPageSeoMetadata(
     case 'typing-test':
       title = `Free Online Typing Test — Hindi & English Govt Exam Practice | ${TITLE_BRAND}`;
       description =
-        'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.';
+        'Free Hindi (Mangal — Remington GAIL, InScript & Kruti Dev) aur English typing test for MP CPCT, SSC CHSL aur govt exams. 1–15 min timers, live Net WPM, accuracy aur mistake breakdown — bina login practice karo.';
       break;
     case 'custom-typing-test':
       title = `Custom Typing Test — Paste Your Own Hindi & English Passage | ${TITLE_BRAND}`;
@@ -319,7 +319,7 @@ export function getPageSeoMetadata(
     case 'hindi-typing':
       title = `Hindi Typing Test — Mangal InScript & Remington GAIL | ${TITLE_BRAND}`;
       description =
-        'Free online Hindi Unicode typing test in Mangal font supporting Remington GAIL and InScript layouts for MP CPCT, UPSSSC, High Court, and BSSC.';
+        'Free online Hindi typing test — Mangal Unicode Remington GAIL & InScript, plus Kruti Dev 010 layout with Unicode output, for MP CPCT, UPSSSC, High Court, and BSSC.';
       break;
     case 'remington-gail-typing':
       title = `Remington GAIL Hindi Typing Test (Mangal Unicode) | ${TITLE_BRAND}`;
@@ -425,7 +425,7 @@ export function getPageSeoMetadata(
     case 'privacy':
       title = `Privacy Policy & Data Protection | ${TITLE_BRAND}`;
       description =
-        'Read how Typing Wallah keeps keystrokes inside browser memory, protects Firebase account data, and handles opt-in analytics consent.';
+        'Read how Typing Wallah keeps keystrokes inside browser memory, protects Supabase account data, and handles Google Analytics consent mode.';
       break;
     case 'terms':
       title = `Terms & Conditions of Use | ${TITLE_BRAND}`;

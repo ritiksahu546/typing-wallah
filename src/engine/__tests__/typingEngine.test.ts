@@ -3622,7 +3622,34 @@ async function runTypingEngineTests() {
     console.log('✓ Test 40 passed: Submit visible, Official CPCT KrutiDev band, passage count 113, PDF in main menu');
   }
 
-  console.log('\nAll 40 automated test suites passed successfully!');
+  {
+    // 41. Audit fixes: garble guard, prerender copy sync, meta, KrutiDev
+    // live copy, Try Again scroll wapas typing area par
+    for (const passage of PASSAGES_DATA) {
+      assert.ok(!passage.title.includes('\uFFFD') && !passage.content.includes('\uFFFD'), `Passage ${passage.id} must not contain replacement-character garble`);
+    }
+    const prerenderSrc = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    assert.ok(prerenderSrc.includes('All ${totalLessons} lessons are free right now'), 'Lessons prerender must say all lessons free right now');
+    assert.ok(!prerenderSrc.includes('Sequential Pro (Levels'), 'Lessons prerender must not contradict free-now UI');
+    assert.ok(prerenderSrc.includes('Supabase (new accounts)'), 'Privacy prerender must mention Supabase');
+    assert.ok(prerenderSrc.includes('consent mode'), 'Privacy prerender must describe GA4 consent mode');
+    assert.ok(prerenderSrc.includes('Remington GAIL &amp; InScript (Mangal Unicode)'), 'CPCT prerender layouts must be human labels, not internal codes');
+    for (const seoFile of ['src/utils/seo.ts', 'src/utils/seoRoutes.ts']) {
+      const seoSrc = fs.readFileSync(path.resolve(process.cwd(), seoFile), 'utf-8');
+      assert.ok(!seoSrc.includes('Apna khud ka Hindi'), `${seoFile} typing-test meta must not be the old custom-passage copy`);
+      assert.ok(seoSrc.includes('Kruti Dev) aur English typing test'), `${seoFile} typing-test meta must be exam-practice copy`);
+      assert.ok(!seoSrc.includes('protects Firebase account data'), `${seoFile} privacy meta must not be Firebase-only`);
+    }
+    const homeSrc41 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(homeSrc41.includes('Kruti Dev Practice Karo'), 'Homepage KrutiDev card must be live, not pending');
+    assert.ok(!homeSrc41.includes('Not yet released'), 'Homepage must not call KrutiDev unreleased');
+    assert.equal((homeSrc41.match(/Pending Verify/g) || []).length, 1, 'Only DevLys stays Pending Verify on homepage');
+    const engineSrc41 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(engineSrc41.includes("inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' })"), 'Reset/Try Again must scroll back to the typing area');
+    console.log('✓ Test 41 passed: garble guard, prerender/meta sync, KrutiDev live copy, Try Again scroll');
+  }
+
+  console.log('\nAll 41 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {
