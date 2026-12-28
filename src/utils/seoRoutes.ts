@@ -7,6 +7,24 @@ import { ALL_COUNTRIES, GlobalCountry, countryBySlug, countryPath, examsForCount
 
 export const TITLE_BRAND = 'TypingWallah';
 
+/** Live counts so SEO copy never goes stale when exams/countries are added. */
+export const TOTAL_EXAMS = Object.keys(EXAMS_DATA).length;
+export const INTERNATIONAL_EXAMS = Object.values(EXAMS_DATA).filter((e) => e.category === 'international').length;
+export const INDIAN_EXAMS = TOTAL_EXAMS - INTERNATIONAL_EXAMS;
+export const INTERNATIONAL_COUNTRIES = ALL_COUNTRIES.length - 1; // ALL_COUNTRIES includes India
+
+export function buildExamsSeoTitle(): string {
+  return `Government Exam Typing Tests (${TOTAL_EXAMS} Exam Simulators) | ${TITLE_BRAND}`;
+}
+
+export function buildExamsSeoDescription(): string {
+  return `Free typing tests for ${TOTAL_EXAMS} government exams — ${INDIAN_EXAMS} Indian (MP CPCT, SSC, RRB, courts) and ${INTERNATIONAL_EXAMS} international across ${INTERNATIONAL_COUNTRIES} countries. Exam-pattern timers, speed benchmarks and scoring, no login.`;
+}
+
+export function buildPricingSeoDescription(): string {
+  return `Free typing tests for ${TOTAL_EXAMS} government exam simulators across India and ${INTERNATIONAL_COUNTRIES} international countries, plus 92 touch-typing lessons. No payment required to practice.`;
+}
+
 export interface BreadcrumbNode {
   label: string;
   path: string;
@@ -306,9 +324,8 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (142 Exam Simulators) | ${TITLE_BRAND}`,
-    description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 98 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer and Vietnam Văn Thư Hành Chính Văn Phòng and Thư Ký Y Khoa and Kenya PSC Office Administrator and Secretary Copy Typist and Nigeria Confidential Secretary and Typist Secretariat Assistant and Ghana Civil Service Secretary and Typist Records Assistant and Egypt Admin Data Entry and Bilingual Secretary Executive Assistant.',
+    title: buildExamsSeoTitle(),
+    description: buildExamsSeoDescription(),
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -337,10 +354,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     path: '/pricing',
     page: 'pricing',
     title: `Practice Plans & Free Access | ${TITLE_BRAND}`,
-    description:
-      'Access free typing tests for 136 government exam simulators across India and 41 international countries, plus 92 touch-typing lessons, with no payment required.',
+    description: buildPricingSeoDescription(),
     h1: 'Practice Plans for Every Aspirant',
-    summary: 'All core typing practice tests, 142 exam simulators across India and 41 international countries, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
+    summary: `All core typing practice tests, ${TOTAL_EXAMS} exam simulators across India and ${INTERNATIONAL_COUNTRIES} international countries, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.`,
     changefreq: 'monthly',
     priority: '0.70',
     breadcrumbs: [
@@ -493,7 +509,11 @@ export function buildExamSeoTitle(examId: ExamId): string {
   }
   if (exam.category === 'international') {
     const labels = getExamNativeLabels(exam);
-    return `${exam.name} ${labels.primaryLanguage} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
+    const shortLanguage = labels.primaryLanguage.replace(/\s*\([^)]*\)\s*$/, '');
+    // English is implied; naming it only lengthens the SERP title.
+    return shortLanguage === 'English'
+      ? `${exam.name} Typing Test | ${TITLE_BRAND}`
+      : `${exam.name} ${shortLanguage} Typing Test | ${TITLE_BRAND}`;
   }
   return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
 }
@@ -722,16 +742,13 @@ export function buildExamSeoDescription(examId: ExamId): string {
         : speedParts.length > 0
           ? speedParts.join(' & ')
           : `${exam.durationMinutes}-minute skill test`;
-  const errorSummary =
-    EXAM_SEO_ERROR_SUMMARY[exam.id] ??
-    (exam.allowedErrorPercent !== undefined
-      ? `${exam.allowedErrorPercent}% error limit, and official scoring`
-      : 'exam-pattern scoring and free practice');
-  const speedAndError = errorSummary.toLowerCase().includes(speedSummary.toLowerCase())
-    ? errorSummary
-    : `${speedSummary}, ${errorSummary}`;
-  const countryContext = exam.category === 'international' ? ` in ${exam.state} with ${nativeLabels.primaryLanguage} passages and ${nativeLabels.keyboard} keyboard guidance, free without login` : '';
-  return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test${countryContext}: ${speedAndError} on ${SITE_NAME}.`;
+  // Keep the meta description inside SERP display length; the full
+  // benchmark honesty notes (EXAM_SEO_ERROR_SUMMARY) stay on the page body.
+  void EXAM_SEO_ERROR_SUMMARY;
+  const countryContext = exam.category === 'international' ? ` in ${exam.state}` : '';
+  const languageContext =
+    exam.category === 'international' ? ` ${nativeLabels.primaryLanguage} passages,` : '';
+  return `Free ${exam.name} typing mock test (${exam.durationMinutes} min)${countryContext}: ${speedSummary}.${languageContext} Exam-pattern scoring, no login — ${SITE_NAME}.`;
 }
 
 
@@ -740,23 +757,23 @@ export function buildExamSeoDescription(examId: ExamId): string {
  * style searches land on a page that lists the real exams. */
 export function buildCountrySeoTitle(country: GlobalCountry): string {
   const exams = examsForCountryAll(country, Object.values(EXAMS_DATA));
-  return `${country.flag} ${country.name} Typing Tests — ${exams.length} Govt Exam Simulators | ${TITLE_BRAND}`;
+  return `${country.name} Typing Tests — ${exams.length} Govt Exam Simulators | ${TITLE_BRAND}`;
 }
 
 export function buildCountrySeoDescription(country: GlobalCountry): string {
   const exams = examsForCountryAll(country, Object.values(EXAMS_DATA));
-  const names = exams.slice(0, 6).map((exam) => exam.name).join(', ');
-  const more = exams.length > 6 ? ` and ${exams.length - 6} more` : '';
-  return `Free ${country.name} government typing test practice for ${exams.length} exam profiles: ${names}${more}. Exam-pattern timers, speed benchmarks and mistake scoring, free without login on ${SITE_NAME}. Verify exact rules in your official advertisement or notice.`;
+  const names = exams.slice(0, 3).map((exam) => exam.name).join(', ');
+  const more = exams.length > 3 ? ` and ${exams.length - 3} more` : '';
+  return `Free ${country.name} government typing tests for ${exams.length} exams: ${names}${more}. Timers, speed benchmarks and scoring, no login — ${SITE_NAME}.`;
 }
 
 export function buildCountriesSeoTitle(): string {
-  return `Typing Tests by Country — India + 30 Countries | ${TITLE_BRAND}`;
+  return `Typing Tests by Country — India + ${INTERNATIONAL_COUNTRIES} Countries | ${TITLE_BRAND}`;
 }
 
 export function buildCountriesSeoDescription(): string {
   const total = Object.keys(EXAMS_DATA).length;
-  return `Choose your country and practice its government typing exams free: India plus 41 international countries, ${total} exam simulators with exam-pattern timers, speed benchmarks and scoring, no login needed on ${SITE_NAME}.`;
+  return `Choose your country and practice its government typing exams free: India plus ${INTERNATIONAL_COUNTRIES} international countries, ${total} exam simulators with exam-pattern timers, speed benchmarks and scoring, no login needed on ${SITE_NAME}.`;
 }
 
 export function getAllPublicSeoRoutes(): PublicSeoRoute[] {

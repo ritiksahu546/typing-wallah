@@ -70,7 +70,12 @@ import {
   STATIC_PUBLIC_ROUTES,
   VALID_STATIC_PATHS,
   buildExamSeoDescription,
-  buildExamSeoTitle
+  buildExamSeoTitle,
+  buildExamsSeoDescription,
+  buildPricingSeoDescription,
+  buildCountriesSeoTitle,
+  TOTAL_EXAMS,
+  INTERNATIONAL_COUNTRIES
 } from '../../utils/seoRoutes';
 import {
   getTodayDateString,
@@ -5389,7 +5394,29 @@ async function runTypingEngineTests() {
     assert.ok(home97.includes('isDefaultExamView'), 'Country/search select par poore results dikhen');
     console.log('Test 97 passed: Homepage popular 12 default, View All se baki');
   }
-  console.log('\nAll 97 automated test suites passed successfully!');
+
+  {
+    // 98. SEO audit: counts dynamic (stale 15/98/136/30 nahi),
+    // country title me flag emoji nahi, /exams meta chhota,
+    // koi duplicate title/description nahi.
+    const routes97 = getAllPublicSeoRoutes();
+    assert.equal(TOTAL_EXAMS, Object.keys(EXAMS_DATA).length, 'SEO total exams dynamic ho');
+    assert.ok(buildExamsSeoDescription().includes(String(TOTAL_EXAMS)), '/exams meta me live count ho');
+    assert.ok(buildExamsSeoDescription().length < 220, '/exams meta keyword-stuffed na ho');
+    assert.ok(buildPricingSeoDescription().includes(String(TOTAL_EXAMS)), '/pricing meta me live count ho');
+    assert.ok(buildCountriesSeoTitle().includes(`India + ${INTERNATIONAL_COUNTRIES} Countries`), '/countries title me live country count ho');
+    for (const r97 of routes97) {
+      assert.ok(!/[\u{1F1E6}-\u{1F1FF}]/u.test(r97.title), `${r97.path} title me flag emoji na ho`);
+      assert.ok(!/\b15 Indian\b|\b98 international\b|\b136 government\b|India \+ 30 Countries/.test(r97.title + ' ' + r97.description), `${r97.path} SEO me stale count na ho`);
+      assert.ok(r97.description.length < 300, `${r97.path} meta description 300 se chhota ho, got ${r97.description.length}`);
+    }
+    const titles97 = routes97.map((r) => r.title);
+    assert.equal(new Set(titles97).size, titles97.length, 'Duplicate SEO title na ho');
+    const descs97 = routes97.map((r) => r.description);
+    assert.equal(new Set(descs97).size, descs97.length, 'Duplicate meta description na ho');
+    console.log('Test 98 passed: SEO audit — dynamic counts, no flag titles, short meta, no duplicates');
+  }
+  console.log('\nAll 98 automated test suites passed successfully!');
 
 
 }

@@ -852,7 +852,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       const exams = examsForCountryAll(country, examsList);
       return `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(country)))}"><strong>${escapeHtml(country.flag)} ${escapeHtml(country.name)} Typing Tests</strong></a> — ${exams.length} government typing exam profiles, free practice without login.</li>`;
     }).join('');
-    return `<section><h2>Typing Tests by Country (India + 30 Countries)</h2><ul>${countryCards}</ul></section>`;
+    return `<section><h2>Typing Tests by Country (India + ${ALL_COUNTRIES.length - 1} Countries)</h2><ul>${countryCards}</ul></section>`;
   }
 
   if (route.page === 'country' && route.countrySlug) {
@@ -871,7 +871,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
             `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(c)))}">${escapeHtml(c.flag)} ${escapeHtml(c.name)} Typing Tests</a></li>`
         )
         .join('');
-      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Exact rules apne official advertisement/notice se verify karo. TypingWallah kisi government body se affiliated nahi hai.</p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
+      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Verify the exact rules in your official advertisement or notice. TypingWallah is not affiliated with any government body.</p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
     }
   }
 
