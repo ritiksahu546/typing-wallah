@@ -8,6 +8,7 @@ import {
   MIN_PASTED_PASSAGE_WORDS,
   validatePastedPassage
 } from '../utils/customPassage';
+import { parsePassageFile } from '../utils/filePassageParser';
 import { getActiveHindiLayouts, HINDI_LAYOUT_REGISTRY } from '../engine/hindiKeyboards';
 import { StorageService } from '../services/storageService';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -122,7 +123,6 @@ export const CustomTypingTestPage: React.FC<CustomTypingTestPageProps> = ({
     setErrorMsg(null);
 
     try {
-      const { parsePassageFile } = await import('../utils/filePassageParser');
       const parsed = await parsePassageFile(file);
       if (!parsed.isValid) {
         setErrorMsg(parsed.error || 'Failed to extract text from file.');
@@ -143,8 +143,13 @@ export const CustomTypingTestPage: React.FC<CustomTypingTestPageProps> = ({
           setErrorMsg(parsed.warning);
         }
       }
-    } catch {
-      setErrorMsg('Could not process the uploaded document. Please check the file format.');
+    } catch (err) {
+      console.error('Custom passage file import failed:', err);
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? 'Could not process the uploaded document: ' + err.message
+          : 'Could not process the uploaded document. Please check the file format.'
+      );
     } finally {
       setIsParsingFile(false);
       if (fileInputRef.current) {

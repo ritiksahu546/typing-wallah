@@ -60,8 +60,8 @@ export default defineConfig(() => {
         workbox: {
           cacheId: 'typingwallah-v16',
           globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
-          // Do NOT precache large optional PDF/DOCX processing assets on initial visit
-          globIgnores: ['**/pdf.worker*.mjs', '**/vendor-pdfjs*.js', '**/vendor-fflate*.js', '**/filePassageParser*.js'],
+          // Do NOT precache large optional PDF/DOCX vendor assets; the small filePassageParser chunk IS precached with the page/modal chunks that statically import it, so TXT import never depends on a lazy chunk fetch
+          globIgnores: ['**/pdf.worker*.mjs', '**/vendor-pdfjs*.js', '**/vendor-fflate*.js'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
@@ -82,7 +82,7 @@ export default defineConfig(() => {
             },
             // Cache optional PDF/DOCX parser chunks lazily ONLY after a user opens document import
             {
-              urlPattern: /\/assets\/(vendor-pdfjs|vendor-fflate|filePassageParser|pdf\.worker).*\.(js|mjs)$/i,
+              urlPattern: /\/assets\/(vendor-pdfjs|vendor-fflate|pdf\.worker).*\.(js|mjs)$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'tw-v16-doc-import',

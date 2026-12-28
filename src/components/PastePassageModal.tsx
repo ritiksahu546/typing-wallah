@@ -7,6 +7,7 @@ import {
   MIN_PASTED_PASSAGE_WORDS,
   validatePastedPassage
 } from '../utils/customPassage';
+import { parsePassageFile } from '../utils/filePassageParser';
 import { splitPassageWords } from '../utils/passageLength';
 import { StorageService } from '../services/storageService';
 import {
@@ -68,7 +69,6 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
     setErrorMessage(null);
 
     try {
-      const { parsePassageFile } = await import('../utils/filePassageParser');
       const parsed = await parsePassageFile(file);
       if (!parsed.isValid) {
         setErrorMessage(parsed.error || 'Failed to extract text from document.');
@@ -87,8 +87,13 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
           setErrorMessage(parsed.warning);
         }
       }
-    } catch {
-      setErrorMessage('Could not process the uploaded file.');
+    } catch (err) {
+      console.error('Paste modal file import failed:', err);
+      setErrorMessage(
+        err instanceof Error && err.message
+          ? 'Could not process the uploaded file: ' + err.message
+          : 'Could not process the uploaded file. Please check the file format.'
+      );
     } finally {
       setIsParsingFile(false);
       if (fileInputRef.current) {
