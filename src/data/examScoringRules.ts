@@ -1049,6 +1049,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Edital-set standard, published examples 100-140 toques líquidos a minute; 140 is a practice benchmark, verify your exact edital.',
     qualifyingSource: 'site_standard'
+  },
+  'thailand-clerical-officer': {
+    examId: 'thailand-clerical-officer',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact agency announcement (ประกาศรับสมัคร) — verify before applying; OCSC framework at ocsc.go.th',
+    sourceReference: 'Thailand has no single national typing cutoff; published Secretariat of the House of Representatives examples ask clerical officer Thai 25 and English 25 net words a minute and government-employee clerical Thai 20 / English 15. Old OCSC formula: 4 Thai keystrokes = 1 word, 5 for English, minus 10 words per wrong word; whether the 1982 circular still applies was not verified on the OCSC site',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact announcement.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Old OCSC formula deducts 10 words for every wrong word (about 40 keystrokes); practice scoring applies that deduction.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a wrong word for the deduction; tone marks, names, dates and document numbers count strictly in office records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'OCSC-style net words a minute = (Thai keystrokes / 4 - 10 x wrong words) / minutes; practice benchmark Thai 25 net words a minute over 5 minutes, spaced-word passages, Kedmanee keyboard.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Announcement-set standard; published clerical example Thai 25 / English 25 net words a minute, verify your exact announcement.',
+    qualifyingSource: 'site_standard'
+  },
+  'thailand-meeting-report-officer': {
+    examId: 'thailand-meeting-report-officer',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact agency announcement (ประกาศรับสมัคร) — verify before applying; OCSC framework at ocsc.go.th',
+    sourceReference: 'Published Secretariat of the House of Representatives example asks meeting-report officer Thai 35 and English 25 net words a minute; no single national cutoff. Old OCSC formula: 4 Thai keystrokes = 1 word, 5 for English, minus 10 words per wrong word; whether the 1982 circular still applies was not verified on the OCSC site',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact announcement.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Old OCSC formula deducts 10 words for every wrong word (about 40 keystrokes); practice scoring applies that deduction.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a wrong word for the deduction; names, budget figures, dates and resolutions count strictly in minutes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'OCSC-style net words a minute = (Thai keystrokes / 4 - 10 x wrong words) / minutes; practice benchmark Thai 35 net words a minute over 5 minutes, spaced-word passages, Kedmanee keyboard.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Announcement-set standard; published meeting-report example Thai 35 / English 25 net words a minute, verify your exact announcement.',
+    qualifyingSource: 'site_standard'
   }
 };
 

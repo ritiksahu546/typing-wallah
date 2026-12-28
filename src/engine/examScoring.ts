@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 57 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 59 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -76,7 +76,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'spain-cortes-generales': 'Spain Cortes Generales Administrativo (BOE-A-2025-13262): 10-minute transcription at minimum 250 net pulsaciones a minute (2,500 total), each erroneous pulsación penalises 5 pulsaciones, errors max 3 percent of gross; practice shown as 50 WPM equivalent at 97 percent accuracy',
   'spain-auxiliar-administrativo': 'Spain Auxiliar Administrativo Local/Autonómico (Bases-Set): no single national figure, local and autonomic bases commonly report 200-280 net pulsaciones a minute, state Auxiliar and Justicia no longer test typing; practice benchmark 225 pulsaciones a minute (45 WPM equivalent) Spanish at 95 percent accuracy',
   'brazil-concurso-administrativo': 'Brazil Concurso Administrativo (Edital-Set): no single national typing minimum, each edital sets duration, toques líquidos formula and error cost, FGV format about 1,800 characters in 11 minutes marked out of 10; practice benchmark 120 toques líquidos a minute (24 WPM equivalent) Portuguese at 95 percent accuracy',
-  'brazil-escrivao-policia-civil': 'Brazil Escrivão Polícia Civil (Edital-Set): published examples 100-140 toques líquidos a minute with 2-3 toques deducted per error, no single national figure; practice benchmark 140 toques líquidos a minute (28 WPM equivalent) Portuguese at 97 percent accuracy'
+  'brazil-escrivao-policia-civil': 'Brazil Escrivão Polícia Civil (Edital-Set): published examples 100-140 toques líquidos a minute with 2-3 toques deducted per error, no single national figure; practice benchmark 140 toques líquidos a minute (28 WPM equivalent) Portuguese at 97 percent accuracy',
+  'thailand-clerical-officer': 'Thailand Clerical Officer เจ้าพนักงานธุรการ (Announcement-Set): no single national cutoff, published examples Thai 25 / English 25 net words a minute and government-employee clerical Thai 20 / English 15; old OCSC formula 4 Thai keystrokes = 1 word minus 10 words per wrong word, practice benchmark Thai 25 net words a minute, spaced-word passages, Kedmanee',
+  'thailand-meeting-report-officer': 'Thailand Meeting Report Officer เจ้าพนักงานจัดทำรายงานการประชุม (Announcement-Set): published example Thai 35 / English 25 net words a minute, no single national cutoff; old OCSC formula 4 Thai keystrokes = 1 word minus 10 words per wrong word, practice benchmark Thai 35 net words a minute, spaced-word passages, Kedmanee'
 };
 
 export interface DetailedMistakes {
@@ -1390,6 +1392,36 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM (about ${netWpm * 5} toques líquidos a minute) at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Brazil ${isEscrivao ? 'Escrivão Polícia Civil' : 'Concurso Administrativo'} practice benchmark (>= ${reqToques} toques líquidos a minute, >= ${reqAccuracy} percent accuracy). Verify your exact edital; Brazil has no single national minimum and published editais deduct 2-3 toques per error.`
         : `Net speed ${netWpm} WPM (about ${netWpm * 5} toques líquidos a minute) at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqToques} toques líquidos a minute at ${reqAccuracy} percent accuracy. Train full ${isEscrivao ? '5' : '10'}-minute Portuguese passages on an ABNT2 keyboard and verify your exact edital.`;
+      break;
+    }
+
+
+    case 'thailand-clerical-officer':
+    case 'thailand-meeting-report-officer': {
+      // Thailand: no single national typing cutoff; each
+      // agency announcement sets its own figure. Published
+      // examples: clerical Thai 25 / English 25 net words
+      // a minute, meeting-report Thai 35 / English 25.
+      // Old OCSC formula: 4 Thai keystrokes = 1 word,
+      // minus 10 words per wrong word, so accuracy beats
+      // raw speed. Practice passages are spaced word by
+      // word; spaces are excluded from the keystroke count.
+      const isMeeting = examId === 'thailand-meeting-report-officer';
+      const reqSpeed = isMeeting ? 35 : 25;
+      scoringFormulaName = isMeeting
+        ? 'Thailand Meeting Report Officer (Thai 35 Net Words a Minute Announcement Example, OCSC Formula 4 Keystrokes a Word Minus 10 Words per Wrong Word, 5-Minute Thai Spaced-Word Practice)'
+        : 'Thailand Clerical Officer (Thai 25 Net Words a Minute Announcement Example, OCSC Formula 4 Keystrokes a Word Minus 10 Words per Wrong Word, 5-Minute Thai Spaced-Word Practice)';
+      targetSpeed = reqSpeed;
+      const thaiKeystrokes = normTyped.replace(/\s/g, '').length;
+      const netThaiWords = Math.max(
+        0,
+        thaiKeystrokes / 4 - 10 * mistakesDetail.totalMistakes
+      );
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netThaiWords / safeElapsedMinutes)) : 0;
+      isQualified = netWpm >= reqSpeed;
+      qualificationReason = isQualified
+        ? `Announcement-example pace met! OCSC-style net speed ${netWpm} Thai words a minute reaches the Thailand ${isMeeting ? 'meeting-report officer' : 'clerical officer'} published example (${reqSpeed} net words a minute). Verify your exact announcement; Thailand has no single national cutoff.`
+        : `OCSC-style net speed ${netWpm} Thai words a minute is below the published example of ${reqSpeed} net words a minute. Remember one wrong word deducts ten words, so protect accuracy, train full 5-minute Thai passages on a Kedmanee keyboard and verify your exact announcement.`;
       break;
     }
 

@@ -2833,6 +2833,94 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any Polícia Civil or banca?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official edital, published in the diário oficial or on the banca website.' }
     ],
     relatedExams: ['brazil-concurso-administrativo', 'spain-cortes-generales', 'france-greffier-secretariat']
+  },
+  'thailand-clerical-officer': {
+    id: 'thailand-clerical-officer',
+    name: 'Thailand Clerical Officer',
+    fullName: 'Thailand Clerical Officer (เจ้าพนักงานธุรการ) Thai & English Typing Test (Announcement-Set)',
+    shortTag: 'Thailand Clerical',
+    slug: 'thailand-clerical-officer',
+    conductedBy: 'Each Thai government agency through its own recruitment announcement (ประกาศรับสมัคร), OCSC (สำนักงาน ก.พ.) framework',
+    category: 'international',
+    state: 'Thailand',
+    posts: ['เจ้าพนักงานธุรการ (Clerical Officer)', 'เจ้าหน้าที่ธุรการ', 'พนักงานราชการธุรการ'],
+    typingRequired: true,
+    skillTestType: 'Announcement-Set Standard; Published Example Thai 25 and English 25 Net Words a Minute, Old OCSC Formula 4 Keystrokes a Word, 10 Words Deducted per Wrong Word (5-Minute Practice Format)',
+    overview:
+      'Twenty-fifth international country on TypingWallah. Honest pattern first: Thailand has no single national typing cutoff. Each agency announcement sets its own figure. Published Secretariat of the House of Representatives examples ask a clerical officer for Thai twenty five and English twenty five net words a minute, while a government-employee clerical example asks Thai twenty and English fifteen. The old OCSC formula counts four Thai keystrokes as one word, five for English, and deducts ten words for every wrong word, so one mistake costs about forty keystrokes and accuracy matters more than raw speed. Whether that nineteen eighty two circular still applies was not verified on the OCSC site, so treat the formula as the classic counting method and your announcement as the authority. Thai script has no spaces between words, so practice passages here are spaced word by word for the simulator; type the spaces as shown and remember real exam text is unspaced. Practice uses a five minute Thai format on a Kedmanee keyboard against the twenty five net words a minute benchmark, scored with the OCSC deduction, with original passages about office documents and announcement strategy. Always verify the requirement in your exact announcement.',
+    qualifyingEnglishWpm: 25,
+    durationMinutes: 5,
+    accuracyRequirement: 'Announcement-set standard; published clerical examples run Thai 20-25 and English 15-25 net words a minute. Old OCSC formula deducts 10 words per wrong word, so accuracy is decisive. Practice benchmark here is Thai 25 net words a minute with the OCSC deduction',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'OCSC-style net words = (Thai keystrokes / 4 - 10 x wrong words) / minutes (practice evaluation; verify your exact announcement)',
+    passageType: 'Office Documents, Correspondence and Announcement Strategy in Thai, spaced word by word (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.ocsc.go.th',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national cutoff; every agency announcement sets its own Thai and English figures',
+      'Published clerical examples: Thai 25 / English 25 net words a minute; government-employee clerical Thai 20 / English 15',
+      'Old OCSC formula: 4 Thai keystrokes = 1 word (5 for English), minus 10 words per wrong word',
+      'Thai 5-minute spaced-word practice at the 25 net words a minute benchmark with OCSC deduction is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 25 net words a minute means about 500 clean Thai keystrokes with almost no wrong words.',
+      'Protect accuracy first; one wrong word deducts ten words under the old OCSC formula.',
+      'Use a Thai Kedmanee keyboard and type the spaces exactly as shown in practice passages.',
+      'Verify Thai and English figures in your exact announcement before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Thai clerical officer need?', answer: 'It depends on the announcement. Published Secretariat of the House of Representatives examples ask Thai 25 and English 25 net words a minute for clerical officer, and Thai 20 / English 15 for a government-employee clerical post. There is no single national cutoff.' },
+      { question: 'How does the old OCSC formula count Thai typing?', answer: 'Four Thai keystrokes count as one word (five for English), then ten words are deducted for every wrong word, and the result is divided by minutes. One mistake therefore costs about forty keystrokes, so accuracy beats raw speed. Whether the 1982 circular still applies was not verified on the OCSC site.' },
+      { question: 'Is TypingWallah affiliated with OCSC or any Thai agency?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official announcement.' }
+    ],
+    relatedExams: ['thailand-meeting-report-officer', 'malaysia-spa-pembantu-tadbir', 'indonesia-cpns-admin']
+  },
+  'thailand-meeting-report-officer': {
+    id: 'thailand-meeting-report-officer',
+    name: 'Thailand Meeting Report Officer',
+    fullName: 'Thailand Meeting Report Officer (เจ้าพนักงานจัดทำรายงานการประชุม) Thai Typing Test (Announcement-Set)',
+    shortTag: 'Thailand Meeting Report',
+    slug: 'thailand-meeting-report-officer',
+    conductedBy: 'Each Thai government agency through its own recruitment announcement (ประกาศรับสมัคร), OCSC (สำนักงาน ก.พ.) framework',
+    category: 'international',
+    state: 'Thailand',
+    posts: ['เจ้าพนักงานจัดทำรายงานการประชุม (Meeting Report Officer)', 'เจ้าหน้าที่จัดทำรายงานการประชุม'],
+    typingRequired: true,
+    skillTestType: 'Announcement-Set Standard; Published Example Thai 35 and English 25 Net Words a Minute, Old OCSC Formula 4 Keystrokes a Word, 10 Words Deducted per Wrong Word (5-Minute Practice Format)',
+    overview:
+      'Twenty-fifth international country on TypingWallah, second Thailand profile. The meeting-report officer records what happens in the meeting room accurately, completely and neutrally: who attended, who proposed what, and what the meeting resolved on each agenda item, with names, positions, budget figures and dates exact because the minutes are an official record. A published Secretariat of the House of Representatives example asks Thai thirty five and English twenty five net words a minute, well above general clerical figures, because the real work follows speakers who do not pause. The old OCSC formula counts four Thai keystrokes as one word and deducts ten words for every wrong word, so errors are very expensive in this post; whether that nineteen eighty two circular still applies was not verified on the OCSC site. Thai script has no spaces between words, so practice passages here are spaced word by word; type the spaces as shown and remember real text is unspaced. Practice uses a five minute Thai format on a Kedmanee keyboard against the thirty five net words a minute benchmark, scored with the OCSC deduction, with original passages about minutes, resolutions and records. Always verify the requirement in your exact announcement.',
+    qualifyingEnglishWpm: 35,
+    durationMinutes: 5,
+    accuracyRequirement: 'Announcement-set standard; published meeting-report example Thai 35 and English 25 net words a minute. Old OCSC formula deducts 10 words per wrong word. Practice benchmark here is Thai 35 net words a minute with the OCSC deduction',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'OCSC-style net words = (Thai keystrokes / 4 - 10 x wrong words) / minutes (practice evaluation; verify your exact announcement)',
+    passageType: 'Meeting Minutes, Resolutions and Official Records in Thai, spaced word by word (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.ocsc.go.th',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national cutoff; every agency announcement sets its own Thai and English figures',
+      'Published meeting-report example: Thai 35 / English 25 net words a minute',
+      'Old OCSC formula: 4 Thai keystrokes = 1 word (5 for English), minus 10 words per wrong word',
+      'Thai 5-minute spaced-word practice at the 35 net words a minute benchmark with OCSC deduction is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 35 net words a minute means about 700 clean Thai keystrokes with almost no wrong words.',
+      'Protect accuracy first; one wrong word deducts ten words under the old OCSC formula.',
+      'Use a Thai Kedmanee keyboard, type the spaces as shown, and train with names and figures.',
+      'Verify Thai and English figures in your exact announcement before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Thai meeting-report officer need?', answer: 'A published Secretariat of the House of Representatives example asks Thai 35 and English 25 net words a minute. Each agency announcement sets its own figure, so verify yours.' },
+      { question: 'Why is the meeting-report figure higher than clerical?', answer: 'The work records live meetings: speakers do not pause, and names, budget figures, dates and resolutions must be exact because the minutes are an official record that can be audited later.' },
+      { question: 'Is TypingWallah affiliated with OCSC or any Thai agency?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official announcement.' }
+    ],
+    relatedExams: ['thailand-clerical-officer', 'indonesia-court-transcriber', 'korea-word-processor']
   }
 };
 

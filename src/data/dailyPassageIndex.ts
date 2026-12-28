@@ -3575,5 +3575,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 219,
     "isPro": false
+  },
+  {
+    "id": "thailand-clerical-tha-01",
+    "title": "งานธุรการและการพิมพ์เอกสารราชการ",
+    "language": "english",
+    "examId": "thailand-clerical-officer",
+    "targetExams": [
+      "thailand-clerical-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 193,
+    "isPro": false
+  },
+  {
+    "id": "thailand-clerical-tha-02",
+    "title": "การรับส่งหนังสือและการเก็บแฟ้มเอกสาร",
+    "language": "english",
+    "examId": "thailand-clerical-officer",
+    "targetExams": [
+      "thailand-clerical-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 200,
+    "isPro": false
+  },
+  {
+    "id": "thailand-clerical-tha-03",
+    "title": "ห้านาทีที่ยี่สิบห้าคำสุทธิต่อนาที",
+    "language": "english",
+    "examId": "thailand-clerical-officer",
+    "targetExams": [
+      "thailand-clerical-officer"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "thailand-meeting-tha-04",
+    "title": "เจ้าพนักงานจัดทำรายงานการประชุม",
+    "language": "english",
+    "examId": "thailand-meeting-report-officer",
+    "targetExams": [
+      "thailand-meeting-report-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "Meeting Records",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "thailand-meeting-tha-05",
+    "title": "มติที่ประชุมและบันทึกที่เชื่อถือได้",
+    "language": "english",
+    "examId": "thailand-meeting-report-officer",
+    "targetExams": [
+      "thailand-meeting-report-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "Meeting Records",
+    "wordCount": 205,
+    "isPro": false
+  },
+  {
+    "id": "thailand-meeting-tha-06",
+    "title": "ห้านาทีที่สามสิบห้าคำสุทธิต่อนาที",
+    "language": "english",
+    "examId": "thailand-meeting-report-officer",
+    "targetExams": [
+      "thailand-meeting-report-officer"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 229,
+    "isPro": false
   }
 ];

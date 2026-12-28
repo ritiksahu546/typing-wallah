@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (57 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (59 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 42 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 44 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -567,7 +567,11 @@ const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
   'brazil-concurso-administrativo':
     'no single national typing minimum, each concurso edital sets duration, toques líquidos formula and error cost, 120 toques líquidos a minute (24 WPM) Portuguese practice benchmark (verify your exact edital)',
   'brazil-escrivao-policia-civil':
-    'edital-set escrivão standards reported from 100 to 140 toques líquidos a minute with 2-3 toques deducted per error, 140 toques líquidos a minute (28 WPM) Portuguese practice benchmark (verify your exact edital)'
+    'edital-set escrivão standards reported from 100 to 140 toques líquidos a minute with 2-3 toques deducted per error, 140 toques líquidos a minute (28 WPM) Portuguese practice benchmark (verify your exact edital)',
+  'thailand-clerical-officer':
+    'announcement-set standard, published examples Thai 25 and English 25 net words a minute, old OCSC formula 4 keystrokes a word and 10 words deducted per wrong word, free Thai spaced-word practice scoring (verify your exact announcement)',
+  'thailand-meeting-report-officer':
+    'announcement-set standard, published example Thai 35 and English 25 net words a minute, old OCSC formula 4 keystrokes a word and 10 words deducted per wrong word, free Thai spaced-word practice scoring (verify your exact announcement)'
 };
 
 export function buildExamSeoDescription(examId: ExamId): string {
@@ -591,6 +595,10 @@ export function buildExamSeoDescription(examId: ExamId): string {
               ? '35 WPM Bahasa Indonesia practice benchmark, no single national typing exam'
               : exam.id === 'indonesia-court-transcriber'
                 ? '350 characters a minute evidence (about 70 WPM) Bahasa Indonesia practice benchmark'
+              : exam.id === 'thailand-clerical-officer'
+                ? 'Thai 25 and English 25 net words a minute published announcement example'
+                : exam.id === 'thailand-meeting-report-officer'
+                  ? 'Thai 35 and English 25 net words a minute published announcement example'
         : speedParts.length > 0
           ? speedParts.join(' & ')
           : `${exam.durationMinutes}-minute skill test`;
