@@ -172,6 +172,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const hasTrackedStartRef = useRef<boolean>(false);
   const activeWordRef = useRef<HTMLSpanElement | null>(null);
   const referenceContainerRef = useRef<HTMLDivElement | null>(null);
+  const passageBoxRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const keystrokeIntervalsRef = useRef<number[]>([]);
   const lastKeystrokeAtRef = useRef<number | null>(null);
@@ -807,11 +808,23 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
     if (inputRef.current) {
       inputRef.current.value = '';
-      // Try Again / reset ke baad page typing area par wapas lao (result
+      // Try Again / reset ke baad Reference Passage upar se dikhao (result
       // modal band hone par page neeche SEO section me atka rehta tha).
+      // Typing box ko center karne se passage upar kat jata tha, isliye
+      // passage box ko top par lao aur uska andar ka scroll bhi reset karo
+      // taaki pehla highlighted shabd dikhe.
       const inputEl = inputRef.current;
       requestAnimationFrame(() => {
-        inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (referenceContainerRef.current) {
+          referenceContainerRef.current.scrollTop = 0;
+        }
+        if (passageBoxRef.current) {
+          passageBoxRef.current.scrollTop = 0;
+        }
+        (passageBoxRef.current ?? inputEl).scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
         inputEl.focus({ preventScroll: true });
       });
     }
@@ -1719,7 +1732,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           )}
 
           {/* Upper Box: Reference Passage (Scrollable, word-by-word evaluation) */}
-          <div className="flex-1 min-h-[220px] max-h-[340px] bg-[#1b1c20] border border-[#2c2e35] rounded-xl p-4 sm:p-5 overflow-y-auto shadow-inner relative flex flex-col">
+          <div
+            ref={passageBoxRef}
+            className="flex-1 min-h-[220px] max-h-[340px] scroll-mt-24 bg-[#1b1c20] border border-[#2c2e35] rounded-xl p-4 sm:p-5 overflow-y-auto shadow-inner relative flex flex-col"
+          >
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">
               <span>Reference Passage (मूल पाठ)</span>
               <span className="font-mono text-[10px] text-slate-500">

@@ -3645,7 +3645,8 @@ async function runTypingEngineTests() {
     assert.ok(!homeSrc41.includes('Not yet released'), 'Homepage must not call KrutiDev unreleased');
     assert.equal((homeSrc41.match(/Pending Verify/g) || []).length, 1, 'Only DevLys stays Pending Verify on homepage');
     const engineSrc41 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
-    assert.ok(engineSrc41.includes("inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' })"), 'Reset/Try Again must scroll back to the typing area');
+    assert.ok(engineSrc41.includes("block: 'start'"), 'Reset/Try Again must scroll the passage box to the top so the passage stays visible');
+    assert.ok(!engineSrc41.includes("block: 'center'"), 'Reset/Try Again must not center the typing box (that cuts off the passage above)');
     console.log('✓ Test 41 passed: garble guard, prerender/meta sync, KrutiDev live copy, Try Again scroll');
   }
 
