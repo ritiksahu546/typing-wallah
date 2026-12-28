@@ -741,6 +741,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-set, advert-printed 50-60 WPM examples; no national exam; verify your position description.',
     qualifyingSource: 'site_standard'
+  },
+  'saudi-admin-data-entry': {
+    examId: 'saudi-admin-data-entry',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Saudi job advertisements, including Jadarat (no published national typing standard verified) — verify your advertisement',
+    sourceReference: 'No published national typing speed standard verified; ministries, municipalities, universities and employers recruit separately and each advertisement states its own requirement, admin and data entry employers commonly expect 35-40 WPM with 95 percent accuracy where typing is checked; practice benchmark here is 40 WPM English at 95 percent accuracy over 5 minutes (Arabic planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; registers and letters must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); reference numbers and dates count strictly in real records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No published national typing standard verified; verify the requirement in your job advertisement.',
+    qualifyingSource: 'site_standard'
+  },
+  'saudi-bilingual-secretary-document-controller': {
+    examId: 'saudi-bilingual-secretary-document-controller',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Saudi employer advertisements (employer-expected, no published national standard verified) — verify your advertisement',
+    sourceReference: 'Bilingual secretary and document controller employers commonly expect 40-50 WPM English with 95 percent accuracy alongside Arabic skill; practice benchmark here is 45 WPM English copy typing at 95 percent accuracy over 5 minutes (Arabic planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; names, dates, amounts and revision numbers must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); names, dates and figures count strictly in real documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 45 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-expected 40-50 WPM English; no published national standard verified; verify your advertisement.',
+    qualifyingSource: 'site_standard'
   }
 };
 

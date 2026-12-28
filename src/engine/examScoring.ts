@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 39 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 41 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -58,7 +58,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'ireland-public-service-clerical': 'Ireland Public Service Clerical Officer (Employer-Expected): no national typing standard, publicjobs clerical competitions generally use aptitude tests and interview, clerical employers commonly expect 35-50 WPM where typing is checked; practice benchmark 40 WPM English at 95 percent accuracy, Irish (Gaeilge) planned later',
   'ireland-hse-medical-legal-secretary': 'Ireland HSE Medical / Legal Secretary (Employer-Set): no national exam, audio typing commonly 50-60+ WPM set by employer; practice benchmark 50 WPM English copy typing at 95 percent accuracy, audio practice planned later',
   'new-zealand-public-service-admin': 'New Zealand Public Service Admin (Employer-Expected): no national typing test, agencies recruit separately and position descriptions on NZ Government Jobs state any skills test, admin employers commonly look for 40-55 WPM where typing is checked; practice benchmark 40 WPM English at 95 percent accuracy, te reo Maori planned later',
-  'new-zealand-health-medical-secretary': 'New Zealand Health Medical Secretary (Employer-Set): no national exam, advert-printed examples 50 WPM or more essential and at least 60 WPM at 95 percent accuracy; practice benchmark 50 WPM English copy typing at 95 percent accuracy, audio practice planned later'
+  'new-zealand-health-medical-secretary': 'New Zealand Health Medical Secretary (Employer-Set): no national exam, advert-printed examples 50 WPM or more essential and at least 60 WPM at 95 percent accuracy; practice benchmark 50 WPM English copy typing at 95 percent accuracy, audio practice planned later',
+  'saudi-admin-data-entry': 'Saudi Arabia Admin / Data Entry (Employer-Expected): no published national typing standard verified, advertisements including on Jadarat state their own requirement, admin and data entry employers commonly expect 35-40 WPM; practice benchmark 40 WPM English at 95 percent accuracy, Arabic planned later',
+  'saudi-bilingual-secretary-document-controller': 'Saudi Bilingual Secretary / Document Controller (Employer-Expected): no published national standard verified, bilingual roles commonly expect 40-50 WPM English with 95 percent accuracy alongside Arabic; practice benchmark 45 WPM English copy typing at 95 percent accuracy, Arabic planned later'
 };
 
 export interface DetailedMistakes {
@@ -1210,6 +1212,34 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the New Zealand ${isMedical ? 'health medical secretary' : 'public service admin'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact position description; ${isMedical ? 'advert-printed examples run 50-60 WPM and there is no national exam' : 'there is no national typing test and each agency sets its own requirement'}.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact position description.`;
+      break;
+    }
+
+    case 'saudi-admin-data-entry':
+    case 'saudi-bilingual-secretary-document-controller': {
+      // Saudi Arabia: no published national typing speed
+      // standard was verified. Jadarat is the unified national
+      // employment platform and each job advertisement states
+      // its own requirement. Admin and data entry employers
+      // commonly expect 35-40 WPM; bilingual secretary and
+      // document controller roles commonly expect 40-50 WPM
+      // English with 95 percent accuracy alongside Arabic.
+      // Benchmarks here are site standards; English copy
+      // practice live, Arabic planned later, never claimed.
+      const isSecretary = examId === 'saudi-bilingual-secretary-document-controller';
+      const reqSpeed = isSecretary ? 45 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isSecretary
+        ? 'Saudi Bilingual Secretary / Document Controller (45 WPM Benchmark, 95 Percent Accuracy, 5-Minute English Copy Practice)'
+        : 'Saudi Arabia Admin / Data Entry (40 WPM Benchmark, 95 Percent Accuracy, 5-Minute Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsSaudi = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsSaudi / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Saudi ${isSecretary ? 'bilingual secretary / document controller' : 'admin / data entry'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact job advertisement; no published national typing standard was verified and Arabic practice is planned later.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact job advertisement.`;
       break;
     }
 

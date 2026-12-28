@@ -58,7 +58,9 @@ export type ExamId =
   | 'ireland-public-service-clerical'
   | 'ireland-hse-medical-legal-secretary'
   | 'new-zealand-public-service-admin'
-  | 'new-zealand-health-medical-secretary';
+  | 'new-zealand-health-medical-secretary'
+  | 'saudi-admin-data-entry'
+  | 'saudi-bilingual-secretary-document-controller';
 
 export interface ExamInfo {
   id: ExamId;

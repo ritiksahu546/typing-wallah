@@ -2873,5 +2873,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 300,
     "isPro": false
+  },
+  {
+    "id": "saudi-admin-eng-01",
+    "title": "Admin and Data Entry Work in Saudi Arabia",
+    "language": "english",
+    "examId": "saudi-admin-data-entry",
+    "targetExams": [
+      "saudi-admin-data-entry"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 242,
+    "isPro": false
+  },
+  {
+    "id": "saudi-admin-eng-02",
+    "title": "Records and Registers in a Riyadh Office",
+    "language": "english",
+    "examId": "saudi-admin-data-entry",
+    "targetExams": [
+      "saudi-admin-data-entry"
+    ],
+    "category": "Syllabus",
+    "domain": "Records Management",
+    "wordCount": 241,
+    "isPro": false
+  },
+  {
+    "id": "saudi-admin-eng-03",
+    "title": "Five Minutes at Forty Words in Saudi Arabia",
+    "language": "english",
+    "examId": "saudi-admin-data-entry",
+    "targetExams": [
+      "saudi-admin-data-entry"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 235,
+    "isPro": false
+  },
+  {
+    "id": "saudi-secretary-eng-01",
+    "title": "Bilingual Secretary Work in Saudi Arabia",
+    "language": "english",
+    "examId": "saudi-bilingual-secretary-document-controller",
+    "targetExams": [
+      "saudi-bilingual-secretary-document-controller"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Administration",
+    "wordCount": 277,
+    "isPro": false
+  },
+  {
+    "id": "saudi-secretary-eng-02",
+    "title": "Document Control Under Deadline",
+    "language": "english",
+    "examId": "saudi-bilingual-secretary-document-controller",
+    "targetExams": [
+      "saudi-bilingual-secretary-document-controller"
+    ],
+    "category": "Syllabus",
+    "domain": "Document Control",
+    "wordCount": 267,
+    "isPro": false
+  },
+  {
+    "id": "saudi-secretary-eng-03",
+    "title": "Five Minutes at Forty Five Words in a Saudi Office",
+    "language": "english",
+    "examId": "saudi-bilingual-secretary-document-controller",
+    "targetExams": [
+      "saudi-bilingual-secretary-document-controller"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 314,
+    "isPro": false
   }
 ];

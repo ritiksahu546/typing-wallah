@@ -2030,5 +2030,95 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with Health New Zealand?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official position description on NZ Government Jobs.' }
     ],
     relatedExams: ['new-zealand-public-service-admin', 'uk-nhs-medical-secretary', 'ireland-hse-medical-legal-secretary']
+  },
+  'saudi-admin-data-entry': {
+    id: 'saudi-admin-data-entry',
+    name: 'Saudi Arabia Admin / Data Entry',
+    fullName: 'Saudi Arabia Administrator and Data Entry Typing Practice',
+    shortTag: 'Saudi Admin',
+    slug: 'saudi-admin-data-entry',
+    conductedBy: 'Ministries, municipalities, universities and employers recruit separately; public roles announced on Jadarat (jadarat.sa), each advertisement sets its own requirement',
+    category: 'international',
+    state: 'Saudi Arabia',
+    posts: ['Administrator', 'Data Entry Operator', 'Office Support', 'Records Clerk'],
+    typingRequired: true,
+    skillTestType: 'No Published National Typing Standard, Employer-Expected (5-Minute Practice Format)',
+    overview:
+      'Sixteenth international country on TypingWallah. Honest pattern first: no published national typing speed standard was verified for Saudi admin and data entry roles, so the job advertisement for your exact post is always the authority. Jadarat is the unified national employment platform where many public sector opportunities are announced, and each advertisement states its own requirements, qualifications, and closing date. The daily admin work still rewards a fast accurate keyboard: drafting letters, updating registers, organising meetings, processing applications, and answering public enquiries in Riyadh, Jeddah, Dammam, and smaller cities. Where employers do check typing, admin and data entry expectations commonly sit between thirty five and forty words per minute, with an English baseline around forty and accuracy of ninety five percent or better. Competitor and SEO site numbers conflict with each other and are never presented here as an official cutoff. Practice here uses a five minute English format against a forty words per minute benchmark with ninety five percent accuracy. Arabic typing with right to left text and the Arabic keyboard layout is planned as a later phase and is never claimed here; English copy practice is live now. Always verify the requirement and closing date in your official job advertisement.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No published national typing standard verified; each advertisement sets its own requirement, admin and data entry employers commonly expect 35-40 WPM with 95 percent accuracy; practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Administration, Records and Correspondence (original practice passages, Saudi workplace context)',
+    freeOrPro: 'free',
+    officialSource: 'https://jadarat.sa',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No published national typing standard verified; each advertisement sets its own requirement',
+      'Job advertisement, including on Jadarat, is the authority for your role',
+      'Admin and data entry employers commonly expect 35 to 40 WPM with 95 percent accuracy where typing is checked',
+      'English 5-minute practice at the 40 WPM benchmark is live here; Arabic typing is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; registers and letters must be exact.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify the requirement and closing date in your official job advertisement.'
+    ],
+    faqs: [
+      { question: 'Is there a Saudi Arabia government typing test?', answer: 'No published national typing speed standard was verified for admin and data entry roles. Ministries, municipalities, universities, and employers recruit separately, public opportunities are announced on platforms such as Jadarat, and each advertisement states its own requirements. That advertisement is the authority for your post.' },
+      { question: 'What typing speed do Saudi admin jobs expect?', answer: 'Where typing is checked, admin and data entry employers commonly expect around thirty five to forty words per minute with accuracy of ninety five percent or better. Practice here uses forty words per minute at ninety five percent accuracy as the benchmark, with training a little faster for margin.' },
+      { question: 'Is Arabic typing available here?', answer: 'Not yet. English copy practice is live now; Arabic typing with right to left text and the Arabic keyboard layout is planned as a later phase, so no claim is made for it here.' },
+      { question: 'Is TypingWallah affiliated with Jadarat or the Saudi Government?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official job advertisement.' }
+    ],
+    relatedExams: ['saudi-bilingual-secretary-document-controller', 'uae-admin-document-controller', 'new-zealand-public-service-admin']
+  },
+  'saudi-bilingual-secretary-document-controller': {
+    id: 'saudi-bilingual-secretary-document-controller',
+    name: 'Saudi Bilingual Secretary / Document Controller',
+    fullName: 'Saudi Arabia Bilingual Secretary and Document Controller Typing Practice',
+    shortTag: 'Saudi Secretary',
+    slug: 'saudi-bilingual-secretary-document-controller',
+    conductedBy: 'Government entities, project companies and employers recruit separately; each advertisement sets its own expectation',
+    category: 'international',
+    state: 'Saudi Arabia',
+    posts: ['Bilingual Secretary', 'Document Controller', 'Executive Secretary', 'Project Secretary'],
+    typingRequired: true,
+    skillTestType: 'Employer-Expected Bilingual Typing, English Copy Practice Live (5-Minute Practice Format)',
+    overview:
+      'Sixteenth international country on TypingWallah, second Saudi Arabia profile. Bilingual secretary and document controller employers print real typing expectations in their advertisements, because directors and project teams reward secretaries who can listen, think, and type at the same time. No published national typing speed standard was verified for these roles, and each employer sets its own expectation, so the job advertisement for your exact role is the authority. Bilingual secretary and document controller roles commonly look for English typing between forty and fifty words per minute with accuracy of ninety five percent or better, alongside Arabic skill for the bilingual half of the job. Accuracy carries real weight: a wrong date, a wrong amount in riyals, a wrong revision number, or a letter sent to the wrong address can damage a contract or a reputation. Practice here uses a five minute English copy format against a forty five words per minute benchmark with ninety five percent accuracy, inside the commonly expected range, and training toward fifty builds a margin for dense documents. Arabic typing with right to left text and the Arabic keyboard layout is planned as a later phase and is never claimed as live today; English copy practice builds the keyboard half of the bilingual skill now. An online practice score is preparation only, not an employer certificate. Always verify the requirement in the official job advertisement for your exact role.',
+    qualifyingEnglishWpm: 45,
+    durationMinutes: 5,
+    accuracyRequirement: 'No published national typing standard verified; bilingual secretary and document controller employers commonly expect 40-50 WPM English with 95 percent accuracy; practice benchmark here is 45 WPM English copy typing at 95 percent accuracy, Arabic planned later',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 45 WPM benchmark)',
+    passageType: 'Business Correspondence and Document Control (original practice passages, Saudi workplace context)',
+    freeOrPro: 'free',
+    officialSource: 'https://jadarat.sa',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No published national typing standard verified; each employer sets its own expectation',
+      'Bilingual secretary and document controller roles commonly expect 40 to 50 WPM English with 95 percent accuracy',
+      'Names, dates, amounts in riyals, revision numbers and addresses must be exact',
+      'English 5-minute copy practice at the 45 WPM benchmark is live here; Arabic typing is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 45 WPM means about 225 clean words.',
+      'Keep accuracy at ninety five percent or better; names, dates and figures must match.',
+      'Aim for 50 clean WPM in practice so 45 stays safe with dense documents.',
+      'Verify the requirement in the official job advertisement for your exact role.'
+    ],
+    faqs: [
+      { question: 'What typing speed do Saudi bilingual secretary jobs expect?', answer: 'Bilingual secretary and document controller employers commonly look for English typing between forty and fifty words per minute with accuracy of ninety five percent or better, alongside Arabic skill. Practice here uses forty five words per minute English copy typing at ninety five percent accuracy as the benchmark.' },
+      { question: 'Is there one Saudi secretary typing examination?', answer: 'No published national typing standard was verified for these roles; each employer sets its own expectation in the job advertisement. This page builds the real keyboard skill against the commonly expected range.' },
+      { question: 'Is Arabic typing practice available here?', answer: 'Not yet. English copy practice is live now and builds speed and accuracy on business vocabulary; Arabic typing with right to left text and the Arabic keyboard layout is planned as a later phase, so no claim is made for it here.' },
+      { question: 'Is TypingWallah affiliated with Jadarat or the Saudi Government?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official job advertisement.' }
+    ],
+    relatedExams: ['saudi-admin-data-entry', 'uae-admin-document-controller', 'singapore-banking-customer-ops']
   }
 };

@@ -156,7 +156,7 @@ export const EnglishTypingPage: React.FC<EnglishTypingPageProps> = ({
             }}
             className="text-xs font-bold text-blue-700 hover:underline"
           >
-            Browse all 39 exam simulators →
+            Browse all 41 exam simulators →
           </a>
         </div>
 
