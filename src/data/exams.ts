@@ -1760,6 +1760,97 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with the OCJ or DPSA?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in the official vacancy circular.' }
     ],
     relatedExams: ['south-africa-dpsa-admin', 'australia-court-transcription', 'uk-nhs-medical-secretary']
+  },
+  'singapore-public-service-admin': {
+    id: 'singapore-public-service-admin',
+    name: 'Singapore Public Service Admin Support',
+    fullName: 'Singapore Public Service Corporate / Admin Support Officer Typing Practice',
+    shortTag: 'Singapore Admin',
+    slug: 'singapore-public-service-admin',
+    conductedBy: 'Singapore Public Service agencies recruiting through Careers@Gov; each agency sets its own requirements',
+    category: 'international',
+    state: 'Singapore',
+    posts: ['Corporate Support Officer', 'Admin Support Officer', 'Executive (Admin)', 'Personal Assistant'],
+    typingRequired: true,
+    skillTestType: 'Agency-Set Requirements, MS Office Proficiency, No Centralised Typing Exam (5-Minute Practice Format)',
+    overview:
+      'Thirteenth international country on TypingWallah. Honest pattern first: Singapore has no centralised typing examination for public service admin support roles. Recruitment runs through the Careers@Gov portal and each ministry or statutory board states its own requirements, so adverts ask for proficiency in Microsoft Office, meticulous records management, good written English, and the ability to handle confidential files, while a typing speed figure is usually not printed. Employers in Singapore commonly expect admin support officers to type around forty to fifty words per minute, because diaries, minutes, emails, and registers fill the working day. Specialist Hansard and court stenotype speeds are shorthand, not keyboard typing, and are never claimed here. Practice here uses a five minute English format against a forty words per minute benchmark with ninety five percent accuracy. Mandarin, Malay, and Tamil practice are planned later; English, the working language of the public service, is live now. Always verify the requirements and closing date in the official Careers@Gov posting for your exact role.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No centralised typing exam; agency-set requirements via Careers@Gov, admin employers commonly expect 40-50 WPM; practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Public Service Administration, Records and Correspondence (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.careers.gov.sg',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No centralised typing exam; each agency sets requirements on Careers@Gov',
+      'Adverts ask MS Office proficiency, records management, and good written English',
+      'Admin employers commonly expect 40 to 50 WPM; Hansard stenotype is not keyboard typing',
+      'English 5-minute practice at the 40 WPM benchmark is live here; Mandarin, Malay, and Tamil are planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; records and registers must be exact.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify requirements and closing date in your official Careers@Gov posting.'
+    ],
+    faqs: [
+      { question: 'Is there a Singapore public service typing test?', answer: 'There is no centralised typing examination for admin support roles. Agencies recruit through Careers@Gov and set their own requirements, usually Microsoft Office proficiency, records management, and good written English. The posting for the exact role is the authority.' },
+      { question: 'What typing speed do Singapore admin jobs expect?', answer: 'Admin support employers commonly expect around forty to fifty words per minute. Practice here uses forty words per minute at ninety five percent accuracy as the entry benchmark, with training a little faster for margin.' },
+      { question: 'Is Mandarin, Malay, or Tamil typing available here?', answer: 'Not yet. English practice is live, as English is the working language of the public service; Mandarin, Malay, and Tamil practice are planned as a later phase, so no claim is made for them here.' },
+      { question: 'Is TypingWallah affiliated with the Singapore Public Service?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in the official Careers@Gov posting.' }
+    ],
+    relatedExams: ['singapore-banking-customer-ops', 'malaysia-spa-pembantu-tadbir', 'south-africa-dpsa-admin']
+  },
+  'singapore-banking-customer-ops': {
+    id: 'singapore-banking-customer-ops',
+    name: 'Singapore Banking / Customer Operations',
+    fullName: 'Singapore Banking Operations and Customer Service Typing Practice',
+    shortTag: 'Singapore Banking',
+    slug: 'singapore-banking-customer-ops',
+    conductedBy: 'Banks, insurers, and customer service employers in Singapore; each employer sets its own screening',
+    category: 'international',
+    state: 'Singapore',
+    posts: ['Banking Operations Officer', 'Customer Service Officer', 'Live Chat Support', 'Data Entry Officer'],
+    typingRequired: true,
+    skillTestType: 'Employer-Screened Typing, Commonly 50-60 WPM Preferred (5-Minute Practice Format)',
+    overview:
+      'Thirteenth international country on TypingWallah, second Singapore profile. Banking operations and customer service employers in Singapore commonly prefer typing speeds of fifty to sixty words per minute, because transaction queues, case notes, live chats, and email replies reward officers who can think and type at the same time. There is no single industry typing examination, and each bank, insurer, or service centre sets its own screening, so the job posting for the exact role is the authority. The work is volume with precision: names, account numbers, amounts, and value dates must be keyed exactly, and a customer in a live chat must receive a clear, polite, correct reply without a long silence. Practice here uses a five minute English format against a fifty words per minute benchmark with ninety five percent accuracy, the lower edge of the preferred range, and training toward fifty five builds a margin for dense numbers. An online practice score is preparation only, not an employer certificate. Always verify the requirement in the official posting for your exact role.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'Employer-screened, banking and customer support commonly prefer 50-60 WPM (no single industry exam); practice benchmark here is 50 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 50 WPM benchmark)',
+    passageType: 'Banking Operations, Live Chat and Customer Service Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.careers.gov.sg',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single industry typing exam; each employer sets its own screening',
+      'Banking operations and customer support commonly prefer 50 to 60 WPM',
+      'Amounts, account numbers, and dates must be exact; chat replies must stay polite and clear',
+      'English 5-minute practice at the 50 WPM benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean words.',
+      'Keep accuracy at ninety five percent or better; amounts and account numbers must match.',
+      'Aim for 55 clean WPM in practice so 50 stays safe in live chat volume.',
+      'Verify the requirement in the official posting for your exact role.'
+    ],
+    faqs: [
+      { question: 'What typing speed do Singapore banking and customer service jobs prefer?', answer: 'Employers commonly prefer fifty to sixty words per minute for banking operations, live chat, and customer support, because queues reward fast accurate keyboards. Each employer sets its own screening, so the posting is the authority.' },
+      { question: 'Is there one Singapore banking typing examination?', answer: 'No. There is no single industry typing examination; banks, insurers, and service centres screen candidates their own way. This page builds the real skill against the commonly preferred range.' },
+      { question: 'Does this practice give me a certificate?', answer: 'No. This is independent practice against the employer-preferred range. If an employer asks for a supervised test, that screening happens through their own process.' },
+      { question: 'Is TypingWallah affiliated with any Singapore bank?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official job posting.' }
+    ],
+    relatedExams: ['singapore-public-service-admin', 'philippines-bpo', 'uae-admin-document-controller']
   }
 };
+
 

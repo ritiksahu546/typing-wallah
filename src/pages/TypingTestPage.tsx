@@ -129,7 +129,7 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
                   onClick={(e) => handleInternalLink(e, 'exams')}
                   className="text-xs font-bold text-blue-400 hover:text-blue-300 underline underline-offset-4"
                 >
-                  View all 33 exam simulators →
+                  View all 35 exam simulators →
                 </a>
               </div>
 

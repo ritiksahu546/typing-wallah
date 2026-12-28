@@ -2639,5 +2639,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 215,
     "isPro": false
+  },
+  {
+    "id": "singapore-admin-eng-01",
+    "title": "The Corporate Support Officer and Careers at Gov",
+    "language": "english",
+    "examId": "singapore-public-service-admin",
+    "targetExams": [
+      "singapore-public-service-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 243,
+    "isPro": false
+  },
+  {
+    "id": "singapore-admin-eng-02",
+    "title": "Records Management Without Losing the File",
+    "language": "english",
+    "examId": "singapore-public-service-admin",
+    "targetExams": [
+      "singapore-public-service-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Records Management",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "singapore-admin-eng-03",
+    "title": "Five Minutes at Forty Words in Singapore",
+    "language": "english",
+    "examId": "singapore-public-service-admin",
+    "targetExams": [
+      "singapore-public-service-admin"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 246,
+    "isPro": false
+  },
+  {
+    "id": "singapore-banking-eng-01",
+    "title": "Banking Operations and the Transaction Queue",
+    "language": "english",
+    "examId": "singapore-banking-customer-ops",
+    "targetExams": [
+      "singapore-banking-customer-ops"
+    ],
+    "category": "Syllabus",
+    "domain": "Banking Operations",
+    "wordCount": 267,
+    "isPro": false
+  },
+  {
+    "id": "singapore-banking-eng-02",
+    "title": "Live Chat Support Without Losing the Customer",
+    "language": "english",
+    "examId": "singapore-banking-customer-ops",
+    "targetExams": [
+      "singapore-banking-customer-ops"
+    ],
+    "category": "Syllabus",
+    "domain": "Customer Service",
+    "wordCount": 257,
+    "isPro": false
+  },
+  {
+    "id": "singapore-banking-eng-03",
+    "title": "Five Minutes at Fifty Words",
+    "language": "english",
+    "examId": "singapore-banking-customer-ops",
+    "targetExams": [
+      "singapore-banking-customer-ops"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 266,
+    "isPro": false
   }
 ];

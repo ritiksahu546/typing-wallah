@@ -52,7 +52,9 @@ export type ExamId =
   | 'uae-admin-document-controller'
   | 'malaysia-spa-pembantu-tadbir'
   | 'south-africa-dpsa-admin'
-  | 'south-africa-ocj-court-typist';
+  | 'south-africa-ocj-court-typist'
+  | 'singapore-public-service-admin'
+  | 'singapore-banking-customer-ops';
 
 export interface ExamInfo {
   id: ExamId;

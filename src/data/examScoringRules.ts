@@ -639,8 +639,43 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'OCJ Typist adverts repeatedly print 35 WPM with Grade 12; verify your DPSA circular.',
     qualifyingSource: 'site_standard'
+  },
+  'singapore-public-service-admin': {
+    examId: 'singapore-public-service-admin',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Careers@Gov agency postings (agency-set requirements, no centralised typing exam) — verify your posting',
+    sourceReference: 'No centralised PSD typing exam; admin adverts ask MS Office proficiency and records management, admin employers commonly expect 40-50 WPM; practice benchmark here is 40 WPM English at 95 percent accuracy over 5 minutes (Mandarin/Malay/Tamil planned later, Hansard stenotype never claimed)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; each agency sets its own requirements, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); reference numbers and identity numbers count strictly in real records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Agency-set requirements via Careers@Gov; no centralised typing exam; verify your posting.',
+    qualifyingSource: 'site_standard'
+  },
+  'singapore-banking-customer-ops': {
+    examId: 'singapore-banking-customer-ops',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Singapore banking / customer service employers (employer screening, no single industry exam) — verify your posting',
+    sourceReference: 'Banking operations and customer support employers commonly prefer 50-60 WPM; practice benchmark here is 50 WPM English at 95 percent accuracy over 5 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; amounts and account numbers must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); amounts, account numbers and dates count strictly in real banking records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 50 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-preferred 50-60 WPM; no single industry exam; verify your posting.',
+    qualifyingSource: 'site_standard'
   }
 };
+
 
 
 export function getExamScoringRule(examId?: ExamId | 'general'): ExamScoringRuleSpec | null {
