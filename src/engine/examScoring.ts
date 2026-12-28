@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 35 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 37 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -54,7 +54,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'south-africa-dpsa-admin': 'South Africa DPSA Admin Clerk / Data Capturer (Advert-Set): no single national typing exam, administration commonly 35-45 WPM where printed, data capturing up to about 55 WPM, some posts supervised certificate; practice benchmark 40 WPM English at 95 percent accuracy, Afrikaans/isiZulu planned later',
   'south-africa-ocj-court-typist': 'South Africa OCJ Court Typist (Advert-Printed): Grade 12 plus typing at 35 WPM for court orders and documents, some posts dictaphone typing; practice benchmark 35 WPM English at 95 percent accuracy',
   'singapore-public-service-admin': 'Singapore Public Service Admin Support (Agency-Set): no centralised typing exam, Careers@Gov adverts ask MS Office proficiency and records management, admin employers commonly expect 40-50 WPM; practice benchmark 40 WPM English at 95 percent accuracy, Mandarin/Malay/Tamil planned later',
-  'singapore-banking-customer-ops': 'Singapore Banking / Customer Operations (Employer-Screened): no single industry exam, banking and customer support commonly prefer 50-60 WPM; practice benchmark 50 WPM English at 95 percent accuracy'
+  'singapore-banking-customer-ops': 'Singapore Banking / Customer Operations (Employer-Screened): no single industry exam, banking and customer support commonly prefer 50-60 WPM; practice benchmark 50 WPM English at 95 percent accuracy',
+  'ireland-public-service-clerical': 'Ireland Public Service Clerical Officer (Employer-Expected): no national typing standard, publicjobs clerical competitions generally use aptitude tests and interview, clerical employers commonly expect 35-50 WPM where typing is checked; practice benchmark 40 WPM English at 95 percent accuracy, Irish (Gaeilge) planned later',
+  'ireland-hse-medical-legal-secretary': 'Ireland HSE Medical / Legal Secretary (Employer-Set): no national exam, audio typing commonly 50-60+ WPM set by employer; practice benchmark 50 WPM English copy typing at 95 percent accuracy, audio practice planned later'
 };
 
 export interface DetailedMistakes {
@@ -1151,6 +1153,33 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Singapore ${isBanking ? 'banking / customer operations' : 'public service admin support'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact posting; ${isBanking ? 'banking and customer support commonly prefer 50-60 WPM with employer screening' : 'there is no centralised typing exam and agencies set requirements on Careers@Gov'}.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact posting.`;
+      break;
+    }
+
+    case 'ireland-public-service-clerical':
+    case 'ireland-hse-medical-legal-secretary': {
+      // Ireland has no national typing standard. Public Appointments
+      // Service Clerical Officer competitions through publicjobs.ie
+      // generally use online aptitude tests and interview; typing is
+      // not a standard stage. Clerical employers commonly expect
+      // 35-50 WPM where typing is checked. HSE medical and legal
+      // secretary employers commonly expect audio typing 50-60+ WPM,
+      // set by the employer. Benchmarks here are site standards;
+      // copy practice live, audio and Irish (Gaeilge) planned later.
+      const isSecretary = examId === 'ireland-hse-medical-legal-secretary';
+      const reqSpeed = isSecretary ? 50 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isSecretary
+        ? 'Ireland HSE Medical / Legal Secretary (50 WPM Employer-Expected Benchmark, 95 Percent Accuracy, 5-Minute Copy Practice)'
+        : 'Ireland Public Service Clerical Officer (40 WPM Benchmark, 95 Percent Accuracy, 5-Minute Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsIe = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsIe / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Ireland ${isSecretary ? 'medical / legal secretary' : 'public service clerical'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact booklet or job specification; ${isSecretary ? 'audio typing expectations are set by the employer and there is no national exam' : 'there is no national typing standard and clerical competitions generally use aptitude tests and interview'}.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact booklet or job specification.`;
       break;
     }
 

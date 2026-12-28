@@ -673,6 +673,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Employer-preferred 50-60 WPM; no single industry exam; verify your posting.',
     qualifyingSource: 'site_standard'
+  },
+  'ireland-public-service-clerical': {
+    examId: 'ireland-public-service-clerical',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Public Appointments Service / publicjobs.ie competition booklets (no national typing standard) — verify your booklet',
+    sourceReference: 'No national typing standard; Clerical Officer competitions generally use online aptitude tests and interview, clerical employers commonly expect 35-50 WPM where typing is checked; practice benchmark here is 40 WPM English at 95 percent accuracy over 5 minutes (Irish Gaeilge planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; registers and letters must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); reference numbers and dates count strictly in real records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No national typing standard; verify stages in your publicjobs competition booklet.',
+    qualifyingSource: 'site_standard'
+  },
+  'ireland-hse-medical-legal-secretary': {
+    examId: 'ireland-hse-medical-legal-secretary',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'HSE / health service and legal employers in Ireland (employer-set audio typing, no national exam) — verify your specification',
+    sourceReference: 'Medical and legal secretary employers commonly expect audio typing 50-60+ WPM set by the employer; practice benchmark here is 50 WPM English copy typing at 95 percent accuracy over 5 minutes (audio practice planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; drug names, dates and euro figures must be exact, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); names, dates and figures count strictly in real medical and legal records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 50 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-set audio typing commonly 50-60+ WPM; no national exam; verify your specification.',
+    qualifyingSource: 'site_standard'
   }
 };
 

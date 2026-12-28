@@ -54,7 +54,9 @@ export type ExamId =
   | 'south-africa-dpsa-admin'
   | 'south-africa-ocj-court-typist'
   | 'singapore-public-service-admin'
-  | 'singapore-banking-customer-ops';
+  | 'singapore-banking-customer-ops'
+  | 'ireland-public-service-clerical'
+  | 'ireland-hse-medical-legal-secretary';
 
 export interface ExamInfo {
   id: ExamId;

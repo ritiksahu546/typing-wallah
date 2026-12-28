@@ -1850,6 +1850,96 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any Singapore bank?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official job posting.' }
     ],
     relatedExams: ['singapore-public-service-admin', 'philippines-bpo', 'uae-admin-document-controller']
+  },
+  'ireland-public-service-clerical': {
+    id: 'ireland-public-service-clerical',
+    name: 'Ireland Public Service Clerical Officer',
+    fullName: 'Ireland Public Service Clerical Officer Typing Practice',
+    shortTag: 'Ireland Clerical',
+    slug: 'ireland-public-service-clerical',
+    conductedBy: 'Public Appointments Service competitions through publicjobs.ie; each competition booklet sets its own stages',
+    category: 'international',
+    state: 'Ireland',
+    posts: ['Clerical Officer', 'Staff Officer (Admin)', 'Local Authority Clerical', 'Public Agency Admin'],
+    typingRequired: true,
+    skillTestType: 'No National Typing Standard, Aptitude Tests + Interview in Clerical Competitions (5-Minute Practice Format)',
+    overview:
+      'Fourteenth international country on TypingWallah. Honest pattern first: Ireland has no national typing standard, and Public Appointments Service Clerical Officer competitions advertised through publicjobs generally use online aptitude tests followed by interview, so a typing test is not a standard part of the clerical competition. Some specialist posts may check keyboard skills, and every competition booklet states its own stages, so the booklet for your exact competition is always the authority. The daily clerical work still rewards a fast accurate keyboard: drafting letters, updating registers, processing applications, organising meetings, and answering public enquiries. Where Irish clerical and admin employers do check typing, expectations commonly sit between thirty five and fifty words per minute. Practice here uses a five minute English format against a forty words per minute benchmark with ninety five percent accuracy, with Irish English spelling in the passages. Irish (Gaeilge) practice is planned later and is never claimed here; English copy practice is live now. Always verify the stages and closing date in your official publicjobs competition booklet.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'No national typing standard; clerical competitions generally use aptitude tests and interview, employers commonly expect 35-50 WPM where typing is checked; practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Public Service Administration, Records and Correspondence (original practice passages, Irish English spelling)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.publicjobs.ie',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No national typing standard; clerical competitions generally use aptitude tests and interview',
+      'Each publicjobs competition booklet sets its own stages and is the authority',
+      'Clerical employers commonly expect 35 to 50 WPM where typing is checked',
+      'English 5-minute practice at the 40 WPM benchmark is live here; Irish (Gaeilge) is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; registers and letters must be exact.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify the stages and closing date in your official publicjobs competition booklet.'
+    ],
+    faqs: [
+      { question: 'Is there an Ireland clerical officer typing test?', answer: 'A typing test is not a standard part of the Clerical Officer competition, which generally uses online aptitude tests and interview through the Public Appointments Service. Some specialist posts may check keyboard skills, and your competition booklet is the authority.' },
+      { question: 'What typing speed do Irish clerical jobs expect?', answer: 'Where typing is checked, clerical and admin employers commonly expect around thirty five to fifty words per minute. Practice here uses forty words per minute at ninety five percent accuracy as the benchmark, with training a little faster for margin.' },
+      { question: 'Is Irish (Gaeilge) typing available here?', answer: 'Not yet. English copy practice with Irish English spelling is live now; Irish (Gaeilge) practice is planned as a later phase, so no claim is made for it here.' },
+      { question: 'Is TypingWallah affiliated with the Public Appointments Service?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify stages and requirements in the official publicjobs competition booklet.' }
+    ],
+    relatedExams: ['ireland-hse-medical-legal-secretary', 'uk-nhs-medical-secretary', 'singapore-public-service-admin']
+  },
+  'ireland-hse-medical-legal-secretary': {
+    id: 'ireland-hse-medical-legal-secretary',
+    name: 'Ireland HSE Medical / Legal Secretary',
+    fullName: 'Ireland HSE Medical Secretary and Legal Secretary Typing Practice',
+    shortTag: 'Ireland Secretary',
+    slug: 'ireland-hse-medical-legal-secretary',
+    conductedBy: 'HSE hospitals, health service employers, and solicitor firms in Ireland; each employer sets its own expectation',
+    category: 'international',
+    state: 'Ireland',
+    posts: ['Medical Secretary', 'Legal Secretary', 'Clinic Secretary', 'Dictation Typist'],
+    typingRequired: true,
+    skillTestType: 'Employer-Set Audio Typing, Commonly 50-60+ WPM (5-Minute Copy Practice Format)',
+    overview:
+      'Fourteenth international country on TypingWallah, second Ireland profile. Medical secretary employers in the Irish health service and legal secretary employers in solicitor firms commonly expect audio typing around fifty to sixty or more words per minute, because clinic letters, referral letters, briefs, and contracts arrive as dictation in volume and cannot wait. There is no national typing examination for these roles, and each hospital, health service employer, or firm sets its own expectation, so the job specification for the exact post is the authority. Accuracy carries real weight: a wrong drug name, a transposed date, or a figure in euro copied incorrectly can harm a patient journey or a client matter. Practice here uses a five minute English copy format against a fifty words per minute benchmark with ninety five percent accuracy, the lower edge of the commonly expected audio range, and training toward fifty five builds a margin for dense terminology. Audio practice is planned as a later phase and is never claimed as live today; copy practice builds the keyboard half of the skill now. An online practice score is preparation only, not an employer certificate. Always verify the requirement in the official specification for your exact post.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'Employer-set audio typing commonly 50-60+ WPM (no national exam); practice benchmark here is 50 WPM copy typing at 95 percent accuracy, audio planned later',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 50 WPM benchmark)',
+    passageType: 'Medical Clinic Letters and Legal Documents (original practice passages, Irish English spelling)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.publicjobs.ie',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No national typing exam; each employer sets its own expectation',
+      'Medical and legal secretary audio typing commonly 50 to 60 or more WPM',
+      'Drug names, dates, party names, and euro figures must be exact',
+      'English 5-minute copy practice at the 50 WPM benchmark is live here; audio practice is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean words.',
+      'Keep accuracy at ninety five percent or better; names, dates, and figures must match.',
+      'Aim for 55 clean WPM in practice so 50 stays safe with dense terminology.',
+      'Verify the requirement in the official specification for your exact post.'
+    ],
+    faqs: [
+      { question: 'What typing speed do Irish medical and legal secretary jobs expect?', answer: 'Employers commonly expect audio typing around fifty to sixty or more words per minute, set by the hospital, health service employer, or firm for the exact post. Practice here uses fifty words per minute copy typing at ninety five percent accuracy as the floor benchmark.' },
+      { question: 'Is there one Ireland secretary typing examination?', answer: 'No. There is no national typing examination for medical or legal secretary roles; each employer sets its own expectation and any assessment of its own. This page builds the real keyboard skill against the commonly expected range.' },
+      { question: 'Is audio typing practice available here?', answer: 'Not yet. Copy practice is live now and builds speed and accuracy on medical and legal vocabulary; audio practice is planned as a later phase, so no claim is made for it here.' },
+      { question: 'Is TypingWallah affiliated with the HSE?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in the official job specification.' }
+    ],
+    relatedExams: ['ireland-public-service-clerical', 'uk-nhs-medical-secretary', 'australia-court-transcription']
   }
 };
 

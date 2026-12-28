@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (35 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (37 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 20 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 22 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -533,6 +533,10 @@ export function buildExamSeoDescription(examId: ExamId): string {
                                   ? 'agency-set 40-50 WPM benchmark, free practice scoring (no centralised test; verify your Careers@Gov posting)'
                                   : exam.id === 'singapore-banking-customer-ops'
                                     ? 'employer-preferred 50-60 WPM benchmark, free practice scoring (no single industry exam)'
+                                    : exam.id === 'ireland-public-service-clerical'
+                                      ? 'employer-expected 35-50 WPM benchmark, free practice scoring (no national typing standard; verify your publicjobs booklet)'
+                                      : exam.id === 'ireland-hse-medical-legal-secretary'
+                                        ? 'employer-expected 50-60+ WPM audio typing benchmark, free copy practice scoring (no national exam)'
         : exam.allowedErrorPercent !== undefined
           ? `${exam.allowedErrorPercent}% error limit, and official scoring`
           : 'exam-pattern scoring and free practice';

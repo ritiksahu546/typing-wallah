@@ -2717,5 +2717,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 266,
     "isPro": false
+  },
+  {
+    "id": "ireland-clerical-eng-01",
+    "title": "The Clerical Officer and Public Jobs",
+    "language": "english",
+    "examId": "ireland-public-service-clerical",
+    "targetExams": [
+      "ireland-public-service-clerical"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 234,
+    "isPro": false
+  },
+  {
+    "id": "ireland-clerical-eng-02",
+    "title": "Records and Registers in a County Office",
+    "language": "english",
+    "examId": "ireland-public-service-clerical",
+    "targetExams": [
+      "ireland-public-service-clerical"
+    ],
+    "category": "Syllabus",
+    "domain": "Records Management",
+    "wordCount": 233,
+    "isPro": false
+  },
+  {
+    "id": "ireland-clerical-eng-03",
+    "title": "Five Minutes at Forty Words in Ireland",
+    "language": "english",
+    "examId": "ireland-public-service-clerical",
+    "targetExams": [
+      "ireland-public-service-clerical"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "ireland-secretary-eng-01",
+    "title": "Medical Secretary Work in the Health Service",
+    "language": "english",
+    "examId": "ireland-hse-medical-legal-secretary",
+    "targetExams": [
+      "ireland-hse-medical-legal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Administration",
+    "wordCount": 255,
+    "isPro": false
+  },
+  {
+    "id": "ireland-secretary-eng-02",
+    "title": "Legal Secretary Accuracy Under Deadline",
+    "language": "english",
+    "examId": "ireland-hse-medical-legal-secretary",
+    "targetExams": [
+      "ireland-hse-medical-legal-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Legal Administration",
+    "wordCount": 261,
+    "isPro": false
+  },
+  {
+    "id": "ireland-secretary-eng-03",
+    "title": "Five Minutes at Fifty Words",
+    "language": "english",
+    "examId": "ireland-hse-medical-legal-secretary",
+    "targetExams": [
+      "ireland-hse-medical-legal-secretary"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 279,
+    "isPro": false
   }
 ];
