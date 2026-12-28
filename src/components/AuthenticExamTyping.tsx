@@ -13,6 +13,12 @@ import {
 } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { getExamScoringRule } from '../data/examScoringRules';
+import {
+  examUsesFullPassageOnly,
+  getExamBenchmarkLabel,
+  getExamLanguageLabel,
+  getExamNativeLabels
+} from '../data/examNativeLabels';
 import { PASSAGES_DATA } from '../data/passages';
 import { calculateTypingMetrics } from '../engine/metrics';
 import {
@@ -99,6 +105,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [selectedDifficulty, setSelectedDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>('all');
   const [wordLimit, setWordLimit] = useState<WordLimitOption>(() =>
     isUserPastedPassageId(initialPassageId)
+      ? 'all'
+      : examUsesFullPassageOnly(initialExamId as ExamId)
       ? 'all'
       : getRecommendedWordLimitForDuration(initialDuration, initialLanguage)
   );
@@ -230,7 +238,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       return;
     }
 
-    setWordLimit(getRecommendedWordLimitForDuration(initialDuration, initialLanguage));
+    setWordLimit(
+      examUsesFullPassageOnly(initialExamId as ExamId)
+        ? 'all'
+        : getRecommendedWordLimitForDuration(initialDuration, initialLanguage)
+    );
     const customList = StorageService.getCustomPassages().filter((p) => p.language === initialLanguage);
     const allForLang = [...customList, ...PASSAGES_DATA.filter((p) => p.language === initialLanguage)];
     if (initialPassageId) {
@@ -291,7 +303,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           draft.wordLimit ||
             (isUserPastedPassageId(draft.passageId)
               ? 'all'
-              : getRecommendedWordLimitForDuration(draft.durationSeconds, draft.language))
+              : examUsesFullPassageOnly(draft.examId)
+                ? 'all'
+                : getRecommendedWordLimitForDuration(draft.durationSeconds, draft.language))
         );
         setTypedText(draft.typedText);
         // Official Exam mode: asli exam me timer rukta nahi. Refresh ke
@@ -332,6 +346,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // Get Exam Data & Per-Exam Scoring Rules
   const currentExam = EXAMS_DATA[selectedExamId] || EXAMS_DATA['high-court'] || EXAMS_DATA['cpct'];
   const examRule = useMemo(() => getExamScoringRule(selectedExamId), [selectedExamId]);
+  const isInternationalExam = currentExam.category === 'international';
+  const nativeLabels = getExamNativeLabels(currentExam);
+  const activeLanguageLabel = getExamLanguageLabel(currentExam, language);
+  const fullPassageOnly = examUsesFullPassageOnly(selectedExamId);
 
   // Enforce per-exam Backspace rule automatically in Official Exam mode
   useEffect(() => {
@@ -399,8 +417,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
   // Build target words strictly matching the selected wordLimit (100w, 200w, 300w, 420w, All)
   const targetWords = useMemo(() => {
-    return buildPassageWords(activePassage.content, wordLimit);
-  }, [activePassage.content, wordLimit]);
+    return buildPassageWords(activePassage.content, fullPassageOnly ? 'all' : wordLimit);
+  }, [activePassage.content, wordLimit, fullPassageOnly]);
 
   const targetText = useMemo(() => {
     return targetWords.join(' ');
@@ -1255,7 +1273,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             </span>
             <span className="text-xs font-semibold text-slate-200 truncate">
               {currentExam.shortTag || currentExam.name} •{' '}
-              {language === 'english' ? 'English' : 'Hindi'} • {activePassage.title}
+              {activeLanguageLabel} • {activePassage.title}
             </span>
           </div>
         ) : (
@@ -1277,7 +1295,22 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             onChange={(e) => {
               if (isDailyChallengeLocked) return;
               const newExam = e.target.value as ExamId;
+              const nextExam = EXAMS_DATA[newExam];
+              const nextLanguage: 'english' | 'hindi' = 'english';
+              const nextDuration = nextExam ? nextExam.durationMinutes * 60 : durationSeconds;
               setSelectedExamId(newExam);
+              setLanguage(nextLanguage);
+              setDurationSeconds(nextDuration);
+              setSelectedCategory('All');
+              setWordLimit(
+                examUsesFullPassageOnly(newExam)
+                  ? 'all'
+                  : getRecommendedWordLimitForDuration(nextDuration, nextLanguage)
+              );
+              const firstExamPassage = PASSAGES_DATA.find(
+                (p) => p.language === nextLanguage && (p.examId === newExam || p.targetExams?.includes(newExam))
+              );
+              if (firstExamPassage) setSelectedPassageId(firstExamPassage.id);
               trackEvent('exam_selected', {
                 exam_type: newExam,
                 typing_language: language,
@@ -1435,10 +1468,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               if (!isDailyChallengeLocked) setIsPasteModalOpen(true);
             }}
             className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-colors font-hindi disabled:opacity-45 disabled:cursor-not-allowed"
-            title={isDailyChallengeLocked ? 'Locked during Daily Challenge' : 'Paste your own Hindi Mangal Unicode or English text'}
+            title={isDailyChallengeLocked ? 'Locked during Daily Challenge' : isInternationalExam ? `Paste your own ${nativeLabels.primaryLanguage} text` : 'Paste your own Hindi Mangal Unicode or English text'}
           >
             <ClipboardPaste className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>अपना Passage Paste करो</span>
+            <span>{isInternationalExam ? 'Paste Your Passage' : 'अपना Passage Paste करो'}</span>
           </button>
 
           {/* Average Word Length Display */}
@@ -1449,22 +1482,28 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           {/* Word Limit Dropdown (e.g. 100w, 200w, 300w, 420w, All) */}
           <select
             value={wordLimit}
-            disabled={isDailyChallengeLocked}
+            disabled={isDailyChallengeLocked || fullPassageOnly}
             onChange={(e) => {
-              if (isDailyChallengeLocked) return;
+              if (isDailyChallengeLocked || fullPassageOnly) return;
               setWordLimit(e.target.value as any);
               handleReset();
             }}
-            title={isDailyChallengeLocked ? 'Word limit locked for Daily Challenge' : 'Word limit'}
+            title={fullPassageOnly ? 'Full character-count passage (word limit does not apply)' : isDailyChallengeLocked ? 'Word limit locked for Daily Challenge' : 'Word limit'}
             className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <option value="100">100w</option>
-            <option value="200">200w</option>
-            <option value="300">300w</option>
-            <option value="420">420w</option>
-            <option value="450">450w (Hindi 15m)</option>
-            <option value="650">650w (English 15m)</option>
-            <option value="all">All</option>
+            {fullPassageOnly ? (
+              <option value="all">Full passage</option>
+            ) : (
+              <>
+                <option value="100">100w</option>
+                <option value="200">200w</option>
+                <option value="300">300w</option>
+                <option value="420">420w</option>
+                <option value="450">450w{isInternationalExam ? '' : ' (Hindi 15m)'}</option>
+                <option value="650">650w{isInternationalExam ? '' : ' (English 15m)'}</option>
+                <option value="all">All</option>
+              </>
+            )}
           </select>
 
           {/* Category Chips in Header Bar */}
@@ -1599,8 +1638,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 language === 'english' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              English Typing Actual
+              {nativeLabels.primaryLanguage} Typing Actual
             </button>
+            {(!isInternationalExam || nativeLabels.devanagariLanguage) && (
             <button
               type="button"
               disabled={isDailyChallengeLocked}
@@ -1616,8 +1656,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 language === 'hindi' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              Hindi Typing Actual
+              {nativeLabels.devanagariLanguage ?? 'Hindi'} Typing Actual
             </button>
+            )}
           </div>
 
           {language === 'hindi' && (
@@ -1682,7 +1723,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 className="px-2.5 py-1 rounded-md bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-[11px] font-semibold text-amber-300 flex items-center gap-1"
               >
                 <Keyboard className="w-3 h-3" />
-                <span>Hindi Key Map</span>
+                <span>{nativeLabels.devanagariLanguage ?? 'Hindi'} Key Map</span>
               </button>
             </div>
           )}
@@ -1738,7 +1779,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 const nextDuration = Number(e.target.value);
                 setDurationSeconds(nextDuration);
                 if (!isUserPastedPassageId(activePassage.id)) {
-                  setWordLimit(getRecommendedWordLimitForDuration(nextDuration, language));
+                  setWordLimit(fullPassageOnly ? 'all' : getRecommendedWordLimitForDuration(nextDuration, language));
                 }
                 handleReset();
               }}
@@ -1777,7 +1818,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           role="alert"
         >
           <span>
-            Official Exam mode me test chalte hue Hindi layout lock rehta hai. Layout badalna hai to
+            Official Exam mode me test chalte hue {nativeLabels.devanagariLanguage ?? 'Hindi'} layout lock rehta hai. Layout badalna hai to
             pehle test reset karo.
           </span>
           <button
@@ -2033,7 +2074,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 </div>
                 <h3 className="font-bold text-sm text-white">{candidateName}</h3>
                 <p className="text-[11px] text-blue-400 font-medium mt-0.5">
-                  You are viewing {language === 'english' ? 'English' : 'Hindi'} Typing Actual
+                  You are viewing {activeLanguageLabel} Typing Actual
                 </p>
               </div>
 
@@ -2052,15 +2093,15 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   <span className="font-bold text-slate-300 font-mono">{backspaceCount}</span>
                 </div>
                 <div className="flex justify-between px-3 py-1.5 text-[11px]">
-                  <span className="text-slate-400">Total Word Count</span>
+                  <span className="text-slate-400">{fullPassageOnly ? 'Total Phrase Count' : 'Total Word Count'}</span>
                   <span className="font-bold text-white font-mono">{totalWordsCount}</span>
                 </div>
                 <div className="flex justify-between px-3 py-1.5 text-[11px]">
-                  <span className="text-slate-400">Typed Word Count</span>
+                  <span className="text-slate-400">{fullPassageOnly ? 'Typed Phrase Count' : 'Typed Word Count'}</span>
                   <span className="font-bold text-emerald-400 font-mono">{completedWordsCount}</span>
                 </div>
                 <div className="flex justify-between px-3 py-1.5 text-[11px]">
-                  <span className="text-slate-400">Pending Word Count</span>
+                  <span className="text-slate-400">{fullPassageOnly ? 'Pending Phrase Count' : 'Pending Word Count'}</span>
                   <span className="font-bold text-amber-400 font-mono">{pendingWordsCount}</span>
                 </div>
               </div>
@@ -2126,6 +2167,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   </div>
                 </div>
               )}
+
+              <div className="p-2.5 rounded-lg bg-[#141519] border border-[#2c2e35] text-[10px] text-slate-300">
+                <span className="text-slate-400">Benchmark: </span>
+                <span className="font-semibold text-white">{getExamBenchmarkLabel(currentExam)}</span>
+                <span className="block text-slate-400 mt-0.5">Keyboard: {nativeLabels.keyboard}</span>
+              </div>
 
               {/* Instructions Card (Screenshot Exact Match) */}
               <div className="p-3 rounded-lg bg-[#141519] border border-[#2c2e35] text-[10px] text-slate-300 space-y-1.5 leading-relaxed">
@@ -2210,7 +2257,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               {/* Hindi Keyboard Layout */}
               {language === 'hindi' && (
                 <div className="flex items-center justify-between py-1">
-                  <span className="font-semibold text-slate-300">Hindi Layout:</span>
+                  <span className="font-semibold text-slate-300">{nativeLabels.devanagariLanguage ?? 'Hindi'} Layout:</span>
                   <select
                     value={keyboardLayout}
                     onChange={(e) => handleLayoutChange(e.target.value as HindiKeyboardLayout)}
@@ -2231,7 +2278,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 <div className="flex items-center justify-between py-1">
                   <div>
                     <span className="font-semibold text-slate-300 block">Virtual Remington Converter</span>
-                    <span className="text-[10px] text-slate-400">Type Hindi with standard English keyboard</span>
+                    <span className="text-[10px] text-slate-400">Type {nativeLabels.devanagariLanguage ?? 'Hindi'} with a standard QWERTY keyboard</span>
                   </div>
                   <input
                     type="checkbox"
@@ -2331,7 +2378,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <h3 className="font-bold text-base text-white">Layout badalne se test reset hoga</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
               Abhi type kiya hua text aur counters mit jayenge aur test shuru se chalega. Kya aap
-              phir bhi Hindi layout badalna chahte hain?
+              phir bhi {nativeLabels.devanagariLanguage ?? 'Hindi'} layout badalna chahte hain?
             </p>
             <div className="flex justify-end gap-2">
               <button

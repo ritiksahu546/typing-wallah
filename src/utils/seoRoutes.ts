@@ -2,6 +2,7 @@ import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { BLOG_POSTS } from '../data/blogs';
 import { SITE_NAME, SITE_DEFAULT_DESCRIPTION } from '../config/siteConfig';
+import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 
 export const TITLE_BRAND = 'TypingWallah';
 
@@ -335,9 +336,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'pricing',
     title: `Practice Plans & Free Access | ${TITLE_BRAND}`,
     description:
-      'Access free English and Hindi typing tests, 15 government exam simulators, and 92 touch-typing lessons on Typing Wallah with no payment required.',
+      'Access free typing tests for 69 government exam simulators across India and 30 international countries, plus 92 touch-typing lessons, with no payment required.',
     h1: 'Practice Plans for Every Aspirant',
-    summary: 'All core English & Hindi typing practice tests, exam simulators, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
+    summary: 'All core typing practice tests, 69 exam simulators across India and 30 international countries, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
     changefreq: 'monthly',
     priority: '0.70',
     breadcrumbs: [
@@ -488,6 +489,10 @@ export function buildExamSeoTitle(examId: ExamId): string {
   if (exam.id === 'cpct') {
     return `MP CPCT Exam Pattern & Scoring Rules — Typing Test Jan 2027 | ${TITLE_BRAND}`;
   }
+  if (exam.category === 'international') {
+    const labels = getExamNativeLabels(exam);
+    return `${exam.name} ${labels.primaryLanguage} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
+  }
   return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
 }
 
@@ -599,9 +604,10 @@ export function buildExamSeoDescription(examId: ExamId): string {
   if (exam.id === 'cpct') {
     return `Complete MP CPCT exam pattern, 15-minute English (30 NWPM) & Hindi Mangal (20 NWPM) qualifying speeds, official NWPM formula and language-wise scaled score brackets (50-100%), and syllabus overview on ${SITE_NAME}.`;
   }
+  const nativeLabels = getExamNativeLabels(exam);
   const speedParts: string[] = [];
-  if (exam.qualifyingEnglishWpm) speedParts.push(`English ${exam.qualifyingEnglishWpm} WPM`);
-  if (exam.qualifyingHindiWpm) speedParts.push(`${exam.id === 'nepal-lok-sewa' ? 'Devanagari (Nepali)' : 'Hindi'} ${exam.qualifyingHindiWpm} WPM`);
+  if (exam.qualifyingEnglishWpm) speedParts.push(nativeLabels.benchmark ?? `${nativeLabels.primaryLanguage} ${exam.qualifyingEnglishWpm} WPM`);
+  if (exam.qualifyingHindiWpm) speedParts.push(`${nativeLabels.devanagariLanguage ?? 'Hindi'} ${exam.qualifyingHindiWpm} WPM`);
   const speedSummary =
     exam.id === 'japan-nihongo-wapro-kentei'
       ? 'Grade 2 standard 500 Japanese characters in 10 minutes'
@@ -631,7 +637,11 @@ export function buildExamSeoDescription(examId: ExamId): string {
     (exam.allowedErrorPercent !== undefined
       ? `${exam.allowedErrorPercent}% error limit, and official scoring`
       : 'exam-pattern scoring and free practice');
-  return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test: ${speedSummary}, ${errorSummary} on ${SITE_NAME}.`;
+  const speedAndError = errorSummary.toLowerCase().includes(speedSummary.toLowerCase())
+    ? errorSummary
+    : `${speedSummary}, ${errorSummary}`;
+  const countryContext = exam.category === 'international' ? ` in ${exam.state} with ${nativeLabels.primaryLanguage} passages and ${nativeLabels.keyboard} keyboard guidance, free without login` : '';
+  return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test${countryContext}: ${speedAndError} on ${SITE_NAME}.`;
 }
 
 export function getAllPublicSeoRoutes(): PublicSeoRoute[] {

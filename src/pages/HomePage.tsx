@@ -33,6 +33,7 @@ import {
   Flame
 } from 'lucide-react';
 import { getDailyChallenge, getTodayDateString } from '../utils/dailyChallenge';
+import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
 import { GlobalCountriesSection } from '../components/GlobalCountriesSection';
@@ -687,8 +688,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredExams.map((exam) => {
                 const langs: string[] = [];
-                if (exam.qualifyingEnglishWpm) langs.push('English');
-                if (exam.qualifyingHindiWpm) langs.push('Hindi');
+                const nativeLabels = getExamNativeLabels(exam);
+                if (exam.qualifyingEnglishWpm) langs.push(nativeLabels.primaryLanguage);
+                if (exam.qualifyingHindiWpm) langs.push(nativeLabels.devanagariLanguage ?? 'Hindi');
                 const defaultLang: 'english' | 'hindi' = exam.qualifyingEnglishWpm ? 'english' : 'hindi';
                 return (
                   <article
@@ -711,11 +713,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                       </h3>
 
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
-                        <span>Languages: {langs.join(' / ') || 'English'}</span>
+                        <span>Languages: {langs.join(' / ') || nativeLabels.primaryLanguage}</span>
                         <span className="tabular-nums">
-                          {exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM Eng` : ''}
-                          {exam.qualifyingEnglishWpm && exam.qualifyingHindiWpm ? ' • ' : ''}
-                          {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM Hin` : ''}
+                          {getExamBenchmarkLabel(exam)}
                         </span>
                       </div>
                     </div>

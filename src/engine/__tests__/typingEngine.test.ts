@@ -68,7 +68,9 @@ import {
   getAllPublicSeoRoutes,
   PRIVATE_NOINDEX_ROUTES,
   STATIC_PUBLIC_ROUTES,
-  VALID_STATIC_PATHS
+  VALID_STATIC_PATHS,
+  buildExamSeoDescription,
+  buildExamSeoTitle
 } from '../../utils/seoRoutes';
 import {
   getTodayDateString,
@@ -85,6 +87,7 @@ import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
 import { GLOBAL_COUNTRIES, examsForCountry, matchesCountrySearch } from '../../data/globalCountries';
+import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels } from '../../data/examNativeLabels';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
 import {
@@ -4886,7 +4889,45 @@ async function runTypingEngineTests() {
     console.log('Test 77 passed: country search word-start matching — USA shows only USA (Malaysia/Setiausaha false positive fixed), aliases and exam search intact');
   }
 
-  console.log('\nAll 77 automated test suites passed successfully!');
+
+  {
+    // 78. ChatGPT audit fix: international simulator must show
+    // native language labels (not Indian English/Hindi), Japan
+    // character exams must use the full passage (no 420-word
+    // repeat), and country SEO must name native language/keyboard.
+    const intlExams = Object.values(EXAMS_DATA).filter((e) => e.category === 'international');
+    assert.equal(intlExams.length, 54, 'International exams must remain 54');
+    for (const exam of intlExams) {
+      assert.ok(EXAM_NATIVE_LABELS[exam.id], `${exam.id} must have native display labels`);
+      assert.ok(getExamNativeLabels(exam).primaryLanguage.length > 0, `${exam.id} native language label required`);
+      assert.ok(getExamNativeLabels(exam).keyboard.length > 0, `${exam.id} keyboard label required`);
+      const seo = `${buildExamSeoTitle(exam.id)} ${buildExamSeoDescription(exam.id)}`;
+      assert.ok(seo.includes(getExamNativeLabels(exam).primaryLanguage), `${exam.id} SEO must include native language`);
+      assert.ok(!seo.includes('Hindi'), `${exam.id} SEO must not label native practice as Hindi`);
+    }
+    assert.equal(getExamLanguageLabel(EXAMS_DATA['germany-ihk-tastschreiben'], 'english'), 'German (Deutsch)');
+    assert.equal(getExamLanguageLabel(EXAMS_DATA['japan-nihongo-wapro-kentei'], 'english'), 'Japanese (日本語)');
+    assert.equal(getExamLanguageLabel(EXAMS_DATA['nepal-lok-sewa'], 'hindi'), 'Nepali (Devanagari)');
+    assert.ok(getExamBenchmarkLabel(EXAMS_DATA['japan-bunsho-nyuryoku-speed']).includes('600 net Japanese characters'));
+    assert.ok(examUsesFullPassageOnly('japan-nihongo-wapro-kentei'));
+    assert.ok(examUsesFullPassageOnly('japan-bunsho-nyuryoku-speed'));
+    assert.ok(!examUsesFullPassageOnly('germany-ihk-tastschreiben'));
+    for (const p of PASSAGES_DATA.filter((x) => x.id.startsWith('japan-'))) {
+      const full = buildPassageWords(p.content, 'all');
+      assert.equal(full.length, splitPassageWords(p.content).length, `${p.id} full passage must not repeat phrases`);
+      assert.ok(full.length < 220, `${p.id} spaced phrases must stay below old 420-word repeat limit`);
+      const chars = p.content.replace(/\s/g, '').length;
+      assert.ok(chars >= 550 && chars <= 650, `${p.id} must stay near Grade 2 character target, got ${chars}`);
+    }
+    const simSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(simSrc.includes('{nativeLabels.primaryLanguage} Typing Actual'), 'Simulator primary tab must use native label');
+    assert.ok(simSrc.includes('fullPassageOnly ?'), 'Simulator must force full passage for Japan');
+    assert.ok(!simSrc.includes('English Typing Actual'), 'Simulator must not hardcode English tab');
+    assert.ok(!simSrc.includes('Hindi Typing Actual'), 'Simulator must not hardcode Hindi tab');
+    console.log('Test 78 passed: native international labels, Japan full-passage character limit, country SEO native language/keyboard');
+  }
+
+  console.log('\nAll 78 automated test suites passed successfully!');
 
 
 }

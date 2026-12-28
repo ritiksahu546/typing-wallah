@@ -3,6 +3,7 @@ import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { GLOBAL_COUNTRIES, examsForCountry, matchesCountrySearch } from '../data/globalCountries';
 import { TOTAL_BUILTIN_PASSAGES } from '../data/homeSummary';
+import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
 import { ArrowRight, Clock, Globe, Play, Search } from 'lucide-react';
 
@@ -207,11 +208,11 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
                     {exam.name}
                   </h4>
                   <p className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
-                    {exam.state}
-                    {exam.qualifyingEnglishWpm
-                      ? ` • ${exam.qualifyingEnglishWpm} WPM English`
+                    {exam.state} • {getExamNativeLabels(exam).primaryLanguage}
+                    {exam.qualifyingHindiWpm
+                      ? ` / ${getExamNativeLabels(exam).devanagariLanguage ?? 'Hindi'}`
                       : ''}
-                    {exam.qualifyingHindiWpm ? ` • ${exam.qualifyingHindiWpm} WPM Hindi` : ''}
+                    {` • ${getExamBenchmarkLabel(exam)}`}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">

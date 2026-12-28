@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, BookOpen, CheckCircle2, AlertTriangle, ShieldCheck, Award } from 'lucide-react';
 import { ExamInfo } from '../types';
+import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 
 interface ExamInstructionsModalProps {
   isOpen: boolean;
@@ -19,7 +20,10 @@ export const ExamInstructionsModal: React.FC<ExamInstructionsModalProps> = ({
     exam.allowedErrorPercent !== undefined
       ? Math.max(0, 100 - exam.allowedErrorPercent)
       : null;
-  const keyboardsText = exam.supportedKeyboards && exam.supportedKeyboards.length > 0
+  const nativeLabels = getExamNativeLabels(exam);
+  const keyboardsText = exam.category === 'international'
+    ? nativeLabels.keyboard
+    : exam.supportedKeyboards && exam.supportedKeyboards.length > 0
     ? exam.supportedKeyboards.map(k => {
         if (k === 'remington_gail') return 'Remington GAIL';
         if (k === 'inscript') return 'InScript';
@@ -27,7 +31,7 @@ export const ExamInstructionsModal: React.FC<ExamInstructionsModalProps> = ({
         if (k === 'krutidev') return 'Kruti Dev 010';
         return 'Standard QWERTY';
       }).join(', ')
-    : 'Remington GAIL, InScript (Mangal Unicode)';
+    : exam.category === 'international' ? nativeLabels.keyboard : 'Remington GAIL, InScript (Mangal Unicode)';
 
   return (
     <div
@@ -70,15 +74,15 @@ export const ExamInstructionsModal: React.FC<ExamInstructionsModalProps> = ({
               <span className="text-base font-black text-slate-900 dark:text-white">{exam.durationMinutes || 10} Min</span>
             </div>
             <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block">English Speed</span>
+              <span className="text-[10px] uppercase font-bold text-slate-500 block">{nativeLabels.primaryLanguage} Benchmark</span>
               <span className="text-base font-black text-indigo-600 dark:text-indigo-400">
-                {exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'N/A'}
+                {getExamBenchmarkLabel(exam)}
               </span>
             </div>
             <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block">Hindi Speed</span>
+              <span className="text-[10px] uppercase font-bold text-slate-500 block">{nativeLabels.devanagariLanguage ?? (exam.category === 'international' ? 'Native Script' : 'Hindi')} Speed</span>
               <span className="text-base font-black text-amber-600 dark:text-amber-400">
-                {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : 'N/A'}
+                {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : exam.category === 'international' ? 'See pattern' : 'N/A'}
               </span>
             </div>
             <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
@@ -144,7 +148,7 @@ export const ExamInstructionsModal: React.FC<ExamInstructionsModalProps> = ({
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong>Hindi Typing Layout:</strong> {keyboardsText}.
+                    <strong>{nativeLabels.devanagariLanguage ?? (exam.category === 'international' ? nativeLabels.primaryLanguage : 'Hindi')} Typing Layout:</strong> {keyboardsText}.
                   </span>
                 </div>
               </div>

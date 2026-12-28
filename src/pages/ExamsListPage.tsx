@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { EXAM_SCORING_RULES } from '../data/examScoringRules';
+import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Search,
@@ -161,15 +162,15 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
 
                 <div className="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
                   <div className="flex justify-between">
-                    <span>English Cutoff:</span>
-                    <strong className="text-blue-700">
-                      {exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'N/A'}
+                    <span>{getExamNativeLabels(exam).primaryLanguage} Benchmark:</span>
+                    <strong className="text-blue-700 text-right">
+                      {getExamBenchmarkLabel(exam)}
                     </strong>
                   </div>
                   <div className="flex justify-between">
-                    <span>Hindi Cutoff:</span>
+                    <span>{getExamNativeLabels(exam).devanagariLanguage ?? (exam.category === 'international' ? 'Native Script' : 'Hindi')} Benchmark:</span>
                     <strong className="text-amber-700">
-                      {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : 'N/A'}
+                      {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : exam.category === 'international' ? 'See pattern' : 'N/A'}
                     </strong>
                   </div>
                   <div className="flex justify-between">

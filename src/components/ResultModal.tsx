@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { ExamId, Passage, SessionDiagnostics, TestResultRecord } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { getExamScoringRule } from '../data/examScoringRules';
+import { getExamBenchmarkLabel, getExamLanguageLabel } from '../data/examNativeLabels';
 import { StorageService } from '../services/storageService';
 import { SITE_BASE_URL } from '../config/siteConfig';
 import { getPathForRoute } from '../utils/seo';
@@ -80,6 +81,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     [examId]
   );
   const isQualified = !!metrics.isQualified;
+  const displayLanguage = exam ? getExamLanguageLabel(exam, language) : language;
 
   const upNext = useMemo(
     () =>
@@ -212,7 +214,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
     ctx.fillStyle = '#dbeafe';
     ctx.font = '24px system-ui, -apple-system, sans-serif';
-    const subMeta = `${language.toUpperCase()} • Duration: ${formattedDuration} • ${isQualified ? 'QUALIFIED' : 'NEEDS PRACTICE'}`;
+    const subMeta = `${displayLanguage.toUpperCase()} • Duration: ${formattedDuration} • ${isQualified ? 'QUALIFIED' : 'NEEDS PRACTICE'}`;
     ctx.fillText(subMeta, 88, 222);
 
     // Metric boxes
@@ -316,7 +318,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                 {examName} Evaluation
               </span>
               <span className="text-xs text-white/80 capitalize">
-                {language} • Duration: {formattedDuration}
+                {displayLanguage} • Duration: {formattedDuration}
               </span>
               {metrics.scoringFormulaName && (
                 <span className="bg-black/20 text-white/90 text-[10px] px-2 py-0.5 rounded-md font-mono">
@@ -711,7 +713,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               </span>
             </div>
             <p>
-              Qualifying cutoff: {language === 'hindi' ? exam.qualifyingHindiWpm : exam.qualifyingEnglishWpm} {exam.id === 'cpct' ? 'NWPM (= 50% scaled score)' : 'WPM'} ({language} medium).
+              Qualifying benchmark: {language === 'hindi' && exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM ${displayLanguage}` : getExamBenchmarkLabel(exam)}{exam.id === 'cpct' ? ' NWPM (= 50% scaled score)' : ''} ({displayLanguage} medium).
               {exam.id === 'cpct' ? ' Scoring: ' : ' Accuracy target: '}{exam.accuracyRequirement}.
               {examRule && ` Backspace: ${examRule.backspaceAllowed ? 'Allowed' : 'Disabled in Exam Mode'}.`}
             </p>

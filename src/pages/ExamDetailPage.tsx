@@ -4,6 +4,7 @@ import { EXAMS_DATA } from '../data/exams';
 import { EXAM_DETAILED_GUIDES } from '../data/examSeoGuides';
 import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { PASSAGES_DATA } from '../data/passages';
+import { getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
 import {
@@ -54,6 +55,8 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
   const [modalPassageId, setModalPassageId] = useState<string | undefined>(undefined);
 
   const exam = EXAMS_DATA[examId] || EXAMS_DATA['ssc-chsl'];
+  const nativeLabels = getExamNativeLabels(exam);
+  const isInternationalExam = exam.category === 'international';
   const isCpctDetail = exam.id === 'cpct';
   const detailedGuide = EXAM_DETAILED_GUIDES[exam.id];
   const examRule = EXAM_SCORING_RULES[exam.id];
@@ -152,7 +155,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
             className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 cursor-pointer"
           >
             <Play className="w-4 h-4 fill-current" />
-            <span>Launch English Test ({exam.durationMinutes}m)</span>
+            <span>Launch {nativeLabels.primaryLanguage} Test ({exam.durationMinutes}m)</span>
           </button>
 
           {exam.qualifyingHindiWpm && (
@@ -162,7 +165,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
               className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>Launch Hindi Test ({exam.durationMinutes}m)</span>
+              <span>Launch {nativeLabels.devanagariLanguage ?? 'Hindi'} Test ({exam.durationMinutes}m)</span>
             </button>
           )}
 
@@ -185,19 +188,19 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-xs">
-          <span className="text-xs font-bold text-slate-400 block uppercase">English Cutoff</span>
+          <span className="text-xs font-bold text-slate-400 block uppercase">{nativeLabels.primaryLanguage} Benchmark</span>
           <span className="text-2xl font-black text-blue-700">
-            {exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'N/A'}
+            {nativeLabels.benchmark ?? (exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'N/A')}
           </span>
-          <span className="text-[11px] text-slate-400 block mt-0.5">QWERTY Keyboard</span>
+          <span className="text-[11px] text-slate-400 block mt-0.5">{nativeLabels.keyboard}</span>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-xs">
-          <span className="text-xs font-bold text-slate-400 block uppercase">Hindi Cutoff</span>
+          <span className="text-xs font-bold text-slate-400 block uppercase">{nativeLabels.devanagariLanguage ?? (isInternationalExam ? 'Native Script' : 'Hindi')} Benchmark</span>
           <span className="text-2xl font-black text-amber-700">
-            {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : 'Optional'}
+            {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : isInternationalExam ? 'See pattern' : 'Optional'}
           </span>
-          <span className="text-[11px] text-slate-400 block mt-0.5">Mangal Font</span>
+          <span className="text-[11px] text-slate-400 block mt-0.5">{exam.id === 'nepal-lok-sewa' ? 'Devanagari Unicode' : isInternationalExam ? nativeLabels.keyboard : 'Mangal Font'}</span>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-xs">
@@ -287,7 +290,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                   key={kb}
                   className="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 capitalize"
                 >
-                  {kb === 'standard' ? 'Standard English QWERTY' : kb.replace('_', ' ')}
+                  {kb === 'standard' ? nativeLabels.keyboard : kb.replace(/_/g, ' ')}
                 </span>
               ))}
             </div>
@@ -309,14 +312,14 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                   onClick={() => setSelectedLang('english')}
                   className={`px-3 py-1 rounded-md ${selectedLang === 'english' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
                 >
-                  English
+                  {nativeLabels.primaryLanguage}
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedLang('hindi')}
                   className={`px-3 py-1 rounded-md ${selectedLang === 'hindi' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
                 >
-                  Hindi
+                  {nativeLabels.devanagariLanguage ?? 'Hindi'}
                 </button>
               </div>
 
@@ -418,7 +421,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
               onClick={() => openPreExamModal('english', 'exam')}
               className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md cursor-pointer"
             >
-              Start English Mock ({exam.durationMinutes}m)
+              Start {nativeLabels.primaryLanguage} Mock ({exam.durationMinutes}m)
             </button>
             {exam.qualifyingHindiWpm && (
               <button
@@ -426,7 +429,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                 onClick={() => openPreExamModal('hindi', 'exam')}
                 className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md cursor-pointer"
               >
-                Start Hindi Mock ({exam.durationMinutes}m)
+                Start {nativeLabels.devanagariLanguage ?? 'Hindi'} Mock ({exam.durationMinutes}m)
               </button>
             )}
           </div>
@@ -612,7 +615,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                     }`}
                   >
-                    English ({exam.qualifyingEnglishWpm || 35} WPM)
+                    {nativeLabels.primaryLanguage} ({nativeLabels.benchmark ?? `${exam.qualifyingEnglishWpm || 35} WPM`})
                   </button>
                   {exam.qualifyingHindiWpm ? (
                     <button
@@ -624,23 +627,23 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                       }`}
                     >
-                      Hindi ({exam.qualifyingHindiWpm} WPM)
+                      {nativeLabels.devanagariLanguage ?? 'Hindi'} ({exam.qualifyingHindiWpm} WPM)
                     </button>
                   ) : (
                     <div className="py-2 px-2.5 text-center text-xs text-slate-400 font-medium">
-                      Hindi N/A
+                      {isInternationalExam ? `${nativeLabels.primaryLanguage} only here` : 'Hindi N/A'}
                     </div>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Hindi Keyboard Layout (only when Hindi is chosen) */}
+            {/* Devanagari keyboard layout (only when that section is chosen) */}
             {modalLang === 'hindi' && (
               <div className="space-y-1.5 p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50">
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
-                  <span>Hindi Keyboard Layout</span>
-                  <span className="text-[11px] text-amber-700 dark:text-amber-300 font-normal">Mangal Unicode Font</span>
+                  <span>{nativeLabels.devanagariLanguage ?? 'Hindi'} Keyboard Layout</span>
+                  <span className="text-[11px] text-amber-700 dark:text-amber-300 font-normal">{exam.id === 'nepal-lok-sewa' ? 'Devanagari Unicode' : 'Mangal Unicode Font'}</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2 pt-1">
                   {[
@@ -681,7 +684,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                 <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
                   <span className="text-slate-400 block text-[11px]">Passing Speed</span>
                   <span className="font-bold text-blue-600 dark:text-blue-400 text-sm">
-                    {modalLang === 'english' ? exam.qualifyingEnglishWpm : exam.qualifyingHindiWpm} Net WPM
+                    {modalLang === 'english' ? getExamBenchmarkLabel(exam) : `${exam.qualifyingHindiWpm} WPM ${getExamLanguageLabel(exam, 'hindi')}`}
                   </span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">

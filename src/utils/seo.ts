@@ -391,7 +391,7 @@ export function getPageSeoMetadata(
     case 'pricing':
       title = `Practice Plans & Free Access | ${TITLE_BRAND}`;
       description =
-        'Access free English and Hindi typing tests, 15 government exam simulators, and 92 touch-typing lessons on Typing Wallah with no payment required.';
+        'Access free typing tests for 69 government exam simulators across India and 30 international countries, plus 92 touch-typing lessons, with no payment required.';
       break;
     case 'referrals':
       title = `Invite Fellow Exam Aspirants | ${TITLE_BRAND}`;
