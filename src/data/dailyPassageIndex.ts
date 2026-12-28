@@ -3809,5 +3809,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 245,
     "isPro": false
+  },
+  {
+    "id": "nigeria-confidential-eng-01",
+    "title": "Confidential Secretary and the Federal Registry",
+    "language": "english",
+    "examId": "nigeria-confidential-secretary",
+    "targetExams": [
+      "nigeria-confidential-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 263,
+    "isPro": false
+  },
+  {
+    "id": "nigeria-confidential-eng-02",
+    "title": "University Secretariat and Official Letters",
+    "language": "english",
+    "examId": "nigeria-confidential-secretary",
+    "targetExams": [
+      "nigeria-confidential-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 263,
+    "isPro": false
+  },
+  {
+    "id": "nigeria-confidential-eng-03",
+    "title": "Minutes, Dictation and Fifty Words a Minute",
+    "language": "english",
+    "examId": "nigeria-confidential-secretary",
+    "targetExams": [
+      "nigeria-confidential-secretary"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Secretarial Studies",
+    "wordCount": 281,
+    "isPro": false
+  },
+  {
+    "id": "nigeria-typist-eng-04",
+    "title": "The Typist and the Daily Diary",
+    "language": "english",
+    "examId": "nigeria-typist-secretariat-assistant",
+    "targetExams": [
+      "nigeria-typist-secretariat-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 244,
+    "isPro": false
+  },
+  {
+    "id": "nigeria-typist-eng-05",
+    "title": "Secretariat Assistant and Careful Checking",
+    "language": "english",
+    "examId": "nigeria-typist-secretariat-assistant",
+    "targetExams": [
+      "nigeria-typist-secretariat-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Secretarial Studies",
+    "wordCount": 257,
+    "isPro": false
+  },
+  {
+    "id": "nigeria-typist-eng-06",
+    "title": "From Thirty Five to Forty Words a Minute",
+    "language": "english",
+    "examId": "nigeria-typist-secretariat-assistant",
+    "targetExams": [
+      "nigeria-typist-secretariat-assistant"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Secretarial Studies",
+    "wordCount": 247,
+    "isPro": false
   }
 ];

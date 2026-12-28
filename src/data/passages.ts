@@ -30,6 +30,7 @@ import { BRAZIL_PASSAGES_BATCH } from './brazilPassages';
 import { THAILAND_PASSAGES_BATCH } from './thailandPassages';
 import { VIETNAM_PASSAGES_BATCH } from './vietnamPassages';
 import { KENYA_PASSAGES_BATCH } from './kenyaPassages';
+import { NIGERIA_PASSAGES_BATCH } from './nigeriaPassages';
 
 const RAW_PASSAGES_DATA: Passage[] = [
   // =========================================================================
@@ -799,7 +800,8 @@ export const PASSAGES_DATA: Passage[] = [
   ...BRAZIL_PASSAGES_BATCH,
   ...THAILAND_PASSAGES_BATCH,
   ...VIETNAM_PASSAGES_BATCH,
-  ...KENYA_PASSAGES_BATCH
+  ...KENYA_PASSAGES_BATCH,
+  ...NIGERIA_PASSAGES_BATCH
 ].map((passage) => ({
   ...passage,
   wordCount: splitPassageWords(passage.content).length,

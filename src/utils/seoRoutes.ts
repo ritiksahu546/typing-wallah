@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (63 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (65 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 48 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer and Vietnam Văn Thư Hành Chính Văn Phòng and Thư Ký Y Khoa and Kenya PSC Office Administrator and Secretary Copy Typist.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 50 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer and Vietnam Văn Thư Hành Chính Văn Phòng and Thư Ký Y Khoa and Kenya PSC Office Administrator and Secretary Copy Typist and Nigeria Confidential Secretary and Typist Secretariat Assistant.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -579,7 +579,11 @@ const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
   'kenya-psc-office-administrator':
     'KNEC certificate ladder, Assistant Office Administrator adverts ask Typewriting III 50 w.p.m. or Computerised Document Processing III with Shorthand II 80 w.p.m., 50 WPM English practice benchmark at 95 percent accuracy, practice here is not a KNEC certificate (verify your exact advert)',
   'kenya-secretary-copy-typist':
-    'KNEC certificate ladder, Secretary adverts ask Typewriting II 40 w.p.m. and Copy Typist Typewriting I 30 w.p.m., 40 WPM English practice benchmark at 95 percent accuracy, Kiswahili planned later (verify your exact advert)'
+    'KNEC certificate ladder, Secretary adverts ask Typewriting II 40 w.p.m. and Copy Typist Typewriting I 30 w.p.m., 40 WPM English practice benchmark at 95 percent accuracy, Kiswahili planned later (verify your exact advert)',
+  'nigeria-confidential-secretary':
+    'Scheme of Service certificate ladder, Confidential Secretary Grade III shorthand/typewriting 100/50 w.p.m. and Grade II 120/60, 50 WPM English practice benchmark at 95 percent accuracy, shorthand separate and practice here is not a certificate (verify your exact advert)',
+  'nigeria-typist-secretariat-assistant':
+    'Scheme of Service Typist ladder, entry typewriting 25, Grade II 35 and Grade I 50 w.p.m., 40 WPM English practice benchmark at 95 percent accuracy, Hausa, Yoruba and Igbo planned later (verify your exact advert)'
 };
 
 export function buildExamSeoDescription(examId: ExamId): string {

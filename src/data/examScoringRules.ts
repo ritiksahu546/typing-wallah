@@ -1151,6 +1151,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'KNEC Typewriting II 40 w.p.m. Secretary standard (Copy Typist I is 30); verify your exact advert.',
     qualifyingSource: 'site_standard'
+  },
+  'nigeria-confidential-secretary': {
+    examId: 'nigeria-confidential-secretary',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact ministry, university or agency advert and Scheme of Service grade — verify before applying; Office of the Head of the Civil Service of the Federation at ohcsf.gov.ng',
+    sourceReference: 'Scheme of Service Confidential Secretary cadre: Grade IV shorthand/typewriting 80/35 w.p.m., Grade III 100/50, Grade II 120/60, through RSA, Civil Service Training School or OND/HND Secretarial Studies. Federal university adverts repeatedly print shorthand 100-120 with typing 50. No single national typing exam day; shorthand is separate and practice here is not a certificate',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of your certificate examination and exact advert.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; file references, dates, names, grade levels and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 50 WPM English at 95 percent accuracy over 5 minutes, matching the Grade III typewriting speed.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Confidential Secretary Grade III typewriting 50 w.p.m. with shorthand 100; 50 WPM / 95 percent is the practice benchmark, verify your exact advert.',
+    qualifyingSource: 'site_standard'
+  },
+  'nigeria-typist-secretariat-assistant': {
+    examId: 'nigeria-typist-secretariat-assistant',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact ministry, university, agency or local government advert and Scheme of Service grade — verify before applying',
+    sourceReference: 'Scheme of Service Typist cadre: entry typewriting 25 w.p.m., Typist Grade II 35 w.p.m., Typist Grade I 50 w.p.m., through RSA, WAEC or state secretarial institution certificates. Each advert sets the exact grade; practice here is not a certificate and Hausa, Yoruba and Igbo practice is planned later',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction rules of your certificate examination and exact advert.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Practice scoring subtracts each mistake word from gross words; names, dates, times and amounts count strictly.',
+    halfMistakeRule: 'Practice simulator counts a half mistake as half a mistake word.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (gross words - mistake words) / minutes; practice benchmark 40 WPM English at 95 percent accuracy over 5 minutes, above Typist Grade II 35 and towards Grade I 50.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Typist ladder 25 entry, 35 Grade II, 50 Grade I w.p.m.; 40 WPM / 95 percent practice benchmark, verify your exact advert.',
+    qualifyingSource: 'site_standard'
   }
 };
 

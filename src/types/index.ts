@@ -82,7 +82,9 @@ export type ExamId =
   | 'vietnam-van-thu-hanh-chinh'
   | 'vietnam-thu-ky-y-khoa'
   | 'kenya-psc-office-administrator'
-  | 'kenya-secretary-copy-typist';
+  | 'kenya-secretary-copy-typist'
+  | 'nigeria-confidential-secretary'
+  | 'nigeria-typist-secretariat-assistant';
 
 export interface ExamInfo {
   id: ExamId;

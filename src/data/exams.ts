@@ -3097,5 +3097,93 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with KNEC or any Kenyan employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
     ],
     relatedExams: ['kenya-psc-office-administrator', 'south-africa-dpsa-admin', 'malaysia-spa-pembantu-tadbir']
+  },
+  'nigeria-confidential-secretary': {
+    id: 'nigeria-confidential-secretary',
+    name: 'Nigeria Confidential Secretary',
+    fullName: 'Nigeria Confidential Secretary Shorthand 100 / Typewriting 50 English Typing Test (50 WPM)',
+    shortTag: 'Nigeria Confidential Sec.',
+    slug: 'nigeria-confidential-secretary',
+    conductedBy: 'Federal ministries, universities and agencies through their own adverts; Scheme of Service grades, RSA and Civil Service Training School certificates',
+    category: 'international',
+    state: 'Nigeria',
+    posts: ['Confidential Secretary Grade III', 'Confidential Secretary Grade II', 'Confidential Secretary I'],
+    typingRequired: true,
+    skillTestType: 'Scheme of Service Certificate Ladder; Grade IV Shorthand/Typewriting 80/35, Grade III 100/50, Grade II 120/60 WPM, Practice Benchmark 50 WPM English at 95 Percent Accuracy (5-Minute Practice Format)',
+    overview:
+      'Twenty-eighth international country on TypingWallah. Honest pattern first: Nigeria typing runs through the Scheme of Service certificate ladder, not a single national typing exam day. Confidential Secretary Grade Four asks shorthand and typewriting at eighty and thirty five words a minute, Grade Three at one hundred and fifty, and Grade Two at one hundred and twenty and sixty, through RSA, Civil Service Training School or OND and HND Secretarial Studies routes. Federal university adverts repeatedly print shorthand between one hundred and one hundred and twenty with typing at fifty for confidential secretary posts. Shorthand is a separate skill and is not practised in this simulator. Practice here uses a five minute English format against the fifty WPM typewriting benchmark at ninety five percent accuracy, with original passages about the federal registry, university secretariat and minutes. This practice is not a certificate, and Hausa, Yoruba and Igbo practice is planned later. Always verify the exact grade, speeds and qualifications in your official advert.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'Scheme of Service Confidential Secretary Grade III typewriting 50 w.p.m. with shorthand 100 w.p.m.; Grade II is 120/60. Practice benchmark here is 50 WPM English at 95 percent accuracy; practice is not a certificate',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Federal Registry, University Secretariat and Minutes in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.ohcsf.gov.ng',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Scheme of Service ladder: Confidential Secretary IV shorthand/typewriting 80/35, III 100/50, II 120/60 w.p.m.',
+      'Federal university adverts repeatedly ask shorthand 100-120 with typing 50 w.p.m.',
+      'No single national typing exam day; the grade in the advert or scheme is the authority',
+      'English 5-minute practice at the 50 WPM / 95 percent benchmark is live here; shorthand separate, Hausa/Yoruba/Igbo planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean English words.',
+      'Train file references, dates, names, grade levels and amounts in naira strictly.',
+      'Remember shorthand is a separate skill and this practice is not a certificate.',
+      'Verify the exact grade and speeds in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Nigeria Confidential Secretary need?', answer: 'The Scheme of Service ladder is Grade IV shorthand/typewriting 80/35 w.p.m., Grade III 100/50 and Grade II 120/60. Federal university adverts commonly print shorthand 100-120 with typing 50. Verify your exact advert.' },
+      { question: 'Does this practice give me a secretarial certificate?', answer: 'No. TypingWallah is free practice only. RSA, Civil Service Training School or OND/HND Secretarial Studies certificates remain the official gate, and shorthand is tested separately.' },
+      { question: 'Is TypingWallah affiliated with any Nigerian ministry or university?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['nigeria-typist-secretariat-assistant', 'kenya-psc-office-administrator', 'kenya-secretary-copy-typist']
+  },
+  'nigeria-typist-secretariat-assistant': {
+    id: 'nigeria-typist-secretariat-assistant',
+    name: 'Nigeria Typist / Secretariat Assistant',
+    fullName: 'Nigeria Typist Grade II 35 to Grade I 50 English Typing Test (40 WPM Practice Benchmark)',
+    shortTag: 'Nigeria Typist',
+    slug: 'nigeria-typist-secretariat-assistant',
+    conductedBy: 'Each Nigerian ministry, university, agency or local government through its own advert; Scheme of Service Typist cadre',
+    category: 'international',
+    state: 'Nigeria',
+    posts: ['Typist Grade II', 'Typist Grade I', 'Secretarial Assistant'],
+    typingRequired: true,
+    skillTestType: 'Scheme of Service Typist Ladder; Entry Typewriting 25, Typist Grade II 35, Typist Grade I 50 WPM, Practice Benchmark 40 WPM English at 95 Percent Accuracy (5-Minute Practice Format)',
+    overview:
+      'Twenty-eighth international country on TypingWallah, second Nigeria profile. The Typist cadre sits on the same Scheme of Service ladder: entry grades ask typewriting at twenty five words a minute, Typist Grade Two at thirty five and Typist Grade One at fifty, through RSA, WAEC or state secretarial institution certificates. Secretarial assistant posts commonly sit around the thirty five word standard. Each ministry, university, agency or local government advert sets the exact grade and certificate, so there is no single national typing exam day; the advert is the authority. Practice here uses a five minute English format against a forty WPM benchmark at ninety five percent accuracy, above the grade two figure and on the road to grade one fifty, with original passages about the daily diary, careful checking and speed building. This practice is not a certificate, and Hausa, Yoruba and Igbo practice is planned later. Always verify the exact requirements in your official advert.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'Scheme of Service Typist ladder 25 entry, 35 Grade II, 50 Grade I w.p.m. Practice benchmark here is 40 WPM English at 95 percent accuracy; practice is not a certificate',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = gross words minus mistake words, divided by minutes, with a 95 percent accuracy gate (practice evaluation; verify your exact advert)',
+    passageType: 'Daily Diary, Copy Typing and Speed Building in English (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.ohcsf.gov.ng',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Typist ladder: entry typewriting 25, Grade II 35, Grade I 50 w.p.m.',
+      'Each advert sets the exact grade and certificate; no single national typing exam day',
+      'Confidential Secretary grades add shorthand 80-120 w.p.m. as a separate skill',
+      'English 5-minute practice at the 40 WPM / 95 percent benchmark is live here; Hausa/Yoruba/Igbo planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean English words.',
+      'Proofread names, dates, times, file references and amounts before printing.',
+      'Remember this practice is not a certificate; the grade certificate is the gate.',
+      'Verify the exact grade in your official advert before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Nigeria Typist need?', answer: 'The Scheme of Service Typist ladder is about 25 w.p.m. at entry grades, 35 at Typist Grade II and 50 at Typist Grade I. The exact grade is set by each advert.' },
+      { question: 'How do I move from Typist to Confidential Secretary?', answer: 'Climb the ladder to 50 w.p.m. typewriting and add shorthand: Confidential Secretary Grade IV is 80/35, Grade III 100/50 and Grade II 120/60 shorthand/typewriting. Practice here benchmarks the typing speeds.' },
+      { question: 'Is TypingWallah affiliated with any Nigerian employer?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify requirements in your official advert.' }
+    ],
+    relatedExams: ['nigeria-confidential-secretary', 'kenya-secretary-copy-typist', 'south-africa-dpsa-admin']
   }
 };
