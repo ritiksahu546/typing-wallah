@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { initializeApp, getApps } from 'firebase-admin/app';
+import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
 import {
@@ -21,9 +22,15 @@ type VercelResponse = ServerResponse & {
   json?: (payload: unknown) => void;
 };
 
+function serviceAccount() {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '';
+  if (!raw) return null;
+  try { const j = JSON.parse(raw); return j.client_email && j.private_key ? j : null; } catch { return null; }
+}
+const sa = serviceAccount();
 const adminApp = getApps().length
   ? getApps()[0]
-  : initializeApp({ projectId: firebaseConfig.projectId });
+  : initializeApp(sa ? { credential: cert(sa), projectId: firebaseConfig.projectId } : { projectId: firebaseConfig.projectId });
 const adminAuth = getAuth(adminApp);
 
 const ALLOWED_EXACT_ORIGINS = new Set([
@@ -180,10 +187,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     }
 
     let verifiedUid: string;
+    let verifiedName = 'Aspirant';
     try {
       // verifyIdToken(token) without checkRevoked verifies RS256 signature & audience locally via Google certs (no IAM needed)
       const decoded = await adminAuth.verifyIdToken(tokenMatch[1]);
       verifiedUid = decoded.uid;
+      verifiedName = String((decoded as any).name || String(decoded.email || 'Aspirant').split('@')[0]).slice(0, 40);
     } catch {
       sendJson(res, 401, {
         valid: false,
@@ -258,11 +267,57 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       return;
     }
 
+    // Publish ONLY server-recomputed, eligible scores. Direct client writes
+    // to /leaderboard are denied by firestore.rules; this admin write is the
+    // single publish path. Without the service-account env it stays off
+    // (fail-closed) and no entry is fabricated.
+    let leaderboardPublished = false;
+    let publishNote: string | undefined;
+    if (verification.leaderboardEligible && result) {
+      if (!sa) {
+        publishNote = 'Server verified; leaderboard publishing activates after FIREBASE_SERVICE_ACCOUNT_JSON is set in Vercel.';
+      } else {
+        try {
+          const db = getFirestore(adminApp, (firebaseConfig as any).firestoreDatabaseId);
+          const challengeDate = /^\d{4}-\d{2}-\d{2}$/.test(String(context?.challengeDate || ''))
+            ? String(context?.challengeDate) : null;
+          const entryId = challengeDate
+            ? `${verifiedUid}_daily_${challengeDate}_${result.language}`
+            : `${verifiedUid}_${result.examId}_${result.language}`;
+          const ref = db.collection('leaderboard').doc(entryId);
+          const existing = await ref.get();
+          const prevNet = existing.exists ? Number(existing.data()?.netWpm || 0) : 0;
+          if (result.metrics.netWpm >= prevNet) {
+            await ref.set({
+              userId: verifiedUid,
+              username: verifiedName,
+              netWpm: result.metrics.netWpm,
+              grossWpm: result.metrics.grossWpm,
+              accuracy: result.metrics.accuracy,
+              exam: result.examName,
+              examId: result.examId,
+              language: result.language,
+              challengeDate,
+              date: challengeDate || new Date().toISOString().slice(0, 10),
+              timestamp: Date.now(),
+              serverVerified: true,
+              verified: true,
+              testId: testId,
+              updatedAt: FieldValue.serverTimestamp()
+            }, { merge: true });
+          }
+          leaderboardPublished = true;
+        } catch {
+          publishNote = 'Server verified; leaderboard publish failed and will retry on next test.';
+        }
+      }
+    }
     sendJson(res, 200, {
       ...verification,
       serverVerified: true,
       serverRecomputed: true,
-      leaderboardPublished: false,
+      leaderboardPublished,
+      publishNote,
       verifiedUid
     });
   } catch {

@@ -5054,7 +5054,23 @@ async function runTypingEngineTests() {
     console.log('Test 84 passed: country filter sync — select kiya desh hi dikhe, search usi ke andar');
   }
 
-  console.log('\nAll 84 automated test suites passed successfully!');
+  {
+    // 85. Daily competition + server-verified leaderboard: no fake entries.
+    const api85 = fs.readFileSync(path.resolve(process.cwd(), 'api/results/verify.ts'), 'utf-8');
+    assert.ok(api85.includes("db.collection('leaderboard')") && api85.includes('serverVerified: true'), 'Publish path server-verified hi ho');
+    assert.ok(api85.includes('verification.leaderboardEligible'), 'Sirf eligible score publish ho');
+    assert.ok(api85.includes('FIREBASE_SERVICE_ACCOUNT_JSON'), 'Service account bina fail-closed');
+    assert.ok(api85.includes('_daily_'), 'Daily entry date-wise alag ho');
+    const lb85 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
+    assert.ok(lb85.includes('daily-competition') && lb85.includes('challengeDate === todayIst'), 'Daily ranking aaj ki verified entries hi');
+    assert.ok(lb85.includes('Koi fake entry nahi'), 'Fake entry nahi wala sach page par');
+    const dc85 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/DailyChallengePage.tsx'), 'utf-8');
+    assert.ok(dc85.includes('Daily Competition') && dc85.includes('Guest free khelo'), 'Guest free competition banner');
+    const sim85 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim85.includes('challengeDate: dailyChallengeContext?.date'), 'Daily context server tak jaye');
+    console.log('Test 85 passed: daily competition, server-verified publish, no fake entries');
+  }
+  console.log('\nAll 85 automated test suites passed successfully!');
 
 
 }

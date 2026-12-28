@@ -72,7 +72,8 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           isCurrentUser: isMe,
           avatarSeed: (data.username || 'A').slice(0, 2).toUpperCase(),
           isVerified,
-          timestamp
+          timestamp,
+          challengeDate: typeof data.challengeDate === 'string' ? data.challengeDate : undefined
         });
       });
 
@@ -179,6 +180,12 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
     return found ? found.rank : 0;
   }, [combined]);
 
+  const todayIst = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
+  const dailyEntries = firestoreLeaderboard
+    .filter((i) => i.isVerified && i.challengeDate === todayIst)
+    .sort((a, b) => b.netWpm - a.netWpm || b.accuracy - a.accuracy)
+    .slice(0, 10);
+
   return (
     <div id="leaderboard-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <Breadcrumbs
@@ -222,6 +229,29 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           </p>
         </div>
       </div>
+
+      {/* Daily Competition — same passage for everyone today, guest free to play */}
+      <section id="daily-competition" className="bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-black">🏆 Daily Competition — {todayIst}</h2>
+            <p className="text-sm text-white/90">Sabke liye aaj ka ek hi passage. Guest bilkul free khelo; ranking me sirf server-verified score aayega (sign-in karke test do). Koi fake entry nahi.</p>
+          </div>
+          <button type="button" onClick={() => onNavigate('daily-challenge')} className="px-5 py-2.5 rounded-xl bg-white text-orange-700 font-black text-sm cursor-pointer">Aaj ka Challenge Khelo →</button>
+        </div>
+        {dailyEntries.length === 0 ? (
+          <p className="text-sm bg-white/15 rounded-xl p-3">Aaj abhi koi server-verified entry nahi hai — pehle verified score wale tum ban sakte ho.</p>
+        ) : (
+          <ol className="space-y-1.5 text-sm">
+            {dailyEntries.map((i, idx) => (
+              <li key={i.id} className="flex justify-between bg-white/15 rounded-lg px-3 py-2">
+                <span>#{idx + 1} {i.username} · {i.language}</span>
+                <strong>{i.netWpm} Net WPM · {i.accuracy}%</strong>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
 
       {/* Personal Best Record Card */}
       {userBestRecord && (

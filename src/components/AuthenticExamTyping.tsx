@@ -597,7 +597,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         keystrokeCount: effectiveKeystrokes,
         avgKeystrokeIntervalMs,
         minKeystrokeIntervalMs,
-        pasteEventsDetected: pasteEventsRef.current
+        pasteEventsDetected: pasteEventsRef.current,
+        challengeDate: dailyChallengeContext?.date,
+        challengeId: dailyChallengeContext?.challengeId
       },
       { localOnly: isLocalPastedRun }
     );

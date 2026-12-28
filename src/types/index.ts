@@ -312,6 +312,7 @@ export interface LeaderboardItem {
   userId?: string;
   isVerified?: boolean;
   timestamp?: number;
+  challengeDate?: string;
 }
 
 export interface BlogPost {

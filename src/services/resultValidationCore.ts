@@ -8,6 +8,8 @@ export interface KeystrokeTelemetry {
   avgKeystrokeIntervalMs?: number;
   minKeystrokeIntervalMs?: number;
   pasteEventsDetected?: number;
+  challengeDate?: string;
+  challengeId?: string;
 }
 
 export interface ResultVerificationOutcome {
