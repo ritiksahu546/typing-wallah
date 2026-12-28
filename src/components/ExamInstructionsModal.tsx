@@ -23,6 +23,8 @@ export const ExamInstructionsModal: React.FC<ExamInstructionsModalProps> = ({
     ? exam.supportedKeyboards.map(k => {
         if (k === 'remington_gail') return 'Remington GAIL';
         if (k === 'inscript') return 'InScript';
+        if (k === 'remington_cbi') return 'Remington CBI';
+        if (k === 'krutidev') return 'Kruti Dev 010';
         return 'Standard QWERTY';
       }).join(', ')
     : 'Remington GAIL, InScript (Mangal Unicode)';

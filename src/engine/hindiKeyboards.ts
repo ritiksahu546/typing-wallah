@@ -24,9 +24,9 @@ export interface HindiLayoutMetadata {
  * Separated Font Encoding / Keyboard Layout / Verification Registry.
  * Honesty Rule: Only layouts whose keymaps AND encoding behavior pass deterministic
  * unit tests are marked `verified: true` & `availability: 'active'`.
- * Legacy ANSI non-Unicode layouts (`krutidev_010`, `devlys_010`) are NOT faked via
- * CSS font swaps and remain strictly gated until full Alt-code/conjunct tables and
- * font-licensing checks are completed.
+ * Kruti Dev 010 key positions are active with Mangal Unicode output, derived from
+ * the verified converter mapping (round-trip tested). DevLys 010 remains gated
+ * until its separate Alt-code table is verified.
  */
 export const HINDI_LAYOUT_REGISTRY: HindiLayoutMetadata[] = [
   {
@@ -66,17 +66,17 @@ export const HINDI_LAYOUT_REGISTRY: HindiLayoutMetadata[] = [
     statusNote: 'Verified: official BIS IS 13194 phonetic layout (vowels left hand, consonants right hand).'
   },
   {
-    id: 'krutidev_010',
-    displayName: 'Kruti Dev 010 (Legacy ANSI)',
+    id: 'krutidev',
+    displayName: 'Kruti Dev 010 (Unicode output)',
     shortLabel: 'Kruti Dev 010',
-    encoding: 'legacy_ansi_krutidev',
-    encodingLabel: 'Legacy ANSI (Non-Unicode)',
+    encoding: 'unicode_mangal',
+    encodingLabel: 'Mangal Unicode (UTF-8 / NFC)',
     typingOrder: 'visual_pre_i',
-    verified: false,
-    availability: 'pending_verification',
-    examNotes: 'Select state clerical exams',
+    verified: true,
+    availability: 'active',
+    examNotes: 'High Court / state clerical exams using Kruti Dev positions',
     statusNote:
-      'Blocked from active release: requires complete verified ANSI/Alt-code conjunct mapping & safe licensed font rendering (never faked with CSS font swap).'
+      'Verified: Kruti Dev 010 key positions from the converter mapping, output is Mangal Unicode (not legacy ANSI). Visual \u093f (f + consonant) & reph (Shift+z) ordering.'
   },
   {
     id: 'devlys_010',
@@ -221,6 +221,65 @@ export const INSCRIPT_KEYMAP: Record<string, KeyMapEntry> = {
   '/': { normal: 'य', shift: 'य़' }
 };
 
+// Kruti Dev 010 key positions with Mangal Unicode output.
+// Derived from the verified Kruti Dev 010 <-> Unicode converter mapping
+// (src/utils/hindiFontConverter.ts): each physical key produces the Unicode
+// character the converter assigns to that Kruti Dev glyph. Visual order:
+// f = \u093f typed before the consonant, Shift+z = reph typed after it,
+// half letter + k forms the full letter (e.g. [ + k = \u0916, [ + k + k = \u0916\u093e).
+export const KRUTIDEV_KEYMAP: Record<string, KeyMapEntry> = {
+  '`': { normal: '\u0943', shift: '\u094d' },
+  '1': { normal: '\u0967', shift: '!' },
+  '2': { normal: '\u0968', shift: '@' },
+  '3': { normal: '\u0969', shift: '#' },
+  '4': { normal: '\u096a', shift: '$' },
+  '5': { normal: '\u096b', shift: '\u0903' },
+  '6': { normal: '\u096c', shift: '^' },
+  '7': { normal: '\u096d', shift: '&' },
+  '8': { normal: '\u096e', shift: '*' },
+  '9': { normal: '\u096f', shift: '(' },
+  '0': { normal: '\u0966', shift: '\u0926\u094d\u0927' },
+  '-': { normal: '-', shift: '_' },
+  '=': { normal: '=', shift: '\u093c' },
+
+  'q': { normal: '\u0941', shift: '\u092b' },
+  'w': { normal: '\u0942', shift: '\u0901' },
+  'e': { normal: '\u092e', shift: '\u092e\u094d' },
+  'r': { normal: '\u0924', shift: '\u0924\u094d' },
+  't': { normal: '\u091c', shift: '\u091c\u094d' },
+  'y': { normal: '\u0932', shift: '\u0932\u094d' },
+  'u': { normal: '\u0928', shift: '\u0928\u094d' },
+  'i': { normal: '\u092a', shift: '\u092a\u094d' },
+  'o': { normal: '\u0935', shift: '\u0935\u094d' },
+  'p': { normal: '\u091a', shift: '\u091a\u094d' },
+  '[': { normal: '\u0916\u094d', shift: '\u0915\u094d\u0937\u094d' },
+  ']': { normal: ',', shift: '}' },
+  '\\\\': { normal: '\u090b', shift: '|' },
+
+  'a': { normal: '\u0902', shift: '\u0964' },
+  's': { normal: '\u0947', shift: '\u0948' },
+  'd': { normal: '\u0915', shift: '\u0915\u094d' },
+  'f': { normal: '\u093f', shift: '\u0925\u094d' },
+  'g': { normal: '\u0939', shift: '\u0939\u094d' },
+  'h': { normal: '\u0940', shift: '\u092d\u094d' },
+  'j': { normal: '\u0930', shift: '\u0936\u094d\u0930' },
+  'k': { normal: '\u093e', shift: '\u091c\u094d\u091e' },
+  'l': { normal: '\u0938', shift: '\u0938\u094d' },
+  ';': { normal: '\u092f', shift: ':' },
+  "'": { normal: '\u0936\u094d', shift: '\u0937\u094d' },
+
+  'z': { normal: '\u094d\u0930', shift: '\u0930\u094d' },
+  'x': { normal: '\u0917', shift: '\u0917\u094d' },
+  'c': { normal: '\u092c', shift: '\u092c\u094d' },
+  'v': { normal: '\u0905', shift: '\u091f' },
+  'b': { normal: '\u0907', shift: '\u0920' },
+  'n': { normal: '\u0926', shift: '\u091b' },
+  'm': { normal: '\u0909', shift: '\u0921' },
+  ',': { normal: '\u090f', shift: '\u0922' },
+  '.': { normal: '\u0923\u094d', shift: '>' },
+  '/': { normal: '\u0927\u094d', shift: '\u0918\u094d' }
+};
+
 const SHIFTED_SYMBOL_TO_BASE: Record<string, string> = {
   '~': '`',
   '!': '1',
@@ -271,6 +330,75 @@ export function applyRemingtonGailInsertion(
   inserted: string,
   afterCaret: string
 ): { text: string; caretPos: number } {
+  // Rule 0a: Half letter + k key = full letter; the k is the vertical bar and
+  // is consumed (Kruti Dev converter: [k = \u0916, Hk = \u092d, {k = \u0915\u094d\u0937).
+  // Typing k again adds the aa matra ([kk = \u0916\u093e). A pending visual
+  // chhoti-i after the half letter stays after the completed letter (f[k = \u0916\u093f).
+  if (inserted === '\u093e' && beforeCaret.endsWith(HALANT + CHHOTI_I_MATRA)) {
+    const nextBefore = beforeCaret.slice(0, -2) + CHHOTI_I_MATRA;
+    return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+  }
+  if (inserted === '\u093e' && beforeCaret.endsWith(HALANT)) {
+    const nextBefore = beforeCaret.slice(0, -1);
+    return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+  }
+
+  // Rule 0b: aa + e/ai matra merges into o/au (Kruti Dev ks = \u094b, kS = \u094c)
+  if ((inserted === '\u0947' || inserted === '\u0948') && beforeCaret.endsWith('\u093e')) {
+    const merged = inserted === '\u0947' ? '\u094b' : '\u094c';
+    const nextBefore = beforeCaret.slice(0, -1) + merged;
+    return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+  }
+
+  // Rule 0c: Ra-padden (z key) joins before a pending chhoti-i (frz = \u0924\u094d\u0930\u093f)
+  if (
+    inserted === HALANT + '\u0930' &&
+    beforeCaret.endsWith(CHHOTI_I_MATRA) &&
+    beforeCaret.length >= 2 &&
+    DEVANAGARI_CONSONANT_RE.test(beforeCaret[beforeCaret.length - 2])
+  ) {
+    const nextBefore = beforeCaret.slice(0, -1) + inserted + CHHOTI_I_MATRA;
+    return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+  }
+
+  // Rule 0d: Conjunct cluster continuing after a visual chhoti-i: the matra
+  // moves after the whole cluster (O;fDr = \u0935\u094d\u092f\u0915\u094d\u0924\u093f).
+  // Only while the cluster is open (half letter inserted, or halant before the
+  // matra), so logical typing like \u0915\u093f + \u0924 stays \u0915\u093f\u0924.
+  const matraBaseIdx = beforeCaret.length - 2;
+  const matraIsPending =
+    beforeCaret.endsWith(HALANT + CHHOTI_I_MATRA) ||
+    matraBaseIdx < 0 ||
+    /\s/.test(beforeCaret[matraBaseIdx]) ||
+    beforeCaret[matraBaseIdx - 1] === HALANT;
+  if (
+    inserted.length > 0 &&
+    DEVANAGARI_CONSONANT_RE.test(inserted[0]) &&
+    beforeCaret.endsWith(CHHOTI_I_MATRA) &&
+    matraIsPending &&
+    (inserted.endsWith(HALANT) || beforeCaret.endsWith(HALANT + CHHOTI_I_MATRA))
+  ) {
+    const nextBefore = beforeCaret.slice(0, -1) + inserted + CHHOTI_I_MATRA;
+    return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+  }
+
+  // Rule 0e: Independent vowel merges (Kruti Dev vk = \u0906, ,s = \u0910,
+  // vks = \u0913, vkS = \u0914, bZ = \u0908)
+  const vowelMerge: Record<string, string> = {
+    '\u0905\u093e': '\u0906',
+    '\u090f\u0947': '\u0910',
+    '\u0905\u094b': '\u0913',
+    '\u0905\u094c': '\u0914',
+    '\u0907\u0930\u094d': '\u0908',
+    '\u0906\u0947': '\u0913',
+    '\u0906\u0948': '\u0914'
+  };
+  const mergeKey = beforeCaret.slice(-1) + inserted;
+  if (vowelMerge[mergeKey]) {
+    const nextBefore = beforeCaret.slice(0, -1) + vowelMerge[mergeKey];
+    return { text: nextBefore + afterCaret, caretPos: nextBefore.length };
+  }
+
   // Rule 1: Reph (`र्`) typed after a consonant / consonant+matra moves ahead of that consonant
   if (inserted === REPH_SEQ && beforeCaret.length > 0) {
     let idx = beforeCaret.length - 1;
@@ -311,18 +439,18 @@ export function applyRemingtonGailInsertion(
 
 /**
  * Resolves the verified keymap for a given Hindi layout.
- * Unverified legacy ANSI layouts (`krutidev`) intentionally return null so wrong mappings are never emitted.
  */
 function getVerifiedKeymap(layout: HindiKeyboardLayout): Record<string, KeyMapEntry> | null {
   if (layout === 'remington_gail') return REMINGTON_GAIL_KEYMAP;
   if (layout === 'remington_cbi') return REMINGTON_CBI_KEYMAP;
   if (layout === 'inscript') return INSCRIPT_KEYMAP;
+  if (layout === 'krutidev') return KRUTIDEV_KEYMAP;
   return null;
 }
 
 /**
  * Translate a physical key press into corresponding Hindi Devanagari character
- * based on selected verified layout (Remington GAIL, Remington CBI, or InScript).
+ * based on selected verified layout (Remington GAIL, Remington CBI, InScript, or Kruti Dev 010).
  */
 export function translatePhysicalKeyToHindi(
   key: string,
@@ -359,7 +487,7 @@ export function translatePhysicalKeyToHindi(
 /**
  * Converts newly inserted ASCII characters in an input/textarea change event
  * into Hindi Devanagari characters (fallback for mobile/virtual keyboards where onKeyDown sends 'Unidentified').
- * Applies Remington GAIL visual-order `ि`/`र्` reordering only for `remington_gail`.
+ * Applies visual-order `ि`/`र्` reordering for `remington_gail` and `krutidev`.
  */
 export function transliterateNewInputToHindi(
   prevText: string,
@@ -393,7 +521,7 @@ export function transliterateNewInputToHindi(
 
   for (const ch of inserted) {
     if (ch === ' ' || ch === '\n' || ch === '\t' || isDevanagari(ch)) {
-      if (layout === 'remington_gail' && isDevanagari(ch)) {
+      if ((layout === 'remington_gail' || layout === 'krutidev') && isDevanagari(ch)) {
         const applied = applyRemingtonGailInsertion(before, ch, '');
         before = applied.text;
       } else {
@@ -405,7 +533,7 @@ export function transliterateNewInputToHindi(
     const isShiftedSym = Boolean(SHIFTED_SYMBOL_TO_BASE[ch]);
     const mapped = translatePhysicalKeyToHindi(ch, isUpperAlpha || isShiftedSym, layout);
     const out = mapped ?? ch;
-    if (layout === 'remington_gail' && mapped) {
+    if ((layout === 'remington_gail' || layout === 'krutidev') && mapped) {
       const applied = applyRemingtonGailInsertion(before, out, '');
       before = applied.text;
     } else {

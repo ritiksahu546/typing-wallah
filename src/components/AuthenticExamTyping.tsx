@@ -1021,7 +1021,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         const before = typedText.substring(0, start);
         const after = typedText.substring(end);
         const applied =
-          keyboardLayout === 'remington_gail'
+          keyboardLayout === 'remington_gail' || keyboardLayout === 'krutidev'
             ? applyRemingtonGailInsertion(before, hindiChar, after)
             : { text: before + hindiChar + after, caretPos: start + hindiChar.length };
         setTypedText(applied.text);
@@ -1409,6 +1409,20 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   }`}
                 >
                   InScript
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setKeyboardLayout('krutidev');
+                    handleReset();
+                  }}
+                  className={`px-2 py-0.5 rounded transition-colors ${
+                    keyboardLayout === 'krutidev'
+                      ? 'bg-amber-500 text-slate-950 font-black'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  Kruti Dev 010
                 </button>
               </div>
 
@@ -1857,6 +1871,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                     <option value="remington_gail">Remington GAIL (Visual ि)</option>
                     <option value="remington_cbi">Remington CBI (Logical ि)</option>
                     <option value="inscript">InScript (BIS IS 13194)</option>
+                    <option value="krutidev">Kruti Dev 010 (Visual ि)</option>
                   </select>
                 </div>
               )}
