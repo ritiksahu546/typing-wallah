@@ -3,6 +3,7 @@ import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
+import { matchesExamSearch } from '../data/globalCountries';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   Search,
@@ -29,10 +30,9 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
   const [filterType, setFilterType] = useState<'all' | 'central' | 'state' | 'court' | 'international'>('all');
 
   const exams = Object.values(EXAMS_DATA).filter((e) => {
-    const matchesSearch =
-      e.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      e.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      e.conductedBy.toLowerCase().includes(searchTerm.toLowerCase());
+    // Word-start matching (not substring): "USA" must not return
+    // Malaysia's Setiausaha exam; "South Korea" must find Korea.
+    const matchesSearch = matchesExamSearch(e, searchTerm);
 
     if (filterType === 'central') {
       return (

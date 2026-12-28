@@ -10,19 +10,30 @@ export interface GlobalCountry {
   name: string;
   flag: string;
   stateMatch: string;
+  aliases?: string[];
 }
+
+/** India is the home country: shown first in the grid, but not counted
+ * in the 30 international countries. Its exams are the non-international
+ * profiles. */
+export const INDIA_COUNTRY: GlobalCountry = {
+  name: 'India',
+  flag: '🇮🇳',
+  stateMatch: 'India',
+  aliases: ['Bharat']
+};
 
 export const GLOBAL_COUNTRIES: GlobalCountry[] = [
   { name: 'Nepal', flag: '🇳🇵', stateMatch: 'Nepal' },
   { name: 'Pakistan', flag: '🇵🇰', stateMatch: 'Pakistan' },
   { name: 'Bangladesh', flag: '🇧🇩', stateMatch: 'Bangladesh' },
-  { name: 'USA', flag: '🇺🇸', stateMatch: 'United States' },
+  { name: 'USA', flag: '🇺🇸', stateMatch: 'United States', aliases: ['America', 'United States of America'] },
   { name: 'Sri Lanka', flag: '🇱🇰', stateMatch: 'Sri Lanka' },
   { name: 'Canada', flag: '🇨🇦', stateMatch: 'Canada' },
-  { name: 'UK', flag: '🇬🇧', stateMatch: 'United Kingdom' },
+  { name: 'UK', flag: '🇬🇧', stateMatch: 'United Kingdom', aliases: ['Britain', 'England'] },
   { name: 'Australia', flag: '🇦🇺', stateMatch: 'Australia' },
   { name: 'Philippines', flag: '🇵🇭', stateMatch: 'Philippines' },
-  { name: 'UAE', flag: '🇦🇪', stateMatch: 'UAE' },
+  { name: 'UAE', flag: '🇦🇪', stateMatch: 'UAE', aliases: ['United Arab Emirates', 'Emirates'] },
   { name: 'Malaysia', flag: '🇲🇾', stateMatch: 'Malaysia' },
   { name: 'South Africa', flag: '🇿🇦', stateMatch: 'South Africa' },
   { name: 'Singapore', flag: '🇸🇬', stateMatch: 'Singapore' },
@@ -32,7 +43,7 @@ export const GLOBAL_COUNTRIES: GlobalCountry[] = [
   { name: 'Germany', flag: '🇩🇪', stateMatch: 'Germany' },
   { name: 'France', flag: '🇫🇷', stateMatch: 'France' },
   { name: 'Japan', flag: '🇯🇵', stateMatch: 'Japan' },
-  { name: 'Korea', flag: '🇰🇷', stateMatch: 'Korea' },
+  { name: 'Korea', flag: '🇰🇷', stateMatch: 'Korea', aliases: ['South Korea'] },
   { name: 'Indonesia', flag: '🇮🇩', stateMatch: 'Indonesia' },
   { name: 'Italy', flag: '🇮🇹', stateMatch: 'Italy' },
   { name: 'Spain', flag: '🇪🇸', stateMatch: 'Spain' },
@@ -80,11 +91,45 @@ export function matchesCountrySearch(
   const words = [
     ...searchWords(country.name),
     ...searchWords(country.stateMatch),
+    ...(country.aliases ?? []).flatMap((alias) => searchWords(alias)),
     ...exams.flatMap((exam) => [
       ...searchWords(exam.name),
       ...searchWords(exam.fullName),
       ...searchWords(exam.shortTag)
     ])
+  ];
+  return queryWords.every((q) => words.some((word) => word.startsWith(q)));
+}
+
+/** Extra search words so common country names find their exams even
+ * when the exam data uses a shorter/different state label. */
+function examAliasWords(exam: ExamInfo): string[] {
+  const aliases: string[] = [];
+  if (exam.category !== 'international') aliases.push('india', 'bharat');
+  if (exam.state.endsWith('Korea')) aliases.push('south', 'korea');
+  if (exam.state.endsWith('United States')) aliases.push('usa', 'america');
+  if (exam.state.endsWith('United Kingdom')) aliases.push('uk', 'britain', 'england');
+  if (exam.state.endsWith('UAE')) aliases.push('united', 'arab', 'emirates');
+  return aliases;
+}
+
+/**
+ * Exam directory search (/exams). Same word-start rule as the country
+ * grid: substring matching made "USA" return Malaysia's
+ * "Pembantu Setiausaha" exam. Every query word must start a word in
+ * the exam name, full name, tag, state, conducting body or aliases,
+ * so "South Korea", "USA" and "India" all resolve correctly.
+ */
+export function matchesExamSearch(exam: ExamInfo, query: string): boolean {
+  const queryWords = searchWords(query);
+  if (queryWords.length === 0) return true;
+  const words = [
+    ...searchWords(exam.name),
+    ...searchWords(exam.fullName),
+    ...searchWords(exam.shortTag),
+    ...searchWords(exam.state),
+    ...searchWords(exam.conductedBy),
+    ...examAliasWords(exam)
   ];
   return queryWords.every((q) => words.some((word) => word.startsWith(q)));
 }

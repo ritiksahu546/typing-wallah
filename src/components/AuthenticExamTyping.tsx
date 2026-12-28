@@ -192,6 +192,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const referenceContainerRef = useRef<HTMLDivElement | null>(null);
   const passageBoxRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const settingsModalRef = useRef<HTMLDivElement | null>(null);
+  // Draft restore must run at most once per mount: the effect below
+  // depends on selectedPassageId, and without this guard an old saved
+  // draft kept overriding a freshly started session.
+  const draftRestoreAttemptedRef = useRef<boolean>(false);
   const keystrokeIntervalsRef = useRef<number[]>([]);
   const lastKeystrokeAtRef = useRef<number | null>(null);
   const pasteEventsRef = useRef<number>(0);
@@ -264,6 +269,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // navigation), so typed progress is never lost on refresh.
   useEffect(() => {
     if (typeof window === 'undefined' || dailyChallengeContext) return;
+    if (draftRestoreAttemptedRef.current) return;
+    draftRestoreAttemptedRef.current = true;
     try {
       const draft = StorageService.getResumeDraft();
       if (!draft || draft.typedText.trim().length < 3) return;
@@ -276,6 +283,17 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       const isReload = navEntry?.type === 'reload';
       const draftFresh = Date.now() - (draft.savedAt || 0) < 24 * 60 * 60 * 1000;
       if (!fromDashboard && !(draftFresh && (sameTabActive || isReload))) return;
+      // A deliberately opened new session (explicit passage/exam in
+      // the route) wins over a stale draft from another session;
+      // only reload/dashboard resume may restore the old draft.
+      if (
+        !fromDashboard &&
+        !isReload &&
+        initialPassageId &&
+        draft.passageId !== initialPassageId
+      ) {
+        return;
+      }
       window.sessionStorage.removeItem('tw_resume_draft');
 
       const draftPassageKnown =
@@ -857,6 +875,46 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       });
     }
   }, [dailyChallengeContext, activePassage.id]);
+
+  // Settings modal focus trap: Tab/Shift+Tab cycle inside the modal,
+  // Escape closes, and focus returns to the button that opened it.
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const modal = settingsModalRef.current;
+    const focusables = () =>
+      modal
+        ? Array.from(
+            modal.querySelectorAll(
+              'button:not([disabled]), select:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+            )
+          ).filter((el): el is HTMLElement => el instanceof HTMLElement && el.offsetParent !== null)
+        : [];
+    focusables()[0]?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSettingsOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown, true);
+      previouslyFocused?.focus?.({ preventScroll: true });
+    };
+  }, [isSettingsOpen]);
 
   // Focus Mode on/off: preference yaad rakho, body scroll band karo taaki
   // peeche ka page (guide/SEO section) scroll na ho, Esc se bahar niklo.
@@ -2219,7 +2277,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       {/* 6. SETTINGS MODAL */}
       {isSettingsOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#18191d] border border-[#2c2e35] rounded-2xl p-5 shadow-2xl text-slate-200 space-y-4">
+          <div
+            ref={settingsModalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Exam Interface Settings"
+            className="w-full max-w-md bg-[#18191d] border border-[#2c2e35] rounded-2xl p-5 shadow-2xl text-slate-200 space-y-4"
+          >
             <div className="flex items-center justify-between border-b border-[#2c2e35] pb-3">
               <h3 className="font-bold text-base text-white flex items-center gap-2">
                 <Settings className="w-4 h-4 text-blue-400" />

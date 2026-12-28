@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
-import { GLOBAL_COUNTRIES, examsForCountry, matchesCountrySearch } from '../data/globalCountries';
+import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch } from '../data/globalCountries';
 import { TOTAL_BUILTIN_PASSAGES } from '../data/homeSummary';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
@@ -37,11 +37,18 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
   );
 
   const countriesWithExams = useMemo(
-    () =>
-      GLOBAL_COUNTRIES.map((country) => ({
+    () => [
+      // India first: home country, its 15 exams are the
+      // non-international profiles. Then the 30 international.
+      {
+        country: INDIA_COUNTRY,
+        exams: allExams.filter((exam) => exam.category !== 'international')
+      },
+      ...GLOBAL_COUNTRIES.map((country) => ({
         country,
         exams: examsForCountry(country, allExams)
-      })),
+      }))
+    ],
     [allExams]
   );
 
@@ -112,7 +119,7 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
             type="search"
             value={countrySearch}
             onChange={(e) => setCountrySearch(e.target.value)}
-            placeholder="Search country or exam — Nepal, USA, FPSC..."
+            placeholder="Search country or exam — India, Nepal, USA, FPSC..."
             aria-label="Search countries and international typing exams"
             className="tw-card w-full pl-12 pr-4 py-3.5 rounded-full bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-700 text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-indigo-500"
           />
@@ -126,8 +133,8 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
             aria-label="Select a country to see its typing exams"
             className="tw-card py-3.5 px-4 rounded-full bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-hidden focus:border-indigo-500 cursor-pointer"
           >
-            <option value="all">🌍 All {GLOBAL_COUNTRIES.length} Countries</option>
-            {GLOBAL_COUNTRIES.map((country) => (
+            <option value="all">🌍 All Countries (India + {GLOBAL_COUNTRIES.length})</option>
+            {countriesWithExams.map(({ country }) => (
               <option key={country.name} value={country.name}>
                 {country.flag} {country.name}
               </option>
@@ -136,7 +143,7 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
         </label>
       </div>
 
-      {/* 30-country grid */}
+      {/* India + 30-country grid */}
       {visibleCountries.length === 0 ? (
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
           No country matched &ldquo;{countrySearch}&rdquo;. Try Nepal, Pakistan, USA or UK.

@@ -86,7 +86,7 @@ import {
 import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
-import { GLOBAL_COUNTRIES, examsForCountry, matchesCountrySearch } from '../../data/globalCountries';
+import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, matchesCountrySearch, matchesExamSearch } from '../../data/globalCountries';
 import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels } from '../../data/examNativeLabels';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
@@ -4963,7 +4963,43 @@ async function runTypingEngineTests() {
     console.log('Test 80 passed: frontend polish — hero spacing, stat contrast, navbar/footer prototype');
   }
 
-  console.log('\nAll 80 automated test suites passed successfully!');
+
+  {
+    // 81. ChatGPT audit P1 fixes: draft session override guard,
+    // settings modal focus trap, exam-directory search word-start
+    // (USA must not return Malaysia), South Korea alias, India in
+    // the country grid, footer contrast.
+    const all81 = Object.values(EXAMS_DATA);
+    const examSearch = (q: string) => all81.filter((e) => matchesExamSearch(e, q));
+    assert.ok(examSearch('USA').length >= 2, 'USA exam search must find USA exams');
+    assert.ok(examSearch('USA').every((e) => e.state.endsWith('United States')), 'USA exam search must not return Malaysia/Setiausaha');
+    assert.ok(!examSearch('USA').some((e) => e.id.startsWith('malaysia')), 'Malaysia exam must not match USA');
+    assert.deepEqual(examSearch('South Korea').map((e) => e.id).sort(), ['korea-itq-hangul', 'korea-word-processor'], 'South Korea must find both Korea exams');
+    assert.ok(examSearch('India').length >= 15, 'India exam search must find Indian exams');
+    assert.ok(examSearch('India').every((e) => e.category !== 'international'), 'India search must not return international exams');
+    const countryNames81 = (q: string) => [INDIA_COUNTRY, ...GLOBAL_COUNTRIES]
+      .filter((c) => matchesCountrySearch(c, c.name === 'India' ? all81.filter((e) => e.category !== 'international') : examsForCountry(c, all81), q))
+      .map((c) => c.name);
+    assert.deepEqual(countryNames81('South Korea'), ['Korea'], 'South Korea country search must show Korea only');
+    assert.deepEqual(countryNames81('India'), ['India'], 'India country search must show India only');
+    assert.deepEqual(countryNames81('USA'), ['USA'], 'USA country search still USA only');
+    const section81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
+    assert.ok(section81.includes('INDIA_COUNTRY'), 'Country grid must include India');
+    assert.ok(section81.includes('All Countries (India +'), 'Country selector must label India + 30');
+    const sim81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim81.includes('draftRestoreAttemptedRef'), 'Draft restore must run once, not override new sessions');
+    assert.ok(sim81.includes('settingsModalRef') && sim81.includes('aria-modal="true"'), 'Settings modal needs focus trap ref + dialog semantics');
+    assert.ok(sim81.includes("e.key !== 'Tab'"), 'Settings modal must trap Tab');
+    const list81 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ExamsListPage.tsx'), 'utf-8');
+    assert.ok(list81.includes('matchesExamSearch'), 'Exam directory must use word-start search');
+    assert.ok(!list81.includes('fullName.toLowerCase().includes'), 'Exam directory substring search must be gone');
+    const foot81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
+    assert.ok(!foot81.includes('text-slate-400') && !foot81.includes('text-slate-500'), 'Footer low-contrast slate-400/500 text must be gone');
+    assert.ok(foot81.includes('text-slate-100 hover:text-amber-300'), 'Footer links must be high contrast');
+    console.log('Test 81 passed: ChatGPT audit P1 — session override guard, settings focus trap, exam search USA/Malaysia, South Korea alias, India grid, footer contrast');
+  }
+
+  console.log('\nAll 81 automated test suites passed successfully!');
 
 
 }
