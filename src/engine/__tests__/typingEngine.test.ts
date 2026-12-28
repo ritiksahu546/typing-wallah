@@ -4924,6 +4924,9 @@ async function runTypingEngineTests() {
     assert.ok(simSrc.includes('fullPassageOnly ?'), 'Simulator must force full passage for Japan');
     assert.ok(!simSrc.includes('English Typing Actual'), 'Simulator must not hardcode English tab');
     assert.ok(!simSrc.includes('Hindi Typing Actual'), 'Simulator must not hardcode Hindi tab');
+    const prerenderSrc = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    assert.ok(prerenderSrc.includes('getExamNativeLabels(exam).primaryLanguage'), 'Prerender specifications must use native language label');
+    assert.ok(prerenderSrc.includes('getExamNativeLabels(exam).keyboard'), 'Prerender keyboards must use native keyboard label');
     console.log('Test 78 passed: native international labels, Japan full-passage character limit, country SEO native language/keyboard');
   }
 
