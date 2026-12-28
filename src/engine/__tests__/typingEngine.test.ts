@@ -4999,7 +4999,23 @@ async function runTypingEngineTests() {
     console.log('Test 81 passed: ChatGPT audit P1 — session override guard, settings focus trap, exam search USA/Malaysia, South Korea alias, India grid, footer contrast');
   }
 
-  console.log('\nAll 81 automated test suites passed successfully!');
+  {
+    // 82. Compact country cards: popular first, rest behind
+    // View All, small chip cards, shorter homepage section.
+    const sec82 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
+    assert.ok(sec82.includes('POPULAR_COUNTRIES'), 'Popular countries list required');
+    for (const n of ['India','Nepal','Pakistan','Bangladesh','USA','UK','Canada','Australia','UAE']) {
+      assert.ok(sec82.includes(`'${n}'`), `Popular list must include ${n}`);
+    }
+    assert.ok(sec82.includes('showAllCountries') && sec82.includes('home-country-view-all'), 'View All toggle required');
+    assert.ok(sec82.includes('View All ${countriesWithExams.length} Countries'), 'View All must show total count');
+    assert.ok(sec82.includes('lg:grid-cols-6 gap-2'), 'Compact grid required');
+    assert.ok(!sec82.includes('text-3xl leading-none block'), 'Big flag card must be gone');
+    assert.ok(sec82.includes('internationalExams.slice(0, 3)'), 'Only 3 popular exams on homepage');
+    console.log('Test 82 passed: compact country cards, popular first, View All toggle');
+  }
+
+  console.log('\nAll 82 automated test suites passed successfully!');
 
 
 }
