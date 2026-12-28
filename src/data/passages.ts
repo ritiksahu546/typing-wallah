@@ -37,6 +37,7 @@ import { INDIA_DEPTH_PASSAGES_BATCH } from './indiaDepthPassages';
 import { INDIA_DEPTH2_PASSAGES_BATCH } from './indiaDepth2Passages';
 import { INDIA_DEPTH3_PASSAGES_BATCH } from './indiaDepth3Passages';
 import { GLOBAL_BATCH1_PASSAGES } from './globalBatch1Passages';
+import { GLOBAL_BATCH2_PASSAGES } from './globalBatch2Passages';
 
 const RAW_PASSAGES_DATA: Passage[] = [
   // =========================================================================
@@ -813,7 +814,8 @@ export const PASSAGES_DATA: Passage[] = [
   ...INDIA_DEPTH_PASSAGES_BATCH,
   ...INDIA_DEPTH2_PASSAGES_BATCH,
   ...INDIA_DEPTH3_PASSAGES_BATCH,
-  ...GLOBAL_BATCH1_PASSAGES
+  ...GLOBAL_BATCH1_PASSAGES,
+  ...GLOBAL_BATCH2_PASSAGES
 ].map((passage) => ({
   ...passage,
   wordCount: splitPassageWords(passage.content).length,

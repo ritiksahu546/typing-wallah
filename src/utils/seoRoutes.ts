@@ -304,9 +304,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (81 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (113 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 66 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer and Vietnam Văn Thư Hành Chính Văn Phòng and Thư Ký Y Khoa and Kenya PSC Office Administrator and Secretary Copy Typist and Nigeria Confidential Secretary and Typist Secretariat Assistant and Ghana Civil Service Secretary and Typist Records Assistant and Egypt Admin Data Entry and Bilingual Secretary Executive Assistant.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 98 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil and Thailand Clerical Officer and Meeting Report Officer and Vietnam Văn Thư Hành Chính Văn Phòng and Thư Ký Y Khoa and Kenya PSC Office Administrator and Secretary Copy Typist and Nigeria Confidential Secretary and Typist Secretariat Assistant and Ghana Civil Service Secretary and Typist Records Assistant and Egypt Admin Data Entry and Bilingual Secretary Executive Assistant.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -336,9 +336,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'pricing',
     title: `Practice Plans & Free Access | ${TITLE_BRAND}`,
     description:
-      'Access free typing tests for 81 government exam simulators across India and 30 international countries, plus 92 touch-typing lessons, with no payment required.',
+      'Access free typing tests for 113 government exam simulators across India and 30 international countries, plus 92 touch-typing lessons, with no payment required.',
     h1: 'Practice Plans for Every Aspirant',
-    summary: 'All core typing practice tests, 81 exam simulators across India and 30 international countries, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
+    summary: 'All core typing practice tests, 113 exam simulators across India and 30 international countries, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.',
     changefreq: 'monthly',
     priority: '0.70',
     breadcrumbs: [
@@ -620,7 +620,71 @@ const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
   'nepal-rastra-bank-typist':
     'official NRB syllabus typist practical, Devanagari and English typing 5 minutes each, full marks above 35 correct WPM Devanagari and above 40 English (verify current vacancy)',
   'philippines-court-stenographer':
-    'notice-set court stenographer work, stenography commonly 80-120 WPM with transcription typing about 40 WPM, typing practice benchmark 40 WPM at 95 percent accuracy (verify current notice)'
+    'notice-set court stenographer work, stenography commonly 80-120 WPM with transcription typing about 40 WPM, typing practice benchmark 40 WPM at 95 percent accuracy (verify current notice)',
+  "sri-lanka-court-stenographer":
+    "official Judicial Service Commission gazette: shorthand dictation 70 WPM, typing 500-word passage at 25 WPM in Sinhala and Tamil; practice benchmark typing 25 WPM, Sinhala/Tamil script planned later, shorthand separate",
+  "sri-lanka-management-assistant":
+    "advert-set Management Assistant work, a 2026 AASL advert asked 30 WPM English and 25 WPM Sinhala; practice benchmark 30 WPM English, Sinhala planned later (verify your exact advert)",
+  "malaysia-data-entry-clerk":
+    "advert-set private data entry work, Kuala Lumpur adverts commonly 50-60 WPM, no national standard; practice benchmark 50 WPM English (verify your exact advert)",
+  "uae-arabic-legal-typist":
+    "advert-set Arabic legal typing, Dubai adverts commonly 60-70 WPM Arabic and English, no national standard; practice benchmark 60 WPM English copy, Arabic RTL planned later (verify your exact advert)",
+  "uae-medical-transcriptionist":
+    "employer-set medical transcription, Dubai hospital adverts commonly 50-65 WPM; practice benchmark 60 WPM English copy at 98 percent accuracy target, dictation separate (verify your exact advert)",
+  "singapore-transcript-editor":
+    "published listing copy typing minimum 50 WPM and audio typing 25 WPM with 99 percent accuracy target; practice benchmark copy typing 50 WPM, audio separate",
+  "ireland-garda-control-room":
+    "publicjobs competition minimum 40 WPM plus an audio typing stage with unpublished pass mark; practice benchmark 40 WPM English copy, audio separate",
+  "ireland-dictaphone-typist":
+    "advert-set dictaphone typing, Dublin adverts over 50 WPM, no national standard; practice benchmark 50 WPM English copy, dictation separate (verify your exact advert)",
+  "new-zealand-court-reporter":
+    "Ministry of Justice advert accurate audio typing base 70 WPM or more; practice benchmark 70 WPM English copy, audio separate",
+  "new-zealand-fenz-dispatcher":
+    "FENZ advert accurate touch typing while listening, 45 WPM minimum; practice benchmark 45 WPM English copy, listening separate",
+  "south-africa-data-capturer":
+    "advert-set data capturing, adverts commonly 45 WPM at 97 percent accuracy, no DPSA national standard published; practice benchmark 45 WPM English (verify your exact advert)",
+  "south-africa-litigation-secretary":
+    "advert-set litigation secretary work, dictaphone typing above 60 WPM; practice benchmark 60 WPM English copy, dictation separate (verify your exact advert)",
+  "egypt-bpo-customer-support":
+    "employer-set BPO customer support, Cairo adverts commonly 30-40 WPM, no national standard; practice benchmark 35 WPM English (verify your exact advert)",
+  "germany-kriminalpolizei-schreibdienst":
+    "Bayerische Polizei selection test 2000 Anschlaege in 10 minutes for interrogation transcription; practice benchmark 200 Anschlaege/min German copy, listening separate",
+  "germany-medizinischer-schreibdienst":
+    "advert-set medical typing service, adverts from 150 Anschlaege/min, some clinics 250, no national figure; practice benchmark 150 Anschlaege/min German copy (verify your exact advert)",
+  "france-secretaire-medical":
+    "advert-set medical secretary work, France Travail and hospital adverts 40-50 mots/min, no national standard; practice benchmark 40 WPM French on AZERTY (verify your exact advert)",
+  "france-stenotypiste-transcription":
+    "RNCP39095 conference stenotypist keyboard transcription at least 42 mots/min; steno capture over 200 mots/min is a separate Grandjean skill; practice benchmark 42 WPM French",
+  "italy-stenodattilografo":
+    "historical official Gazzetta concorso 2002: typing dictation at least 250 battute/min for 5 minutes, shorthand separate; practice benchmark 250 battute/min Italian, verify current bando",
+  "spain-administrativo-servicios-generales":
+    "Astillero local bases: 10-minute copy at 270 pulsaciones/min, 270 without faults to pass; practice benchmark 270 pulsaciones/min Spanish, verify your exact convocatoria",
+  "brazil-oficial-promotoria-mpsp":
+    "MP-SP 2022 edital format about 1800 caracteres in 11 minutes, about 164 caracteres/min pace, no minimum speed fixed; practice benchmark Portuguese at that pace, verify current edital",
+  "japan-chat-operator":
+    "advert-set chat operator work, about 100 Japanese characters/min touch typing checked at interview; practice benchmark Japanese spaced phrases at that pace",
+  "korea-data-entry-clerk":
+    "advert-preferred Hangul/English 200 keystrokes/min for data entry clerks, not mandatory; practice benchmark Korean at that level",
+  "indonesia-data-entry-specialist":
+    "advert-set data entry specialist 50 WPM at 90 percent accuracy, no CPNS national standard; practice benchmark 50 WPM Bahasa Indonesia",
+  "indonesia-billing-customer-service":
+    "advert-set billing and customer service at least 40 WPM, no national standard; practice benchmark 40 WPM Bahasa Indonesia",
+  "vietnam-data-entry-operator":
+    "advert-set BPO data entry, English typing above 28 WPM with entry test, not Vietnamese speed and no national standard; practice benchmark 28 WPM English",
+  "vietnam-health-records-data-entry":
+    "advert-set health records data entry 50-60 words/min, no national standard; practice benchmark 50 WPM Vietnamese with Telex",
+  "kenya-hansard-reporter":
+    "Kisumu County Assembly advert Hansard Reporter III Typing II 30 WPM plus Audio Typing I and II; practice benchmark 30 WPM English copy, audio separate",
+  "kenya-judiciary-qa-transcriber":
+    "programme advert minimum typing speed at least 30 WPM for judiciary transcript QA, not a permanent cadre standard; practice benchmark 30 WPM English copy",
+  "nigeria-data-entry-officer":
+    "advert-set data entry officer at least 40 WPM with high accuracy, no national standard; practice benchmark 40 WPM English",
+  "nigeria-waec-typewriting":
+    "WAEC WASSCE Typewriting syllabus document production at 40 WPM with a 5-minute speed and accuracy test; practice benchmark 40 WPM English",
+  "ghana-court-recorder":
+    "Judicial Service advert court recorder typing speed 50 WPM, advert-set; practice benchmark 50 WPM English copy",
+  "ghana-us-embassy-admin-assistant":
+    "U.S. Embassy Accra vacancy able to type 40 WPM, employer-set not a Ghana national standard; practice benchmark 40 WPM English"
 };
 
 export function buildExamSeoDescription(examId: ExamId): string {

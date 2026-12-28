@@ -6200,5 +6200,1253 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 217,
     "isPro": false
+  },
+  {
+    "id": "batch2-sri-lanka-court-stenographer-01",
+    "title": "Court Records and Faithful Transcripts",
+    "language": "english",
+    "examId": "sri-lanka-court-stenographer",
+    "targetExams": [
+      "sri-lanka-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "batch2-sri-lanka-court-stenographer-02",
+    "title": "Dictation Discipline in the Courtroom",
+    "language": "english",
+    "examId": "sri-lanka-court-stenographer",
+    "targetExams": [
+      "sri-lanka-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "batch2-sri-lanka-court-stenographer-03",
+    "title": "Case Files, Dates and Orders",
+    "language": "english",
+    "examId": "sri-lanka-court-stenographer",
+    "targetExams": [
+      "sri-lanka-court-stenographer"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Stenographer",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-sri-lanka-management-assistant-01",
+    "title": "Airport Office Records and Schedules",
+    "language": "english",
+    "examId": "sri-lanka-management-assistant",
+    "targetExams": [
+      "sri-lanka-management-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Management Assistant",
+    "wordCount": 221,
+    "isPro": false
+  },
+  {
+    "id": "batch2-sri-lanka-management-assistant-02",
+    "title": "Letters, Files and Passenger Services",
+    "language": "english",
+    "examId": "sri-lanka-management-assistant",
+    "targetExams": [
+      "sri-lanka-management-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Management Assistant",
+    "wordCount": 214,
+    "isPro": false
+  },
+  {
+    "id": "batch2-sri-lanka-management-assistant-03",
+    "title": "Accuracy in Daily Administration",
+    "language": "english",
+    "examId": "sri-lanka-management-assistant",
+    "targetExams": [
+      "sri-lanka-management-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Management Assistant",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "batch2-malaysia-data-entry-clerk-01",
+    "title": "Data Capture with Names and Numbers",
+    "language": "english",
+    "examId": "malaysia-data-entry-clerk",
+    "targetExams": [
+      "malaysia-data-entry-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Clerk",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "batch2-malaysia-data-entry-clerk-02",
+    "title": "Reference Codes and Daily Targets",
+    "language": "english",
+    "examId": "malaysia-data-entry-clerk",
+    "targetExams": [
+      "malaysia-data-entry-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Clerk",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-malaysia-data-entry-clerk-03",
+    "title": "Checking Records Before Saving",
+    "language": "english",
+    "examId": "malaysia-data-entry-clerk",
+    "targetExams": [
+      "malaysia-data-entry-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Clerk",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-uae-arabic-legal-typist-01",
+    "title": "Legal Documents and Court Papers",
+    "language": "english",
+    "examId": "uae-arabic-legal-typist",
+    "targetExams": [
+      "uae-arabic-legal-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Arabic Legal Typist",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-uae-arabic-legal-typist-02",
+    "title": "Powers of Attorney and Affidavits",
+    "language": "english",
+    "examId": "uae-arabic-legal-typist",
+    "targetExams": [
+      "uae-arabic-legal-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Arabic Legal Typist",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-uae-arabic-legal-typist-03",
+    "title": "Names, Dates and Official References",
+    "language": "english",
+    "examId": "uae-arabic-legal-typist",
+    "targetExams": [
+      "uae-arabic-legal-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Arabic Legal Typist",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-uae-medical-transcriptionist-01",
+    "title": "Medical Reports and Patient Records",
+    "language": "english",
+    "examId": "uae-medical-transcriptionist",
+    "targetExams": [
+      "uae-medical-transcriptionist"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Transcriptionist",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-uae-medical-transcriptionist-02",
+    "title": "Clinical Terms Typed Accurately",
+    "language": "english",
+    "examId": "uae-medical-transcriptionist",
+    "targetExams": [
+      "uae-medical-transcriptionist"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Transcriptionist",
+    "wordCount": 219,
+    "isPro": false
+  },
+  {
+    "id": "batch2-uae-medical-transcriptionist-03",
+    "title": "Discharge Summaries and Appointments",
+    "language": "english",
+    "examId": "uae-medical-transcriptionist",
+    "targetExams": [
+      "uae-medical-transcriptionist"
+    ],
+    "category": "Syllabus",
+    "domain": "Medical Transcriptionist",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "batch2-singapore-transcript-editor-01",
+    "title": "Court Transcripts Word for Word",
+    "language": "english",
+    "examId": "singapore-transcript-editor",
+    "targetExams": [
+      "singapore-transcript-editor"
+    ],
+    "category": "Syllabus",
+    "domain": "Transcript Editor",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-singapore-transcript-editor-02",
+    "title": "Editing Speech into Clean Records",
+    "language": "english",
+    "examId": "singapore-transcript-editor",
+    "targetExams": [
+      "singapore-transcript-editor"
+    ],
+    "category": "Syllabus",
+    "domain": "Transcript Editor",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-singapore-transcript-editor-03",
+    "title": "Names, Exhibits and Hearing Dates",
+    "language": "english",
+    "examId": "singapore-transcript-editor",
+    "targetExams": [
+      "singapore-transcript-editor"
+    ],
+    "category": "Syllabus",
+    "domain": "Transcript Editor",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ireland-garda-control-room-01",
+    "title": "Emergency Calls and Accurate Addresses",
+    "language": "english",
+    "examId": "ireland-garda-control-room",
+    "targetExams": [
+      "ireland-garda-control-room"
+    ],
+    "category": "Syllabus",
+    "domain": "Garda Control Room",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ireland-garda-control-room-02",
+    "title": "Control Room Notes Under Pressure",
+    "language": "english",
+    "examId": "ireland-garda-control-room",
+    "targetExams": [
+      "ireland-garda-control-room"
+    ],
+    "category": "Syllabus",
+    "domain": "Garda Control Room",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ireland-garda-control-room-03",
+    "title": "Place Names, Numbers and Locations",
+    "language": "english",
+    "examId": "ireland-garda-control-room",
+    "targetExams": [
+      "ireland-garda-control-room"
+    ],
+    "category": "Syllabus",
+    "domain": "Garda Control Room",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ireland-dictaphone-typist-01",
+    "title": "Professional Reports Typed Accurately",
+    "language": "english",
+    "examId": "ireland-dictaphone-typist",
+    "targetExams": [
+      "ireland-dictaphone-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Dictaphone Typist",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ireland-dictaphone-typist-02",
+    "title": "Dictation Discipline and Deadlines",
+    "language": "english",
+    "examId": "ireland-dictaphone-typist",
+    "targetExams": [
+      "ireland-dictaphone-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Dictaphone Typist",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ireland-dictaphone-typist-03",
+    "title": "Clients, Figures and Confidential Files",
+    "language": "english",
+    "examId": "ireland-dictaphone-typist",
+    "targetExams": [
+      "ireland-dictaphone-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Dictaphone Typist",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-new-zealand-court-reporter-01",
+    "title": "Court Proceedings Word for Word",
+    "language": "english",
+    "examId": "new-zealand-court-reporter",
+    "targetExams": [
+      "new-zealand-court-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Reporter",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-new-zealand-court-reporter-02",
+    "title": "Transcripts, Names and Exhibits",
+    "language": "english",
+    "examId": "new-zealand-court-reporter",
+    "targetExams": [
+      "new-zealand-court-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Reporter",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "batch2-new-zealand-court-reporter-03",
+    "title": "Accuracy in the Official Record",
+    "language": "english",
+    "examId": "new-zealand-court-reporter",
+    "targetExams": [
+      "new-zealand-court-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Reporter",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-new-zealand-fenz-dispatcher-01",
+    "title": "Emergency Calls and Clear Locations",
+    "language": "english",
+    "examId": "new-zealand-fenz-dispatcher",
+    "targetExams": [
+      "new-zealand-fenz-dispatcher"
+    ],
+    "category": "Syllabus",
+    "domain": "FENZ Dispatcher",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-new-zealand-fenz-dispatcher-02",
+    "title": "Listening, Typing and Staying Calm",
+    "language": "english",
+    "examId": "new-zealand-fenz-dispatcher",
+    "targetExams": [
+      "new-zealand-fenz-dispatcher"
+    ],
+    "category": "Syllabus",
+    "domain": "FENZ Dispatcher",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-new-zealand-fenz-dispatcher-03",
+    "title": "Addresses, Numbers and Incident Notes",
+    "language": "english",
+    "examId": "new-zealand-fenz-dispatcher",
+    "targetExams": [
+      "new-zealand-fenz-dispatcher"
+    ],
+    "category": "Syllabus",
+    "domain": "FENZ Dispatcher",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-south-africa-data-capturer-01",
+    "title": "Data Capture with Proof of Accuracy",
+    "language": "english",
+    "examId": "south-africa-data-capturer",
+    "targetExams": [
+      "south-africa-data-capturer"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Capturer",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "batch2-south-africa-data-capturer-02",
+    "title": "Identity Numbers and Amounts",
+    "language": "english",
+    "examId": "south-africa-data-capturer",
+    "targetExams": [
+      "south-africa-data-capturer"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Capturer",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-south-africa-data-capturer-03",
+    "title": "Checking Records Before Saving",
+    "language": "english",
+    "examId": "south-africa-data-capturer",
+    "targetExams": [
+      "south-africa-data-capturer"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Capturer",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-south-africa-litigation-secretary-01",
+    "title": "Litigation Files and Court Dates",
+    "language": "english",
+    "examId": "south-africa-litigation-secretary",
+    "targetExams": [
+      "south-africa-litigation-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Litigation Secretary",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-south-africa-litigation-secretary-02",
+    "title": "Dictaphone Discipline and Deadlines",
+    "language": "english",
+    "examId": "south-africa-litigation-secretary",
+    "targetExams": [
+      "south-africa-litigation-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Litigation Secretary",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-south-africa-litigation-secretary-03",
+    "title": "Clients, Case Numbers and Orders",
+    "language": "english",
+    "examId": "south-africa-litigation-secretary",
+    "targetExams": [
+      "south-africa-litigation-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Litigation Secretary",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-egypt-bpo-customer-support-01",
+    "title": "Customer Notes While Talking",
+    "language": "english",
+    "examId": "egypt-bpo-customer-support",
+    "targetExams": [
+      "egypt-bpo-customer-support"
+    ],
+    "category": "Syllabus",
+    "domain": "BPO Customer Support",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-egypt-bpo-customer-support-02",
+    "title": "Account Numbers and Case Details",
+    "language": "english",
+    "examId": "egypt-bpo-customer-support",
+    "targetExams": [
+      "egypt-bpo-customer-support"
+    ],
+    "category": "Syllabus",
+    "domain": "BPO Customer Support",
+    "wordCount": 218,
+    "isPro": false
+  },
+  {
+    "id": "batch2-egypt-bpo-customer-support-03",
+    "title": "Calm, Clear and Accurate Records",
+    "language": "english",
+    "examId": "egypt-bpo-customer-support",
+    "targetExams": [
+      "egypt-bpo-customer-support"
+    ],
+    "category": "Syllabus",
+    "domain": "BPO Customer Support",
+    "wordCount": 229,
+    "isPro": false
+  },
+  {
+    "id": "batch2-germany-kriminalpolizei-schreibdienst-01",
+    "title": "Vernehmungen genau ubertragen",
+    "language": "english",
+    "examId": "germany-kriminalpolizei-schreibdienst",
+    "targetExams": [
+      "germany-kriminalpolizei-schreibdienst"
+    ],
+    "category": "Syllabus",
+    "domain": "Kriminalpolizei Schreibdienst",
+    "wordCount": 198,
+    "isPro": false
+  },
+  {
+    "id": "batch2-germany-kriminalpolizei-schreibdienst-02",
+    "title": "Aktenzeichen, Namen und Daten",
+    "language": "english",
+    "examId": "germany-kriminalpolizei-schreibdienst",
+    "targetExams": [
+      "germany-kriminalpolizei-schreibdienst"
+    ],
+    "category": "Syllabus",
+    "domain": "Kriminalpolizei Schreibdienst",
+    "wordCount": 180,
+    "isPro": false
+  },
+  {
+    "id": "batch2-germany-kriminalpolizei-schreibdienst-03",
+    "title": "Ruhe und Genauigkeit im Schreibdienst",
+    "language": "english",
+    "examId": "germany-kriminalpolizei-schreibdienst",
+    "targetExams": [
+      "germany-kriminalpolizei-schreibdienst"
+    ],
+    "category": "Syllabus",
+    "domain": "Kriminalpolizei Schreibdienst",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "batch2-germany-medizinischer-schreibdienst-01",
+    "title": "Arztbriefe und Befunde genau schreiben",
+    "language": "english",
+    "examId": "germany-medizinischer-schreibdienst",
+    "targetExams": [
+      "germany-medizinischer-schreibdienst"
+    ],
+    "category": "Syllabus",
+    "domain": "Medizinischer Schreibdienst",
+    "wordCount": 197,
+    "isPro": false
+  },
+  {
+    "id": "batch2-germany-medizinischer-schreibdienst-02",
+    "title": "Patientendaten und Termine",
+    "language": "english",
+    "examId": "germany-medizinischer-schreibdienst",
+    "targetExams": [
+      "germany-medizinischer-schreibdienst"
+    ],
+    "category": "Syllabus",
+    "domain": "Medizinischer Schreibdienst",
+    "wordCount": 179,
+    "isPro": false
+  },
+  {
+    "id": "batch2-germany-medizinischer-schreibdienst-03",
+    "title": "Medizinische Begriffe ohne Fehler",
+    "language": "english",
+    "examId": "germany-medizinischer-schreibdienst",
+    "targetExams": [
+      "germany-medizinischer-schreibdienst"
+    ],
+    "category": "Syllabus",
+    "domain": "Medizinischer Schreibdienst",
+    "wordCount": 170,
+    "isPro": false
+  },
+  {
+    "id": "batch2-france-secretaire-medical-01",
+    "title": "Comptes rendus médicaux exacts",
+    "language": "english",
+    "examId": "france-secretaire-medical",
+    "targetExams": [
+      "france-secretaire-medical"
+    ],
+    "category": "Syllabus",
+    "domain": "Secrétaire Médical",
+    "wordCount": 214,
+    "isPro": false
+  },
+  {
+    "id": "batch2-france-secretaire-medical-02",
+    "title": "Patients, rendez-vous et dossiers",
+    "language": "english",
+    "examId": "france-secretaire-medical",
+    "targetExams": [
+      "france-secretaire-medical"
+    ],
+    "category": "Syllabus",
+    "domain": "Secrétaire Médical",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "batch2-france-secretaire-medical-03",
+    "title": "Termes médicaux sans faute",
+    "language": "english",
+    "examId": "france-secretaire-medical",
+    "targetExams": [
+      "france-secretaire-medical"
+    ],
+    "category": "Syllabus",
+    "domain": "Secrétaire Médical",
+    "wordCount": 203,
+    "isPro": false
+  },
+  {
+    "id": "batch2-france-stenotypiste-transcription-01",
+    "title": "Comptes rendus de conférence fidèles",
+    "language": "english",
+    "examId": "france-stenotypiste-transcription",
+    "targetExams": [
+      "france-stenotypiste-transcription"
+    ],
+    "category": "Syllabus",
+    "domain": "Sténotypiste",
+    "wordCount": 211,
+    "isPro": false
+  },
+  {
+    "id": "batch2-france-stenotypiste-transcription-02",
+    "title": "Sous-titrage et précision en direct",
+    "language": "english",
+    "examId": "france-stenotypiste-transcription",
+    "targetExams": [
+      "france-stenotypiste-transcription"
+    ],
+    "category": "Syllabus",
+    "domain": "Sténotypiste",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "batch2-france-stenotypiste-transcription-03",
+    "title": "Noms, chiffres et interventions",
+    "language": "english",
+    "examId": "france-stenotypiste-transcription",
+    "targetExams": [
+      "france-stenotypiste-transcription"
+    ],
+    "category": "Syllabus",
+    "domain": "Sténotypiste",
+    "wordCount": 203,
+    "isPro": false
+  },
+  {
+    "id": "batch2-italy-stenodattilografo-01",
+    "title": "Resoconti e verbali fedeli",
+    "language": "english",
+    "examId": "italy-stenodattilografo",
+    "targetExams": [
+      "italy-stenodattilografo"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenodattilografo",
+    "wordCount": 207,
+    "isPro": false
+  },
+  {
+    "id": "batch2-italy-stenodattilografo-02",
+    "title": "Dettatura, nomi e numeri",
+    "language": "english",
+    "examId": "italy-stenodattilografo",
+    "targetExams": [
+      "italy-stenodattilografo"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenodattilografo",
+    "wordCount": 191,
+    "isPro": false
+  },
+  {
+    "id": "batch2-italy-stenodattilografo-03",
+    "title": "Precisione in ogni riga",
+    "language": "english",
+    "examId": "italy-stenodattilografo",
+    "targetExams": [
+      "italy-stenodattilografo"
+    ],
+    "category": "Syllabus",
+    "domain": "Stenodattilografo",
+    "wordCount": 187,
+    "isPro": false
+  },
+  {
+    "id": "batch2-spain-administrativo-servicios-generales-01",
+    "title": "Textos administrativos municipales",
+    "language": "english",
+    "examId": "spain-administrativo-servicios-generales",
+    "targetExams": [
+      "spain-administrativo-servicios-generales"
+    ],
+    "category": "Syllabus",
+    "domain": "Administrativo C1",
+    "wordCount": 209,
+    "isPro": false
+  },
+  {
+    "id": "batch2-spain-administrativo-servicios-generales-02",
+    "title": "Expedientes, plazos y registros",
+    "language": "english",
+    "examId": "spain-administrativo-servicios-generales",
+    "targetExams": [
+      "spain-administrativo-servicios-generales"
+    ],
+    "category": "Syllabus",
+    "domain": "Administrativo C1",
+    "wordCount": 193,
+    "isPro": false
+  },
+  {
+    "id": "batch2-spain-administrativo-servicios-generales-03",
+    "title": "Precision en cada pulsacion",
+    "language": "english",
+    "examId": "spain-administrativo-servicios-generales",
+    "targetExams": [
+      "spain-administrativo-servicios-generales"
+    ],
+    "category": "Syllabus",
+    "domain": "Administrativo C1",
+    "wordCount": 196,
+    "isPro": false
+  },
+  {
+    "id": "batch2-brazil-oficial-promotoria-mpsp-01",
+    "title": "Textos juridicos com precisao",
+    "language": "english",
+    "examId": "brazil-oficial-promotoria-mpsp",
+    "targetExams": [
+      "brazil-oficial-promotoria-mpsp"
+    ],
+    "category": "Syllabus",
+    "domain": "Oficial de Promotoria",
+    "wordCount": 210,
+    "isPro": false
+  },
+  {
+    "id": "batch2-brazil-oficial-promotoria-mpsp-02",
+    "title": "Processos, prazos e registros",
+    "language": "english",
+    "examId": "brazil-oficial-promotoria-mpsp",
+    "targetExams": [
+      "brazil-oficial-promotoria-mpsp"
+    ],
+    "category": "Syllabus",
+    "domain": "Oficial de Promotoria",
+    "wordCount": 181,
+    "isPro": false
+  },
+  {
+    "id": "batch2-brazil-oficial-promotoria-mpsp-03",
+    "title": "Acentuacao correta em cada linha",
+    "language": "english",
+    "examId": "brazil-oficial-promotoria-mpsp",
+    "targetExams": [
+      "brazil-oficial-promotoria-mpsp"
+    ],
+    "category": "Syllabus",
+    "domain": "Oficial de Promotoria",
+    "wordCount": 195,
+    "isPro": false
+  },
+  {
+    "id": "batch2-japan-chat-operator-01",
+    "title": "お客様 対応 と 正確な 文章",
+    "language": "english",
+    "examId": "japan-chat-operator",
+    "targetExams": [
+      "japan-chat-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Chat Operator",
+    "wordCount": 166,
+    "isPro": false
+  },
+  {
+    "id": "batch2-japan-chat-operator-02",
+    "title": "チャット の 速度 と 丁寧さ",
+    "language": "english",
+    "examId": "japan-chat-operator",
+    "targetExams": [
+      "japan-chat-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Chat Operator",
+    "wordCount": 178,
+    "isPro": false
+  },
+  {
+    "id": "batch2-japan-chat-operator-03",
+    "title": "名前 と 番号 の 確認",
+    "language": "english",
+    "examId": "japan-chat-operator",
+    "targetExams": [
+      "japan-chat-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Chat Operator",
+    "wordCount": 177,
+    "isPro": false
+  },
+  {
+    "id": "batch2-korea-data-entry-clerk-01",
+    "title": "자료 입력과 정확한 기록",
+    "language": "english",
+    "examId": "korea-data-entry-clerk",
+    "targetExams": [
+      "korea-data-entry-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Clerk",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "batch2-korea-data-entry-clerk-02",
+    "title": "이름과 번호의 확인",
+    "language": "english",
+    "examId": "korea-data-entry-clerk",
+    "targetExams": [
+      "korea-data-entry-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Clerk",
+    "wordCount": 117,
+    "isPro": false
+  },
+  {
+    "id": "batch2-korea-data-entry-clerk-03",
+    "title": "빠르고 바른 문서 작업",
+    "language": "english",
+    "examId": "korea-data-entry-clerk",
+    "targetExams": [
+      "korea-data-entry-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Clerk",
+    "wordCount": 118,
+    "isPro": false
+  },
+  {
+    "id": "batch2-indonesia-data-entry-specialist-01",
+    "title": "Entri Data Nama dan Nomor",
+    "language": "english",
+    "examId": "indonesia-data-entry-specialist",
+    "targetExams": [
+      "indonesia-data-entry-specialist"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Specialist",
+    "wordCount": 184,
+    "isPro": false
+  },
+  {
+    "id": "batch2-indonesia-data-entry-specialist-02",
+    "title": "Kode Referensi dan Target Harian",
+    "language": "english",
+    "examId": "indonesia-data-entry-specialist",
+    "targetExams": [
+      "indonesia-data-entry-specialist"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Specialist",
+    "wordCount": 173,
+    "isPro": false
+  },
+  {
+    "id": "batch2-indonesia-data-entry-specialist-03",
+    "title": "Memeriksa Catatan Sebelum Menyimpan",
+    "language": "english",
+    "examId": "indonesia-data-entry-specialist",
+    "targetExams": [
+      "indonesia-data-entry-specialist"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Specialist",
+    "wordCount": 159,
+    "isPro": false
+  },
+  {
+    "id": "batch2-indonesia-billing-customer-service-01",
+    "title": "Catatan Pelanggan yang Jelas",
+    "language": "english",
+    "examId": "indonesia-billing-customer-service",
+    "targetExams": [
+      "indonesia-billing-customer-service"
+    ],
+    "category": "Syllabus",
+    "domain": "Billing CS",
+    "wordCount": 181,
+    "isPro": false
+  },
+  {
+    "id": "batch2-indonesia-billing-customer-service-02",
+    "title": "Tagihan, Nomor, dan Keluhan",
+    "language": "english",
+    "examId": "indonesia-billing-customer-service",
+    "targetExams": [
+      "indonesia-billing-customer-service"
+    ],
+    "category": "Syllabus",
+    "domain": "Billing CS",
+    "wordCount": 171,
+    "isPro": false
+  },
+  {
+    "id": "batch2-indonesia-billing-customer-service-03",
+    "title": "Tenang, Cepat, dan Tepat",
+    "language": "english",
+    "examId": "indonesia-billing-customer-service",
+    "targetExams": [
+      "indonesia-billing-customer-service"
+    ],
+    "category": "Syllabus",
+    "domain": "Billing CS",
+    "wordCount": 157,
+    "isPro": false
+  },
+  {
+    "id": "batch2-vietnam-data-entry-operator-01",
+    "title": "English Names and Dates Entered Exactly",
+    "language": "english",
+    "examId": "vietnam-data-entry-operator",
+    "targetExams": [
+      "vietnam-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "batch2-vietnam-data-entry-operator-02",
+    "title": "Addresses and Reference Numbers",
+    "language": "english",
+    "examId": "vietnam-data-entry-operator",
+    "targetExams": [
+      "vietnam-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "batch2-vietnam-data-entry-operator-03",
+    "title": "Checking Every Field Before Saving",
+    "language": "english",
+    "examId": "vietnam-data-entry-operator",
+    "targetExams": [
+      "vietnam-data-entry-operator"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Operator",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-vietnam-health-records-data-entry-01",
+    "title": "Hồ sơ sức khỏe chính xác",
+    "language": "english",
+    "examId": "vietnam-health-records-data-entry",
+    "targetExams": [
+      "vietnam-health-records-data-entry"
+    ],
+    "category": "Syllabus",
+    "domain": "Health Records Entry",
+    "wordCount": 261,
+    "isPro": false
+  },
+  {
+    "id": "batch2-vietnam-health-records-data-entry-02",
+    "title": "Tên, ngày sinh và kết quả khám",
+    "language": "english",
+    "examId": "vietnam-health-records-data-entry",
+    "targetExams": [
+      "vietnam-health-records-data-entry"
+    ],
+    "category": "Syllabus",
+    "domain": "Health Records Entry",
+    "wordCount": 242,
+    "isPro": false
+  },
+  {
+    "id": "batch2-vietnam-health-records-data-entry-03",
+    "title": "Kiểm tra từng trường dữ liệu",
+    "language": "english",
+    "examId": "vietnam-health-records-data-entry",
+    "targetExams": [
+      "vietnam-health-records-data-entry"
+    ],
+    "category": "Syllabus",
+    "domain": "Health Records Entry",
+    "wordCount": 237,
+    "isPro": false
+  },
+  {
+    "id": "batch2-kenya-hansard-reporter-01",
+    "title": "Assembly Proceedings Word for Word",
+    "language": "english",
+    "examId": "kenya-hansard-reporter",
+    "targetExams": [
+      "kenya-hansard-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Hansard Reporter",
+    "wordCount": 224,
+    "isPro": false
+  },
+  {
+    "id": "batch2-kenya-hansard-reporter-02",
+    "title": "Members, Motions and Records",
+    "language": "english",
+    "examId": "kenya-hansard-reporter",
+    "targetExams": [
+      "kenya-hansard-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Hansard Reporter",
+    "wordCount": 216,
+    "isPro": false
+  },
+  {
+    "id": "batch2-kenya-hansard-reporter-03",
+    "title": "Accuracy in the Hansard Record",
+    "language": "english",
+    "examId": "kenya-hansard-reporter",
+    "targetExams": [
+      "kenya-hansard-reporter"
+    ],
+    "category": "Syllabus",
+    "domain": "Hansard Reporter",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-kenya-judiciary-qa-transcriber-01",
+    "title": "Court Transcripts Checked Carefully",
+    "language": "english",
+    "examId": "kenya-judiciary-qa-transcriber",
+    "targetExams": [
+      "kenya-judiciary-qa-transcriber"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary Transcriber",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "batch2-kenya-judiciary-qa-transcriber-02",
+    "title": "Case Numbers and Hearing Dates",
+    "language": "english",
+    "examId": "kenya-judiciary-qa-transcriber",
+    "targetExams": [
+      "kenya-judiciary-qa-transcriber"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary Transcriber",
+    "wordCount": 216,
+    "isPro": false
+  },
+  {
+    "id": "batch2-kenya-judiciary-qa-transcriber-03",
+    "title": "Every Word of Record Verified",
+    "language": "english",
+    "examId": "kenya-judiciary-qa-transcriber",
+    "targetExams": [
+      "kenya-judiciary-qa-transcriber"
+    ],
+    "category": "Syllabus",
+    "domain": "Judiciary Transcriber",
+    "wordCount": 227,
+    "isPro": false
+  },
+  {
+    "id": "batch2-nigeria-data-entry-officer-01",
+    "title": "Production Data Entered Exactly",
+    "language": "english",
+    "examId": "nigeria-data-entry-officer",
+    "targetExams": [
+      "nigeria-data-entry-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Officer",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "batch2-nigeria-data-entry-officer-02",
+    "title": "Batch Codes, Stock and Quantities",
+    "language": "english",
+    "examId": "nigeria-data-entry-officer",
+    "targetExams": [
+      "nigeria-data-entry-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Officer",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "batch2-nigeria-data-entry-officer-03",
+    "title": "Checking Spreadsheets Before Saving",
+    "language": "english",
+    "examId": "nigeria-data-entry-officer",
+    "targetExams": [
+      "nigeria-data-entry-officer"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Entry Officer",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-nigeria-waec-typewriting-01",
+    "title": "Office Documents at Examination Speed",
+    "language": "english",
+    "examId": "nigeria-waec-typewriting",
+    "targetExams": [
+      "nigeria-waec-typewriting"
+    ],
+    "category": "Syllabus",
+    "domain": "WAEC Typewriting",
+    "wordCount": 221,
+    "isPro": false
+  },
+  {
+    "id": "batch2-nigeria-waec-typewriting-02",
+    "title": "Speed and Accuracy for Five Minutes",
+    "language": "english",
+    "examId": "nigeria-waec-typewriting",
+    "targetExams": [
+      "nigeria-waec-typewriting"
+    ],
+    "category": "Syllabus",
+    "domain": "WAEC Typewriting",
+    "wordCount": 214,
+    "isPro": false
+  },
+  {
+    "id": "batch2-nigeria-waec-typewriting-03",
+    "title": "Letters, Tables and Clean Layout",
+    "language": "english",
+    "examId": "nigeria-waec-typewriting",
+    "targetExams": [
+      "nigeria-waec-typewriting"
+    ],
+    "category": "Syllabus",
+    "domain": "WAEC Typewriting",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ghana-court-recorder-01",
+    "title": "Court Proceedings Recorded Faithfully",
+    "language": "english",
+    "examId": "ghana-court-recorder",
+    "targetExams": [
+      "ghana-court-recorder"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Recorder",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ghana-court-recorder-02",
+    "title": "Orders, Judgments and Cause Lists",
+    "language": "english",
+    "examId": "ghana-court-recorder",
+    "targetExams": [
+      "ghana-court-recorder"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Recorder",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ghana-court-recorder-03",
+    "title": "Case Numbers and Hearing Dates",
+    "language": "english",
+    "examId": "ghana-court-recorder",
+    "targetExams": [
+      "ghana-court-recorder"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Recorder",
+    "wordCount": 228,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ghana-us-embassy-admin-assistant-01",
+    "title": "Correspondence and Office Records",
+    "language": "english",
+    "examId": "ghana-us-embassy-admin-assistant",
+    "targetExams": [
+      "ghana-us-embassy-admin-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Embassy Admin Assistant",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ghana-us-embassy-admin-assistant-02",
+    "title": "Schedules, Files and Visitors",
+    "language": "english",
+    "examId": "ghana-us-embassy-admin-assistant",
+    "targetExams": [
+      "ghana-us-embassy-admin-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Embassy Admin Assistant",
+    "wordCount": 217,
+    "isPro": false
+  },
+  {
+    "id": "batch2-ghana-us-embassy-admin-assistant-03",
+    "title": "Clear Letters Typed Accurately",
+    "language": "english",
+    "examId": "ghana-us-embassy-admin-assistant",
+    "targetExams": [
+      "ghana-us-embassy-admin-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "Embassy Admin Assistant",
+    "wordCount": 228,
+    "isPro": false
   }
 ];

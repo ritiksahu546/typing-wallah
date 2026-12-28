@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </a>
             <p className="text-sm text-slate-200 leading-relaxed max-w-sm">
-              Global typing exam platform — India + 30 countries, 81 exam profiles. Realistic exam interfaces, accurate WPM & penalty scoring, Hindi Mangal and native-language practice worldwide.
+              Global typing exam platform — India + 30 countries, 113 exam profiles. Realistic exam interfaces, accurate WPM & penalty scoring, Hindi Mangal and native-language practice worldwide.
             </p>
             <div className="flex items-center space-x-2 text-xs text-amber-400 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/60 max-w-sm">
               <Award className="w-4 h-4 shrink-0 text-amber-400" aria-hidden="true" />

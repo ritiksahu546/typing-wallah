@@ -100,7 +100,39 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'bangladesh-stenographer-computer-operator': 'Bangladesh Stenographer (Circular-Set): Grade 13 shorthand Bangla 50 / English 80 with typing 25 / 30 WPM; practice benchmark English typing 30 WPM at 95 percent accuracy, shorthand and Bangla separate',
   'nepal-computer-operator': 'Nepal Computer Operator (Official Syllabus): Devanagari 200 words and English 225 words in 5 minutes each, full marks 35 correct WPM Devanagari and 40 English, correct WPM formula',
   'nepal-rastra-bank-typist': 'Nepal Rastra Bank Typist (Official Syllabus): Devanagari and English typing 5 marks / 5 minutes each, full marks above 35 correct WPM Devanagari and above 40 English',
-  'philippines-court-stenographer': 'Philippines Court Stenographer (Notice-Set): stenography commonly 80-120 WPM with transcription typing about 40 WPM, CSC exam under review; practice benchmark typing 40 WPM at 95 percent accuracy, shorthand separate'
+  'philippines-court-stenographer': 'Philippines Court Stenographer (Notice-Set): stenography commonly 80-120 WPM with transcription typing about 40 WPM, CSC exam under review; practice benchmark typing 40 WPM at 95 percent accuracy, shorthand separate',
+  'sri-lanka-court-stenographer': "Sri Lanka Court Stenographer: official Judicial Service Commission gazette: shorthand dictation 70 WPM, typing 500-word passage at 25 WPM in Sinhala and Tamil; practice benchmark typing 25 WPM, Sinhala/Tamil script planned later, shorthand separate",
+  'sri-lanka-management-assistant': "Sri Lanka Management Assistant: advert-set Management Assistant work, a 2026 AASL advert asked 30 WPM English and 25 WPM Sinhala; practice benchmark 30 WPM English, Sinhala planned later (verify your exact advert)",
+  'malaysia-data-entry-clerk': "Malaysia Data Entry Clerk: advert-set private data entry work, Kuala Lumpur adverts commonly 50-60 WPM, no national standard; practice benchmark 50 WPM English (verify your exact advert)",
+  'uae-arabic-legal-typist': "UAE Arabic Legal Typist: advert-set Arabic legal typing, Dubai adverts commonly 60-70 WPM Arabic and English, no national standard; practice benchmark 60 WPM English copy, Arabic RTL planned later (verify your exact advert)",
+  'uae-medical-transcriptionist': "UAE Medical Transcriptionist: employer-set medical transcription, Dubai hospital adverts commonly 50-65 WPM; practice benchmark 60 WPM English copy at 98 percent accuracy target, dictation separate (verify your exact advert)",
+  'singapore-transcript-editor': "Singapore Transcript Editor: published listing copy typing minimum 50 WPM and audio typing 25 WPM with 99 percent accuracy target; practice benchmark copy typing 50 WPM, audio separate",
+  'ireland-garda-control-room': "Ireland Garda Control Room Operative: publicjobs competition minimum 40 WPM plus an audio typing stage with unpublished pass mark; practice benchmark 40 WPM English copy, audio separate",
+  'ireland-dictaphone-typist': "Ireland Dictaphone Typist: advert-set dictaphone typing, Dublin adverts over 50 WPM, no national standard; practice benchmark 50 WPM English copy, dictation separate (verify your exact advert)",
+  'new-zealand-court-reporter': "New Zealand Court Reporter: Ministry of Justice advert accurate audio typing base 70 WPM or more; practice benchmark 70 WPM English copy, audio separate",
+  'new-zealand-fenz-dispatcher': "New Zealand FENZ Dispatcher: FENZ advert accurate touch typing while listening, 45 WPM minimum; practice benchmark 45 WPM English copy, listening separate",
+  'south-africa-data-capturer': "South Africa Data Capturer: advert-set data capturing, adverts commonly 45 WPM at 97 percent accuracy, no DPSA national standard published; practice benchmark 45 WPM English (verify your exact advert)",
+  'south-africa-litigation-secretary': "South Africa Litigation Secretary: advert-set litigation secretary work, dictaphone typing above 60 WPM; practice benchmark 60 WPM English copy, dictation separate (verify your exact advert)",
+  'egypt-bpo-customer-support': "Egypt BPO Customer Support: employer-set BPO customer support, Cairo adverts commonly 30-40 WPM, no national standard; practice benchmark 35 WPM English (verify your exact advert)",
+  'germany-kriminalpolizei-schreibdienst': "Germany Kriminalpolizei Schreibdienst: Bayerische Polizei selection test 2000 Anschlaege in 10 minutes for interrogation transcription; practice benchmark 200 Anschlaege/min German copy, listening separate",
+  'germany-medizinischer-schreibdienst': "Germany Medizinischer Schreibdienst: advert-set medical typing service, adverts from 150 Anschlaege/min, some clinics 250, no national figure; practice benchmark 150 Anschlaege/min German copy (verify your exact advert)",
+  'france-secretaire-medical': "France Secrétaire Médical: advert-set medical secretary work, France Travail and hospital adverts 40-50 mots/min, no national standard; practice benchmark 40 WPM French on AZERTY (verify your exact advert)",
+  'france-stenotypiste-transcription': "France Sténotypiste Transcription: RNCP39095 conference stenotypist keyboard transcription at least 42 mots/min; steno capture over 200 mots/min is a separate Grandjean skill; practice benchmark 42 WPM French",
+  'italy-stenodattilografo': "Italy Stenodattilografo: historical official Gazzetta concorso 2002: typing dictation at least 250 battute/min for 5 minutes, shorthand separate; practice benchmark 250 battute/min Italian, verify current bando",
+  'spain-administrativo-servicios-generales': "Spain Administrativo Servicios Generales: Astillero local bases: 10-minute copy at 270 pulsaciones/min, 270 without faults to pass; practice benchmark 270 pulsaciones/min Spanish, verify your exact convocatoria",
+  'brazil-oficial-promotoria-mpsp': "Brazil Oficial de Promotoria MP-SP: MP-SP 2022 edital format about 1800 caracteres in 11 minutes, about 164 caracteres/min pace, no minimum speed fixed; practice benchmark Portuguese at that pace, verify current edital",
+  'japan-chat-operator': "Japan Chat Operator (チャットオペレーター): advert-set chat operator work, about 100 Japanese characters/min touch typing checked at interview; practice benchmark Japanese spaced phrases at that pace",
+  'korea-data-entry-clerk': "Korea Data Entry Clerk (전산자료입력원): advert-preferred Hangul/English 200 keystrokes/min for data entry clerks, not mandatory; practice benchmark Korean at that level",
+  'indonesia-data-entry-specialist': "Indonesia Data Entry Specialist: advert-set data entry specialist 50 WPM at 90 percent accuracy, no CPNS national standard; practice benchmark 50 WPM Bahasa Indonesia",
+  'indonesia-billing-customer-service': "Indonesia Billing Customer Service: advert-set billing and customer service at least 40 WPM, no national standard; practice benchmark 40 WPM Bahasa Indonesia",
+  'vietnam-data-entry-operator': "Vietnam Data Entry Operator: advert-set BPO data entry, English typing above 28 WPM with entry test, not Vietnamese speed and no national standard; practice benchmark 28 WPM English",
+  'vietnam-health-records-data-entry': "Vietnam Health Records Data Entry: advert-set health records data entry 50-60 words/min, no national standard; practice benchmark 50 WPM Vietnamese with Telex",
+  'kenya-hansard-reporter': "Kenya Hansard Reporter: Kisumu County Assembly advert Hansard Reporter III Typing II 30 WPM plus Audio Typing I and II; practice benchmark 30 WPM English copy, audio separate",
+  'kenya-judiciary-qa-transcriber': "Kenya Judiciary QA Transcriber: programme advert minimum typing speed at least 30 WPM for judiciary transcript QA, not a permanent cadre standard; practice benchmark 30 WPM English copy",
+  'nigeria-data-entry-officer': "Nigeria Data Entry Officer: advert-set data entry officer at least 40 WPM with high accuracy, no national standard; practice benchmark 40 WPM English",
+  'nigeria-waec-typewriting': "Nigeria WAEC Typewriting: WAEC WASSCE Typewriting syllabus document production at 40 WPM with a 5-minute speed and accuracy test; practice benchmark 40 WPM English",
+  'ghana-court-recorder': "Ghana Court Recorder: Judicial Service advert court recorder typing speed 50 WPM, advert-set; practice benchmark 50 WPM English copy",
+  'ghana-us-embassy-admin-assistant': "Ghana U.S. Embassy Admin Assistant: U.S. Embassy Accra vacancy able to type 40 WPM, employer-set not a Ghana national standard; practice benchmark 40 WPM English"
 };
 
 export interface DetailedMistakes {
@@ -1610,6 +1642,58 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercentB1.toFixed(1)} percent accuracy reaches the practice benchmark (>= ${reqSpeedB1} WPM, >= 95 percent accuracy). Verify your exact notice; shorthand, dictation, audio or native-language parts are separate where required.`
         : `Net speed ${netWpm} WPM at ${accuracyPercentB1.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeedB1} WPM at 95 percent accuracy. Train full 5-minute passages and verify your exact notice.`;
+      break;
+    }
+
+    // Global exams batch 2 (29 Dec 2026): 32 verified
+    // typing-related profiles in remaining countries.
+    // Benchmarks are notice/advert based, disclosed on
+    // each exam page; shorthand/audio/native parts are
+    // separate where the real post requires them.
+    case 'sri-lanka-court-stenographer':
+    case 'sri-lanka-management-assistant':
+    case 'malaysia-data-entry-clerk':
+    case 'uae-arabic-legal-typist':
+    case 'uae-medical-transcriptionist':
+    case 'singapore-transcript-editor':
+    case 'ireland-garda-control-room':
+    case 'ireland-dictaphone-typist':
+    case 'new-zealand-court-reporter':
+    case 'new-zealand-fenz-dispatcher':
+    case 'south-africa-data-capturer':
+    case 'south-africa-litigation-secretary':
+    case 'egypt-bpo-customer-support':
+    case 'germany-kriminalpolizei-schreibdienst':
+    case 'germany-medizinischer-schreibdienst':
+    case 'france-secretaire-medical':
+    case 'france-stenotypiste-transcription':
+    case 'italy-stenodattilografo':
+    case 'spain-administrativo-servicios-generales':
+    case 'brazil-oficial-promotoria-mpsp':
+    case 'japan-chat-operator':
+    case 'korea-data-entry-clerk':
+    case 'indonesia-data-entry-specialist':
+    case 'indonesia-billing-customer-service':
+    case 'vietnam-data-entry-operator':
+    case 'vietnam-health-records-data-entry':
+    case 'kenya-hansard-reporter':
+    case 'kenya-judiciary-qa-transcriber':
+    case 'nigeria-data-entry-officer':
+    case 'nigeria-waec-typewriting':
+    case 'ghana-court-recorder':
+    case 'ghana-us-embassy-admin-assistant':
+    {
+      const reqMapBatch2: Record<string, [number, number]> = { 'sri-lanka-court-stenographer': [25, 95], 'sri-lanka-management-assistant': [30, 95], 'malaysia-data-entry-clerk': [50, 95], 'uae-arabic-legal-typist': [60, 95], 'uae-medical-transcriptionist': [60, 98], 'singapore-transcript-editor': [50, 99], 'ireland-garda-control-room': [40, 95], 'ireland-dictaphone-typist': [50, 95], 'new-zealand-court-reporter': [70, 98], 'new-zealand-fenz-dispatcher': [45, 95], 'south-africa-data-capturer': [45, 97], 'south-africa-litigation-secretary': [60, 95], 'egypt-bpo-customer-support': [35, 95], 'germany-kriminalpolizei-schreibdienst': [40, 95], 'germany-medizinischer-schreibdienst': [30, 98], 'france-secretaire-medical': [40, 98], 'france-stenotypiste-transcription': [42, 98], 'italy-stenodattilografo': [50, 95], 'spain-administrativo-servicios-generales': [54, 95], 'brazil-oficial-promotoria-mpsp': [33, 95], 'japan-chat-operator': [20, 95], 'korea-data-entry-clerk': [20, 95], 'indonesia-data-entry-specialist': [50, 90], 'indonesia-billing-customer-service': [40, 95], 'vietnam-data-entry-operator': [28, 95], 'vietnam-health-records-data-entry': [50, 98], 'kenya-hansard-reporter': [30, 98], 'kenya-judiciary-qa-transcriber': [30, 98], 'nigeria-data-entry-officer': [40, 98], 'nigeria-waec-typewriting': [40, 95], 'ghana-court-recorder': [50, 98], 'ghana-us-embassy-admin-assistant': [40, 95] };
+      const [reqSpeedB2, reqAccuracyB2] = reqMapBatch2[examId] ?? [40, 95];
+      scoringFormulaName = `Global Batch 2 Practice Benchmark (${reqSpeedB2} WPM, ${reqAccuracyB2} Percent Accuracy Target, 5-Minute Copy Practice, Verify Exact Notice)`;
+      targetSpeed = reqSpeedB2;
+      const netWordsB2 = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsB2 / safeElapsedMinutes)) : 0;
+      const accuracyPercentB2 = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeedB2 && accuracyPercentB2 >= reqAccuracyB2;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercentB2.toFixed(1)} percent accuracy reaches the practice benchmark (>= ${reqSpeedB2} WPM, >= ${reqAccuracyB2} percent accuracy). Verify your exact notice; shorthand, dictation, audio or native-language parts are separate where required.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercentB2.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeedB2} WPM at ${reqAccuracyB2} percent accuracy. Train full 5-minute passages and verify your exact notice.`;
       break;
     }
 
