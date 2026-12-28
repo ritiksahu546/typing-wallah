@@ -1747,10 +1747,10 @@ async function runTypingEngineTests() {
     assert.ok(leaderboardSrc.includes('isVerified: false'), 'Local entries must always have isVerified: false');
     assert.ok(leaderboardSrc.includes('Saved Locally'), 'LeaderboardPage must clearly label local entries Saved Locally');
 
-    // Bug #8: Pricing Free tier lists all 15 exam simulators and keeps Pro plans Coming Soon
+    // Bug #8: Pricing Free tier lists all 21 exam simulators and keeps Pro plans Coming Soon
     assert.ok(
-      FREE_PLAN.features.includes('All 15 Government Exam Simulators'),
-      'Pricing FREE_PLAN must advertise All 15 Government Exam Simulators'
+      FREE_PLAN.features.includes('All 21 Government Exam Simulators'),
+      'Pricing FREE_PLAN must advertise All 21 Government Exam Simulators'
     );
     assert.equal(PAYMENTS_ENABLED, false, 'PAYMENTS_ENABLED must stay false');
 

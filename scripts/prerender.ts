@@ -200,7 +200,7 @@ function buildRelatedLinksHtml(route: PublicSeoRoute, baseUrl: string): string {
     { href: '/lessons', anchor: 'All 92 Touch Typing Lessons by Level' },
     { href: '/passages', anchor: 'Government Exam Passage Library' },
     { href: '/wpm-calculator', anchor: 'Typing Speed WPM & KDPH Calculator' },
-    { href: '/exams', anchor: 'All 15 Government Exam Typing Simulators' }
+    { href: '/exams', anchor: `All ${Object.keys(EXAMS_DATA).length} Government Exam Typing Simulators` }
   ];
 
   let pool: RelatedLinkItem[] = generalLinks;
@@ -489,7 +489,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-test'))}">Launch Timed Typing Test Simulator</a></li>
           <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT Exam Portal</a></li>
           <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/hindi-font-converter'))}">Kruti Dev 010 to Mangal Unicode Converter</a></li>
-          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exams'))}">View All 15 Government Exam Simulators</a></li>
+          <li><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exams'))}">View All ${Object.keys(EXAMS_DATA).length} Government Exam Simulators</a></li>
         </ul>
       </section>
       ${renderFaqSectionHtml('WPM & KDPH Calculator Frequently Asked Questions', [
@@ -710,7 +710,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           <li>Hindi Qualifying Speed: ${exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM (Mangal Unicode)` : 'Not Mandatory'}</li>
           <li>Accuracy Requirement: ${escapeHtml(exam.accuracyRequirement)}</li>
           <li>Scoring Method: ${escapeHtml(exam.scoringMethod || (exam.allowedErrorPercent !== undefined ? `Standard 5-char word count (${exam.allowedErrorPercent}% error allowance)` : 'Official NWPM scoring, no separate error limit'))}</li>
-          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.join(', '))}</li>
+          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? 'Standard English QWERTY' : k).join(', '))}</li>
         </ul>
       </section>
       <section>
@@ -1106,7 +1106,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
         { href: '/exam/ssc-cgl-dest', label: 'SSC CGL DEST Typing Test' },
         { href: '/exam/rrb-ntpc', label: 'RRB NTPC Typing Test' },
         { href: '/exam/patna-hc', label: 'Patna High Court Typing Test' },
-        { href: '/exams', label: 'All 15 Govt Exam Simulators' }
+        { href: '/exams', label: `All ${Object.keys(EXAMS_DATA).length} Govt Exam Simulators` }
       ]
     },
     {

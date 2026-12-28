@@ -501,9 +501,13 @@ export function buildExamSeoDescription(examId: ExamId): string {
   if (exam.qualifyingHindiWpm) speedParts.push(`${exam.id === 'nepal-lok-sewa' ? 'Devanagari (Nepali)' : 'Hindi'} ${exam.qualifyingHindiWpm} WPM`);
   const speedSummary = speedParts.length > 0 ? speedParts.join(' & ') : `${exam.durationMinutes}-minute skill test`;
   const errorSummary =
-    exam.allowedErrorPercent !== undefined
-      ? `${exam.allowedErrorPercent}% error limit, and official scoring`
-      : 'official NWPM scoring with no separate error limit';
+    exam.id === 'usa-federal-clerk'
+      ? 'OPM standard with three or fewer errors, and official scoring'
+      : exam.id === 'usa-california'
+        ? 'CalHR proctored-certificate benchmark, free practice scoring'
+        : exam.allowedErrorPercent !== undefined
+          ? `${exam.allowedErrorPercent}% error limit, and official scoring`
+          : 'exam-pattern scoring and free practice';
   return `Practice ${exam.name} (${exam.durationMinutes}-min) typing mock test: ${speedSummary}, ${errorSummary} on ${SITE_NAME}.`;
 }
 
