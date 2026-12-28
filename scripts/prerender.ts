@@ -742,11 +742,15 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <ul>
           <li>Conducted By: ${escapeHtml(exam.conductedBy)}</li>
           <li>Duration: ${exam.durationMinutes} Minutes</li>
-          <li>English Qualifying Speed: ${exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'Not Mandatory'}</li>
-          <li>Hindi Qualifying Speed: ${exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM (Mangal Unicode)` : 'Not Mandatory'}</li>
+          ${exam.id === 'japan-nihongo-wapro-kentei'
+            ? '<li>Japanese Qualifying Standard: Grade 2 = 500 characters in 10 minutes (50 characters a minute)</li>'
+            : exam.id === 'japan-bunsho-nyuryoku-speed'
+              ? '<li>Japanese Qualifying Standard: Grade 2 = 600 net characters in 10 minutes (60 characters a minute)</li>'
+              : `<li>English Qualifying Speed: ${exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'Not Mandatory'}</li>
+          <li>Hindi Qualifying Speed: ${exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM (Mangal Unicode)` : 'Not Mandatory'}</li>`}
           <li>Accuracy Requirement: ${escapeHtml(exam.accuracyRequirement)}</li>
           <li>Scoring Method: ${escapeHtml(exam.scoringMethod || (exam.allowedErrorPercent !== undefined ? `Standard 5-char word count (${exam.allowedErrorPercent}% error allowance)` : 'Official NWPM scoring, no separate error limit'))}</li>
-          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? 'Standard English QWERTY' : k).join(', '))}</li>
+          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? (exam.id.startsWith('japan-') ? 'Japanese IME (romaji or kana input)' : 'Standard English QWERTY') : k).join(', '))}</li>
         </ul>
       </section>
       <section>
