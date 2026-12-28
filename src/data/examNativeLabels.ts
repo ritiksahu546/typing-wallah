@@ -227,7 +227,13 @@ export const EXAM_NATIVE_LABELS: Partial<Record<ExamId, ExamNativeLabels>> = {
   'uganda-stenographer-secretary': ENGLISH_QWERTY,
   'tanzania-personal-secretary': ENGLISH_QWERTY,
   'guyana-typist-clerk': ENGLISH_QWERTY,
-  'seychelles-reporter': ENGLISH_QWERTY
+  'seychelles-reporter': ENGLISH_QWERTY,
+  'capf-hc-ministerial': ENGLISH_QWERTY,
+  'cbse-junior-assistant': ENGLISH_QWERTY,
+  'army-agniveer-clerk': ENGLISH_QWERTY,
+  'punjab-psssb-clerk': ENGLISH_QWERTY,
+  'jkssb-junior-assistant': ENGLISH_QWERTY,
+  'cgssb-assistant-grade-3': ENGLISH_QWERTY
 };
 
 export function getExamNativeLabels(exam: ExamInfo): ExamNativeLabels {

@@ -155,7 +155,13 @@ export type ExamId =
   | 'uganda-stenographer-secretary'
   | 'tanzania-personal-secretary'
   | 'guyana-typist-clerk'
-  | 'seychelles-reporter';
+  | 'seychelles-reporter'
+  | 'capf-hc-ministerial'
+  | 'cbse-junior-assistant'
+  | 'army-agniveer-clerk'
+  | 'punjab-psssb-clerk'
+  | 'jkssb-junior-assistant'
+  | 'cgssb-assistant-grade-3';
 
 export interface ExamInfo {
   id: ExamId;

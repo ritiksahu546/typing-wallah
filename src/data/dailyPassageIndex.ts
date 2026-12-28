@@ -8447,5 +8447,239 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Seychelles Reporter",
     "wordCount": 222,
     "isPro": false
+  },
+  {
+    "id": "major-capf-hc-ministerial-01",
+    "title": "CAPF HC Ministerial / ASI Steno Practice 1",
+    "language": "english",
+    "examId": "capf-hc-ministerial",
+    "targetExams": [
+      "capf-hc-ministerial"
+    ],
+    "category": "Syllabus",
+    "domain": "CAPF HC Ministerial",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-capf-hc-ministerial-02",
+    "title": "CAPF HC Ministerial / ASI Steno Practice 2",
+    "language": "english",
+    "examId": "capf-hc-ministerial",
+    "targetExams": [
+      "capf-hc-ministerial"
+    ],
+    "category": "Syllabus",
+    "domain": "CAPF HC Ministerial",
+    "wordCount": 106,
+    "isPro": false
+  },
+  {
+    "id": "major-capf-hc-ministerial-03",
+    "title": "CAPF HC Ministerial / ASI Steno Practice 3",
+    "language": "hindi",
+    "examId": "capf-hc-ministerial",
+    "targetExams": [
+      "capf-hc-ministerial"
+    ],
+    "category": "Syllabus",
+    "domain": "CAPF HC Ministerial",
+    "wordCount": 75,
+    "isPro": false
+  },
+  {
+    "id": "major-cbse-junior-assistant-01",
+    "title": "CBSE Junior Assistant / Superintendent Practice 1",
+    "language": "english",
+    "examId": "cbse-junior-assistant",
+    "targetExams": [
+      "cbse-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "CBSE Junior Assistant",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-cbse-junior-assistant-02",
+    "title": "CBSE Junior Assistant / Superintendent Practice 2",
+    "language": "english",
+    "examId": "cbse-junior-assistant",
+    "targetExams": [
+      "cbse-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "CBSE Junior Assistant",
+    "wordCount": 106,
+    "isPro": false
+  },
+  {
+    "id": "major-cbse-junior-assistant-03",
+    "title": "CBSE Junior Assistant / Superintendent Practice 3",
+    "language": "hindi",
+    "examId": "cbse-junior-assistant",
+    "targetExams": [
+      "cbse-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "CBSE Junior Assistant",
+    "wordCount": 75,
+    "isPro": false
+  },
+  {
+    "id": "major-army-agniveer-clerk-01",
+    "title": "Army Agniveer Clerk / SKT Practice 1",
+    "language": "english",
+    "examId": "army-agniveer-clerk",
+    "targetExams": [
+      "army-agniveer-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Army Clerk",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-army-agniveer-clerk-02",
+    "title": "Army Agniveer Clerk / SKT Practice 2",
+    "language": "english",
+    "examId": "army-agniveer-clerk",
+    "targetExams": [
+      "army-agniveer-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Army Clerk",
+    "wordCount": 106,
+    "isPro": false
+  },
+  {
+    "id": "major-army-agniveer-clerk-03",
+    "title": "Army Agniveer Clerk / SKT Practice 3",
+    "language": "english",
+    "examId": "army-agniveer-clerk",
+    "targetExams": [
+      "army-agniveer-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "Army Clerk",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-punjab-psssb-clerk-01",
+    "title": "Punjab PSSSB Clerk Practice 1",
+    "language": "english",
+    "examId": "punjab-psssb-clerk",
+    "targetExams": [
+      "punjab-psssb-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "PSSSB Clerk",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-punjab-psssb-clerk-02",
+    "title": "Punjab PSSSB Clerk Practice 2",
+    "language": "english",
+    "examId": "punjab-psssb-clerk",
+    "targetExams": [
+      "punjab-psssb-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "PSSSB Clerk",
+    "wordCount": 106,
+    "isPro": false
+  },
+  {
+    "id": "major-punjab-psssb-clerk-03",
+    "title": "Punjab PSSSB Clerk Practice 3",
+    "language": "english",
+    "examId": "punjab-psssb-clerk",
+    "targetExams": [
+      "punjab-psssb-clerk"
+    ],
+    "category": "Syllabus",
+    "domain": "PSSSB Clerk",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-jkssb-junior-assistant-01",
+    "title": "JKSSB Junior Assistant Practice 1",
+    "language": "english",
+    "examId": "jkssb-junior-assistant",
+    "targetExams": [
+      "jkssb-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "JKSSB Junior Assistant",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-jkssb-junior-assistant-02",
+    "title": "JKSSB Junior Assistant Practice 2",
+    "language": "english",
+    "examId": "jkssb-junior-assistant",
+    "targetExams": [
+      "jkssb-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "JKSSB Junior Assistant",
+    "wordCount": 106,
+    "isPro": false
+  },
+  {
+    "id": "major-jkssb-junior-assistant-03",
+    "title": "JKSSB Junior Assistant Practice 3",
+    "language": "english",
+    "examId": "jkssb-junior-assistant",
+    "targetExams": [
+      "jkssb-junior-assistant"
+    ],
+    "category": "Syllabus",
+    "domain": "JKSSB Junior Assistant",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-cgssb-assistant-grade-3-01",
+    "title": "CGSSB Assistant Grade-3 Practice 1",
+    "language": "english",
+    "examId": "cgssb-assistant-grade-3",
+    "targetExams": [
+      "cgssb-assistant-grade-3"
+    ],
+    "category": "Syllabus",
+    "domain": "CGSSB Assistant Grade-3",
+    "wordCount": 122,
+    "isPro": false
+  },
+  {
+    "id": "major-cgssb-assistant-grade-3-02",
+    "title": "CGSSB Assistant Grade-3 Practice 2",
+    "language": "english",
+    "examId": "cgssb-assistant-grade-3",
+    "targetExams": [
+      "cgssb-assistant-grade-3"
+    ],
+    "category": "Syllabus",
+    "domain": "CGSSB Assistant Grade-3",
+    "wordCount": 106,
+    "isPro": false
+  },
+  {
+    "id": "major-cgssb-assistant-grade-3-03",
+    "title": "CGSSB Assistant Grade-3 Practice 3",
+    "language": "hindi",
+    "examId": "cgssb-assistant-grade-3",
+    "targetExams": [
+      "cgssb-assistant-grade-3"
+    ],
+    "category": "Syllabus",
+    "domain": "CGSSB Assistant Grade-3",
+    "wordCount": 75,
+    "isPro": false
   }
 ];

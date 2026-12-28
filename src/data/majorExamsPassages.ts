@@ -412,9 +412,117 @@ export const MAJOR_EXAMS_PASSAGES: Passage[] = [
     wordCount: 0, charCount: 0, content: "A good morning with official records and reports starts with clear priorities, a tidy desk and a careful look at every unfinished task left from the previous day. Every record should be read once, typed carefully and checked again before it is saved, printed, filed or sent to the next desk. Capital letters, punctuation and formal greetings deserve special attention, since professional documents are judged by correctness as well as by speed. Supervisors notice the worker who checks quietly, asks when something is unclear and never hides a mistake inside a finished document. The benchmark for this practice is 45 words a minute, a standard reached through discipline rather than cramming on the final day. Touch typing is the foundation of this skill, so the eyes stay on the passage while the fingers learn their zones through daily repetition. Keep a simple daily record of speed and accuracy, and aim first for fewer mistakes, because speed built on errors collapses under examination pressure. Rest the eyes briefly between attempts, shake out the hands, sit upright again and begin the next passage with calm posture and steady rhythm. Within a few weeks, careful practice turns a difficult benchmark into a dependable professional habit that supervisors can trust."
   },
   {
-    id: "major-seychelles-reporter-03", passageNumber: 607, title: "Seychelles Reporter (Curatelle Office) Practice 3",
+    id: "major-seychelles-reporter-03", passageNumber: 625, title: "Seychelles Reporter (Curatelle Office) Practice 3",
     language: 'english', difficulty: 'medium', isPro: false, examId: "seychelles-reporter",
     targetExams: ["seychelles-reporter"], category: 'Syllabus', domain: "Seychelles Reporter", syllabusTopic: "Seychelles Reporter (Curatelle Office) Practice 3", isSyllabusPassage: true,
     wordCount: 0, charCount: 0, content: "Professional work with official records and reports rewards patience, because a single careless entry can delay a file, confuse a colleague or trouble a member of the public. The safest habit is to read a few words ahead, keep the fingers on the home row and protect names, dates and numbers from the small errors that cause large delays. When a name is unfamiliar, slow down for that word alone, spell it carefully in the mind and then return to the normal rhythm of the passage. Five minutes of honest practice every day will do more than one hurried hour before the test, because rhythm grows through regular repetition. Dates, reference numbers and amounts should be practised until the number row feels natural and the eyes no longer search for each digit. Touch typing is the foundation of this skill, so the eyes stay on the passage while the fingers learn their zones through daily repetition. After each timed attempt, count the errors honestly, note the words that caused trouble and drill them slowly before trying again at full speed. Keep a simple daily record of speed and accuracy, and aim first for fewer mistakes, because speed built on errors collapses under pressure. Within a few weeks, careful practice turns a difficult benchmark into a dependable professional habit that supervisors can trust."
+  },
+  {
+    id: "major-capf-hc-ministerial-01", passageNumber: 608, title: "CAPF HC Ministerial / ASI Steno Practice 1",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "capf-hc-ministerial",
+    targetExams: ["capf-hc-ministerial"], category: 'Syllabus', domain: "CAPF HC Ministerial", syllabusTopic: "CAPF HC Ministerial / ASI Steno Practice 1", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with force headquarters correspondence, service records and official orders rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-capf-hc-ministerial-02", passageNumber: 609, title: "CAPF HC Ministerial / ASI Steno Practice 2",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "capf-hc-ministerial",
+    targetExams: ["capf-hc-ministerial"], category: 'Syllabus', domain: "CAPF HC Ministerial", syllabusTopic: "CAPF HC Ministerial / ASI Steno Practice 2", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "A careful clerk handling force headquarters correspondence, service records and official orders checks every entry twice. The first check catches spelling, the second catches numbers, and together they protect the public from delay and confusion. Speed grows when the home row feels automatic and the eyes stop hunting for keys. Practise capital letters, commas and full stops until punctuation no longer breaks your rhythm. If you make a mistake, do not panic or restart the line; finish the word cleanly and move on. Keep a small notebook of daily speed and accuracy. Within weeks, regular practice turns effort into habit and habit into dependable professional speed."
+  },
+  {
+    id: "major-capf-hc-ministerial-03", passageNumber: 610, title: "CAPF HC Ministerial / ASI Steno Practice 3",
+    language: 'hindi', difficulty: 'medium', isPro: false, examId: "capf-hc-ministerial",
+    targetExams: ["capf-hc-ministerial"], category: 'Syllabus', domain: "CAPF HC Ministerial", syllabusTopic: "CAPF HC Ministerial / ASI Steno Practice 3", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "सरकारी कार्यालय में शुद्ध टाइपिंग का महत्व गति से कम नहीं है। नाम, तिथि और संख्या लिखते समय विशेष सावधानी बरतनी चाहिए, क्योंकि छोटी गलती से पूरा अभिलेख गलत हो सकता है। रोज़ नियमित अभ्यास करें, कठिन अक्षरों को बार बार लिखें और पहले शुद्धता पर ध्यान दें। शांत मन, सही बैठक और स्थिर गति से आवश्यक गति प्राप्त करना कठिन नहीं है। प्रत्येक प्रयास के बाद गलतियों को देखें और उन्हें धीरे धीरे सुधारें।"
+  },
+  {
+    id: "major-cbse-junior-assistant-01", passageNumber: 611, title: "CBSE Junior Assistant / Superintendent Practice 1",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "cbse-junior-assistant",
+    targetExams: ["cbse-junior-assistant"], category: 'Syllabus', domain: "CBSE Junior Assistant", syllabusTopic: "CBSE Junior Assistant / Superintendent Practice 1", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with board office files, examination records and school correspondence rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-cbse-junior-assistant-02", passageNumber: 612, title: "CBSE Junior Assistant / Superintendent Practice 2",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "cbse-junior-assistant",
+    targetExams: ["cbse-junior-assistant"], category: 'Syllabus', domain: "CBSE Junior Assistant", syllabusTopic: "CBSE Junior Assistant / Superintendent Practice 2", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "A careful clerk handling board office files, examination records and school correspondence checks every entry twice. The first check catches spelling, the second catches numbers, and together they protect the public from delay and confusion. Speed grows when the home row feels automatic and the eyes stop hunting for keys. Practise capital letters, commas and full stops until punctuation no longer breaks your rhythm. If you make a mistake, do not panic or restart the line; finish the word cleanly and move on. Keep a small notebook of daily speed and accuracy. Within weeks, regular practice turns effort into habit and habit into dependable professional speed."
+  },
+  {
+    id: "major-cbse-junior-assistant-03", passageNumber: 613, title: "CBSE Junior Assistant / Superintendent Practice 3",
+    language: 'hindi', difficulty: 'medium', isPro: false, examId: "cbse-junior-assistant",
+    targetExams: ["cbse-junior-assistant"], category: 'Syllabus', domain: "CBSE Junior Assistant", syllabusTopic: "CBSE Junior Assistant / Superintendent Practice 3", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "सरकारी कार्यालय में शुद्ध टाइपिंग का महत्व गति से कम नहीं है। नाम, तिथि और संख्या लिखते समय विशेष सावधानी बरतनी चाहिए, क्योंकि छोटी गलती से पूरा अभिलेख गलत हो सकता है। रोज़ नियमित अभ्यास करें, कठिन अक्षरों को बार बार लिखें और पहले शुद्धता पर ध्यान दें। शांत मन, सही बैठक और स्थिर गति से आवश्यक गति प्राप्त करना कठिन नहीं है। प्रत्येक प्रयास के बाद गलतियों को देखें और उन्हें धीरे धीरे सुधारें।"
+  },
+  {
+    id: "major-army-agniveer-clerk-01", passageNumber: 614, title: "Army Agniveer Clerk / SKT Practice 1",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "army-agniveer-clerk",
+    targetExams: ["army-agniveer-clerk"], category: 'Syllabus', domain: "Army Clerk", syllabusTopic: "Army Agniveer Clerk / SKT Practice 1", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with unit office records, store accounts and service documents rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-army-agniveer-clerk-02", passageNumber: 615, title: "Army Agniveer Clerk / SKT Practice 2",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "army-agniveer-clerk",
+    targetExams: ["army-agniveer-clerk"], category: 'Syllabus', domain: "Army Clerk", syllabusTopic: "Army Agniveer Clerk / SKT Practice 2", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "A careful clerk handling unit office records, store accounts and service documents checks every entry twice. The first check catches spelling, the second catches numbers, and together they protect the public from delay and confusion. Speed grows when the home row feels automatic and the eyes stop hunting for keys. Practise capital letters, commas and full stops until punctuation no longer breaks your rhythm. If you make a mistake, do not panic or restart the line; finish the word cleanly and move on. Keep a small notebook of daily speed and accuracy. Within weeks, regular practice turns effort into habit and habit into dependable professional speed."
+  },
+  {
+    id: "major-army-agniveer-clerk-03", passageNumber: 616, title: "Army Agniveer Clerk / SKT Practice 3",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "army-agniveer-clerk",
+    targetExams: ["army-agniveer-clerk"], category: 'Syllabus', domain: "Army Clerk", syllabusTopic: "Army Agniveer Clerk / SKT Practice 3", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with unit office records, store accounts and service documents rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-punjab-psssb-clerk-01", passageNumber: 617, title: "Punjab PSSSB Clerk Practice 1",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "punjab-psssb-clerk",
+    targetExams: ["punjab-psssb-clerk"], category: 'Syllabus', domain: "PSSSB Clerk", syllabusTopic: "Punjab PSSSB Clerk Practice 1", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with Punjab government office files, noting and public correspondence rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-punjab-psssb-clerk-02", passageNumber: 618, title: "Punjab PSSSB Clerk Practice 2",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "punjab-psssb-clerk",
+    targetExams: ["punjab-psssb-clerk"], category: 'Syllabus', domain: "PSSSB Clerk", syllabusTopic: "Punjab PSSSB Clerk Practice 2", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "A careful clerk handling Punjab government office files, noting and public correspondence checks every entry twice. The first check catches spelling, the second catches numbers, and together they protect the public from delay and confusion. Speed grows when the home row feels automatic and the eyes stop hunting for keys. Practise capital letters, commas and full stops until punctuation no longer breaks your rhythm. If you make a mistake, do not panic or restart the line; finish the word cleanly and move on. Keep a small notebook of daily speed and accuracy. Within weeks, regular practice turns effort into habit and habit into dependable professional speed."
+  },
+  {
+    id: "major-punjab-psssb-clerk-03", passageNumber: 619, title: "Punjab PSSSB Clerk Practice 3",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "punjab-psssb-clerk",
+    targetExams: ["punjab-psssb-clerk"], category: 'Syllabus', domain: "PSSSB Clerk", syllabusTopic: "Punjab PSSSB Clerk Practice 3", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with Punjab government office files, noting and public correspondence rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-jkssb-junior-assistant-01", passageNumber: 620, title: "JKSSB Junior Assistant Practice 1",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "jkssb-junior-assistant",
+    targetExams: ["jkssb-junior-assistant"], category: 'Syllabus', domain: "JKSSB Junior Assistant", syllabusTopic: "JKSSB Junior Assistant Practice 1", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with district office records, certificates and public grievance files rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-jkssb-junior-assistant-02", passageNumber: 621, title: "JKSSB Junior Assistant Practice 2",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "jkssb-junior-assistant",
+    targetExams: ["jkssb-junior-assistant"], category: 'Syllabus', domain: "JKSSB Junior Assistant", syllabusTopic: "JKSSB Junior Assistant Practice 2", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "A careful clerk handling district office records, certificates and public grievance files checks every entry twice. The first check catches spelling, the second catches numbers, and together they protect the public from delay and confusion. Speed grows when the home row feels automatic and the eyes stop hunting for keys. Practise capital letters, commas and full stops until punctuation no longer breaks your rhythm. If you make a mistake, do not panic or restart the line; finish the word cleanly and move on. Keep a small notebook of daily speed and accuracy. Within weeks, regular practice turns effort into habit and habit into dependable professional speed."
+  },
+  {
+    id: "major-jkssb-junior-assistant-03", passageNumber: 622, title: "JKSSB Junior Assistant Practice 3",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "jkssb-junior-assistant",
+    targetExams: ["jkssb-junior-assistant"], category: 'Syllabus', domain: "JKSSB Junior Assistant", syllabusTopic: "JKSSB Junior Assistant Practice 3", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with district office records, certificates and public grievance files rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-cgssb-assistant-grade-3-01", passageNumber: 623, title: "CGSSB Assistant Grade-3 Practice 1",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "cgssb-assistant-grade-3",
+    targetExams: ["cgssb-assistant-grade-3"], category: 'Syllabus', domain: "CGSSB Assistant Grade-3", syllabusTopic: "CGSSB Assistant Grade-3 Practice 1", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "Office work with state office noting, registration records and departmental letters rewards steady hands and a clear head. Read the line once, keep your eyes a few words ahead, and let the fingers finish each word before the mind rushes to the next. Names, dates and file numbers deserve a slower, surer touch, because one wrong digit can send a record to the wrong desk. Sit upright, keep both wrists light, and breathe evenly through the passage. When a long word appears, break it into parts in your mind instead of stopping. After the attempt, note the words that slowed you down and practise them slowly three times. Daily honest practice at this benchmark builds the calm speed that examination halls demand."
+  },
+  {
+    id: "major-cgssb-assistant-grade-3-02", passageNumber: 624, title: "CGSSB Assistant Grade-3 Practice 2",
+    language: 'english', difficulty: 'medium', isPro: false, examId: "cgssb-assistant-grade-3",
+    targetExams: ["cgssb-assistant-grade-3"], category: 'Syllabus', domain: "CGSSB Assistant Grade-3", syllabusTopic: "CGSSB Assistant Grade-3 Practice 2", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "A careful clerk handling state office noting, registration records and departmental letters checks every entry twice. The first check catches spelling, the second catches numbers, and together they protect the public from delay and confusion. Speed grows when the home row feels automatic and the eyes stop hunting for keys. Practise capital letters, commas and full stops until punctuation no longer breaks your rhythm. If you make a mistake, do not panic or restart the line; finish the word cleanly and move on. Keep a small notebook of daily speed and accuracy. Within weeks, regular practice turns effort into habit and habit into dependable professional speed."
+  },
+  {
+    id: "major-cgssb-assistant-grade-3-03", passageNumber: 625, title: "CGSSB Assistant Grade-3 Practice 3",
+    language: 'hindi', difficulty: 'medium', isPro: false, examId: "cgssb-assistant-grade-3",
+    targetExams: ["cgssb-assistant-grade-3"], category: 'Syllabus', domain: "CGSSB Assistant Grade-3", syllabusTopic: "CGSSB Assistant Grade-3 Practice 3", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0, content: "सरकारी कार्यालय में शुद्ध टाइपिंग का महत्व गति से कम नहीं है। नाम, तिथि और संख्या लिखते समय विशेष सावधानी बरतनी चाहिए, क्योंकि छोटी गलती से पूरा अभिलेख गलत हो सकता है। रोज़ नियमित अभ्यास करें, कठिन अक्षरों को बार बार लिखें और पहले शुद्धता पर ध्यान दें। शांत मन, सही बैठक और स्थिर गति से आवश्यक गति प्राप्त करना कठिन नहीं है। प्रत्येक प्रयास के बाद गलतियों को देखें और उन्हें धीरे धीरे सुधारें।"
   }
 ];
