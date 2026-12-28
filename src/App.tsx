@@ -6,6 +6,7 @@ import { StorageService } from './services/storageService';
 import { getPathForRoute, parseRouteFromPath, updatePageSeo } from './utils/seo';
 import { trackEvent, trackPageView } from './services/analytics';
 import { isUserPastedPassageId } from './utils/customPassage';
+import { DAILY_COMPETITION_SESSION_KEY, getTodayDateString, parseDailyCompetition, serializeDailyCompetition } from './utils/dailyChallenge';
 
 // Layout Components
 import { Navbar } from './components/Navbar';
@@ -121,15 +122,23 @@ function RouteLoadingFallback() {
 function AppContent() {
   const { profile, logout } = useAuth();
   const initialRoute = parseRouteFromPath(window.location.pathname);
+  // Refresh par Daily Competition restore: context sessionStorage me hai,
+  // sirf typing-test route par aur sirf aaj ki date par wapas aata hai.
+  const restoredDaily = (() => {
+    if (initialRoute.page !== 'typing-test') return null;
+    try {
+      return parseDailyCompetition(window.sessionStorage.getItem(DAILY_COMPETITION_SESSION_KEY), getTodayDateString());
+    } catch { return null; }
+  })();
 
   const [activePage, setActivePage] = useState<ActivePage>(initialRoute.page);
-  const [selectedExamId, setSelectedExamId] = useState<ExamId>(initialRoute.examId || 'cpct');
-  const [testLanguage, setTestLanguage] = useState<'english' | 'hindi'>('english');
-  const [testDuration, setTestDuration] = useState<number>(300);
-  const [hindiLayout, setHindiLayout] = useState<HindiKeyboardLayout>('remington_gail');
-  const [selectedPassageId, setSelectedPassageId] = useState<string | undefined>(undefined);
-  const [dailyChallengeContext, setDailyChallengeContext] = useState<DailyChallengeContext | null>(null);
-  const [testMode, setTestMode] = useState<'practice' | 'exam'>('practice');
+  const [selectedExamId, setSelectedExamId] = useState<ExamId>(restoredDaily?.context.examId || initialRoute.examId || 'cpct');
+  const [testLanguage, setTestLanguage] = useState<'english' | 'hindi'>(restoredDaily?.context.language || 'english');
+  const [testDuration, setTestDuration] = useState<number>(restoredDaily?.context.durationSeconds || 300);
+  const [hindiLayout, setHindiLayout] = useState<HindiKeyboardLayout>(restoredDaily?.layout || 'remington_gail');
+  const [selectedPassageId, setSelectedPassageId] = useState<string | undefined>(restoredDaily?.context.passageId);
+  const [dailyChallengeContext, setDailyChallengeContext] = useState<DailyChallengeContext | null>(restoredDaily?.context || null);
+  const [testMode, setTestMode] = useState<'practice' | 'exam'>(restoredDaily ? 'exam' : 'practice');
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(() => {
     if (initialRoute.blogSlug) {
       return BLOG_POSTS.find((b) => b.slug === initialRoute.blogSlug) || BLOG_POSTS[0] || null;
@@ -194,6 +203,7 @@ function AppContent() {
     }
     if (page !== 'typing-test') {
       setDailyChallengeContext(null);
+      try { window.sessionStorage.removeItem(DAILY_COMPETITION_SESSION_KEY); } catch { /* non-fatal */ }
     }
     setActivePage(page);
   };
@@ -218,6 +228,13 @@ function AppContent() {
       }
     } catch { /* Non-fatal */ }
     setDailyChallengeContext(challengeContext || null);
+    try {
+      if (challengeContext) {
+        window.sessionStorage.setItem(DAILY_COMPETITION_SESSION_KEY, serializeDailyCompetition(challengeContext, layout || 'remington_gail'));
+      } else {
+        window.sessionStorage.removeItem(DAILY_COMPETITION_SESSION_KEY);
+      }
+    } catch { /* non-fatal */ }
     if (examId) {
       setSelectedExamId(examId);
       setTestMode(isCustomPasted ? 'practice' : 'exam');
@@ -288,7 +305,7 @@ function AppContent() {
               initialMode={testMode}
               initialPassageId={selectedPassageId}
               dailyChallengeContext={dailyChallengeContext}
-              onClearDailyChallengeContext={() => setDailyChallengeContext(null)}
+              onClearDailyChallengeContext={() => { setDailyChallengeContext(null); try { window.sessionStorage.removeItem(DAILY_COMPETITION_SESSION_KEY); } catch { /* non-fatal */ } }}
               showGuideSection={true}
               user={profile}
               onNavigate={handleNavigate}

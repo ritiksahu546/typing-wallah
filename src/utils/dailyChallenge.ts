@@ -1,4 +1,4 @@
-import { ExamId, Language } from '../types';
+import { DailyChallengeContext, ExamId, HindiKeyboardLayout, Language } from '../types';
 
 export interface DailyChallengeScheduleItem {
   id: string;
@@ -353,4 +353,31 @@ export function computeNextStreak(params: {
 
   // Streak broken: more than 1 day gap
   return { newStreak: 1, streakIncremented: true };
+}
+
+export const DAILY_COMPETITION_SESSION_KEY = 'tw_daily_competition_context';
+
+export interface PersistedDailyCompetition {
+  context: DailyChallengeContext;
+  layout: HindiKeyboardLayout;
+}
+
+/** Daily Competition refresh restore: same-tab session me context rakho. */
+export function serializeDailyCompetition(context: DailyChallengeContext, layout: HindiKeyboardLayout): string {
+  return JSON.stringify({ context, layout });
+}
+
+export function parseDailyCompetition(raw: string | null, todayStr: string): PersistedDailyCompetition | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<PersistedDailyCompetition>;
+    const c = parsed.context;
+    if (!c || c.date !== todayStr) return null;
+    if (!c.challengeId || !c.passageId || !c.examId) return null;
+    if (c.language !== 'english' && c.language !== 'hindi') return null;
+    if (!Number.isFinite(c.durationSeconds) || c.durationSeconds <= 0) return null;
+    if (!Number.isFinite(c.targetWpm) || c.targetWpm <= 0) return null;
+    const layout = parsed.layout === 'remington_cbi' || parsed.layout === 'inscript' ? parsed.layout : 'remington_gail';
+    return { context: c, layout };
+  } catch { return null; }
 }

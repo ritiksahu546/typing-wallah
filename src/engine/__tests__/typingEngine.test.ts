@@ -81,7 +81,9 @@ import {
   ENGLISH_DAILY_ROTATION,
   HINDI_DAILY_ROTATION,
   getDailyFreePassage,
-  getDayNumber
+  getDayNumber,
+  parseDailyCompetition,
+  serializeDailyCompetition
 } from '../../utils/dailyChallenge';
 import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
@@ -3279,12 +3281,12 @@ async function runTypingEngineTests() {
     const typingPageSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/TypingTestPage.tsx'), 'utf-8');
     const appSrc = fs.readFileSync(path.join(process.cwd(), 'src/App.tsx'), 'utf-8');
 
-    assert.ok(engineSrc.includes('if (!dailyChallengeContext) {\n      StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'finishTest must only clear matching non-challenge draft');
-    assert.ok(engineSrc.includes('if (clearMatchingDraft === true && !dailyChallengeContext) {\n      StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'handleReset must only clear matching non-challenge draft on explicit reset');
+    assert.ok(engineSrc.includes('StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'finishTest matching draft clear kare taaki completed competition refresh par restore na ho');
+    assert.ok(engineSrc.includes('if (clearMatchingDraft === true) {\n      StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'explicit reset matching daily draft bhi clear kare');
     assert.ok(engineSrc.includes('onRestart={() => handleReset(false)}'), 'ResultModal restart must preserve dailyChallengeContext and drafts');
     assert.ok(engineSrc.includes('onClearDailyChallengeContext?.();'), 'Next/custom passage actions must clear dailyChallengeContext');
     assert.ok(typingPageSrc.includes('onClearDailyChallengeContext={onClearDailyChallengeContext}'), 'TypingTestPage must forward onClearDailyChallengeContext');
-    assert.ok(appSrc.includes('onClearDailyChallengeContext={() => setDailyChallengeContext(null)}'), 'App must wire onClearDailyChallengeContext');
+    assert.ok(appSrc.includes('onClearDailyChallengeContext={() => { setDailyChallengeContext(null);'), 'App must wire onClearDailyChallengeContext');
 
     console.log('✓ Test 36 passed: V17 lazy document parsers, draft isolation, Hindi semicolon/name/numeral fixes, loadingTask.destroy() & challenge retry/next-passage isolation');
   }
@@ -5089,7 +5091,28 @@ async function runTypingEngineTests() {
     assert.ok(vercel86.includes('"/sw.js"') && vercel86.includes('no-store'), 'sw.js kabhi HTTP cache me na atke');
     console.log('Test 86 passed: SW update checks + no-store sw.js, U.S.A./U.K. search sahi desh');
   }
-  console.log('\nAll 86 automated test suites passed successfully!');
+  {
+    // 87. Daily competition refresh restore + word count mismatch.
+    const ctx87 = { challengeId: 'dc-eng-2026-12-29-x', date: '2026-12-29', language: 'english' as const, passageId: 'syl-rrb-eng-02', examId: 'rrb-ntpc' as const, durationSeconds: 300, targetWpm: 30 };
+    const restored87 = parseDailyCompetition(serializeDailyCompetition(ctx87, 'inscript'), '2026-12-29');
+    assert.equal(restored87?.context.passageId, 'syl-rrb-eng-02', 'Refresh par aaj ka competition context restore ho');
+    assert.equal(restored87?.layout, 'inscript', 'Layout bhi restore ho');
+    assert.equal(parseDailyCompetition(serializeDailyCompetition(ctx87, 'inscript'), '2026-12-30'), null, 'Purani date ka competition restore na ho');
+    assert.equal(parseDailyCompetition('garbage', '2026-12-29'), null, 'Garbage session ignore ho');
+    const daily87 = getDailyChallenge('2026-12-29', DAILY_PASSAGE_INDEX);
+    for (const item87 of [daily87.english, daily87.hindi]) {
+      const passage87 = PASSAGES_DATA.find((x) => x.id === item87.passageId)!;
+      assert.equal(buildPassageWords(passage87.content, 'all').length, passage87.wordCount, 'Daily full passage word count card se match kare, repeat karke 300 na bane');
+    }
+    const app87 = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf-8');
+    assert.ok(app87.includes('parseDailyCompetition') && app87.includes('DAILY_COMPETITION_SESSION_KEY'), 'App refresh par competition restore kare');
+    const sim87 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim87.includes("fullPassageOnly || dailyChallengeContext ? 'all'"), 'Daily simulator full passage hi dikhaye');
+    assert.ok(sim87.includes('dailyChallengeContext: snap.dailyChallengeContext'), 'Daily draft context ke saath save ho');
+    assert.ok(!sim87.includes('!dailyChallengeContext &&\n      typedText'), 'Daily draft autosave band na ho');
+    console.log('Test 87 passed: daily competition refresh restore, word count card se match');
+  }
+  console.log('\nAll 87 automated test suites passed successfully!');
 
 
 }

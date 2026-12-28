@@ -104,7 +104,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>('all');
   const [wordLimit, setWordLimit] = useState<WordLimitOption>(() =>
-    isUserPastedPassageId(initialPassageId)
+    dailyChallengeContext
+      ? 'all'
+      : isUserPastedPassageId(initialPassageId)
       ? 'all'
       : examUsesFullPassageOnly(initialExamId as ExamId)
       ? 'all'
@@ -218,6 +220,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     backspaceCount: number;
     keystrokesCount: number;
     canSave: boolean;
+    dailyChallengeContext?: DailyChallengeContext;
   } | null>(null);
   const lastDraftSavedAtRef = useRef<number>(0);
 
@@ -244,7 +247,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
 
     setWordLimit(
-      examUsesFullPassageOnly(initialExamId as ExamId)
+      dailyChallengeContext
+        ? 'all'
+        : examUsesFullPassageOnly(initialExamId as ExamId)
         ? 'all'
         : getRecommendedWordLimitForDuration(initialDuration, initialLanguage)
     );
@@ -262,13 +267,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     if (firstForLang) {
       setSelectedPassageId(firstForLang.id);
     }
-  }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode, initialPassageId]);
+  }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode, initialPassageId, dailyChallengeContext]);
 
   // Restore saved practice draft: from Dashboard/Coach, OR automatically
   // after a page refresh of a running test (same-tab marker / reload
   // navigation), so typed progress is never lost on refresh.
   useEffect(() => {
-    if (typeof window === 'undefined' || dailyChallengeContext) return;
+    if (typeof window === 'undefined') return;
     if (draftRestoreAttemptedRef.current) return;
     draftRestoreAttemptedRef.current = true;
     try {
@@ -279,6 +284,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       // Consume the one-shot flag so a later reload can still restore.
       window.sessionStorage.removeItem('tw_explicit_launch');
       if (explicitLaunch && !fromDashboard) return;
+      // Daily draft sirf usi competition context me restore ho; bina
+      // context ke use normal practice bana kar score galat nahi karna.
+      const draftDaily = draft.dailyChallengeContext;
+      if (draftDaily && (!dailyChallengeContext || draftDaily.challengeId !== dailyChallengeContext.challengeId || draftDaily.date !== dailyChallengeContext.date)) return;
+      if (dailyChallengeContext && !draftDaily) return;
       const sameTabActive =
         window.sessionStorage.getItem('tw_active_draft_passage') === draft.passageId;
       const navEntry = performance.getEntriesByType('navigation')[0] as
@@ -322,7 +332,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         setKeyboardLayout(draft.layout);
         setScoringMode(draft.scoringMode);
         setWordLimit(
-          draft.wordLimit ||
+          dailyChallengeContext
+            ? 'all'
+            : draft.wordLimit ||
             (isUserPastedPassageId(draft.passageId)
               ? 'all'
               : examUsesFullPassageOnly(draft.examId)
@@ -439,8 +451,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
   // Build target words strictly matching the selected wordLimit (100w, 200w, 300w, 420w, All)
   const targetWords = useMemo(() => {
-    return buildPassageWords(activePassage.content, fullPassageOnly ? 'all' : wordLimit);
-  }, [activePassage.content, wordLimit, fullPassageOnly]);
+    return buildPassageWords(activePassage.content, fullPassageOnly || dailyChallengeContext ? 'all' : wordLimit);
+  }, [activePassage.content, wordLimit, fullPassageOnly, dailyChallengeContext]);
 
   const targetText = useMemo(() => {
     return targetWords.join(' ');
@@ -611,11 +623,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       wpm: metrics.netWpm,
       accuracy: metrics.accuracy
     });
-    // Clear only the matching in-progress resume draft on legitimate non-challenge completion
-    // so finishing a Daily Challenge or unrelated passage never deletes a saved practice draft.
-    if (!dailyChallengeContext) {
-      StorageService.clearResumeDraftIfMatches(activePassage.id);
-    }
+    // Finish par matching draft clear: completed competition refresh par
+    // dobara restore nahi hona chahiye. Dusre passage ka draft safe hai.
+    StorageService.clearResumeDraftIfMatches(activePassage.id);
 
     // Legitimate Daily Challenge integration:
     // Require locked matching passage/language, zero paste events, meaningful input, AND
@@ -798,7 +808,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       typedText: snap.typedText,
       elapsedSeconds: Math.floor(overrideElapsed ?? snap.elapsedSeconds),
       scoringMode: snap.scoringMode,
-      wordLimit: snap.wordLimit,
+      wordLimit: snap.dailyChallengeContext ? 'all' : snap.wordLimit,
+      dailyChallengeContext: snap.dailyChallengeContext,
       backspaceCount: snap.backspaceCount,
       keystrokesCount: snap.keystrokesCount,
       savedAt: Date.now()
@@ -855,7 +866,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     setShowEarlySubmitModal(false);
     setPendingLayoutChange(null);
     setLayoutLockNotice(false);
-    if (clearMatchingDraft === true && !dailyChallengeContext) {
+    if (clearMatchingDraft === true) {
       StorageService.clearResumeDraftIfMatches(activePassage.id);
     }
     if (inputRef.current) {
@@ -1012,7 +1023,6 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     const canSave =
       !isFinished &&
       !activeResult &&
-      !dailyChallengeContext &&
       typedText.trim().length >= 3;
     draftSnapshotRef.current = {
       examId: selectedExamId,
@@ -1027,7 +1037,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       wordLimit,
       backspaceCount,
       keystrokesCount,
-      canSave
+      canSave,
+      dailyChallengeContext: dailyChallengeContext || undefined
     };
   }, [
     typedText,
@@ -1049,7 +1060,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
   // Throttled autosave (never canceled by the 250ms timer) + immediate flush on tab hide / page exit
   useEffect(() => {
-    if (isFinished || activeResult || dailyChallengeContext || typedText.trim().length < 3) return;
+    if (isFinished || activeResult || typedText.trim().length < 3) return;
     const now = Date.now();
     if (now - lastDraftSavedAtRef.current >= 2500) {
       flushDraftSnapshot();
