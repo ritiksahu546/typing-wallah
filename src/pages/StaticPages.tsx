@@ -2,7 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { ActivePage } from '../types';
 import { StorageService } from '../services/storageService';
 import { useAuth } from '../context/AuthContext';
-import { FREE_PLAN, PAYMENTS_ENABLED, UPCOMING_PAID_PLANS } from '../config/plans';
+import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../config/plans';
+import { ProBuyButton } from '../components/ProBuyButton';
 import { SITE_BASE_URL } from '../config/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
@@ -17,7 +18,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   Sparkles,
-  Clock,
   Copy,
   Check,
   Gift,
@@ -356,7 +356,7 @@ export const PricingPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Free Plan */}
         <div className="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-500 p-7 shadow-md flex flex-col justify-between space-y-6 relative">
           <span className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
@@ -420,14 +420,7 @@ export const PricingPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
               </ul>
             </div>
 
-            <button
-              type="button"
-              disabled={!PAYMENTS_ENABLED}
-              className="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-xs flex items-center justify-center gap-1.5 cursor-not-allowed"
-            >
-              <Clock className="w-4 h-4" />
-              <span>{plan.ctaLabel}</span>
-            </button>
+            <ProBuyButton plan={plan} />
           </div>
         ))}
       </div>

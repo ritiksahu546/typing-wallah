@@ -98,6 +98,8 @@ import {
   splitPassageWords
 } from '../../utils/passageLength';
 import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
+import { createHmac } from 'node:crypto';
+import { PRO_PLANS_SERVER, verifyRazorpaySignature, computeProExpiry, paymentsEnabled } from '../../../api/_lib/razorpayPro';
 import { EXAM_SCORING_RULES, getExamScoringRule } from '../../data/examScoringRules';
 import {
   getStoredSoundTheme,
@@ -995,7 +997,7 @@ async function runTypingEngineTests() {
   {
     assert.equal(PAYMENTS_ENABLED, false, 'PAYMENTS_ENABLED must remain false while payment gateway is postponed');
     assert.equal(FREE_PLAN.priceInr, 0, 'Free plan price must be ₹0');
-    assert.equal(UPCOMING_PAID_PLANS.length, 2, 'Should define Monthly Pro and Annual Exam Pass');
+    assert.equal(UPCOMING_PAID_PLANS.length, 3, 'Weekly + Monthly + Annual Pro plans');
     assert.ok(
       UPCOMING_PAID_PLANS.every((p) => p.status === 'coming_soon' && p.ctaLabel.includes('Coming Soon')),
       'All upcoming paid plans must clearly state Coming Soon'
@@ -5112,7 +5114,46 @@ async function runTypingEngineTests() {
     assert.ok(!sim87.includes('!dailyChallengeContext &&\n      typedText'), 'Daily draft autosave band na ho');
     console.log('Test 87 passed: daily competition refresh restore, word count card se match');
   }
-  console.log('\nAll 87 automated test suites passed successfully!');
+  {
+    // 88. Pro Razorpay taiyaari: fail-closed, server amount, signature, expiry.
+    assert.equal(PAYMENTS_ENABLED, false, 'Static fallback false — asli switch server env hai');
+    assert.equal(paymentsEnabled(), false, 'Keys bina checkout band (test env me keys nahi)');
+    for (const plan88 of UPCOMING_PAID_PLANS) {
+      const server88 = PRO_PLANS_SERVER[plan88.id];
+      assert.ok(server88, `Server plan map me ${plan88.id} ho`);
+      assert.equal(server88.amountPaise, plan88.amountPaise, `${plan88.id} amount client=server`);
+      assert.equal(server88.amountPaise, plan88.priceInr * 100, `${plan88.id} paise sahi`);
+      assert.equal(server88.durationDays, plan88.durationDays, `${plan88.id} duration match`);
+    }
+    assert.deepEqual(
+      UPCOMING_PAID_PLANS.map((p) => [p.priceInr, p.durationDays]),
+      [[49, 7], [99, 30], [499, 365]],
+      'Pro plans 49/7d, 99/30d, 499/365d'
+    );
+    const sig88 = createHmac('sha256', 'test_secret').update('order_1|pay_1').digest('hex');
+    assert.equal(verifyRazorpaySignature('order_1', 'pay_1', sig88, 'test_secret'), true, 'Sahi signature pass');
+    assert.equal(verifyRazorpaySignature('order_1', 'pay_2', sig88, 'test_secret'), false, 'Galat payment signature fail');
+    assert.equal(verifyRazorpaySignature('order_1', 'pay_1', sig88, 'galat_secret'), false, 'Galat secret fail');
+    assert.equal(verifyRazorpaySignature('', '', '', ''), false, 'Khaali signature fail');
+    const now88 = new Date('2026-12-29T00:00:00Z');
+    assert.equal(computeProExpiry(now88, null, 7).toISOString(), '2027-01-05T00:00:00.000Z', 'Weekly expiry aaj se 7 din');
+    assert.equal(
+      computeProExpiry(now88, new Date('2027-01-10T00:00:00Z'), 30).toISOString(),
+      '2027-02-09T00:00:00.000Z',
+      'Active Pro bacha ho to expiry aage badhe'
+    );
+    const create88 = fs.readFileSync(path.resolve(process.cwd(), 'api/payments/create-order.ts'), 'utf-8');
+    assert.ok(create88.includes('paymentsEnabled()') && create88.includes('503'), 'Keys bina create-order 503 fail-closed');
+    assert.ok(!create88.includes('body.amount'), 'Client amount kabhi trust nahi');
+    const verify88 = fs.readFileSync(path.resolve(process.cwd(), 'api/payments/verify.ts'), 'utf-8');
+    assert.ok(verify88.includes('verifyRazorpaySignature') && verify88.includes('alreadyVerified'), 'Verify signature + idempotent');
+    const client88 = fs.readFileSync(path.resolve(process.cwd(), 'src/services/payments.ts'), 'utf-8');
+    assert.ok(!client88.includes('KEY_SECRET') && !client88.includes('key_secret'), 'Secret frontend me kabhi nahi');
+    const btn88 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ProBuyButton.tsx'), 'utf-8');
+    assert.ok(btn88.includes('fetchPaymentsConfig') && btn88.includes('plan.ctaLabel'), 'Button config se chale, band ho to Coming Soon copy');
+    console.log('Test 88 passed: Pro Razorpay taiyaari, fail-closed, free core band nahi');
+  }
+  console.log('\nAll 88 automated test suites passed successfully!');
 
 
 }

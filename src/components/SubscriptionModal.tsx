@@ -17,9 +17,9 @@ import { UserProfile, ExamInfo } from '../types';
 import {
   FREE_PLAN,
   INCLUDED_FREE_FEATURES,
-  PAYMENTS_ENABLED,
   UPCOMING_PAID_PLANS
 } from '../config/plans';
+import { ProBuyButton } from './ProBuyButton';
 import { SITE_BASE_URL } from '../config/siteConfig';
 
 interface SubscriptionModalProps {
@@ -101,7 +101,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="subscription-modal-title"
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800"
+        className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Banner */}
@@ -196,7 +196,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               </div>
 
               {/* Upcoming Pricing Cards (Payment Gateway Postponed) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {UPCOMING_PAID_PLANS.map((plan) => (
                   <div
                     key={plan.id}
@@ -216,19 +216,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                         {plan.description}
                       </p>
                     </div>
-                    <button
-                      id={`buy-${plan.id}-btn`}
-                      type="button"
-                      disabled={!PAYMENTS_ENABLED}
-                      className="mt-4 w-full py-2.5 px-4 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-xs font-bold cursor-not-allowed flex items-center justify-center gap-1.5"
-                    >
-                      {plan.id === 'annual_pro' ? (
-                        <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      ) : (
-                        <Clock className="w-3.5 h-3.5" />
-                      )}
-                      <span>{plan.ctaLabel}</span>
-                    </button>
+                    <ProBuyButton plan={plan} onSuccess={onSuccess} />
                   </div>
                 ))}
               </div>
