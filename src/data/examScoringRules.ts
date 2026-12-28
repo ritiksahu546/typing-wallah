@@ -912,6 +912,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'No published official keystroke cutoff; 400타/min is a site-standard practice benchmark, verify the current syllabus.',
     qualifyingSource: 'site_standard'
+  },
+  'indonesia-cpns-admin': {
+    examId: 'indonesia-cpns-admin',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'BKN CPNS framework and instansi petunjuk teknis — verify your official announcement',
+    sourceReference: 'CPNS selection runs through administrative screening, SKD computer assisted test, then agency-specific SKB; typing appears only where an instansi sets a practical computer or typing test in its own technical guidance, with no single national typing exam or speed',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the computer and software rules in your instansi technical guidance.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No national typing penalty is published; practice here requires 95 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; names, numbers and rupiah figures count strictly in official letters.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Practice benchmark 35 WPM Bahasa Indonesia at 95 percent accuracy over 5 minutes; site standard, not an official CPNS cutoff.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No single national typing exam; 35 WPM is a practice benchmark, verify your instansi petunjuk teknis.',
+    qualifyingSource: 'site_standard'
+  },
+  'indonesia-court-transcriber': {
+    examId: 'indonesia-court-transcriber',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Mahkamah Konstitusi (mkri.id) ad hoc transcriber announcement evidence — verify your court announcement',
+    sourceReference: 'mkri.id reported in April 2024 that ad hoc transcribers needed typing speed of at least 350 characters per minute for hearing transcription, about 70 WPM equivalent; that was an ad hoc role figure, not a national court standard',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in copy practice here; real transcription also tests hearing, speaker separation and honest marking of unclear audio.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No national transcription penalty is published; practice here requires 95 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; names, case numbers and article references count strictly in hearing minutes.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Advert-printed evidence 350 characters a minute, shown as about 70 WPM equivalent, at 95 percent accuracy over 5 minutes of copy practice.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Advert-printed ad hoc figure, not a national standard; verify your exact court announcement.',
+    qualifyingSource: 'site_standard'
   }
 
 

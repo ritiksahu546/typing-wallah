@@ -23,6 +23,7 @@ import { GERMANY_PASSAGES_BATCH } from './germanyPassages';
 import { FRANCE_PASSAGES_BATCH } from './francePassages';
 import { JAPAN_PASSAGES_BATCH } from './japanPassages';
 import { KOREA_PASSAGES_BATCH } from './koreaPassages';
+import { INDONESIA_PASSAGES_BATCH } from './indonesiaPassages';
 
 const RAW_PASSAGES_DATA: Passage[] = [
   // =========================================================================
@@ -785,7 +786,8 @@ export const PASSAGES_DATA: Passage[] = [
   ...GERMANY_PASSAGES_BATCH,
   ...FRANCE_PASSAGES_BATCH,
   ...JAPAN_PASSAGES_BATCH,
-  ...KOREA_PASSAGES_BATCH
+  ...KOREA_PASSAGES_BATCH,
+  ...INDONESIA_PASSAGES_BATCH
 ].map((passage) => ({
   ...passage,
   wordCount: splitPassageWords(passage.content).length,

@@ -68,7 +68,9 @@ export type ExamId =
   | 'japan-nihongo-wapro-kentei'
   | 'japan-bunsho-nyuryoku-speed'
   | 'korea-word-processor'
-  | 'korea-itq-hangul';
+  | 'korea-itq-hangul'
+  | 'indonesia-cpns-admin'
+  | 'indonesia-court-transcriber';
 
 export interface ExamInfo {
   id: ExamId;

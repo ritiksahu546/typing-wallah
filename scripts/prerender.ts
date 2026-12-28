@@ -750,11 +750,15 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
                 ? '<li>Korean Practice Benchmark: 350 keystrokes a minute (타수), no published official cutoff</li>'
                 : exam.id === 'korea-itq-hangul'
                   ? '<li>Korean Practice Benchmark: 400 keystrokes a minute (타수), no published official cutoff</li>'
+                : exam.id === 'indonesia-cpns-admin'
+                  ? '<li>Bahasa Indonesia Practice Benchmark: 35 WPM, no single national typing exam (agency SKB practical where set)</li>'
+                  : exam.id === 'indonesia-court-transcriber'
+                    ? '<li>Bahasa Indonesia Practice Benchmark: 350 characters a minute evidence (about 70 WPM), ad hoc figure, not a national standard</li>'
               : `<li>English Qualifying Speed: ${exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'Not Mandatory'}</li>
           <li>Hindi Qualifying Speed: ${exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM (Mangal Unicode)` : 'Not Mandatory'}</li>`}
           <li>Accuracy Requirement: ${escapeHtml(exam.accuracyRequirement)}</li>
           <li>Scoring Method: ${escapeHtml(exam.scoringMethod || (exam.allowedErrorPercent !== undefined ? `Standard 5-char word count (${exam.allowedErrorPercent}% error allowance)` : 'Official NWPM scoring, no separate error limit'))}</li>
-          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? (exam.id.startsWith('japan-') ? 'Japanese IME (romaji or kana input)' : exam.id.startsWith('korea-') ? 'Korean IME (Dubeolsik 두벌식 layout)' : 'Standard English QWERTY') : k).join(', '))}</li>
+          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? (exam.id.startsWith('japan-') ? 'Japanese IME (romaji or kana input)' : exam.id.startsWith('korea-') ? 'Korean IME (Dubeolsik 두벌식 layout)' : exam.id.startsWith('indonesia-') ? 'Standard QWERTY (Bahasa Indonesia)' : 'Standard English QWERTY') : k).join(', '))}</li>
         </ul>
       </section>
       <section>

@@ -2481,5 +2481,93 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with the Korea Productivity Center?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify the syllabus, dates and fees with the Korea Productivity Center.' }
     ],
     relatedExams: ['korea-word-processor', 'japan-bunsho-nyuryoku-speed', 'france-greffier-secretariat']
+  },
+  'indonesia-cpns-admin': {
+    id: 'indonesia-cpns-admin',
+    name: 'Indonesia CPNS Agency Admin',
+    fullName: 'Indonesia CPNS Agency Administration Typing Practice (SKB Practical Where Set)',
+    shortTag: 'Indonesia CPNS',
+    slug: 'indonesia-cpns-admin',
+    conductedBy: 'Badan Kepegawaian Negara (BKN) CPNS framework; each instansi sets its own SKB practical stage',
+    category: 'international',
+    state: 'Indonesia',
+    posts: ['Pengelola Administrasi', 'Pengadministrasi Perkantoran', 'Arsiparis', 'Pranata Komputer'],
+    typingRequired: true,
+    skillTestType: 'No Single National Typing Exam; Agency SKB Practical Computer Test Where Set (5-Minute Practice Format)',
+    overview:
+      'Twenty-first international country on TypingWallah. Honest pattern first: Indonesia has no single national typing examination for CPNS selection. Recruitment runs through the BKN framework of administrative screening, the SKD computer assisted test, and then an agency-specific SKB stage, and typing appears only where a ministry, regional government, court or hospital puts a practical computer or typing test into its own technical guidance. Language, duration, and whether the task is copying an official letter, building a table, or formatting a document all follow that instansi guidance, so competitor speed claims should not be treated as an official cutoff. Practice here uses a five minute Bahasa Indonesia format against a thirty five words per minute benchmark with ninety five percent accuracy, with original passages about official letters, agendas and selection stages. Bahasa Indonesia uses the Latin alphabet on a standard QWERTY keyboard, so native practice is live now. Always verify the requirement in your official announcement and petunjuk teknis.',
+    qualifyingEnglishWpm: 35,
+    durationMinutes: 5,
+    accuracyRequirement: 'No single national typing exam; agency SKB practical where set. Practice benchmark here is 35 WPM Bahasa Indonesia at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 35 WPM benchmark; no official national cutoff)',
+    passageType: 'Surat Dinas, Agenda and Selection Records in Bahasa Indonesia (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.bkn.go.id',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national CPNS typing exam; selection is screening, SKD, then agency-specific SKB',
+      'Typing appears only where an instansi sets a practical computer test in its petunjuk teknis',
+      'Task, language and duration follow the instansi announcement, not a national speed figure',
+      'Bahasa Indonesia 5-minute practice at the 35 WPM / 95 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 35 WPM means about 175 clean words.',
+      'Keep accuracy at ninety five percent or better; names, dates and rupiah figures count strictly.',
+      'Aim for 40 clean WPM in practice so 35 stays safe under selection pressure.',
+      'Verify the requirement in your official announcement and petunjuk teknis.'
+    ],
+    faqs: [
+      { question: 'What typing speed does CPNS require?', answer: 'There is no single national typing speed for CPNS. Selection runs through administrative screening, the SKD computer assisted test, and an agency-specific SKB stage. Typing is tested only where an instansi sets a practical computer test in its own technical guidance.' },
+      { question: 'Is Bahasa Indonesia typing available here?', answer: 'Yes. Bahasa Indonesia uses the Latin alphabet on a standard QWERTY keyboard, so original Bahasa Indonesia passages about official letters, agendas and selection stages are live here, free and without login.' },
+      { question: 'Is TypingWallah affiliated with BKN?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official announcement and petunjuk teknis.' }
+    ],
+    relatedExams: ['indonesia-court-transcriber', 'malaysia-spa-pembantu-tadbir', 'philippines-govt-clerk']
+  },
+  'indonesia-court-transcriber': {
+    id: 'indonesia-court-transcriber',
+    name: 'Indonesia Court Transcriber',
+    fullName: 'Indonesia Court Transcriber Typing Practice (350 Characters a Minute Evidence)',
+    shortTag: 'Indonesia Court',
+    slug: 'indonesia-court-transcriber',
+    conductedBy: 'Mahkamah Konstitusi (Constitutional Court) and each court for its own transcriber recruitment',
+    category: 'international',
+    state: 'Indonesia',
+    posts: ['Transkriptor Sidang', 'Panitera Pengganti support', 'Risalah Persidangan staff'],
+    typingRequired: true,
+    skillTestType: 'Advert-Printed Evidence: At Least 350 Characters per Minute for Ad Hoc Transcribers (5-Minute Copy Practice Format)',
+    overview:
+      'Twenty-first international country on TypingWallah, second Indonesia profile. Court transcription is the fastest typing work in Indonesian public service: the transcriber turns hearings into written minutes that judges, parties and the public rely on. The advert-printed evidence is from the Constitutional Court itself: mkri.id reported in April 2024 that ad hoc transcribers needed typing speed of at least three hundred fifty characters per minute to transcribe hearings, which is about seventy words per minute equivalent. That figure belonged to an ad hoc role at that time; it is not a national court standard, and other courts set their own requirements in their own announcements. Practice here uses a five minute Bahasa Indonesia copy format against a seventy words per minute benchmark with ninety five percent accuracy, with long original passages about hearing minutes and legal terms. Real transcription also tests hearing, separating speakers, and honestly marking unclear audio; audio transcription practice is planned later, so this page is copy practice and stamina building, not a claim of full transcription simulation. Always verify the requirement in your exact court announcement.',
+    qualifyingEnglishWpm: 70,
+    durationMinutes: 5,
+    accuracyRequirement: 'Advert-printed ad hoc evidence of at least 350 characters per minute (about 70 WPM), not a national standard. Practice benchmark here is 70 WPM Bahasa Indonesia at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 70 WPM benchmark from the 350 characters per minute evidence)',
+    passageType: 'Hearing Minutes and Legal Terms in Bahasa Indonesia (original long practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.mkri.id',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'Advert-printed evidence: mkri.id April 2024 ad hoc transcribers at least 350 characters per minute',
+      '350 characters per minute is about 70 WPM equivalent; it is not a national court standard',
+      'Real transcription also tests hearing, speaker separation and marking unclear audio honestly',
+      'Bahasa Indonesia 5-minute copy practice at the 70 WPM / 95 percent benchmark is live here; audio planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 70 WPM means about 350 clean words without a long pause.',
+      'Keep accuracy at ninety five percent or better; names, case numbers and articles count strictly.',
+      'Aim above 70 clean WPM in practice so the pace stays safe under selection pressure.',
+      'Verify the requirement in your exact court announcement before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed do Indonesian court transcribers need?', answer: 'The advert-printed evidence is from the Constitutional Court: mkri.id reported in April 2024 that ad hoc transcribers needed at least 350 characters per minute, about 70 WPM equivalent. That was an ad hoc role figure, not a national court standard, and each court sets its own requirement.' },
+      { question: 'Does this page simulate audio transcription?', answer: 'Not yet. This is Bahasa Indonesia copy practice for speed and stamina with long hearing-minutes passages. Real transcription also tests hearing and speaker separation; audio transcription practice is planned later.' },
+      { question: 'Is TypingWallah affiliated with Mahkamah Konstitusi?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official court announcement.' }
+    ],
+    relatedExams: ['indonesia-cpns-admin', 'australia-court-transcription', 'south-africa-ocj-court-typist']
   }
 };

@@ -3263,5 +3263,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 245,
     "isPro": false
+  },
+  {
+    "id": "indonesia-cpns-ind-01",
+    "title": "Seleksi CPNS dan ujian praktek instansi di Indonesia",
+    "language": "english",
+    "examId": "indonesia-cpns-admin",
+    "targetExams": [
+      "indonesia-cpns-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 188,
+    "isPro": false
+  },
+  {
+    "id": "indonesia-cpns-ind-02",
+    "title": "Surat dinas, agenda, dan ketelitian administrasi",
+    "language": "english",
+    "examId": "indonesia-cpns-admin",
+    "targetExams": [
+      "indonesia-cpns-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Pattern",
+    "wordCount": 178,
+    "isPro": false
+  },
+  {
+    "id": "indonesia-cpns-ind-03",
+    "title": "Lima menit latihan untuk seleksi kompetensi bidang",
+    "language": "english",
+    "examId": "indonesia-cpns-admin",
+    "targetExams": [
+      "indonesia-cpns-admin"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 190,
+    "isPro": false
+  },
+  {
+    "id": "indonesia-court-ind-01",
+    "title": "Transkriptor sidang Mahkamah Konstitusi dan kecepatan mengetik",
+    "language": "english",
+    "examId": "indonesia-court-transcriber",
+    "targetExams": [
+      "indonesia-court-transcriber"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 372,
+    "isPro": false
+  },
+  {
+    "id": "indonesia-court-ind-02",
+    "title": "Risalah persidangan, istilah hukum, dan tanggung jawab transkriptor",
+    "language": "english",
+    "examId": "indonesia-court-transcriber",
+    "targetExams": [
+      "indonesia-court-transcriber"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 368,
+    "isPro": false
+  },
+  {
+    "id": "indonesia-court-ind-03",
+    "title": "Daya tahan lima menit untuk transkripsi persidangan",
+    "language": "english",
+    "examId": "indonesia-court-transcriber",
+    "targetExams": [
+      "indonesia-court-transcriber"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 364,
+    "isPro": false
   }
 ];
