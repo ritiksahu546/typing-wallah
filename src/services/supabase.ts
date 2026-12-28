@@ -347,3 +347,54 @@ export async function supabaseInsertResult(
     )
   );
 }
+
+export interface SupabaseLeaderboardRow {
+  entryKey: string;
+  userId: string;
+  username: string;
+  netWpm: number;
+  grossWpm: number;
+  accuracy: number;
+  examName: string;
+  examId: string;
+  language: 'english' | 'hindi';
+  challengeDate?: string;
+  entryDate: string;
+  updatedAt: string;
+}
+
+/**
+ * Public server-verified leaderboard rows from Supabase (anon read via RLS
+ * select policy on server_verified rows only). Returns [] when Supabase is
+ * not configured or the table is not created yet — never fake entries.
+ */
+export async function supabaseFetchLeaderboard(limit = 50): Promise<SupabaseLeaderboardRow[]> {
+  if (!isSupabaseConfigured()) return [];
+  try {
+    const rows = await withTimeout(
+      restFetch(
+        `/leaderboard_entries?select=entry_key,user_id,username,net_wpm,gross_wpm,accuracy,exam_name,exam_id,language,challenge_date,entry_date,updated_at&server_verified=eq.true&order=net_wpm.desc&limit=${limit}`,
+        { method: 'GET' },
+        null
+      ),
+      4000
+    );
+    if (!Array.isArray(rows)) return [];
+    return rows.map((r: any) => ({
+      entryKey: String(r.entry_key || ''),
+      userId: String(r.user_id || ''),
+      username: String(r.username || 'Aspirant'),
+      netWpm: Number(r.net_wpm || 0),
+      grossWpm: Number(r.gross_wpm || r.net_wpm || 0),
+      accuracy: Number(r.accuracy || 0),
+      examName: String(r.exam_name || r.exam_id || 'General Practice'),
+      examId: String(r.exam_id || ''),
+      language: r.language === 'hindi' ? 'hindi' : 'english',
+      challengeDate: typeof r.challenge_date === 'string' ? r.challenge_date : undefined,
+      entryDate: String(r.entry_date || ''),
+      updatedAt: String(r.updated_at || '')
+    }));
+  } catch {
+    return [];
+  }
+}

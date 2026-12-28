@@ -3076,7 +3076,8 @@ async function runTypingEngineTests() {
 
     // I. Leaderboard separation verification
     const lbSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
-    assert.ok(lbSrc.includes('serverVerified === true'), 'LeaderboardPage must gate global ranks strictly to server-verified scores');
+    const sbSrc34 = fs.readFileSync(path.join(process.cwd(), 'src/services/supabase.ts'), 'utf-8');
+    assert.ok(sbSrc34.includes('server_verified=eq.true') && lbSrc.includes('supabaseFetchLeaderboard'), 'Leaderboard must gate global ranks strictly to Supabase server-verified scores');
     assert.ok(lbSrc.includes('leaderboard-local-practice-section'), 'LeaderboardPage must separate local practice records');
 
     console.log('✓ Test 34 passed: V15 end-to-end daily challenge, font round-trip, hardened DOCX/PDF, expanded passages, coach/resume, PWA scope & verified SEO routes');
@@ -5061,9 +5062,10 @@ async function runTypingEngineTests() {
   {
     // 85. Daily competition + server-verified leaderboard: no fake entries.
     const api85 = fs.readFileSync(path.resolve(process.cwd(), 'api/results/verify.ts'), 'utf-8');
-    assert.ok(api85.includes("db.collection('leaderboard')") && api85.includes('serverVerified: true'), 'Publish path server-verified hi ho');
+    assert.ok(api85.includes('leaderboard_entries') && api85.includes('server_verified: true'), 'Publish path Supabase server-verified hi ho');
     assert.ok(api85.includes('verification.leaderboardEligible'), 'Sirf eligible score publish ho');
-    assert.ok(api85.includes('FIREBASE_SERVICE_ACCOUNT_JSON'), 'Service account bina fail-closed');
+    assert.ok(api85.includes('SUPABASE_SERVICE_ROLE_KEY'), 'Service role bina fail-closed');
+    assert.ok(!api85.includes('FIREBASE_SERVICE_ACCOUNT_JSON') && !api85.includes('firebase-admin'), 'Leaderboard Firebase par nahi, Supabase par');
     assert.ok(api85.includes('_daily_'), 'Daily entry date-wise alag ho');
     const lb85 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
     assert.ok(lb85.includes('daily-competition') && lb85.includes('challengeDate === todayIst'), 'Daily ranking aaj ki verified entries hi');
@@ -5153,7 +5155,23 @@ async function runTypingEngineTests() {
     assert.ok(btn88.includes('fetchPaymentsConfig') && btn88.includes('plan.ctaLabel'), 'Button config se chale, band ho to Coming Soon copy');
     console.log('Test 88 passed: Pro Razorpay taiyaari, fail-closed, free core band nahi');
   }
-  console.log('\nAll 88 automated test suites passed successfully!');
+  {
+    // 89. Leaderboard Supabase shift: auth, publish, read — Firebase nahi.
+    const api88 = fs.readFileSync(path.resolve(process.cwd(), 'api/results/verify.ts'), 'utf-8');
+    assert.ok(api88.includes('/auth/v1/user'), 'Supabase token server par verify ho');
+    assert.ok(api88.includes('on_conflict=entry_key'), 'Best score upsert entry_key par ho');
+    const lb88 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
+    assert.ok(lb88.includes('supabaseFetchLeaderboard') && !lb88.includes('firebase'), 'Leaderboard page Supabase se padhe, Firebase se nahi');
+    const st88 = fs.readFileSync(path.resolve(process.cwd(), 'src/services/storageService.ts'), 'utf-8');
+    assert.ok(st88.includes('publishVerifiedResultToSupabase') && st88.includes('getValidSupabaseSession'), 'Supabase user ka result server verify ke liye jaye');
+    assert.ok(!st88.includes("collection(db, 'leaderboard')"), 'Firestore leaderboard read/write band');
+    const sql88 = fs.readFileSync(path.resolve(process.cwd(), 'supabase/leaderboard.sql'), 'utf-8');
+    assert.ok(sql88.includes('leaderboard_entries') && sql88.includes('enable row level security'), 'SQL table + RLS ke saath');
+    assert.ok(sql88.includes('for select using (server_verified = true)'), 'Public sirf verified rows padhe');
+    assert.ok(!/create policy[^;]*for (insert|update|delete)/.test(sql88), 'Client write policy bilkul nahi — fake score band');
+    console.log('Test 89 passed: leaderboard poora Supabase, server-verified publish, client write band');
+  }
+  console.log('\nAll 89 automated test suites passed successfully!');
 
 
 }

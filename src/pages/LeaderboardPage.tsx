@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { ActivePage, ExamId, LeaderboardItem, UserProfile } from '../types';
 import { StorageService } from '../services/storageService';
-import { getFirebaseDb, withFirestoreTimeout } from '../services/firebase';
+import { supabaseFetchLeaderboard } from '../services/supabase';
 import { LEADERBOARD_SCORING_GUIDE } from '../data/examSeoGuides';
 import { EXAM_SPEED_BENCHMARKS } from '../data/seoContent';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -37,46 +37,33 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   const fetchOnlineScores = async () => {
     try {
       setIsLoadingFirestore(true);
-      const [db, { collection, query, orderBy, limit, getDocs }] = await Promise.all([
-        getFirebaseDb(),
-        import('firebase/firestore/lite')
-      ]);
-      const q = query(collection(db, 'leaderboard'), orderBy('netWpm', 'desc'), limit(50));
-      const querySnapshot = await withFirestoreTimeout(getDocs(q), 2500);
-
-      const onlineItems: LeaderboardItem[] = [];
-      querySnapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        const netWpm = Number(data.netWpm) || 0;
-        const accuracy = Number(data.accuracy) || 0;
-        // Validate realistic bounds
-        if (netWpm <= 0 || netWpm > 250 || accuracy < 0 || accuracy > 100) return;
-
-        const isMe = Boolean(user.id && data.userId === user.id);
-        // Req 11: Only accept explicitly server-verified leaderboard scores as global rankings.
-        const isVerified = Boolean(data.serverVerified === true || data.verified === true);
-        if (!isVerified) return;
-        const timestamp = Number(data.timestamp) || (data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now());
-
-        onlineItems.push({
-          id: 'fs_' + docSnap.id,
-          userId: data.userId,
-          rank: 0,
-          username: isMe ? `${data.username || user.name} (You)` : data.username || 'Aspirant',
-          wpm: data.grossWpm || netWpm,
-          netWpm,
-          accuracy,
-          examName: data.exam || data.examId || 'General Practice',
-          language: data.language === 'hindi' ? 'hindi' : 'english',
-          date: data.date || 'Recent',
-          isCurrentUser: isMe,
-          avatarSeed: (data.username || 'A').slice(0, 2).toUpperCase(),
-          isVerified,
-          timestamp,
-          challengeDate: typeof data.challengeDate === 'string' ? data.challengeDate : undefined
+      // Supabase is the backend: public read of server-verified rows only
+      // (RLS select policy). No rows yet = honest empty state, no fake data.
+      const rows = await supabaseFetchLeaderboard(50);
+      const onlineItems: LeaderboardItem[] = rows
+        .filter((r) => r.netWpm > 0 && r.netWpm <= 250 && r.accuracy >= 0 && r.accuracy <= 100)
+        .map((r) => {
+          const isMe = Boolean(user.id && r.userId === user.id);
+          const parsedTs = r.updatedAt ? Date.parse(r.updatedAt) : NaN;
+          return {
+            id: 'sb_' + r.entryKey,
+            userId: r.userId,
+            rank: 0,
+            username: isMe ? `${r.username} (You)` : r.username,
+            wpm: r.grossWpm || r.netWpm,
+            netWpm: r.netWpm,
+            accuracy: r.accuracy,
+            examName: r.examName,
+            language: r.language,
+            date: r.entryDate || 'Recent',
+            isCurrentUser: isMe,
+            avatarSeed: (r.username || 'A').slice(0, 2).toUpperCase(),
+            // Rows come only from the server publish path (server_verified).
+            isVerified: true,
+            timestamp: Number.isFinite(parsedTs) ? parsedTs : Date.now(),
+            challengeDate: r.challengeDate
+          };
         });
-      });
-
       setFirestoreLeaderboard(onlineItems);
     } catch {
       // Operating in offline / local mode seamlessly

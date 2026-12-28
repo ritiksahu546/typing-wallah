@@ -12,6 +12,7 @@ import {
   CoachPreferences
 } from '../types';
 import { getCachedAuth, getFirebaseDb, withFirestoreTimeout } from './firebase';
+import { getValidSupabaseSession, supabaseFetchLeaderboard, getStoredSupabaseSession } from './supabase';
 import {
   verifyLeaderboardSubmissionPayload,
   resolveServerVerifiedLeaderboardEligibility,
@@ -346,7 +347,12 @@ export const StorageService = {
       return;
     }
 
-    // 2. If user is authenticated, sync to Firestore
+    // 2. Leaderboard publish is Supabase (backend since 28 Dec 2026):
+    // signed-in Supabase users send the result for server recomputation;
+    // only the server writes the ranking row. Guest scores never publish.
+    this.publishVerifiedResultToSupabase(result, verificationContext).catch(() => undefined);
+
+    // 3. Firebase fallback: personal history sync only (not leaderboard).
     const currentUser = getCachedAuth()?.currentUser;
     if (currentUser) {
       this.syncResultToFirestore(result, { verificationContext }).catch((err) => {
@@ -354,6 +360,29 @@ export const StorageService = {
         this.enqueueOfflineResult(result);
       });
     }
+  },
+
+  async publishVerifiedResultToSupabase(
+    result: TestResultRecord,
+    verificationContext?: KeystrokeTelemetry
+  ): Promise<boolean> {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+    const session = await getValidSupabaseSession();
+    if (!session) return false;
+    const resp = await fetch('/api/results/verify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.accessToken}`
+      },
+      body: JSON.stringify({ uid: session.user.id, result, context: verificationContext })
+    });
+    if (!resp.ok) return false;
+    const body = await resp.json().catch(() => null);
+    return (
+      resolveServerVerifiedLeaderboardEligibility(body, session.user.id) &&
+      body?.leaderboardPublished === true
+    );
   },
 
   enqueueOfflineResult(result: TestResultRecord): void {
@@ -432,67 +461,11 @@ export const StorageService = {
       lastCloudSubmissionAt = now;
     }
 
-    // 3. Trusted production backend verification endpoint (/api/results/verify) with Firebase ID token.
-    // FAIL-CLOSED: public leaderboard publication is locked on Firestore (direct client writes denied)
-    // so forged browser scores can never enter /leaderboard. POST /api/results/verify validates auth,
-    // rejects tampered/duplicate/rate-limited requests, and recomputes canonical passage scores.
-    // If verification returns 422 (e.g. custom passage or offline retry without raw typedText) or is
-    // temporarily unreachable, personal typing history sync still proceeds cleanly.
+    // Leaderboard publishing happens via publishVerifiedResultToSupabase
+    // (Supabase token + server recomputation). This Firebase path is
+    // personal-history fallback only and never writes rankings.
     let serverPublishedLeaderboard = false;
-    if (typeof window !== 'undefined' && typeof fetch === 'function') {
-      try {
-        const idToken = await currentUser.getIdToken();
-        const resp = await fetch('/api/results/verify', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${idToken}`
-          },
-          body: JSON.stringify({
-            result,
-            context: options?.verificationContext
-          })
-        });
-        if (
-          resp.status === 400 ||
-          resp.status === 401 ||
-          resp.status === 403 ||
-          resp.status === 409 ||
-          resp.status === 429
-        ) {
-          const errBody = await resp.json().catch(() => ({}));
-          throw new Error(errBody.reason || 'Result rejected by server verification');
-        }
-        if (resp.status === 422) {
-          // Unverifiable for public leaderboard (e.g. non-canonical passage or retry without typedText).
-          // Keep public leaderboard disabled while allowing personal practice history sync.
-          serverPublishedLeaderboard = false;
-        } else if (resp.ok) {
-          const verifiedBody = await resp.json().catch(() => null);
-          const verifiedEligible = resolveServerVerifiedLeaderboardEligibility(
-            verifiedBody,
-            currentUser.uid
-          );
-          serverPublishedLeaderboard =
-            verifiedEligible && verifiedBody?.leaderboardPublished === true;
-        }
-      } catch (e: any) {
-        if (
-          e?.message?.includes('rejected by server') ||
-          e?.message?.includes('Rate limit') ||
-          e?.message?.includes('cooldown') ||
-          e?.message?.includes('Duplicate submission') ||
-          e?.message?.includes('does not match server recomputation') ||
-          e?.message?.includes('Keystroke cadence') ||
-          e?.message?.includes('Unauthorized')
-        ) {
-          throw e;
-        }
-        // Fail-closed: if verification service is unreachable (5xx/network/offline),
-        // keep public leaderboard disabled while allowing personal practice history sync.
-        serverPublishedLeaderboard = false;
-      }
-    }
+    void serverPublishedLeaderboard;
 
     const [db, { doc, getDoc, setDoc, serverTimestamp }] = await Promise.all([
       getFirebaseDb(),
@@ -513,10 +486,7 @@ export const StorageService = {
     const userResultDocRef = doc(db, 'users', currentUser.uid, 'results', payloads.safeResultId);
     const rootResultDocRef = doc(db, 'user_results', `${currentUser.uid}_${payloads.safeResultId}`);
 
-    // Direct client writes to /leaderboard/{entryId} are intentionally denied by firestore.rules
-    // to prevent browser score forgery. Personal history (/users/{uid}/results and /user_results)
-    // continues to sync cleanly regardless of whether server-side leaderboard publishing is active.
-    void serverPublishedLeaderboard;
+    // Rankings are server-written in Supabase only; clients cannot write them.
     await executeResultSyncSteps({
       safeResultId: payloads.safeResultId,
       leaderboardEligible: false,
@@ -598,49 +568,28 @@ export const StorageService = {
     return this.getTestHistory();
   },
 
-  async fetchLeaderboardFromFirestore(examId?: string, language?: string): Promise<LeaderboardItem[]> {
-    try {
-      const [db, { collection, query, where, orderBy, limit, getDocs }] = await Promise.all([
-        getFirebaseDb(),
-        import('firebase/firestore/lite')
-      ]);
-      const leaderCol = collection(db, 'leaderboard');
-      let q = query(leaderCol, orderBy('netWpm', 'desc'), limit(50));
-
-      if (examId && examId !== 'all') {
-        q = query(leaderCol, where('examId', '==', examId), orderBy('netWpm', 'desc'), limit(50));
-      }
-
-      const snap = await withFirestoreTimeout(getDocs(q), 2500);
-      const items: LeaderboardItem[] = [];
-      let rank = 1;
-
-      snap.forEach((docSnap) => {
-        const d = docSnap.data();
-        if (language && language !== 'all' && d.language !== language) {
-          return;
-        }
-
-        const currentUid = getCachedAuth()?.currentUser?.uid;
-        items.push({
-          id: docSnap.id,
-          rank: rank++,
-          username: d.username || 'Candidate',
-          wpm: d.grossWpm || d.netWpm || 0,
-          netWpm: d.netWpm || 0,
-          accuracy: d.accuracy || 100,
-          examName: d.exam || 'All Exams',
-          language: d.language || 'english',
-          date: d.date || 'Recent',
-          isCurrentUser: currentUid ? d.userId === currentUid : false,
-          avatarSeed: (d.username || 'A').slice(0, 2).toUpperCase()
-        });
-      });
-
-      return items;
-    } catch {
-      return [];
-    }
+  async fetchLeaderboardFromSupabase(examId?: string, language?: string): Promise<LeaderboardItem[]> {
+    const rows = await supabaseFetchLeaderboard(50);
+    const currentUid = getStoredSupabaseSession()?.user.id;
+    return rows
+      .filter((r) => (!examId || examId === 'all' || r.examId === examId))
+      .filter((r) => (!language || language === 'all' || r.language === language))
+      .map((r, i) => ({
+        id: 'sb_' + r.entryKey,
+        userId: r.userId,
+        rank: i + 1,
+        username: r.username,
+        wpm: r.grossWpm || r.netWpm,
+        netWpm: r.netWpm,
+        accuracy: r.accuracy,
+        examName: r.examName,
+        language: r.language,
+        date: r.entryDate || 'Recent',
+        isCurrentUser: currentUid ? r.userId === currentUid : false,
+        avatarSeed: (r.username || 'A').slice(0, 2).toUpperCase(),
+        isVerified: true,
+        challengeDate: r.challengeDate
+      }));
   },
 
   getUserStats(): UserStatsSummary {

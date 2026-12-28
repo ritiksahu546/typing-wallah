@@ -1,8 +1,4 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { initializeApp, getApps, cert } from 'firebase-admin/app';
-import { getFirestore, FieldValue } from 'firebase-admin/firestore';
-import { getAuth } from 'firebase-admin/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
 import {
   verifyAndScoreResultServerSide,
   checkSubmissionRateLimit,
@@ -22,16 +18,72 @@ type VercelResponse = ServerResponse & {
   json?: (payload: unknown) => void;
 };
 
-function serviceAccount() {
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '';
-  if (!raw) return null;
-  try { const j = JSON.parse(raw); return j.client_email && j.private_key ? j : null; } catch { return null; }
+// Supabase is the backend (switched 28 Dec 2026). Firebase is fallback only
+// and is NOT used for leaderboard auth or publishing anymore.
+// - Auth: the client's Supabase access token is verified against
+//   Supabase Auth (/auth/v1/user) server-side.
+// - Publish: only this server function writes leaderboard rows, using the
+//   service-role key (RLS bypass). Clients have no insert/update policy,
+//   so a browser can never forge a ranking entry. Without the key the
+//   publish path stays off (fail-closed) and nothing is fabricated.
+const SUPABASE_URL =
+  process.env.SUPABASE_URL ||
+  process.env.VITE_SUPABASE_URL ||
+  'https://ccktchfbbtfhzdrhoxof.supabase.co';
+const SUPABASE_ANON_KEY =
+  process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+
+async function verifySupabaseUser(
+  accessToken: string
+): Promise<{ id: string; name: string } | null> {
+  const apiKey = SUPABASE_ANON_KEY || SUPABASE_SERVICE_ROLE_KEY;
+  if (!apiKey) return null;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      headers: { apikey: apiKey, Authorization: `Bearer ${accessToken}` }
+    });
+    if (!res.ok) return null;
+    const user = (await res.json()) as any;
+    if (!user?.id) return null;
+    const meta = user.user_metadata || {};
+    const name = String(
+      meta.display_name || meta.full_name || String(user.email || 'Aspirant').split('@')[0]
+    ).slice(0, 40);
+    return { id: String(user.id), name };
+  } catch {
+    return null;
+  }
 }
-const sa = serviceAccount();
-const adminApp = getApps().length
-  ? getApps()[0]
-  : initializeApp(sa ? { credential: cert(sa), projectId: firebaseConfig.projectId } : { projectId: firebaseConfig.projectId });
-const adminAuth = getAuth(adminApp);
+
+async function publishLeaderboardEntry(row: Record<string, unknown>): Promise<void> {
+  const headers = {
+    apikey: SUPABASE_SERVICE_ROLE_KEY,
+    Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+    'Content-Type': 'application/json'
+  };
+  // Keep only the best score per entry_key (daily: user+date+language,
+  // otherwise user+exam+language), same rule as the old Firestore path.
+  const existingRes = await fetch(
+    `${SUPABASE_URL}/rest/v1/leaderboard_entries?select=net_wpm&entry_key=eq.${encodeURIComponent(
+      String(row.entry_key)
+    )}&limit=1`,
+    { headers }
+  );
+  if (!existingRes.ok) throw new Error(`leaderboard read ${existingRes.status}`);
+  const existing = (await existingRes.json()) as Array<{ net_wpm?: number }>;
+  const prevNet = existing.length ? Number(existing[0].net_wpm || 0) : 0;
+  if (Number(row.net_wpm) < prevNet) return;
+  const upsertRes = await fetch(
+    `${SUPABASE_URL}/rest/v1/leaderboard_entries?on_conflict=entry_key`,
+    {
+      method: 'POST',
+      headers: { ...headers, Prefer: 'resolution=merge-duplicates' },
+      body: JSON.stringify(row)
+    }
+  );
+  if (!upsertRes.ok) throw new Error(`leaderboard write ${upsertRes.status}`);
+}
 
 const ALLOWED_EXACT_ORIGINS = new Set([
   'https://www.typingwallah.co.in',
@@ -112,7 +164,7 @@ async function readJsonBody(req: VercelRequest): Promise<Record<string, unknown>
 /**
  * Vercel Serverless Function: POST /api/results/verify
  * 1. Enforces trusted Origin allowlist and per-IP burst limiting.
- * 2. Verifies Firebase Auth ID tokens server-side (RS256 via Google public keys; zero IAM required).
+ * 2. Verifies the Supabase access token server-side via Supabase Auth.
  * 3. Independently recomputes Gross/Net WPM & Accuracy against canonical PASSAGES_DATA.
  * 4. Rejects unverifiable submissions (HTTP 422), tampered scores (HTTP 400),
  *    duplicate replays (HTTP 409), and rapid bursts (HTTP 429).
@@ -181,28 +233,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         leaderboardEligible: false,
         serverVerified: false,
         serverRecomputed: false,
-        reason: 'Unauthorized: Missing Firebase ID token in Authorization header.'
+        reason: 'Unauthorized: Missing Supabase access token in Authorization header.'
       });
       return;
     }
 
-    let verifiedUid: string;
-    let verifiedName = 'Aspirant';
-    try {
-      // verifyIdToken(token) without checkRevoked verifies RS256 signature & audience locally via Google certs (no IAM needed)
-      const decoded = await adminAuth.verifyIdToken(tokenMatch[1]);
-      verifiedUid = decoded.uid;
-      verifiedName = String((decoded as any).name || String(decoded.email || 'Aspirant').split('@')[0]).slice(0, 40);
-    } catch {
+    const verifiedUser = await verifySupabaseUser(tokenMatch[1]);
+    if (!verifiedUser) {
       sendJson(res, 401, {
         valid: false,
         leaderboardEligible: false,
         serverVerified: false,
         serverRecomputed: false,
-        reason: 'Unauthorized: Invalid or expired Firebase ID token.'
+        reason: 'Unauthorized: Invalid or expired Supabase access token.'
       });
       return;
     }
+    const verifiedUid = verifiedUser.id;
+    const verifiedName = verifiedUser.name;
 
     const body = await readJsonBody(req);
     const { uid: claimedUid, result, context } = body as {
@@ -267,48 +315,44 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       return;
     }
 
-    // Publish ONLY server-recomputed, eligible scores. Direct client writes
-    // to /leaderboard are denied by firestore.rules; this admin write is the
-    // single publish path. Without the service-account env it stays off
-    // (fail-closed) and no entry is fabricated.
+    // Publish ONLY server-recomputed, eligible scores to Supabase.
+    // Clients have no insert/update RLS policy on leaderboard_entries;
+    // this service-role write is the single publish path. Without
+    // SUPABASE_SERVICE_ROLE_KEY it stays off (fail-closed).
     let leaderboardPublished = false;
     let publishNote: string | undefined;
     if (verification.leaderboardEligible && result) {
-      if (!sa) {
-        publishNote = 'Server verified; leaderboard publishing activates after FIREBASE_SERVICE_ACCOUNT_JSON is set in Vercel.';
+      if (!SUPABASE_SERVICE_ROLE_KEY) {
+        publishNote =
+          'Server verified; leaderboard publishing activates after SUPABASE_SERVICE_ROLE_KEY is set in Vercel.';
       } else {
         try {
-          const db = getFirestore(adminApp, (firebaseConfig as any).firestoreDatabaseId);
           const challengeDate = /^\d{4}-\d{2}-\d{2}$/.test(String(context?.challengeDate || ''))
-            ? String(context?.challengeDate) : null;
-          const entryId = challengeDate
+            ? String(context?.challengeDate)
+            : null;
+          const entryKey = challengeDate
             ? `${verifiedUid}_daily_${challengeDate}_${result.language}`
             : `${verifiedUid}_${result.examId}_${result.language}`;
-          const ref = db.collection('leaderboard').doc(entryId);
-          const existing = await ref.get();
-          const prevNet = existing.exists ? Number(existing.data()?.netWpm || 0) : 0;
-          if (result.metrics.netWpm >= prevNet) {
-            await ref.set({
-              userId: verifiedUid,
-              username: verifiedName,
-              netWpm: result.metrics.netWpm,
-              grossWpm: result.metrics.grossWpm,
-              accuracy: result.metrics.accuracy,
-              exam: result.examName,
-              examId: result.examId,
-              language: result.language,
-              challengeDate,
-              date: challengeDate || new Date().toISOString().slice(0, 10),
-              timestamp: Date.now(),
-              serverVerified: true,
-              verified: true,
-              testId: testId,
-              updatedAt: FieldValue.serverTimestamp()
-            }, { merge: true });
-          }
+          await publishLeaderboardEntry({
+            entry_key: entryKey,
+            user_id: verifiedUid,
+            username: verifiedName,
+            net_wpm: result.metrics.netWpm,
+            gross_wpm: result.metrics.grossWpm,
+            accuracy: result.metrics.accuracy,
+            exam_name: result.examName,
+            exam_id: result.examId,
+            language: result.language,
+            challenge_date: challengeDate,
+            entry_date: challengeDate || new Date().toISOString().slice(0, 10),
+            test_id: testId,
+            server_verified: true,
+            updated_at: new Date().toISOString()
+          });
           leaderboardPublished = true;
         } catch {
-          publishNote = 'Server verified; leaderboard publish failed and will retry on next test.';
+          publishNote =
+            'Server verified; leaderboard publish failed (Supabase table/key check) and will retry on next test.';
         }
       }
     }
