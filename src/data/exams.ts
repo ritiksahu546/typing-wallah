@@ -2657,6 +2657,94 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any Italian assemblea or administration?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official bando, published on inPA for public concorsi.' }
     ],
     relatedExams: ['italy-concorso-amministrativo', 'france-greffier-secretariat', 'germany-justiz-schreibkraft']
+  },
+  'spain-cortes-generales': {
+    id: 'spain-cortes-generales',
+    name: 'Spain Cortes Generales',
+    fullName: 'Spain Cuerpo Administrativo de las Cortes Generales Transcription Test (BOE Convocatoria)',
+    shortTag: 'Spain Cortes',
+    slug: 'spain-cortes-generales',
+    conductedBy: 'Cortes Generales (Congreso de los Diputados y Senado), convocatoria published in the BOE',
+    category: 'international',
+    state: 'Spain',
+    posts: ['Cuerpo Administrativo de las Cortes Generales'],
+    typingRequired: true,
+    skillTestType: 'BOE 2025: 10-Minute Transcription, Minimum 250 Net Pulsaciones a Minute, Error Penalises 5, Max 3 Percent Errors (10-Minute Practice Format)',
+    overview:
+      'Twenty-third international country on TypingWallah. This profile follows a verified official pattern instead of a generic country claim: the Cuerpo Administrativo de las Cortes Generales convocatoria published in the BOE on 30 June 2025 (BOE-A-2025-13262) sets a second, eliminatory exercise whose first part is a ten minute transcription at a minimum of two hundred fifty net pulsaciones (keystrokes) a minute, two thousand five hundred in total. Each erroneous pulsación penalises five pulsaciones, errors may not exceed three percent of gross pulsaciones, and net pulsaciones are gross minus penalties. The second part is office work in Word and Excel for up to sixty minutes. Spain counts pulsaciones, not words, and has no single national figure for other processes, so always verify your own convocatoria in the BOE. Practice here uses full-length original Spanish passages over ten minutes against the fifty words per minute equivalent benchmark with ninety seven percent accuracy, on a Spanish QWERTY keyboard with accents and ñ.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 10,
+    accuracyRequirement: 'BOE 2025 standard: 250 net pulsaciones a minute for 10 minutes, each error penalises 5 pulsaciones, errors max 3 percent of gross. Practice benchmark here is 50 WPM equivalent Spanish at 97 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net pulsaciones = gross pulsaciones minus 5 per error (BOE 2025), shown as Net WPM equivalent (1 word is about 5 pulsaciones), with errors within 3 percent of gross',
+    passageType: 'Parliamentary Administration and Transcription in Spanish (original full-length practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.boe.es',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'BOE-A-2025-13262: second exercise, first part, 10-minute transcription',
+      'Minimum 250 net pulsaciones a minute, 2,500 net pulsaciones in total',
+      'Each erroneous pulsación penalises 5 pulsaciones; errors max 3 percent of gross',
+      'Second part is Word and Excel office work, up to 60 minutes'
+    ],
+    instructions: [
+      'Practise the full ten minutes; 250 net pulsaciones a minute means 2,500 net pulsaciones, roughly 500 words.',
+      'Keep errors within three percent of gross; each error also subtracts five pulsaciones.',
+      'Aim above 270 net pulsaciones a minute in practice so 250 stays safe under exam pressure.',
+      'Verify duration, penalty and format in your exact convocatoria in the BOE.'
+    ],
+    faqs: [
+      { question: 'What typing speed do the Cortes Generales require?', answer: 'The 2025 BOE convocatoria (BOE-A-2025-13262) requires a 10-minute transcription at a minimum of 250 net pulsaciones a minute, 2,500 in total. Each erroneous pulsación penalises 5 pulsaciones and errors may not exceed 3 percent of gross pulsaciones. The second part is Word and Excel office work.' },
+      { question: 'What are pulsaciones and how do they convert to WPM?', answer: 'Pulsaciones are keystrokes. Spain measures typing speed in pulsaciones per minute rather than words, and one word is about five pulsaciones, so 250 pulsaciones a minute is about 50 WPM and 225 is about 45 WPM.' },
+      { question: 'Is TypingWallah affiliated with the Cortes Generales?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official convocatoria, published in the BOE.' }
+    ],
+    relatedExams: ['spain-auxiliar-administrativo', 'italy-assemblea-segreteria', 'france-greffier-secretariat']
+  },
+  'spain-auxiliar-administrativo': {
+    id: 'spain-auxiliar-administrativo',
+    name: 'Spain Auxiliar Administrativo',
+    fullName: 'Spain Auxiliar Administrativo Local / Autonómico Typing Practice (Bases-Set Mecanografía)',
+    shortTag: 'Spain Auxiliar',
+    slug: 'spain-auxiliar-administrativo',
+    conductedBy: 'Each ayuntamiento, diputación or comunidad autónoma through its own bases, published in the BOE or regional bulletin',
+    category: 'international',
+    state: 'Spain',
+    posts: ['Auxiliar Administrativo', 'Administrativo', 'Auxiliar de Registro'],
+    typingRequired: true,
+    skillTestType: 'No Single National Figure; Local/Autonomic Bases Commonly 200-280 Net Pulsaciones a Minute (5-Minute Practice Format)',
+    overview:
+      'Twenty-third international country on TypingWallah, second Spain profile. Honest pattern first: Spain has no single national typing figure for auxiliar administrativo posts. Each ayuntamiento, diputación or comunidad autónoma writes its own minimum net pulsaciones, duration, error penalty and correction rules in its bases, and local or autonomic processes that still include mecanografía commonly report two hundred to two hundred eighty net pulsaciones a minute, often over ten minutes. Note also that the state Cuerpo General Auxiliar and Justicia Tramitación Procesal processes no longer include a typing exercise, testing knowledge and office software instead, so old figures circulating online may not apply to your process. Practice here uses a five minute Spanish format against a forty five words per minute benchmark, about two hundred twenty five pulsaciones a minute, with ninety five percent accuracy and original passages about bases, registro and citizen service. Spanish uses the Latin alphabet with accents and ñ on a Spanish QWERTY keyboard, so native practice is live now. Always verify the requirement in your exact bases.',
+    qualifyingEnglishWpm: 45,
+    durationMinutes: 5,
+    accuracyRequirement: 'No single national figure; each bases sets its own minimum, commonly 200-280 net pulsaciones a minute locally. Practice benchmark here is 225 pulsaciones a minute (45 WPM) Spanish at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, shown with the pulsaciones equivalent (1 word is about 5 pulsaciones), with accuracy at or above 95 percent (practice evaluation; no official national cutoff)',
+    passageType: 'Bases, Registro and Citizen Service in Spanish (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.boe.es',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national figure; every bases sets minimum, duration, penalty and correction rules',
+      'Local/autonomic mecanografía commonly reports 200-280 net pulsaciones a minute',
+      'State Auxiliar and Justicia processes no longer include a typing exercise',
+      'Spanish 5-minute practice at the 225 pulsaciones a minute (45 WPM) / 95 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 225 pulsaciones a minute means about 1,125 clean pulsaciones, roughly 225 words.',
+      'Keep accuracy at ninety five percent or better; accents, ñ, file numbers and dates count strictly.',
+      'Aim for 250 clean pulsaciones a minute in practice so the common local range stays safe.',
+      'Verify duration, counting and penalties in your exact bases before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Spanish auxiliar administrativo need?', answer: 'There is no single national figure. Each ayuntamiento, diputación or comunidad autónoma sets its own minimum in its bases; local processes that still test mecanografía commonly report 200 to 280 net pulsaciones a minute. The state Auxiliar and Justicia processes no longer include a typing exercise.' },
+      { question: 'Is Spanish typing available here?', answer: 'Yes. Spanish uses the Latin alphabet with accents and ñ on a Spanish QWERTY keyboard, so original Spanish passages about bases, registro and citizen service are live here, free and without login.' },
+      { question: 'Is TypingWallah affiliated with any Spanish administration?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official bases, published in the BOE or your regional bulletin.' }
+    ],
+    relatedExams: ['spain-cortes-generales', 'italy-concorso-amministrativo', 'france-adjoint-administratif']
   }
 };
 

@@ -3419,5 +3419,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 287,
     "isPro": false
+  },
+  {
+    "id": "spain-cortes-esp-01",
+    "title": "La transcripción de diez minutos en las Cortes Generales",
+    "language": "english",
+    "examId": "spain-cortes-generales",
+    "targetExams": [
+      "spain-cortes-generales"
+    ],
+    "category": "Syllabus",
+    "domain": "Parliamentary Administration",
+    "wordCount": 544,
+    "isPro": false
+  },
+  {
+    "id": "spain-cortes-esp-02",
+    "title": "Actas, registro y precisión en la administración parlamentaria",
+    "language": "english",
+    "examId": "spain-cortes-generales",
+    "targetExams": [
+      "spain-cortes-generales"
+    ],
+    "category": "Syllabus",
+    "domain": "Parliamentary Administration",
+    "wordCount": 517,
+    "isPro": false
+  },
+  {
+    "id": "spain-cortes-esp-03",
+    "title": "Diez minutos a doscientas cincuenta pulsaciones netas",
+    "language": "english",
+    "examId": "spain-cortes-generales",
+    "targetExams": [
+      "spain-cortes-generales"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 525,
+    "isPro": false
+  },
+  {
+    "id": "spain-auxiliar-esp-04",
+    "title": "El auxiliar administrativo y las bases de cada convocatoria",
+    "language": "english",
+    "examId": "spain-auxiliar-administrativo",
+    "targetExams": [
+      "spain-auxiliar-administrativo"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 237,
+    "isPro": false
+  },
+  {
+    "id": "spain-auxiliar-esp-05",
+    "title": "Registro, atención al ciudadano y documentos sin errores",
+    "language": "english",
+    "examId": "spain-auxiliar-administrativo",
+    "targetExams": [
+      "spain-auxiliar-administrativo"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 230,
+    "isPro": false
+  },
+  {
+    "id": "spain-auxiliar-esp-06",
+    "title": "Cinco minutos a doscientas veinticinco pulsaciones",
+    "language": "english",
+    "examId": "spain-auxiliar-administrativo",
+    "targetExams": [
+      "spain-auxiliar-administrativo"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 229,
+    "isPro": false
   }
 ];

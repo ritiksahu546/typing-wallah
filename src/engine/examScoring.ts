@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 53 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 55 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -72,7 +72,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'indonesia-cpns-admin': 'Indonesia CPNS Agency Admin (BKN Framework, Instansi SKB): no single national typing exam, typing only where an instansi sets a practical computer test in its petunjuk teknis; practice benchmark 35 WPM Bahasa Indonesia at 95 percent accuracy',
   'indonesia-court-transcriber': 'Indonesia Court Transcriber (Mahkamah Konstitusi Evidence): mkri.id April 2024 ad hoc transcribers needed at least 350 characters a minute, about 70 WPM equivalent, not a national court standard; practice benchmark 70 WPM Bahasa Indonesia copy typing at 95 percent accuracy, audio planned later',
   'italy-concorso-amministrativo': 'Italy Concorso Amministrativo (Bando-Set Practical): no single national typing threshold, every bando sets duration, battute counting and penalties, most concorsi test practical IT and videoscrittura; practice benchmark 200 battute a minute (40 WPM equivalent, 1 parola about 5 battute) Italian at 95 percent accuracy',
-  'italy-assemblea-segreteria': 'Italy Assemblea Segreteria (Bando Evidence): Assemblea Regionale Siciliana 2023 practical copied about 1,340 battute in 5 minutes, two attempts best valid, about 270 battute a minute finish pace, not a national standard; practice benchmark 275 battute a minute (55 WPM equivalent) Italian at 95 percent accuracy'
+  'italy-assemblea-segreteria': 'Italy Assemblea Segreteria (Bando Evidence): Assemblea Regionale Siciliana 2023 practical copied about 1,340 battute in 5 minutes, two attempts best valid, about 270 battute a minute finish pace, not a national standard; practice benchmark 275 battute a minute (55 WPM equivalent) Italian at 95 percent accuracy',
+  'spain-cortes-generales': 'Spain Cortes Generales Administrativo (BOE-A-2025-13262): 10-minute transcription at minimum 250 net pulsaciones a minute (2,500 total), each erroneous pulsación penalises 5 pulsaciones, errors max 3 percent of gross; practice shown as 50 WPM equivalent at 97 percent accuracy',
+  'spain-auxiliar-administrativo': 'Spain Auxiliar Administrativo Local/Autonómico (Bases-Set): no single national figure, local and autonomic bases commonly report 200-280 net pulsaciones a minute, state Auxiliar and Justicia no longer test typing; practice benchmark 225 pulsaciones a minute (45 WPM equivalent) Spanish at 95 percent accuracy'
 };
 
 export interface DetailedMistakes {
@@ -1360,6 +1362,33 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM (about ${netWpm * 5} battute a minute) at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Italy ${isSegreteria ? 'Assemblea Segreteria' : 'Concorso Amministrativo'} practice benchmark (>= ${reqBattute} battute a minute, >= ${reqAccuracy} percent accuracy). Verify your exact bando; Italy has no single national typing threshold.`
         : `Net speed ${netWpm} WPM (about ${netWpm * 5} battute a minute) at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqBattute} battute a minute at ${reqAccuracy} percent accuracy. Train full 5-minute Italian passages and verify your exact bando.`;
+      break;
+    }
+
+    case 'spain-cortes-generales':
+    case 'spain-auxiliar-administrativo': {
+      // Spain counts pulsaciones (keystrokes), not words.
+      // Cortes Generales BOE-A-2025-13262: 10-minute
+      // transcription, minimum 250 net pulsaciones a
+      // minute, each error penalises 5, errors max 3
+      // percent of gross. Auxiliar local/autonómico has
+      // no single national figure; bases commonly report
+      // 200-280 net pulsaciones a minute.
+      const isCortes = examId === 'spain-cortes-generales';
+      const reqSpeed = isCortes ? 50 : 45;
+      const reqPulsaciones = isCortes ? 250 : 225;
+      const reqAccuracy = isCortes ? 97 : 95;
+      scoringFormulaName = isCortes
+        ? 'Spain Cortes Generales Administrativo (250 Net Pulsaciones a Minute, BOE 2025, Error Penalises 5, Max 3 Percent Errors, 10-Minute Spanish Transcription)'
+        : 'Spain Auxiliar Administrativo (225 Pulsaciones a Minute Benchmark, 45 WPM Equivalent, 95 Percent Accuracy, 5-Minute Spanish Copy Practice, No National Figure)';
+      targetSpeed = reqSpeed;
+      const netWordsSpain = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsSpain / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM (about ${netWpm * 5} net pulsaciones a minute) at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Spain ${isCortes ? 'Cortes Generales BOE standard' : 'Auxiliar Administrativo practice benchmark'} (>= ${reqPulsaciones} pulsaciones a minute, >= ${reqAccuracy} percent accuracy). ${isCortes ? 'Remember each error penalises 5 pulsaciones and errors must stay within 3 percent of gross; verify your convocatoria in the BOE.' : 'Verify your exact bases; Spain has no single national figure.'}`
+        : `Net speed ${netWpm} WPM (about ${netWpm * 5} net pulsaciones a minute) at ${accuracyPercent.toFixed(1)} percent accuracy is below the ${isCortes ? 'BOE standard' : 'practice benchmark'} of ${reqPulsaciones} pulsaciones a minute at ${reqAccuracy} percent accuracy. Train full ${isCortes ? '10' : '5'}-minute Spanish passages and verify your ${isCortes ? 'convocatoria in the BOE' : 'exact bases'}.`;
       break;
     }
 

@@ -72,7 +72,9 @@ export type ExamId =
   | 'indonesia-cpns-admin'
   | 'indonesia-court-transcriber'
   | 'italy-concorso-amministrativo'
-  | 'italy-assemblea-segreteria';
+  | 'italy-assemblea-segreteria'
+  | 'spain-cortes-generales'
+  | 'spain-auxiliar-administrativo';
 
 export interface ExamInfo {
   id: ExamId;

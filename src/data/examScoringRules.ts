@@ -981,8 +981,43 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     qualifyingSummary: 'Bando-specific evidence, not a national standard; verify your exact bando or announcement.',
     qualifyingSource: 'site_standard'
   }
-
+,
+  'spain-cortes-generales': {
+    examId: 'spain-cortes-generales',
+    overallRuleSource: 'official',
+    overallSourceLabel: 'BOE-A-2025-13262, Cuerpo Administrativo de las Cortes Generales convocatoria, 30 June 2025 — verify your exact convocatoria in the BOE',
+    sourceReference: 'Second exercise first part: 10-minute transcription at minimum 250 net pulsaciones a minute (2,500 total); each erroneous pulsación penalises 5 pulsaciones; errors max 3 percent of gross pulsaciones; second part Word and Excel office work up to 60 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact convocatoria.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Each erroneous pulsación penalises 5 pulsaciones and errors may not exceed 3 percent of gross pulsaciones (BOE 2025).',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; accents, ñ, capitals, article numbers and dates count strictly in transcription.',
+    mistakeRuleSource: 'official',
+    netWpmFormula: 'Net pulsaciones = gross pulsaciones minus 5 per error, minimum 250 a minute over 10 minutes, shown as 50 WPM equivalent at 97 percent accuracy in practice.',
+    netWpmSource: 'official',
+    qualifyingSummary: 'BOE 2025 standard: 250 net pulsaciones a minute, error penalises 5, max 3 percent errors; verify your convocatoria.',
+    qualifyingSource: 'official'
+  },
+  'spain-auxiliar-administrativo': {
+    examId: 'spain-auxiliar-administrativo',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact bases, published in the BOE or regional bulletin — verify before applying',
+    sourceReference: 'Spain has no single national typing figure; each ayuntamiento, diputación or comunidad autónoma sets its own minimum, local mecanografía commonly reports 200-280 net pulsaciones a minute, and state Auxiliar and Justicia processes no longer include a typing exercise',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact bases.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No national typing penalty is published; practice here requires 95 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; accents, ñ, file numbers and dates count strictly in office records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Practice benchmark 225 pulsaciones a minute, shown as 45 WPM equivalent (1 word is about 5 pulsaciones), at 95 percent accuracy over 5 minutes; site standard, not an official cutoff.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No single national figure; 225 pulsaciones a minute is a practice benchmark, verify your exact bases.',
+    qualifyingSource: 'site_standard'
+  }
 };
+
 
 export function getExamScoringRule(examId?: ExamId | 'general'): ExamScoringRuleSpec | null {
   if (!examId || examId === 'general') return null;

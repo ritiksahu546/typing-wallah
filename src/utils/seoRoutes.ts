@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (53 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (55 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 38 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 40 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -559,7 +559,11 @@ const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
   'italy-concorso-amministrativo':
     'no single national typing threshold, each bando sets its own rules, 200 battute a minute (40 WPM) Italian practice benchmark (verify your bando on inPA)',
   'italy-assemblea-segreteria':
-    'Assemblea Regionale Siciliana 2023 bando evidence of about 1,340 battute in 5 minutes, 275 battute a minute (55 WPM) Italian practice benchmark (verify your exact bando)'
+    'Assemblea Regionale Siciliana 2023 bando evidence of about 1,340 battute in 5 minutes, 275 battute a minute (55 WPM) Italian practice benchmark (verify your exact bando)',
+  'spain-cortes-generales':
+    'BOE 2025 convocatoria: 10-minute transcription at 250 net pulsaciones a minute, each error penalises 5, max 3 percent errors, free Spanish practice scoring (verify your convocatoria in the BOE)',
+  'spain-auxiliar-administrativo':
+    'no single national figure, each local or autonomic bases sets its own minimum, 225 pulsaciones a minute (45 WPM) Spanish practice benchmark (verify your exact bases)'
 };
 
 export function buildExamSeoDescription(examId: ExamId): string {
