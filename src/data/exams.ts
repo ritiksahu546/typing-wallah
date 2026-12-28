@@ -2745,6 +2745,94 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any Spanish administration?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official bases, published in the BOE or your regional bulletin.' }
     ],
     relatedExams: ['spain-cortes-generales', 'italy-concorso-amministrativo', 'france-adjoint-administratif']
+  },
+  'brazil-concurso-administrativo': {
+    id: 'brazil-concurso-administrativo',
+    name: 'Brazil Concurso Administrativo',
+    fullName: 'Brazil Concurso Administrativo Prova de Digitação (Edital-Set Toques Líquidos)',
+    shortTag: 'Brazil Administrativo',
+    slug: 'brazil-concurso-administrativo',
+    conductedBy: 'Each órgão and its banca (FGV, Cebraspe, Vunesp and others) through the concurso edital',
+    category: 'international',
+    state: 'Brazil',
+    posts: ['Agente Administrativo', 'Técnico Administrativo', 'Assistente Administrativo', 'Escrevente'],
+    typingRequired: true,
+    skillTestType: 'No Single National Minimum; Each Edital Sets Duration, Toques Líquidos Formula and Error Cost (10-Minute Practice Format)',
+    overview:
+      'Twenty-fourth international country on TypingWallah. Honest pattern first: Brazil has no single national typing minimum for concurso administrativo posts. Each órgão and its banca writes the duration, text length, toques líquidos formula and error cost in the edital. Published examples include the FGV format of about one thousand eight hundred characters in eleven minutes marked out of ten with zero point zero five deducted per divergent character, and editais that fix a minimum of one hundred to one hundred thirty toques líquidos a minute with two or three toques deducted per error. Brazil counts toques (keystrokes), not words, on an ABNT2 keyboard with accents and ç. Practice here uses a ten minute Portuguese format against a twenty four words per minute benchmark, about one hundred twenty toques líquidos a minute, with ninety five percent accuracy and original passages about edital, protocolo and citizen service. Always verify the requirement in your exact edital, published in the diário oficial or on the banca website.',
+    qualifyingEnglishWpm: 24,
+    durationMinutes: 10,
+    accuracyRequirement: 'No single national minimum; each edital sets its own toques líquidos floor and error cost, commonly 100-130 toques líquidos a minute in published examples. Practice benchmark here is 120 toques líquidos a minute (24 WPM) Portuguese at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, shown with the toques líquidos equivalent (1 word is about 5 toques), with accuracy at or above 95 percent (practice evaluation; no official national cutoff)',
+    passageType: 'Edital, Protocolo and Citizen Service in Portuguese (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.gov.br',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national minimum; every edital sets duration, formula and error cost',
+      'FGV published format: about 1,800 characters in 11 minutes, mark out of 10, 0.05 deducted per divergent character',
+      'Other editais fix 100-130 toques líquidos a minute, deducting 2-3 toques per error',
+      'Portuguese 10-minute practice at the 120 toques líquidos a minute (24 WPM) / 95 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full ten minutes; 120 toques líquidos a minute means about 1,200 clean toques, roughly 240 words.',
+      'Keep accuracy at ninety five percent or better; accents, ç, process numbers and dates count strictly.',
+      'Aim for 140 clean toques a minute in practice so common edital floors stay safe.',
+      'Verify duration, counting and penalties in your exact edital before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a Brazilian concurso administrativo require?', answer: 'There is no single national minimum. Each edital sets its own duration, toques líquidos formula and error cost; published examples range from the FGV mark-out-of-ten format (about 1,800 characters in 11 minutes, 0.05 per divergent character) to floors of 100-130 toques líquidos a minute.' },
+      { question: 'Is Portuguese typing available here?', answer: 'Yes. Portuguese uses the Latin alphabet with accents and ç on an ABNT2 keyboard, so original Portuguese passages about edital, protocolo and citizen service are live here, free and without login.' },
+      { question: 'Is TypingWallah affiliated with any Brazilian órgão or banca?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official edital, published in the diário oficial or on the banca website.' }
+    ],
+    relatedExams: ['brazil-escrivao-policia-civil', 'spain-auxiliar-administrativo', 'italy-concorso-amministrativo']
+  },
+  'brazil-escrivao-policia-civil': {
+    id: 'brazil-escrivao-policia-civil',
+    name: 'Brazil Escrivão Polícia Civil',
+    fullName: 'Brazil Escrivão de Polícia Civil Prova Prática de Digitação (Edital-Set Toques Líquidos)',
+    shortTag: 'Brazil Escrivão',
+    slug: 'brazil-escrivao-policia-civil',
+    conductedBy: 'Each Polícia Civil and its banca through the concurso edital',
+    category: 'international',
+    state: 'Brazil',
+    posts: ['Escrivão de Polícia Civil', 'Agente de Polícia Civil'],
+    typingRequired: true,
+    skillTestType: 'Edital-Set Escrivão Standard; Published Examples 100-140 Toques Líquidos a Minute, Error Deducts 2-3 Toques (5-Minute Practice Format)',
+    overview:
+      'Twenty-fourth international country on TypingWallah, second Brazil profile. Escrivão de polícia civil is one of the Brazilian posts where the prova prática de digitação is most often eliminatory, because the daily work is lavrar autos and registering depoimentos without a single wrong name, date or document number. There is still no single national figure: published editais include one hundred twenty toques líquidos a minute in five minutes with two toques deducted per orthographic error, seven hundred toques líquidos in five minutes (one hundred forty a minute) reported for PCMG escrivão, and about two thousand characters in ten minutes with a minimum of one hundred toques líquidos a minute and three toques deducted per error in the PC-AL Cebraspe example. Practice here uses a five minute Portuguese format against a twenty eight words per minute benchmark, about one hundred forty toques líquidos a minute, with ninety seven percent accuracy and original passages about autos, depoimentos and edital strategy on an ABNT2 keyboard. Always verify the minimum and formula in your exact edital.',
+    qualifyingEnglishWpm: 28,
+    durationMinutes: 5,
+    accuracyRequirement: 'Edital-set standard; published escrivão examples run 100-140 toques líquidos a minute with 2-3 toques deducted per error. Practice benchmark here is 140 toques líquidos a minute (28 WPM) Portuguese at 97 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, shown with the toques líquidos equivalent (1 word is about 5 toques), with accuracy at or above 97 percent (practice evaluation; verify your edital formula)',
+    passageType: 'Autos, Depoimentos and Police Records in Portuguese (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.gov.br',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national figure; every Polícia Civil edital sets minimum, duration and error cost',
+      'Published examples: 120 toques líquidos a minute in 5 minutes (2 toques per error); 700 in 5 minutes reported for PCMG',
+      'PC-AL Cebraspe example: about 2,000 characters in 10 minutes, minimum 100 toques líquidos a minute, error costs 3 toques',
+      'Portuguese 5-minute practice at the 140 toques líquidos a minute (28 WPM) / 97 percent benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 140 toques líquidos a minute means about 700 clean toques, roughly 140 words.',
+      'Keep accuracy at ninety seven percent or better; names, dates and document numbers count strictly.',
+      'Aim above 150 clean toques a minute in practice so edital floors stay safe under pressure.',
+      'Verify duration, counting and penalties in your exact edital before applying.'
+    ],
+    faqs: [
+      { question: 'What typing speed does an escrivão de polícia civil need?', answer: 'It depends on the edital. Published examples include 120 toques líquidos a minute in 5 minutes with 2 toques deducted per error, 700 toques líquidos in 5 minutes reported for PCMG escrivão, and a minimum of 100 toques líquidos a minute over about 2,000 characters in 10 minutes with 3 toques deducted per error.' },
+      { question: 'What are toques líquidos and how do they convert to WPM?', answer: 'Toques are keystrokes, and toques líquidos are the net keystrokes after the edital error deduction. One word is about five toques, so 120 toques líquidos a minute is about 24 WPM and 140 is about 28 WPM.' },
+      { question: 'Is TypingWallah affiliated with any Polícia Civil or banca?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official edital, published in the diário oficial or on the banca website.' }
+    ],
+    relatedExams: ['brazil-concurso-administrativo', 'spain-cortes-generales', 'france-greffier-secretariat']
   }
 };
 

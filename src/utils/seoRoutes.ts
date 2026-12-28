@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (55 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (57 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice typing speed benchmarks and error rules for 15 Indian and 40 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 42 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS, Australia APS, Philippines Clerk / BPO, UAE Admin / Document Controller, Malaysia SPA Pembantu Tadbir, South Africa DPSA / OCJ Court Typist and Singapore Public Service Admin / Banking Operations and Ireland Public Service Clerical / HSE Medical & Legal Secretary and New Zealand Public Service Admin / Health Medical Secretary and Saudi Arabia Admin / Data Entry and Bilingual Secretary / Document Controller and Germany IHK Tastschreiben / Büromanagement and Justiz Schreibkraft and France Adjoint Administratif Bureautique and Greffier Secrétariat and Japan Nihongo Wapro Kentei and Bunsho Nyuryoku Speed and Korea Word Processor (워드프로세서) and ITQ Hangul and Indonesia CPNS Agency Admin and Court Transcriber and Italy Concorso Amministrativo and Assemblea Segreteria and Spain Cortes Generales and Auxiliar Administrativo and Brazil Concurso Administrativo and Escrivão de Polícia Civil.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -563,7 +563,11 @@ const EXAM_SEO_ERROR_SUMMARY: Partial<Record<ExamId, string>> = {
   'spain-cortes-generales':
     'BOE 2025 convocatoria: 10-minute transcription at 250 net pulsaciones a minute, each error penalises 5, max 3 percent errors, free Spanish practice scoring (verify your convocatoria in the BOE)',
   'spain-auxiliar-administrativo':
-    'no single national figure, each local or autonomic bases sets its own minimum, 225 pulsaciones a minute (45 WPM) Spanish practice benchmark (verify your exact bases)'
+    'no single national figure, each local or autonomic bases sets its own minimum, 225 pulsaciones a minute (45 WPM) Spanish practice benchmark (verify your exact bases)',
+  'brazil-concurso-administrativo':
+    'no single national typing minimum, each concurso edital sets duration, toques líquidos formula and error cost, 120 toques líquidos a minute (24 WPM) Portuguese practice benchmark (verify your exact edital)',
+  'brazil-escrivao-policia-civil':
+    'edital-set escrivão standards reported from 100 to 140 toques líquidos a minute with 2-3 toques deducted per error, 140 toques líquidos a minute (28 WPM) Portuguese practice benchmark (verify your exact edital)'
 };
 
 export function buildExamSeoDescription(examId: ExamId): string {

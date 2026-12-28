@@ -74,7 +74,9 @@ export type ExamId =
   | 'italy-concorso-amministrativo'
   | 'italy-assemblea-segreteria'
   | 'spain-cortes-generales'
-  | 'spain-auxiliar-administrativo';
+  | 'spain-auxiliar-administrativo'
+  | 'brazil-concurso-administrativo'
+  | 'brazil-escrivao-policia-civil';
 
 export interface ExamInfo {
   id: ExamId;

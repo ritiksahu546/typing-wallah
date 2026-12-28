@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 55 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 57 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -74,7 +74,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'italy-concorso-amministrativo': 'Italy Concorso Amministrativo (Bando-Set Practical): no single national typing threshold, every bando sets duration, battute counting and penalties, most concorsi test practical IT and videoscrittura; practice benchmark 200 battute a minute (40 WPM equivalent, 1 parola about 5 battute) Italian at 95 percent accuracy',
   'italy-assemblea-segreteria': 'Italy Assemblea Segreteria (Bando Evidence): Assemblea Regionale Siciliana 2023 practical copied about 1,340 battute in 5 minutes, two attempts best valid, about 270 battute a minute finish pace, not a national standard; practice benchmark 275 battute a minute (55 WPM equivalent) Italian at 95 percent accuracy',
   'spain-cortes-generales': 'Spain Cortes Generales Administrativo (BOE-A-2025-13262): 10-minute transcription at minimum 250 net pulsaciones a minute (2,500 total), each erroneous pulsación penalises 5 pulsaciones, errors max 3 percent of gross; practice shown as 50 WPM equivalent at 97 percent accuracy',
-  'spain-auxiliar-administrativo': 'Spain Auxiliar Administrativo Local/Autonómico (Bases-Set): no single national figure, local and autonomic bases commonly report 200-280 net pulsaciones a minute, state Auxiliar and Justicia no longer test typing; practice benchmark 225 pulsaciones a minute (45 WPM equivalent) Spanish at 95 percent accuracy'
+  'spain-auxiliar-administrativo': 'Spain Auxiliar Administrativo Local/Autonómico (Bases-Set): no single national figure, local and autonomic bases commonly report 200-280 net pulsaciones a minute, state Auxiliar and Justicia no longer test typing; practice benchmark 225 pulsaciones a minute (45 WPM equivalent) Spanish at 95 percent accuracy',
+  'brazil-concurso-administrativo': 'Brazil Concurso Administrativo (Edital-Set): no single national typing minimum, each edital sets duration, toques líquidos formula and error cost, FGV format about 1,800 characters in 11 minutes marked out of 10; practice benchmark 120 toques líquidos a minute (24 WPM equivalent) Portuguese at 95 percent accuracy',
+  'brazil-escrivao-policia-civil': 'Brazil Escrivão Polícia Civil (Edital-Set): published examples 100-140 toques líquidos a minute with 2-3 toques deducted per error, no single national figure; practice benchmark 140 toques líquidos a minute (28 WPM equivalent) Portuguese at 97 percent accuracy'
 };
 
 export interface DetailedMistakes {
@@ -1362,6 +1364,32 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM (about ${netWpm * 5} battute a minute) at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Italy ${isSegreteria ? 'Assemblea Segreteria' : 'Concorso Amministrativo'} practice benchmark (>= ${reqBattute} battute a minute, >= ${reqAccuracy} percent accuracy). Verify your exact bando; Italy has no single national typing threshold.`
         : `Net speed ${netWpm} WPM (about ${netWpm * 5} battute a minute) at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqBattute} battute a minute at ${reqAccuracy} percent accuracy. Train full 5-minute Italian passages and verify your exact bando.`;
+      break;
+    }
+
+    case 'brazil-concurso-administrativo':
+    case 'brazil-escrivao-policia-civil': {
+      // Brazil counts toques líquidos (net keystrokes),
+      // not words, and has no single national minimum:
+      // each concurso edital sets duration, formula and
+      // error cost. Published examples run 100-140
+      // toques líquidos a minute, deducting 2-3 toques
+      // per error, plus the FGV mark-out-of-ten format.
+      const isEscrivao = examId === 'brazil-escrivao-policia-civil';
+      const reqSpeed = isEscrivao ? 28 : 24;
+      const reqToques = isEscrivao ? 140 : 120;
+      const reqAccuracy = isEscrivao ? 97 : 95;
+      scoringFormulaName = isEscrivao
+        ? 'Brazil Escrivão Polícia Civil (140 Toques Líquidos a Minute Benchmark, 28 WPM Equivalent, 97 Percent Accuracy, 5-Minute Portuguese Copy Practice, Edital-Set Standard)'
+        : 'Brazil Concurso Administrativo (120 Toques Líquidos a Minute Benchmark, 24 WPM Equivalent, 95 Percent Accuracy, 10-Minute Portuguese Copy Practice, No National Minimum)';
+      targetSpeed = reqSpeed;
+      const netWordsBrazil = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsBrazil / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM (about ${netWpm * 5} toques líquidos a minute) at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Brazil ${isEscrivao ? 'Escrivão Polícia Civil' : 'Concurso Administrativo'} practice benchmark (>= ${reqToques} toques líquidos a minute, >= ${reqAccuracy} percent accuracy). Verify your exact edital; Brazil has no single national minimum and published editais deduct 2-3 toques per error.`
+        : `Net speed ${netWpm} WPM (about ${netWpm * 5} toques líquidos a minute) at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqToques} toques líquidos a minute at ${reqAccuracy} percent accuracy. Train full ${isEscrivao ? '5' : '10'}-minute Portuguese passages on an ABNT2 keyboard and verify your exact edital.`;
       break;
     }
 

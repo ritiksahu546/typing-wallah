@@ -3497,5 +3497,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 229,
     "isPro": false
+  },
+  {
+    "id": "brazil-admin-por-01",
+    "title": "A prova de digitação no concurso administrativo",
+    "language": "english",
+    "examId": "brazil-concurso-administrativo",
+    "targetExams": [
+      "brazil-concurso-administrativo"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 381,
+    "isPro": false
+  },
+  {
+    "id": "brazil-admin-por-02",
+    "title": "Protocolo, atendimento ao cidadão e documentos sem erros",
+    "language": "english",
+    "examId": "brazil-concurso-administrativo",
+    "targetExams": [
+      "brazil-concurso-administrativo"
+    ],
+    "category": "Syllabus",
+    "domain": "Office Administration",
+    "wordCount": 330,
+    "isPro": false
+  },
+  {
+    "id": "brazil-admin-por-03",
+    "title": "Dez minutos a cento e vinte toques líquidos",
+    "language": "english",
+    "examId": "brazil-concurso-administrativo",
+    "targetExams": [
+      "brazil-concurso-administrativo"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 363,
+    "isPro": false
+  },
+  {
+    "id": "brazil-escrivao-por-04",
+    "title": "O escrivão de polícia e a prova de digitação",
+    "language": "english",
+    "examId": "brazil-escrivao-policia-civil",
+    "targetExams": [
+      "brazil-escrivao-policia-civil"
+    ],
+    "category": "Syllabus",
+    "domain": "Police Administration",
+    "wordCount": 235,
+    "isPro": false
+  },
+  {
+    "id": "brazil-escrivao-por-05",
+    "title": "Autos, depoimentos e precisão no registro policial",
+    "language": "english",
+    "examId": "brazil-escrivao-policia-civil",
+    "targetExams": [
+      "brazil-escrivao-policia-civil"
+    ],
+    "category": "Syllabus",
+    "domain": "Police Administration",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "brazil-escrivao-por-06",
+    "title": "Cinco minutos a cento e quarenta toques líquidos",
+    "language": "english",
+    "examId": "brazil-escrivao-policia-civil",
+    "targetExams": [
+      "brazil-escrivao-policia-civil"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 219,
+    "isPro": false
   }
 ];

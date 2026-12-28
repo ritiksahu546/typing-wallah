@@ -1015,6 +1015,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'No single national figure; 225 pulsaciones a minute is a practice benchmark, verify your exact bases.',
     qualifyingSource: 'site_standard'
+  },
+  'brazil-concurso-administrativo': {
+    examId: 'brazil-concurso-administrativo',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact concurso edital, published in the diário oficial or on the banca website — verify before applying',
+    sourceReference: 'Brazil has no single national typing minimum; each órgão and banca sets duration, toques líquidos formula and error cost in the edital, published examples include the FGV format of about 1,800 characters in 11 minutes marked out of 10 with 0.05 deducted per divergent character and floors of 100-130 toques líquidos a minute',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact edital.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'No national typing penalty is published; published editais deduct 2-3 toques per error or 0.05 point per divergent character, practice here requires 95 percent accuracy.',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; accents, ç, process numbers and dates count strictly in office records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Practice benchmark 120 toques líquidos a minute, shown as 24 WPM equivalent (1 word is about 5 toques), at 95 percent accuracy over 10 minutes; site standard, not an official cutoff.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'No single national minimum; 120 toques líquidos a minute is a practice benchmark, verify your exact edital.',
+    qualifyingSource: 'site_standard'
+  },
+  'brazil-escrivao-policia-civil': {
+    examId: 'brazil-escrivao-policia-civil',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'Your exact Polícia Civil edital, published in the diário oficial or on the banca website — verify before applying',
+    sourceReference: 'Published escrivão editais include 120 toques líquidos a minute in 5 minutes with 2 toques deducted per error, 700 toques líquidos in 5 minutes reported for PCMG, and about 2,000 characters in 10 minutes with minimum 100 toques líquidos a minute and 3 toques deducted per error (PC-AL Cebraspe example); no single national figure',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; follow the correction and counting rules written in your exact edital.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Published escrivão editais deduct 2-3 toques per error from gross toques; practice here requires 97 percent accuracy alongside the pace benchmark.',
+    halfMistakeRule: 'Practice simulator counts wrong words as mistake words; accents, ç, names, dates and document numbers count strictly in police records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Practice benchmark 140 toques líquidos a minute, shown as 28 WPM equivalent (1 word is about 5 toques), at 97 percent accuracy over 5 minutes; site standard, not an official cutoff.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Edital-set standard, published examples 100-140 toques líquidos a minute; 140 is a practice benchmark, verify your exact edital.',
+    qualifyingSource: 'site_standard'
   }
 };
 

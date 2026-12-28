@@ -762,11 +762,15 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
                       ? '<li>Spanish Official Standard (BOE 2025): 250 net pulsaciones a minute for 10 minutes, each error penalises 5 pulsaciones, max 3 percent errors</li>'
                       : exam.id === 'spain-auxiliar-administrativo'
                         ? '<li>Spanish Practice Benchmark: 225 pulsaciones a minute (45 WPM), no single national figure (each bases sets its own minimum)</li>'
+                      : exam.id === 'brazil-concurso-administrativo'
+                        ? '<li>Portuguese Practice Benchmark: 120 toques líquidos a minute (24 WPM), no single national typing minimum (each edital sets its own formula)</li>'
+                        : exam.id === 'brazil-escrivao-policia-civil'
+                          ? '<li>Portuguese Practice Benchmark: 140 toques líquidos a minute (28 WPM), edital-set escrivão standard, errors deduct 2-3 toques in published examples</li>'
               : `<li>English Qualifying Speed: ${exam.qualifyingEnglishWpm ? `${exam.qualifyingEnglishWpm} WPM` : 'Not Mandatory'}</li>
           <li>Hindi Qualifying Speed: ${exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM (Mangal Unicode)` : 'Not Mandatory'}</li>`}
           <li>Accuracy Requirement: ${escapeHtml(exam.accuracyRequirement)}</li>
           <li>Scoring Method: ${escapeHtml(exam.scoringMethod || (exam.allowedErrorPercent !== undefined ? `Standard 5-char word count (${exam.allowedErrorPercent}% error allowance)` : 'Official NWPM scoring, no separate error limit'))}</li>
-          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? (exam.id.startsWith('japan-') ? 'Japanese IME (romaji or kana input)' : exam.id.startsWith('korea-') ? 'Korean IME (Dubeolsik 두벌식 layout)' : exam.id.startsWith('indonesia-') ? 'Standard QWERTY (Bahasa Indonesia)' : exam.id.startsWith('italy-') ? 'Italian QWERTY (accents and apostrophes)' : exam.id.startsWith('spain-') ? 'Spanish QWERTY (accents and ñ)' : 'Standard English QWERTY') : k).join(', '))}</li>
+          <li>Supported Keyboards: ${escapeHtml(exam.supportedKeyboards.map((k) => k === 'standard' ? (exam.id.startsWith('japan-') ? 'Japanese IME (romaji or kana input)' : exam.id.startsWith('korea-') ? 'Korean IME (Dubeolsik 두벌식 layout)' : exam.id.startsWith('indonesia-') ? 'Standard QWERTY (Bahasa Indonesia)' : exam.id.startsWith('italy-') ? 'Italian QWERTY (accents and apostrophes)' : exam.id.startsWith('spain-') ? 'Spanish QWERTY (accents and ñ)' : exam.id.startsWith('brazil-') ? 'ABNT2 Portuguese (accents and ç)' : 'Standard English QWERTY') : k).join(', '))}</li>
         </ul>
       </section>
       <section>
