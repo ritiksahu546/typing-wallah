@@ -50,7 +50,9 @@ export type ExamId =
   | 'philippines-govt-clerk'
   | 'philippines-bpo'
   | 'uae-admin-document-controller'
-  | 'malaysia-spa-pembantu-tadbir';
+  | 'malaysia-spa-pembantu-tadbir'
+  | 'south-africa-dpsa-admin'
+  | 'south-africa-ocj-court-typist';
 
 export interface ExamInfo {
   id: ExamId;

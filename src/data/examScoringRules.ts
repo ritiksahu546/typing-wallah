@@ -605,6 +605,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'No SPA typing speed at application; JPA transcript 20 WPM, max 4 percent errors; verify your advertisement and syllabus.',
     qualifyingSource: 'site_standard'
+  },
+  'south-africa-dpsa-admin': {
+    examId: 'south-africa-dpsa-admin',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'DPSA vacancy circulars (advert-set requirement, no single national typing exam) — verify your circular',
+    sourceReference: 'No single national test; administration commonly 35-45 WPM where printed, data capturing up to about 55 WPM, some posts ask a supervised typing certificate; practice benchmark here is 40 WPM English at 95 percent accuracy over 5 minutes (Afrikaans/isiZulu planned later)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; each advert sets speed and certificate requirements, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); identity numbers and reference numbers count strictly in real records.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Advert-set speed commonly 35-55 WPM where printed; no single national typing exam; verify your DPSA circular.',
+    qualifyingSource: 'site_standard'
+  },
+  'south-africa-ocj-court-typist': {
+    examId: 'south-africa-ocj-court-typist',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'OCJ Typist adverts in DPSA circulars (Grade 12, 35 WPM printed) — verify your circular',
+    sourceReference: 'OCJ Typist adverts repeatedly print Grade 12 plus typing at 35 WPM for court orders and documents, some posts dictaphone typing; practice benchmark here is 35 WPM English at 95 percent accuracy over 5 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; court documents must match the file exactly, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); names, case numbers and dates count strictly in real court documents.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 35 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'OCJ Typist adverts repeatedly print 35 WPM with Grade 12; verify your DPSA circular.',
+    qualifyingSource: 'site_standard'
   }
 };
 

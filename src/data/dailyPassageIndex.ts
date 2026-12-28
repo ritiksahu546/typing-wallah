@@ -2561,5 +2561,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 222,
     "isPro": false
+  },
+  {
+    "id": "south-africa-dpsa-eng-01",
+    "title": "The Administration Clerk and the Vacancy Circular",
+    "language": "english",
+    "examId": "south-africa-dpsa-admin",
+    "targetExams": [
+      "south-africa-dpsa-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 239,
+    "isPro": false
+  },
+  {
+    "id": "south-africa-dpsa-eng-02",
+    "title": "Data Capturing Without Losing the Record",
+    "language": "english",
+    "examId": "south-africa-dpsa-admin",
+    "targetExams": [
+      "south-africa-dpsa-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Data Capturing",
+    "wordCount": 231,
+    "isPro": false
+  },
+  {
+    "id": "south-africa-dpsa-eng-03",
+    "title": "Five Minutes at Forty Words in Pretoria",
+    "language": "english",
+    "examId": "south-africa-dpsa-admin",
+    "targetExams": [
+      "south-africa-dpsa-admin"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 234,
+    "isPro": false
+  },
+  {
+    "id": "south-africa-ocj-eng-01",
+    "title": "The Court Typist and the Court Order",
+    "language": "english",
+    "examId": "south-africa-ocj-court-typist",
+    "targetExams": [
+      "south-africa-ocj-court-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 202,
+    "isPro": false
+  },
+  {
+    "id": "south-africa-ocj-eng-02",
+    "title": "Dictaphone Typing and Legal Terminology",
+    "language": "english",
+    "examId": "south-africa-ocj-court-typist",
+    "targetExams": [
+      "south-africa-ocj-court-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Administration",
+    "wordCount": 208,
+    "isPro": false
+  },
+  {
+    "id": "south-africa-ocj-eng-03",
+    "title": "Five Minutes at Thirty Five Words",
+    "language": "english",
+    "examId": "south-africa-ocj-court-typist",
+    "targetExams": [
+      "south-africa-ocj-court-typist"
+    ],
+    "category": "Exam Preparation",
+    "domain": "Exam Preparation",
+    "wordCount": 215,
+    "isPro": false
   }
 ];

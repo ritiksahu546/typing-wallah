@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 31 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 33 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -50,7 +50,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'philippines-govt-clerk': 'Philippines Govt Clerk (Agency Hiring): CSC exam itself has no typing module, agencies/LGUs that test clerk and encoder hiring commonly use 30-40 WPM; practice benchmark 35 WPM at 95 percent accuracy',
   'philippines-bpo': 'Philippines BPO (Employer Screen): no single industry standard, voice 30-35 WPM, chat/email 40-50 WPM, data entry 35-50 WPM; practice benchmark 40 WPM at 95 percent accuracy',
   'uae-admin-document-controller': 'UAE Admin / Document Controller (Employer Hiring): no single national typing exam, administration/data entry commonly 35-45 WPM English, typist posts commonly 40-50 WPM, Arabic around 30 WPM where bilingual; practice benchmark 40 WPM English at 95 percent accuracy, Arabic planned later',
-  'malaysia-spa-pembantu-tadbir': 'Malaysia SPA Pembantu Tadbir (SPA + JPA): SPA sets no typing speed to apply, JPA service exam transcript 20 WPM with at most 4 percent errors, notes 30 WPM; practice benchmark 30 WPM Bahasa Melayu + English at 96 percent accuracy'
+  'malaysia-spa-pembantu-tadbir': 'Malaysia SPA Pembantu Tadbir (SPA + JPA): SPA sets no typing speed to apply, JPA service exam transcript 20 WPM with at most 4 percent errors, notes 30 WPM; practice benchmark 30 WPM Bahasa Melayu + English at 96 percent accuracy',
+  'south-africa-dpsa-admin': 'South Africa DPSA Admin Clerk / Data Capturer (Advert-Set): no single national typing exam, administration commonly 35-45 WPM where printed, data capturing up to about 55 WPM, some posts supervised certificate; practice benchmark 40 WPM English at 95 percent accuracy, Afrikaans/isiZulu planned later',
+  'south-africa-ocj-court-typist': 'South Africa OCJ Court Typist (Advert-Printed): Grade 12 plus typing at 35 WPM for court orders and documents, some posts dictaphone typing; practice benchmark 35 WPM English at 95 percent accuracy'
 };
 
 export interface DetailedMistakes {
@@ -1097,6 +1099,31 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the Malaysia SPA clerical practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). SPA sets no typing speed to apply; the JPA transcript asks 20 WPM with at most 4 percent errors, so this margin keeps you safe.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages in both languages and verify your syllabus.`;
+      break;
+    }
+
+    case 'south-africa-dpsa-admin':
+    case 'south-africa-ocj-court-typist': {
+      // South Africa has no single national typing exam. DPSA
+      // circulars set the requirement per advert: administration
+      // commonly 35-45 WPM where printed, data capturing up to
+      // about 55, some posts a supervised certificate. OCJ Typist
+      // adverts repeatedly print Grade 12 plus 35 WPM. Benchmarks
+      // here are site standards; Afrikaans/isiZulu planned later.
+      const isOcj = examId === 'south-africa-ocj-court-typist';
+      const reqSpeed = isOcj ? 35 : 40;
+      const reqAccuracy = 95;
+      scoringFormulaName = isOcj
+        ? 'South Africa OCJ Court Typist (35 WPM Advert-Printed Benchmark, 95 Percent Accuracy, 5-Minute Practice)'
+        : 'South Africa DPSA Admin Clerk / Data Capturer (40 WPM Benchmark, 95 Percent Accuracy, 5-Minute Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsZa = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsZa / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the South Africa ${isOcj ? 'OCJ court typist' : 'DPSA admin / data capturer'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact circular; ${isOcj ? 'OCJ adverts repeatedly print 35 WPM with Grade 12' : 'there is no single national typing exam and some posts ask a supervised certificate, which an online score is not'}.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact circular.`;
       break;
     }
 

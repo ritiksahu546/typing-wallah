@@ -1670,6 +1670,96 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with SPA or JPA?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official advertisement and syllabus.' }
     ],
     relatedExams: ['uae-admin-document-controller', 'philippines-govt-clerk', 'bangladesh-bpsc']
+  },
+  'south-africa-dpsa-admin': {
+    id: 'south-africa-dpsa-admin',
+    name: 'South Africa DPSA Admin Clerk / Data Capturer',
+    fullName: 'South Africa DPSA Administration Clerk / Data Capturer Typing Practice',
+    shortTag: 'South Africa DPSA',
+    slug: 'south-africa-dpsa-admin',
+    conductedBy: 'Department of Public Service and Administration (DPSA) vacancy circulars; each department sets its own advert requirements',
+    category: 'international',
+    state: 'South Africa',
+    posts: ['Administration Clerk', 'Data Capturer', 'Registry Clerk', 'Office Assistant'],
+    typingRequired: true,
+    skillTestType: 'Advert-Set Typing Speed, Commonly 35-55 WPM Where Printed (5-Minute Practice Format)',
+    overview:
+      'Twelfth international country on TypingWallah. Honest pattern first: South Africa has no single national typing examination for administration clerk or data capturer posts. Vacancies appear in the weekly DPSA public service circular and each advert states its own requirements, so one post may print a typing speed, another may test computer literacy during selection, and another may ask for a supervised typing certificate. Where a figure is printed, administration work commonly sits around thirty five to forty five words per minute and data capturing adverts can demand more, up to about fifty five, because volume is the point of the post. An online practice score is preparation only and is not a supervised certificate. Practice here uses a five minute English format against a forty words per minute benchmark with ninety five percent accuracy. Afrikaans and isiZulu practice are planned later; English practice is live now, so no claim is made for those languages yet. Always verify the speed, certificate, reference number, and closing date in the official circular for your exact post.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'Advert-set speed commonly 35-55 WPM where printed (no single national typing exam); practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Administration, Registers and Data Capturing Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.dpsa.gov.za',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; each DPSA advert sets its own requirement',
+      'Administration commonly 35 to 45 WPM where printed; data capturing can demand up to about 55 WPM',
+      'Some posts ask for a supervised typing certificate; an online practice score is not that certificate',
+      'English 5-minute practice at the 40 WPM benchmark is live here; Afrikaans and isiZulu are planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; one wrong identity digit can break a record.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify speed, certificate, reference number, and closing date in your official circular.'
+    ],
+    faqs: [
+      { question: 'What typing speed do South Africa admin clerk and data capturer jobs need?', answer: 'It depends on the advert. There is no single national typing examination; administration posts commonly print around thirty five to forty five words per minute where a figure is stated, and data capturing adverts can demand more. The official circular for the exact post is the authority.' },
+      { question: 'Does this practice give me a typing certificate?', answer: 'No. Some posts ask for a supervised typing certificate, and an online practice score is not that certificate. This page builds the real skill before assessment; obtain any required certificate through the supervised route named in your advert.' },
+      { question: 'Is Afrikaans or isiZulu typing available here?', answer: 'Not yet. English practice is live to build speed and stamina; Afrikaans and isiZulu practice are planned as a later phase, so no claim is made for them here.' },
+      { question: 'Is TypingWallah affiliated with DPSA?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in the official vacancy circular.' }
+    ],
+    relatedExams: ['south-africa-ocj-court-typist', 'malaysia-spa-pembantu-tadbir', 'philippines-govt-clerk']
+  },
+  'south-africa-ocj-court-typist': {
+    id: 'south-africa-ocj-court-typist',
+    name: 'South Africa OCJ Court Typist',
+    fullName: 'South Africa Office of the Chief Justice (OCJ) Typist Typing Practice',
+    shortTag: 'South Africa OCJ',
+    slug: 'south-africa-ocj-court-typist',
+    conductedBy: 'Office of the Chief Justice (OCJ), advertised through DPSA public service vacancy circulars',
+    category: 'international',
+    state: 'South Africa',
+    posts: ['Typist (High Court Divisions)', 'Court Typist', 'Administration Clerk (Court)'],
+    typingRequired: true,
+    skillTestType: 'Advert-Printed 35 WPM Typing, Grade 12, Court Orders and Documents (5-Minute Practice Format)',
+    overview:
+      'Twelfth international country on TypingWallah, second South African profile. Office of the Chief Justice typist adverts repeatedly ask for a Grade Twelve certificate and a typing speed of thirty five words per minute, together with computer literacy in Microsoft Office, knowledge of legal terminology, and an understanding of court procedures and rules. The work is typing court orders, court documents, and reports exactly as directed, and some posts also mention dictaphone typing. Names, case numbers, and dates must match the court file, because parties and officials act on these documents afterwards. Practice here uses a five minute English format against the advert printed thirty five words per minute figure with ninety five percent accuracy, and training a little faster builds a margin for dense legal text. An online practice score is preparation only, not a supervised certificate. Always verify the requirement, reference number, and closing date in the official circular for your exact post.',
+    qualifyingEnglishWpm: 35,
+    durationMinutes: 5,
+    accuracyRequirement: 'OCJ Typist adverts repeatedly print 35 WPM with Grade 12; practice benchmark here is 35 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the advert printed 35 WPM figure)',
+    passageType: 'Court Orders, Legal Documents and Dictaphone Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.dpsa.gov.za',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'OCJ Typist adverts repeatedly print Grade 12 plus typing at 35 words per minute',
+      'Work: court orders, court documents and reports; some posts mention dictaphone typing',
+      'Legal terminology, court procedures, and Microsoft Office literacy are also required',
+      'English 5-minute practice at the 35 WPM figure is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 35 WPM means about 175 clean words.',
+      'Keep accuracy at ninety five percent or better; names and case numbers must match the file.',
+      'Aim for 40 clean WPM in practice so 35 stays safe on dense legal text.',
+      'Verify requirement, reference number, and closing date in your official circular.'
+    ],
+    faqs: [
+      { question: 'What typing speed does the OCJ Typist post require?', answer: 'Recent Office of the Chief Justice adverts repeatedly print thirty five words per minute, together with a Grade Twelve certificate, computer literacy, legal terminology, and knowledge of court procedures. The circular for the exact post is the authority.' },
+      { question: 'What does a court typist actually type?', answer: 'Court orders, court documents, and reports, typed exactly as directed from endorsements on the court file. Some posts also mention dictaphone typing, turning recorded speech into a clean typed record.' },
+      { question: 'Does this practice give me a typing certificate?', answer: 'No. This is independent practice against the advert printed figure. If your advert asks for a supervised certificate, obtain it through the supervised route named there.' },
+      { question: 'Is TypingWallah affiliated with the OCJ or DPSA?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in the official vacancy circular.' }
+    ],
+    relatedExams: ['south-africa-dpsa-admin', 'australia-court-transcription', 'uk-nhs-medical-secretary']
   }
 };
 
