@@ -1,6 +1,18 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import { getFirebaseAuth, getFirebaseDb, withFirestoreTimeout } from '../services/firebase';
+import {
+  isSupabaseConfigured,
+  getValidSupabaseSession,
+  getStoredSupabaseSession,
+  supabaseSignIn,
+  supabaseSignUp,
+  supabaseResetPassword,
+  supabaseSignOut,
+  supabaseUpsertProfile,
+  supabaseHasActivePro,
+  SupabaseSession
+} from '../services/supabase';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
 import { ExamId, UserProfile } from '../types';
@@ -222,12 +234,59 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  // Supabase session -> app profile. Admin stays Firebase-verified only;
+  // Pro comes from the Supabase entitlements table (server-written).
+  const syncSupabaseProfile = async (session: SupabaseSession) => {
+    const shim = {
+      uid: session.user.id,
+      email: session.user.email,
+      displayName: session.user.displayName,
+      photoURL: null,
+      emailVerified: session.user.emailVerified,
+      getIdToken: async () => session.accessToken,
+      getIdTokenResult: async () => ({ claims: {} })
+    } as unknown as User;
+    const isPro = await supabaseHasActivePro(session);
+    const profile: UserProfile = {
+      id: session.user.id,
+      name: session.user.displayName,
+      email: session.user.email,
+      avatarSeed: generateAvatarSeed(session.user.displayName, session.user.email),
+      targetExam: 'cpct',
+      joinedDate: 'Recent',
+      isLoggedIn: true,
+      isPro,
+      proExpiryDate: null
+    };
+    setCurrentUser(shim);
+    setUserProfile(profile);
+    setIsGuest(false);
+    setIsAdmin(false);
+    try {
+      localStorage.setItem('typing_wallah_profile', JSON.stringify(profile));
+    } catch {
+      // ignore
+    }
+    supabaseUpsertProfile(session).catch(() => undefined);
+  };
+
   // Lazily attach Firebase Auth listener after initial mount so Firebase SDK never blocks initial LCP
   useEffect(() => {
     let active = true;
     let unsubscribe: (() => void) | null = null;
 
     const initAuthListener = async () => {
+      // Supabase first (live switch); Firebase listener is the fallback.
+      try {
+        const sbSession = await getValidSupabaseSession();
+        if (sbSession && active) {
+          await syncSupabaseProfile(sbSession);
+          setAuthLoading(false);
+          return;
+        }
+      } catch {
+        // fall through to Firebase / guest
+      }
       try {
         const [authInstance, { onAuthStateChanged }] = await Promise.all([
           getFirebaseAuth(),
@@ -291,6 +350,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Email / Password Login via Firebase Authentication
   const loginWithEmail = async (email: string, pass: string) => {
     const cleanEmail = email.trim().toLowerCase();
+    if (isSupabaseConfigured()) {
+      try {
+        const session = await supabaseSignIn(cleanEmail, pass);
+        await syncSupabaseProfile(session);
+        trackEvent('login', { method: 'email' });
+        return;
+      } catch {
+        // Existing Firebase accounts still work: fall through to Firebase.
+      }
+    }
     const [authInstance, { signInWithEmailAndPassword }] = await Promise.all([
       getFirebaseAuth(),
       import('firebase/auth')
@@ -309,6 +378,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   ) => {
     const cleanEmail = email.trim().toLowerCase();
     const cleanName = displayName.trim() || 'Candidate';
+    if (isSupabaseConfigured()) {
+      const session = await supabaseSignUp(cleanEmail, pass, cleanName);
+      if (!session) {
+        throw new Error('Account ban gaya. Email par aaya confirmation link kholo, phir login karo.');
+      }
+      await syncSupabaseProfile(session);
+      trackEvent('sign_up', { method: 'email', exam_type: targetExam });
+      return;
+    }
     const [authInstance, { createUserWithEmailAndPassword, updateProfile }] = await Promise.all([
       getFirebaseAuth(),
       import('firebase/auth')
@@ -355,6 +433,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Password Reset
   const resetPassword = async (email: string) => {
+    if (isSupabaseConfigured()) {
+      try {
+        await supabaseResetPassword(email);
+        return;
+      } catch {
+        // fall through to Firebase reset
+      }
+    }
     const [authInstance, { sendPasswordResetEmail }] = await Promise.all([
       getFirebaseAuth(),
       import('firebase/auth')
@@ -365,6 +451,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Logout
   const logout = async () => {
     StorageService.clearSubscriptionCache();
+    await supabaseSignOut();
     try {
       const [authInstance, { signOut }] = await Promise.all([
         getFirebaseAuth(),
@@ -412,7 +499,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Update target exam
   const updateTargetExam = async (examId: ExamId) => {
     setUserProfile((prev) => ({ ...prev, targetExam: examId }));
-    if (currentUser) {
+    if (currentUser && getStoredSupabaseSession()?.user.id === currentUser.uid) {
+      try {
+        localStorage.setItem(
+          GUEST_STORAGE_KEY,
+          JSON.stringify({ ...userProfile, targetExam: examId })
+        );
+      } catch {
+        // ignore
+      }
+    } else if (currentUser) {
       try {
         const [db, { doc, setDoc, serverTimestamp }] = await Promise.all([
           getFirebaseDb(),

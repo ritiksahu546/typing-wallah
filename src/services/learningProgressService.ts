@@ -1,5 +1,11 @@
 import { getCachedAuth, getFirebaseDb, withFirestoreTimeout } from './firebase';
 import {
+  getStoredSupabaseSession,
+  supabaseFetchProgress,
+  supabaseUpsertProgress,
+  supabaseInsertResult
+} from './supabase';
+import {
   TouchTypingCourseLesson,
   LessonAttemptResult,
   UserCourseProgress,
@@ -171,7 +177,8 @@ export const LearningProgressService = {
    */
   async getUserCourseProgress(userId?: string): Promise<UserCourseProgress> {
     const currentUser = getCachedAuth()?.currentUser;
-    const uid = currentUser?.uid || userId || 'guest';
+    const sbSession = getStoredSupabaseSession();
+    const uid = currentUser?.uid || sbSession?.user.id || userId || 'guest';
     const localKey = `${STORAGE_KEYS.PROGRESS_PREFIX}${uid}`;
 
     // Read local cache first for instant responsiveness
@@ -183,6 +190,48 @@ export const LearningProgressService = {
       }
     } catch {
       // Ignore JSON parse errors
+    }
+
+    // Supabase progress (live switch): merge remote rows over local cache.
+    // Any failure keeps local/guest progress — practice never blocks.
+    if (!currentUser && sbSession && uid === sbSession.user.id) {
+      try {
+        const rows = await supabaseFetchProgress(sbSession);
+        if (rows.length > 0) {
+          const completed = rows.filter((r) => r.completed).map((r) => r.lessonSlug);
+          const maxCompletedNumber = completed.reduce((max, slug) => {
+            const n = Number(slug.replace('lesson-', ''));
+            return Number.isFinite(n) ? Math.max(max, n) : max;
+          }, 0);
+          const merged = sanitizeCourseProgressPayload(
+            {
+              ...localProgress,
+              userId: uid,
+              completedLessonIds: Array.from(
+                new Set([...(localProgress.completedLessonIds || []), ...completed])
+              ),
+              highestUnlockedLessonNumber: Math.max(
+                localProgress.highestUnlockedLessonNumber || 1,
+                Math.min(maxCompletedNumber + 1, BUILTIN_COURSE_LESSONS.length)
+              ),
+              bestWpm: Math.max(
+                localProgress.bestWpm || 0,
+                ...rows.map((r) => r.bestWpm || 0)
+              )
+            },
+            uid
+          );
+          try {
+            localStorage.setItem(localKey, JSON.stringify(merged));
+          } catch {
+            // ignore
+          }
+          return merged;
+        }
+      } catch {
+        // offline / Supabase unreachable: local cache below
+      }
+      return localProgress;
     }
 
     // If authenticated, merge any offline guest progress into the user's account once and sync with Firestore
@@ -285,7 +334,8 @@ export const LearningProgressService = {
     attemptResult: LessonAttemptResult;
   }> {
     const currentUser = getCachedAuth()?.currentUser;
-    const uid = currentUser?.uid || attempt.userId || 'guest';
+    const sbSession = getStoredSupabaseSession();
+    const uid = currentUser?.uid || sbSession?.user.id || attempt.userId || 'guest';
     const currentProgress = await this.getUserCourseProgress(uid);
 
     const safeGrossWpm = Math.max(0, Math.min(300, Math.round(Number(attempt.grossWpm) || 0)));
@@ -388,6 +438,27 @@ export const LearningProgressService = {
       localStorage.setItem(localKey, JSON.stringify(updatedProgress));
     } catch {
       // ignore
+    }
+
+    // Save to Supabase if signed in there (failure never blocks practice)
+    if (!currentUser && sbSession && uid === sbSession.user.id) {
+      try {
+        const priorAttempts = this.getLessonAttempts(lesson.id, uid).length;
+        await supabaseUpsertProgress(sbSession, lesson.id, {
+          completed: updatedProgress.completedLessonIds.includes(lesson.id),
+          bestWpm: safeNetWpm,
+          bestAccuracy: safeAccuracy,
+          attempts: Math.max(1, priorAttempts)
+        });
+        await supabaseInsertResult(sbSession, {
+          language: 'english',
+          wpm: safeNetWpm,
+          accuracy: safeAccuracy,
+          durationSeconds: safeDuration
+        });
+      } catch {
+        // local progress already saved above
+      }
     }
 
     // Save to Firestore if user is authenticated
