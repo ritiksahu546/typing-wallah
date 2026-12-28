@@ -42,7 +42,9 @@ export type ExamId =
   | 'usa-federal-clerk'
   | 'usa-california'
   | 'sri-lanka-stenographer'
-  | 'canada-federal-secretary';
+  | 'canada-federal-secretary'
+  | 'uk-nhs-medical-secretary'
+  | 'uk-police-call-handler';
 
 export interface ExamInfo {
   id: ExamId;

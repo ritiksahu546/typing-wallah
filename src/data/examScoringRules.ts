@@ -469,6 +469,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Minimum 40 WPM, maximum 5 percent error rate for secretaries; duration/format per GC Jobs poster; bilingual posts may require French.',
     qualifyingSource: 'official'
+  },
+  'uk-nhs-medical-secretary': {
+    examId: 'uk-nhs-medical-secretary',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'NHS Jobs trust person specifications (jobs.nhs.uk) — verify your exact advertisement',
+    sourceReference: 'No single national test; published NHS trust advertisements commonly require 50-60 WPM, often accurate audio typing, some trusts 40 WPM; practice benchmark here is 50 WPM at 95 percent accuracy over 5 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; trusts set speed and format, not centre software, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 50 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Trust-advertised speed commonly 50-60 WPM, often audio typing; no single national test; verify your NHS Jobs advertisement.',
+    qualifyingSource: 'site_standard'
+  },
+  'uk-police-call-handler': {
+    examId: 'uk-police-call-handler',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'UK police force vacancy notices — verify your exact force notice',
+    sourceReference: 'No single national test; published force requirements commonly range 26-35 WPM, sometimes with an accuracy condition; practice benchmark here is 35 WPM at 90 percent accuracy over 5 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; forces set speed and format, not centre software, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); some forces count spelling and punctuation against candidates.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 35 WPM with accuracy >= 90 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Force-published speed commonly 26-35 WPM, sometimes with accuracy condition; no single national test; verify your force notice.',
+    qualifyingSource: 'site_standard'
   }
 };
 

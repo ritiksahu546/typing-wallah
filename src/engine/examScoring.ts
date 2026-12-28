@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 23 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 25 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -42,7 +42,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'usa-federal-clerk': 'USA Federal Clerk (OPM Standard): 40 WPM on a 5-minute sample with three or fewer errors',
   'usa-california': 'USA California (CalHR): minimum 40 WPM on a 5-minute proctored certificate test, honoured four years; practice here is not a certificate',
   'sri-lanka-stenographer': 'Sri Lanka Labour Tribunal Stenographer (Ministry of Justice Notice 2023): English typewriting approx. 600 words in 20 minutes at 30 WPM, 100 marks, 40 percent pass; Sinhala/Tamil approx. 400 words at 20 WPM; shorthand separate',
-  'canada-federal-secretary': 'Canada Federal Secretary (Government of Canada Classification): minimum 40 WPM with maximum 5 percent error rate; duration/format per GC Jobs poster, French may be required for bilingual posts'
+  'canada-federal-secretary': 'Canada Federal Secretary (Government of Canada Classification): minimum 40 WPM with maximum 5 percent error rate; duration/format per GC Jobs poster, French may be required for bilingual posts',
+  'uk-nhs-medical-secretary': 'UK NHS Medical Secretary (Trust Person Specification): commonly 50-60 WPM, often audio typing; no single national test, practice benchmark 50 WPM at 95 percent accuracy',
+  'uk-police-call-handler': 'UK Police Call Handler (Force Selection): published figures commonly 26-35 WPM, sometimes with accuracy condition; no single national test, practice benchmark 35 WPM at 90 percent accuracy'
 };
 
 export interface DetailedMistakes {
@@ -976,6 +978,29 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM reaches the Canada secretary benchmark (>= ${reqSpeed} WPM, error rate ${errorRate.toFixed(1)} percent within 5 percent). Verify your GC Jobs poster; bilingual posts may require French.`
         : `Net speed ${netWpm} WPM with error rate ${errorRate.toFixed(1)} percent is below the Canada secretary benchmark of ${reqSpeed} WPM at maximum 5 percent errors. Train full 5-minute passages and verify your GC Jobs poster.`;
+      break;
+    }
+
+    case 'uk-nhs-medical-secretary':
+    case 'uk-police-call-handler': {
+      // UK has no single national typing exam for either role. NHS trusts
+      // commonly advertise 50-60 WPM for medical secretaries; police
+      // forces publish 26-35 WPM for call handlers. Benchmarks here are
+      // site standards drawn from published advertisements/notices.
+      const isNhs = examId === 'uk-nhs-medical-secretary';
+      const reqSpeed = isNhs ? 50 : 35;
+      const reqAccuracy = isNhs ? 95 : 90;
+      scoringFormulaName = isNhs
+        ? 'UK NHS Medical Secretary (50 WPM Benchmark, 95 Percent Accuracy, 5-Minute Practice)'
+        : 'UK Police Call Handler (35 WPM Benchmark, 90 Percent Accuracy, 5-Minute Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsUk = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsUk / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the ${isNhs ? 'NHS medical secretary' : 'police call handler'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact ${isNhs ? 'NHS Jobs advertisement' : 'force vacancy notice'}; there is no single national test.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact ${isNhs ? 'NHS Jobs advertisement' : 'force vacancy notice'}.`;
       break;
     }
 

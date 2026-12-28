@@ -2171,5 +2171,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 216,
     "isPro": false
+  },
+  {
+    "id": "uk-nhs-eng-01",
+    "title": "The Medical Secretary",
+    "language": "english",
+    "examId": "uk-nhs-medical-secretary",
+    "targetExams": [
+      "uk-nhs-medical-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Healthcare Administration",
+    "wordCount": 276,
+    "isPro": false
+  },
+  {
+    "id": "uk-nhs-eng-02",
+    "title": "Clinic Letters and Patient Records",
+    "language": "english",
+    "examId": "uk-nhs-medical-secretary",
+    "targetExams": [
+      "uk-nhs-medical-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Healthcare Administration",
+    "wordCount": 270,
+    "isPro": false
+  },
+  {
+    "id": "uk-nhs-eng-03",
+    "title": "Five Minutes at Fifty Words",
+    "language": "english",
+    "examId": "uk-nhs-medical-secretary",
+    "targetExams": [
+      "uk-nhs-medical-secretary"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 258,
+    "isPro": false
+  },
+  {
+    "id": "uk-police-eng-01",
+    "title": "The Call Handler",
+    "language": "english",
+    "examId": "uk-police-call-handler",
+    "targetExams": [
+      "uk-police-call-handler"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Safety",
+    "wordCount": 226,
+    "isPro": false
+  },
+  {
+    "id": "uk-police-eng-02",
+    "title": "Incident Logs and Accuracy",
+    "language": "english",
+    "examId": "uk-police-call-handler",
+    "targetExams": [
+      "uk-police-call-handler"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Safety",
+    "wordCount": 225,
+    "isPro": false
+  },
+  {
+    "id": "uk-police-eng-03",
+    "title": "Calm Hands Under Pressure",
+    "language": "english",
+    "examId": "uk-police-call-handler",
+    "targetExams": [
+      "uk-police-call-handler"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 230,
+    "isPro": false
   }
 ];

@@ -1308,5 +1308,95 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with the Government of Canada?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and dates in your official GC Jobs poster.' }
     ],
     relatedExams: ['usa-federal-clerk', 'usa-california', 'sri-lanka-stenographer']
+  },
+  'uk-nhs-medical-secretary': {
+    id: 'uk-nhs-medical-secretary',
+    name: 'UK NHS Medical Secretary',
+    fullName: 'UK NHS Medical Secretary Typing Assessment (Trust Person Specification)',
+    shortTag: 'UK NHS',
+    slug: 'uk-nhs-medical-secretary',
+    conductedBy: 'Individual NHS trusts via NHS Jobs (no single national test)',
+    category: 'international',
+    state: 'United Kingdom',
+    posts: ['Medical Secretary', 'Pathway Coordinator (Medical Secretary)', 'Medical Secretary Team Leader'],
+    typingRequired: true,
+    skillTestType: 'Secretarial / Audio Typing Assessment: Trust-Advertised 50-60 WPM (5-Minute Practice Format)',
+    overview:
+      'Seventh international country on TypingWallah. The United Kingdom has no single national typing exam for medical secretaries: each NHS trust states the required speed in the person specification for the exact post on NHS Jobs. Published advertisements commonly require fifty to sixty words per minute, often with accurate audio typing; some trusts state forty. Practice here uses a five-minute English format against a fifty words per minute benchmark with ninety five percent accuracy; audio typing practice is planned later. Always verify the exact requirement in your own job advertisement before practice.',
+    qualifyingEnglishWpm: 50,
+    durationMinutes: 5,
+    accuracyRequirement: 'Trust-advertised typing speed commonly 50-60 WPM (some trusts 40 WPM), often audio typing; practice benchmark here is 50 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 50 WPM benchmark)',
+    passageType: 'Clinic Letters, Patient Records and Healthcare Administration (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.jobs.nhs.uk',
+    notificationDate: '2026-01-06',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; each NHS trust sets speed and format in its person specification',
+      'Published advertisements commonly require 50-60 words per minute, often accurate audio typing',
+      'Some trusts state 40 words per minute; senior posts may state 60',
+      'English 5-minute copy-typing practice is live here; audio typing is planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 50 WPM means about 250 clean words.',
+      'Keep accuracy at ninety five percent or better; patient records punish small errors.',
+      'Aim for 55 clean WPM in practice so 50 stays safe under assessment pressure.',
+      'Verify speed, audio-typing requirement and format in your own NHS Jobs advertisement; trusts differ.'
+    ],
+    faqs: [
+      { question: 'What typing speed does an NHS medical secretary need?', answer: 'It depends on the trust and the post. Published NHS Jobs advertisements commonly require fifty to sixty words per minute, often with accurate audio typing, while some trusts state forty. The person specification for the exact post is the authority.' },
+      { question: 'Is there one official UK medical secretary typing exam?', answer: 'No. Each NHS trust assesses candidates through its own recruitment process. This page is independent practice against a fifty words per minute benchmark drawn from published advertisements.' },
+      { question: 'Is audio typing available here?', answer: 'Not yet. English copy-typing practice is live; audio typing practice is planned as a later phase. Many advertisements ask for audio typing, so check your own advertisement.' },
+      { question: 'Is TypingWallah affiliated with the NHS?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official NHS Jobs advertisement.' }
+    ],
+    relatedExams: ['uk-police-call-handler', 'canada-federal-secretary', 'usa-federal-clerk']
+  },
+  'uk-police-call-handler': {
+    id: 'uk-police-call-handler',
+    name: 'UK Police Call Handler',
+    fullName: 'UK Police 999/101 Call Handler Typing Assessment (Force Selection)',
+    shortTag: 'UK Police',
+    slug: 'uk-police-call-handler',
+    conductedBy: 'Individual UK police forces (no single national test)',
+    category: 'international',
+    state: 'United Kingdom',
+    posts: ['999/101 Call Handler', 'Contact Handler', 'Force Control Room Operative'],
+    typingRequired: true,
+    skillTestType: 'Control Room Typing Assessment: Force-Published 26-35 WPM (5-Minute Practice Format)',
+    overview:
+      'Seventh international country on TypingWallah. The United Kingdom has no single national typing exam for police call handlers: each force sets its own figure and assessment. Published force requirements commonly range from twenty six to thirty five words per minute, sometimes with a stated accuracy condition, and spelling and punctuation may count against the candidate. Practice here uses a five-minute English format against the top common benchmark of thirty five words per minute with ninety percent accuracy, so training here covers forces that publish a lower figure. Always verify the exact requirement in your own force vacancy notice before practice.',
+    qualifyingEnglishWpm: 35,
+    durationMinutes: 5,
+    accuracyRequirement: 'Force-published typing speed commonly 26-35 WPM, sometimes with an accuracy condition; practice benchmark here is 35 WPM at 90 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 90 percent (practice evaluation against the 35 WPM benchmark)',
+    passageType: 'Incident Logs, Control Room Records and Public Safety (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.police.uk',
+    notificationDate: '2026-10-03',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; each police force sets speed, accuracy and format',
+      'Published force requirements commonly range from 26 to 35 words per minute',
+      'Some forces add an accuracy condition; spelling and punctuation may count against you',
+      'English 5-minute practice at the 35 WPM top benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 35 WPM means about 175 clean words.',
+      'Keep accuracy at ninety percent or better; incident logs punish small errors.',
+      'Aim for 40 clean WPM in practice so 35 stays safe under assessment pressure.',
+      'Verify speed, accuracy condition and format in your own force vacancy notice; forces differ.'
+    ],
+    faqs: [
+      { question: 'What typing speed does a UK police call handler need?', answer: 'It depends on the force. Published requirements commonly range from twenty six to thirty five words per minute, sometimes with a stated accuracy condition. The vacancy notice for the exact force is the authority.' },
+      { question: 'Is there one official UK call handler typing exam?', answer: 'No. Each force assesses candidates through its own selection process, which may also include simulations, data entry, or audio typing. This page is independent practice against the top common benchmark of thirty five words per minute.' },
+      { question: 'Why practise at 35 WPM if my force asks for less?', answer: 'Training above the published figure builds a safety margin for assessment pressure, and it also covers forces that publish the higher figure if you apply elsewhere.' },
+      { question: 'Is TypingWallah affiliated with any police force?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official force vacancy notice.' }
+    ],
+    relatedExams: ['uk-nhs-medical-secretary', 'canada-federal-secretary', 'usa-federal-clerk']
   }
 };

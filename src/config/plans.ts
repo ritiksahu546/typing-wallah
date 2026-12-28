@@ -50,7 +50,7 @@ export const FREE_PLAN: PlanDefinition = {
   features: [
     'English & Hindi (InScript + Remington GAIL) Tests',
     '1, 3, 5, 10, and 15-Minute Timed Practice',
-    'All 23 Government Exam Simulators',
+    'All 25 Government Exam Simulators',
     '92-Lesson Progressive Touch Typing Course',
     'WPM, Accuracy & Cloud Progress Tracking'
   ],
