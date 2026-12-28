@@ -215,7 +215,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
             onClick={(e) => handleNavClick(e, 'exams')}
             className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors"
           >
-            All 25 Exam Patterns
+            All 27 Exam Patterns
           </a>
         </div>
       </section>

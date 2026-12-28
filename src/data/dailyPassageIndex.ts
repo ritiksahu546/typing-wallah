@@ -2249,5 +2249,83 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 230,
     "isPro": false
+  },
+  {
+    "id": "australia-aps-eng-01",
+    "title": "The APS Administration Officer",
+    "language": "english",
+    "examId": "australia-aps-admin",
+    "targetExams": [
+      "australia-aps-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 267,
+    "isPro": false
+  },
+  {
+    "id": "australia-aps-eng-02",
+    "title": "Records, Email and Accuracy",
+    "language": "english",
+    "examId": "australia-aps-admin",
+    "targetExams": [
+      "australia-aps-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Public Administration",
+    "wordCount": 270,
+    "isPro": false
+  },
+  {
+    "id": "australia-aps-eng-03",
+    "title": "Five Minutes at Forty Words",
+    "language": "english",
+    "examId": "australia-aps-admin",
+    "targetExams": [
+      "australia-aps-admin"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 260,
+    "isPro": false
+  },
+  {
+    "id": "australia-court-eng-01",
+    "title": "The Court Transcription Officer",
+    "language": "english",
+    "examId": "australia-court-transcription",
+    "targetExams": [
+      "australia-court-transcription"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Reporting",
+    "wordCount": 377,
+    "isPro": false
+  },
+  {
+    "id": "australia-court-eng-02",
+    "title": "Verbatim Records and Speaker Labels",
+    "language": "english",
+    "examId": "australia-court-transcription",
+    "targetExams": [
+      "australia-court-transcription"
+    ],
+    "category": "Syllabus",
+    "domain": "Court Reporting",
+    "wordCount": 370,
+    "isPro": false
+  },
+  {
+    "id": "australia-court-eng-03",
+    "title": "Seventy Words, Ninety Eight Percent",
+    "language": "english",
+    "examId": "australia-court-transcription",
+    "targetExams": [
+      "australia-court-transcription"
+    ],
+    "category": "Syllabus",
+    "domain": "Exam Preparation",
+    "wordCount": 354,
+    "isPro": false
   }
 ];

@@ -44,7 +44,9 @@ export type ExamId =
   | 'sri-lanka-stenographer'
   | 'canada-federal-secretary'
   | 'uk-nhs-medical-secretary'
-  | 'uk-police-call-handler';
+  | 'uk-police-call-handler'
+  | 'australia-aps-admin'
+  | 'australia-court-transcription';
 
 export interface ExamInfo {
   id: ExamId;

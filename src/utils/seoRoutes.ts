@@ -303,9 +303,9 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/exams',
     page: 'exams',
-    title: `Government Exam Typing Tests (25 Exam Simulators) | ${TITLE_BRAND}`,
+    title: `Government Exam Typing Tests (27 Exam Simulators) | ${TITLE_BRAND}`,
     description:
-      'Practice official typing speed cutoffs and error rules for 15 Indian and 7 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC and USA Federal Clerk / California and Sri Lanka Stenographer.',
+      'Practice typing speed benchmarks and error rules for 15 Indian and 12 international government exam profiles including MP CPCT, SSC CHSL, Nepal Lok Sewa, Pakistan FPSC/PPSC, Bangladesh BPSC, USA Federal Clerk, Canada, UK NHS and Australia APS / Court Transcription.',
     h1: 'Government Typing Exam Simulators',
     summary: 'Explore official speed requirements, error rules, and dedicated mock test simulators for every major Indian clerical typing exam.',
     changefreq: 'weekly',
@@ -513,6 +513,10 @@ export function buildExamSeoDescription(examId: ExamId): string {
               ? 'trust-advertised 50-60 WPM benchmark, free practice scoring (no single national test)'
               : exam.id === 'uk-police-call-handler'
                 ? 'force-published 26-35 WPM benchmark, free practice scoring (no single national test)'
+                : exam.id === 'australia-aps-admin'
+                  ? 'agency-advertised 40-60 WPM benchmark, free practice scoring (no single national test)'
+                  : exam.id === 'australia-court-transcription'
+                    ? 'employer-published 50-80 WPM benchmark at 98 percent accuracy, free practice scoring (no single national test)'
         : exam.allowedErrorPercent !== undefined
           ? `${exam.allowedErrorPercent}% error limit, and official scoring`
           : 'exam-pattern scoring and free practice';

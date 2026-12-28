@@ -16,7 +16,7 @@ export function splitGraphemes(text: string): string[] {
 }
 
 /**
- * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 25 Exams):
+ * Official & Site Standard Scoring Formulas Documented per Exam Mode (All 27 Exams):
  */
 export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   general: 'Site Standard Net WPM: Gross WPM = (Chars/5)/Min, Net WPM = Gross WPM - (Mistake Words/Min)',
@@ -44,7 +44,9 @@ export const EXAM_SCORING_DOCUMENTATION: Record<string, string> = {
   'sri-lanka-stenographer': 'Sri Lanka Labour Tribunal Stenographer (Ministry of Justice Notice 2023): English typewriting approx. 600 words in 20 minutes at 30 WPM, 100 marks, 40 percent pass; Sinhala/Tamil approx. 400 words at 20 WPM; shorthand separate',
   'canada-federal-secretary': 'Canada Federal Secretary (Government of Canada Classification): minimum 40 WPM with maximum 5 percent error rate; duration/format per GC Jobs poster, French may be required for bilingual posts',
   'uk-nhs-medical-secretary': 'UK NHS Medical Secretary (Trust Person Specification): commonly 50-60 WPM, often audio typing; no single national test, practice benchmark 50 WPM at 95 percent accuracy',
-  'uk-police-call-handler': 'UK Police Call Handler (Force Selection): published figures commonly 26-35 WPM, sometimes with accuracy condition; no single national test, practice benchmark 35 WPM at 90 percent accuracy'
+  'uk-police-call-handler': 'UK Police Call Handler (Force Selection): published figures commonly 26-35 WPM, sometimes with accuracy condition; no single national test, practice benchmark 35 WPM at 90 percent accuracy',
+  'australia-aps-admin': 'Australia APS Admin (Agency Selection): most APS roles do not test typing, admin roles that do commonly expect 40-60 WPM in the APSJobs job pack; no single national test, practice benchmark 40 WPM at 95 percent accuracy',
+  'australia-court-transcription': 'Australia Court Transcription (Court/Contractor Selection): SA Audio Reporter 70-80 WPM at 98 percent accuracy, NSW Sound Reporter minimum 50 WPM, contractors commonly 75 WPM; no single national test, practice benchmark 70 WPM at 98 percent accuracy'
 };
 
 export interface DetailedMistakes {
@@ -1001,6 +1003,31 @@ export function calculateExamScore(
       qualificationReason = isQualified
         ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the ${isNhs ? 'NHS medical secretary' : 'police call handler'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact ${isNhs ? 'NHS Jobs advertisement' : 'force vacancy notice'}; there is no single national test.`
         : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact ${isNhs ? 'NHS Jobs advertisement' : 'force vacancy notice'}.`;
+      break;
+    }
+
+    case 'australia-aps-admin':
+    case 'australia-court-transcription': {
+      // Australia has no single national typing exam for either role.
+      // Most APS roles do not test typing; admin roles that do commonly
+      // expect 40-60 WPM in the APSJobs job pack. Court transcription
+      // employers publish 50-80 WPM (SA Audio Reporter 70-80 WPM at
+      // 98 percent accuracy). Benchmarks here are site standards drawn
+      // from published position descriptions.
+      const isAps = examId === 'australia-aps-admin';
+      const reqSpeed = isAps ? 40 : 70;
+      const reqAccuracy = isAps ? 95 : 98;
+      scoringFormulaName = isAps
+        ? 'Australia APS Admin (40 WPM Benchmark, 95 Percent Accuracy, 5-Minute Practice)'
+        : 'Australia Court Transcription (70 WPM Benchmark, 98 Percent Accuracy, 5-Minute Practice)';
+      targetSpeed = reqSpeed;
+      const netWordsAu = Math.max(0, grossWords - effectiveMistakeWords);
+      netWpm = canScoreSpeed ? Math.max(0, Math.round(netWordsAu / safeElapsedMinutes)) : 0;
+      const accuracyPercent = Math.max(0, 100 - mistakePercentage);
+      isQualified = netWpm >= reqSpeed && accuracyPercent >= reqAccuracy;
+      qualificationReason = isQualified
+        ? `Practice benchmark met! Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy reaches the ${isAps ? 'APS administration' : 'court transcription'} practice benchmark (>= ${reqSpeed} WPM, >= ${reqAccuracy} percent accuracy). Verify your exact ${isAps ? 'APSJobs job information pack' : 'position description'}; there is no single national test.`
+        : `Net speed ${netWpm} WPM at ${accuracyPercent.toFixed(1)} percent accuracy is below the practice benchmark of ${reqSpeed} WPM at ${reqAccuracy} percent accuracy. Train full 5-minute passages and verify your exact ${isAps ? 'APSJobs job information pack' : 'position description'}.`;
       break;
     }
 

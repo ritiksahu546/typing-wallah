@@ -503,6 +503,40 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     netWpmSource: 'site_standard',
     qualifyingSummary: 'Force-published speed commonly 26-35 WPM, sometimes with accuracy condition; no single national test; verify your force notice.',
     qualifyingSource: 'site_standard'
+  },
+  'australia-aps-admin': {
+    examId: 'australia-aps-admin',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'APSJobs job information packs (apsjobs.gov.au) — verify your exact role',
+    sourceReference: 'No single national test; most APS roles do not test typing, administrative roles that do commonly expect 40-60 WPM stated in the job pack; practice benchmark here is 40 WPM at 95 percent accuracy over 5 minutes',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; agencies set speed and format, not centre software, so train with high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation).',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard).',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 40 WPM with accuracy >= 95 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Agency-advertised speed commonly 40-60 WPM where tested; most APS roles do not test typing; verify your APSJobs job pack.',
+    qualifyingSource: 'site_standard'
+  },
+  'australia-court-transcription': {
+    examId: 'australia-court-transcription',
+    overallRuleSource: 'site_standard',
+    overallSourceLabel: 'State court position descriptions (e.g. iworkfor.sa.gov.au) — verify your exact role',
+    sourceReference: 'No single national test; South Australia Audio Reporter specification 70-80 WPM at 98 percent accuracy, NSW Sound Reporter minimum 50 WPM, contractors commonly 75 WPM; practice benchmark here is 70 WPM at 98 percent accuracy over 5 minutes copy typing (real work is audio based)',
+    backspaceAllowed: true,
+    backspaceSummary: 'Allowed in practice here; employers set speed, accuracy and audio format, so train with very high accuracy.',
+    backspaceSource: 'site_standard',
+    usesKdph: false,
+    fullMistakeRule: 'Wrong, omitted or extra words count as mistake words deducted from gross words (practice evaluation); in real transcripts a dropped word can reverse evidence.',
+    halfMistakeRule: 'Capitalisation and punctuation slips count as half mistakes in this simulator (site standard); court style guides count punctuation strictly.',
+    mistakeRuleSource: 'site_standard',
+    netWpmFormula: 'Net WPM = (Gross Words - Mistake Words) / Minutes; practice benchmark >= 70 WPM with accuracy >= 98 percent over 5 minutes.',
+    netWpmSource: 'site_standard',
+    qualifyingSummary: 'Employer-published speed 50-80 WPM with very high accuracy; no single national test; verify your position description.',
+    qualifyingSource: 'site_standard'
   }
 };
 

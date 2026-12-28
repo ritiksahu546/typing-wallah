@@ -1398,5 +1398,95 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       { question: 'Is TypingWallah affiliated with any police force?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official force vacancy notice.' }
     ],
     relatedExams: ['uk-nhs-medical-secretary', 'canada-federal-secretary', 'usa-federal-clerk']
+  },
+  'australia-aps-admin': {
+    id: 'australia-aps-admin',
+    name: 'Australia APS Admin',
+    fullName: 'Australia APS Administration Officer Typing Assessment (Agency Selection)',
+    shortTag: 'Australia APS',
+    slug: 'australia-aps-admin',
+    conductedBy: 'Individual Australian Government agencies via APSJobs (no single national test)',
+    category: 'international',
+    state: 'Australia',
+    posts: ['Administration Officer', 'Executive Assistant', 'APS 3-4 Administrative Officer'],
+    typingRequired: true,
+    skillTestType: 'Administrative Typing Assessment: Agency-Advertised 40-60 WPM Where Tested (5-Minute Practice Format)',
+    overview:
+      'Eighth international country on TypingWallah. Australia has no single national typing exam for public service administration: most Australian Public Service roles do not test typing at all, and selection usually turns on capabilities and a statement of claims. Where an agency does test typing for administrative or executive assistant roles, published expectations commonly fall between forty and sixty words per minute, and the exact figure is stated in the job information pack on APSJobs. Practice here uses a five-minute English format against a forty words per minute benchmark with ninety five percent accuracy. Always verify the exact requirement in your own job information pack before practice.',
+    qualifyingEnglishWpm: 40,
+    durationMinutes: 5,
+    accuracyRequirement: 'Agency-advertised typing speed commonly 40-60 WPM where tested (most APS roles do not test typing); practice benchmark here is 40 WPM at 95 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 95 percent (practice evaluation against the 40 WPM benchmark)',
+    passageType: 'Briefs, Minutes, Records and Government Correspondence (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.apsjobs.gov.au',
+    notificationDate: '2026-12-28',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; most APS roles do not test typing',
+      'Where tested, administrative roles commonly expect 40 to 60 words per minute',
+      'The exact figure and format are stated in the APSJobs job information pack',
+      'English 5-minute practice at the 40 WPM benchmark is live here'
+    ],
+    instructions: [
+      'Practise the full five minutes; 40 WPM means about 200 clean words.',
+      'Keep accuracy at ninety five percent or better; briefs and records punish small errors.',
+      'Aim for 45 clean WPM in practice so 40 stays safe under assessment pressure.',
+      'Verify whether typing is tested at all in your own APSJobs job information pack; agencies differ.'
+    ],
+    faqs: [
+      { question: 'Do APS jobs require a typing test?', answer: 'Most do not. Selection usually focuses on capabilities and a statement of claims. Some administrative, executive assistant, and transcription roles include a typing assessment, and the job information pack on APSJobs says so when it applies.' },
+      { question: 'What typing speed do APS administration roles need?', answer: 'Where typing is tested, published expectations commonly fall between forty and sixty words per minute. The job information pack for the exact role is the authority.' },
+      { question: 'Is there one official Australia APS typing exam?', answer: 'No. Each agency assesses candidates through its own recruitment process. This page is independent practice against a forty words per minute benchmark drawn from published expectations.' },
+      { question: 'Is TypingWallah affiliated with the Australian Public Service?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official APSJobs job information pack.' }
+    ],
+    relatedExams: ['australia-court-transcription', 'uk-nhs-medical-secretary', 'canada-federal-secretary']
+  },
+  'australia-court-transcription': {
+    id: 'australia-court-transcription',
+    name: 'Australia Court Transcription',
+    fullName: 'Australia Court Transcription Officer / Audio Reporter Typing Assessment',
+    shortTag: 'Australia Court',
+    slug: 'australia-court-transcription',
+    conductedBy: 'State courts, tribunals and transcription contractors (no single national test)',
+    category: 'international',
+    state: 'Australia',
+    posts: ['Court Transcription Officer', 'Audio Reporter', 'Sound Reporter'],
+    typingRequired: true,
+    skillTestType: 'Audio Transcription Assessment: Published 50-80 WPM by Employer (5-Minute Copy Practice Format)',
+    overview:
+      'Eighth international country on TypingWallah. Australia has no single national typing exam for court transcription: each court, tribunal, and contractor sets its own figure. A South Australian Courts Administration Authority Audio Reporter specification asks for seventy to eighty words per minute at ninety eight percent accuracy, a New South Wales Sound Reporter notice asks for a minimum of fifty, and transcription contractors commonly advertise seventy five. The real work is audio based; practice here uses a five-minute English copy format against a seventy words per minute benchmark with ninety eight percent accuracy to build keyboard speed and stamina, and audio typing practice is planned later. Always verify the exact requirement in your own position description before practice.',
+    qualifyingEnglishWpm: 70,
+    durationMinutes: 5,
+    accuracyRequirement: 'Employer-published typing speed 50-80 WPM (South Australia Audio Reporter 70-80 WPM at 98 percent accuracy); practice benchmark here is 70 WPM at 98 percent accuracy',
+    supportedKeyboards: ['standard'],
+    scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, with accuracy at or above 98 percent (practice evaluation against the 70 WPM benchmark)',
+    passageType: 'Verbatim Transcripts, Speaker Labels and Legal Records (original practice passages)',
+    freeOrPro: 'free',
+    officialSource: 'https://www.iworkfor.sa.gov.au',
+    notificationDate: '2023-08-01',
+    lastVerified: '2026-12-28',
+    status: 'Active',
+    patternSummary: [
+      'No single national typing exam; each court, tribunal and contractor sets speed and accuracy',
+      'South Australia Audio Reporter specification: 70 to 80 words per minute at 98 percent accuracy',
+      'New South Wales Sound Reporter notice: minimum 50 words per minute; contractors commonly 75',
+      'English 5-minute copy practice at the 70 WPM benchmark is live here; audio practice planned later'
+    ],
+    instructions: [
+      'Practise the full five minutes; 70 WPM means about 350 clean words.',
+      'Keep accuracy at ninety eight percent or better; a dropped negative word can reverse evidence.',
+      'Aim for 75 clean WPM in practice so 70 stays safe under assessment pressure.',
+      'Verify speed, accuracy and audio format in your own position description; employers differ.'
+    ],
+    faqs: [
+      { question: 'What typing speed does an Australian court transcription officer need?', answer: 'It depends on the employer. A South Australian Audio Reporter specification asks for seventy to eighty words per minute at ninety eight percent accuracy, a New South Wales Sound Reporter notice asks for a minimum of fifty, and contractors commonly advertise seventy five. The position description for the exact role is the authority.' },
+      { question: 'Is there one official Australia court transcription typing exam?', answer: 'No. Each court, tribunal, and contractor assesses candidates through its own recruitment process, usually with an audio transcription exercise. This page is independent copy-typing practice against a seventy words per minute benchmark.' },
+      { question: 'Is audio typing available here?', answer: 'Not yet. English copy-typing practice is live to build speed and stamina; audio typing practice is planned as a later phase. Real transcription work is audio based, so check your own position description.' },
+      { question: 'Is TypingWallah affiliated with any Australian court?', answer: 'No. TypingWallah is an independent free practice simulator. Always verify rules and requirements in your official position description.' }
+    ],
+    relatedExams: ['australia-aps-admin', 'uk-police-call-handler', 'sri-lanka-stenographer']
   }
 };
