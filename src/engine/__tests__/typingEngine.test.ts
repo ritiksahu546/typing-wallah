@@ -84,7 +84,7 @@ import {
 import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
-import { GLOBAL_COUNTRIES, examsForCountry } from '../../data/globalCountries';
+import { GLOBAL_COUNTRIES, examsForCountry, matchesCountrySearch } from '../../data/globalCountries';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
 import {
@@ -4864,7 +4864,29 @@ async function runTypingEngineTests() {
     console.log('Test 76 passed: India depth batch 3 +53 original free passages (BSSC 18, DSSSB 18, Supreme Court 17 English), 400 total target complete, Hindi/English mix, no garble, additive only');
   }
 
-  console.log('\nAll 76 automated test suites passed successfully!');
+  {
+    // 77. Country search false positive: "USA" must not match
+    // Malaysia (its exam full name contains "Setiausaha", which
+    // contains the substring "usa"). Word-start matching only.
+    const allExamsList = Object.values(EXAMS_DATA);
+    const searchNames = (q: string) =>
+      GLOBAL_COUNTRIES.filter((country) =>
+        matchesCountrySearch(country, examsForCountry(country, allExamsList), q)
+      ).map((country) => country.name);
+    assert.deepEqual(searchNames('USA'), ['USA'], 'Searching USA must show only USA, not Malaysia');
+    assert.deepEqual(searchNames('usa'), ['USA'], 'Searching usa (lowercase) must show only USA');
+    assert.deepEqual(searchNames('United States'), ['USA'], 'Searching United States must find USA');
+    assert.deepEqual(searchNames('Malaysia'), ['Malaysia'], 'Searching Malaysia must show only Malaysia');
+    assert.deepEqual(searchNames('Setiausaha'), ['Malaysia'], 'Searching Setiausaha must still find Malaysia');
+    assert.deepEqual(searchNames('Nepal'), ['Nepal'], 'Searching Nepal must show only Nepal');
+    assert.deepEqual(searchNames('FPSC'), ['Pakistan'], 'Searching FPSC must find Pakistan');
+    assert.ok(searchNames('federal clerk').includes('USA'), 'Multi-word exam search must find USA');
+    assert.ok(!searchNames('federal clerk').includes('Malaysia'), 'Multi-word exam search must not false-match Malaysia');
+    assert.deepEqual(searchNames(''), GLOBAL_COUNTRIES.map((c) => c.name), 'Empty search must show all 30 countries');
+    console.log('Test 77 passed: country search word-start matching — USA shows only USA (Malaysia/Setiausaha false positive fixed), aliases and exam search intact');
+  }
+
+  console.log('\nAll 77 automated test suites passed successfully!');
 
 
 }

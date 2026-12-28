@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
-import { GLOBAL_COUNTRIES, examsForCountry } from '../data/globalCountries';
+import { GLOBAL_COUNTRIES, examsForCountry, matchesCountrySearch } from '../data/globalCountries';
 import { TOTAL_BUILTIN_PASSAGES } from '../data/homeSummary';
 import { getPathForRoute } from '../utils/seo';
 import { ArrowRight, Clock, Globe, Play, Search } from 'lucide-react';
@@ -45,15 +45,9 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
   );
 
   const visibleCountries = useMemo(() => {
-    const q = countrySearch.trim().toLowerCase();
-    if (!q) return countriesWithExams;
-    return countriesWithExams.filter(
-      ({ country, exams }) =>
-        country.name.toLowerCase().includes(q) ||
-        exams.some(
-          (exam) =>
-            exam.name.toLowerCase().includes(q) || exam.fullName.toLowerCase().includes(q)
-        )
+    if (!countrySearch.trim()) return countriesWithExams;
+    return countriesWithExams.filter(({ country, exams }) =>
+      matchesCountrySearch(country, exams, countrySearch)
     );
   }, [countriesWithExams, countrySearch]);
 

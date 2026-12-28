@@ -50,3 +50,41 @@ export function examsForCountry(country: GlobalCountry, exams: ExamInfo[]): Exam
     (exam) => exam.category === 'international' && exam.state.endsWith(country.stateMatch)
   );
 }
+
+function searchWords(text: string): string[] {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+/**
+ * Country/exam search for the homepage grid.
+ *
+ * Every query word must be the start of a word in the country name, its
+ * stateMatch alias (e.g. "United States" for USA) or an exam name.
+ * Plain substring matching is wrong here: searching "USA" also matched
+ * Malaysia because its exam full name contains "Setiausaha"
+ * (Setia-usa-ha). Word-start matching keeps partial searches working
+ * ("nep", "fpsc", "federal clerk") without those false positives.
+ */
+export function matchesCountrySearch(
+  country: GlobalCountry,
+  exams: ExamInfo[],
+  query: string
+): boolean {
+  const queryWords = searchWords(query);
+  if (queryWords.length === 0) return true;
+  const words = [
+    ...searchWords(country.name),
+    ...searchWords(country.stateMatch),
+    ...exams.flatMap((exam) => [
+      ...searchWords(exam.name),
+      ...searchWords(exam.fullName),
+      ...searchWords(exam.shortTag)
+    ])
+  ];
+  return queryWords.every((q) => words.some((word) => word.startsWith(q)));
+}
