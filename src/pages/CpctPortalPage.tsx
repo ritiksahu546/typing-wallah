@@ -9,6 +9,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
 import { getPathForRoute } from '../utils/seo';
 import { getCpctScaledScorePercent, CPCT_QUALIFYING_NWPM } from '../engine/examScoring';
+import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
+import { getDailyFreePassage, getTodayDateString } from '../utils/dailyChallenge';
 import {
   Keyboard,
   Clock,
@@ -26,7 +28,7 @@ import {
 } from 'lucide-react';
 
 interface CpctPortalPageProps {
-  onStartTest: (examId: ExamId, lang: 'english' | 'hindi', duration: number, layout?: HindiKeyboardLayout) => void;
+  onStartTest: (examId: ExamId, lang: 'english' | 'hindi', duration: number, layout?: HindiKeyboardLayout, passageId?: string) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
@@ -57,6 +59,11 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
   const [calcWordsTyped, setCalcWordsTyped] = useState<number>(360);
   const [calcMistakes, setCalcMistakes] = useState<number>(12);
   const [calcDurationMin, setCalcDurationMin] = useState<number>(15);
+
+  // Aaj ka free CPCT passage (roz date ke hisaab se badalta hai, free pool se)
+  const todayStr = getTodayDateString();
+  const dailyHindiPassage = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'hindi', todayStr, 'cpct');
+  const dailyEnglishPassage = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'english', todayStr, 'cpct');
 
   const cpctInfo = EXAMS_DATA['cpct'];
   const cpctPassages = PASSAGES_DATA.filter(
@@ -176,6 +183,89 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
           </button>
         </div>
       </div>
+
+      {/* CPCT Exact Mode + Aaj Ka Free Passage */}
+      <section
+        id="cpct-exact-mode"
+        className="bg-slate-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-500/40 space-y-5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1">
+            <p className="text-[11px] font-black uppercase tracking-wider text-amber-400">
+              CPCT Exact Mode · Bilkul Exam Jaisa
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+              15-Minute Official CPCT Mock — Aaj Ke Free Passage Ke Saath
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+              Wahi rules jo asli CPCT me hote hain: poora passage ya time khatm hone par hi submit,
+              beech me layout change nahi, aur result official NWPM + scaled score me.
+              Roz ek naya free passage — bina login, bina paise.
+            </p>
+          </div>
+          <span className="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-bold whitespace-nowrap">
+            Free · No Login
+          </span>
+        </div>
+
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          {[
+            '15 minute fixed timer (Hindi + English alag-alag)',
+            'Hindi Mangal 20 NWPM · English 30 NWPM qualify',
+            'Early submit band — poora passage ya timeout par hi final',
+            'Layout running test me lock · Backspace allowed',
+            'NWPM = sahi shabd / laga samay (MAP_IT formula)',
+            'Scaled score 50%-100% bracket, accuracy cutoff nahi',
+            'Galti par aadha number nahi — shabd sahi ya galat',
+            'Result card WhatsApp par share kar sakte ho'
+          ].map((rule) => (
+            <li key={rule} className="flex items-start gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <span className="text-slate-200 leading-relaxed">{rule}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-white/5 border border-amber-500/30 rounded-2xl p-5 space-y-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              Aaj Ka Free Hindi Passage
+            </p>
+            <h3 className="font-bold text-base leading-snug">{dailyHindiPassage?.title}</h3>
+            <p className="text-xs text-slate-400">
+              {dailyHindiPassage?.wordCount} words · {dailyHindiPassage?.category} · Mangal Unicode · Target 20 NWPM
+            </p>
+            <button
+              id="cpct-exact-hindi-btn"
+              type="button"
+              onClick={() => onStartTest('cpct', 'hindi', 900, hindiLayout, dailyHindiPassage?.id)}
+              className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md transition-colors flex items-center justify-center gap-2"
+            >
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+              <span>Hindi Exact Mode Shuru Karo (15 Min)</span>
+            </button>
+          </div>
+
+          <div className="bg-white/5 border border-blue-500/30 rounded-2xl p-5 space-y-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+              Aaj Ka Free English Passage
+            </p>
+            <h3 className="font-bold text-base leading-snug">{dailyEnglishPassage?.title}</h3>
+            <p className="text-xs text-slate-400">
+              {dailyEnglishPassage?.wordCount} words · {dailyEnglishPassage?.category} · QWERTY · Target 30 NWPM
+            </p>
+            <button
+              id="cpct-exact-english-btn"
+              type="button"
+              onClick={() => onStartTest('cpct', 'english', 900, undefined, dailyEnglishPassage?.id)}
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-colors flex items-center justify-center gap-2"
+            >
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+              <span>English Exact Mode Shuru Karo (15 Min)</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Layout Reference Viewer */}
       {showKeyboardMap && (

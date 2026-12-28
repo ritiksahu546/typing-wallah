@@ -8,6 +8,7 @@ import {
   getTodayDateString,
   getYesterdayDateString
 } from '../utils/dailyChallenge';
+import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import {
   Calendar,
   Flame,
@@ -44,7 +45,7 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const [todayStr, setTodayStr] = useState<string>(() => getTodayDateString());
-  const todayChallenge = useMemo(() => getDailyChallenge(todayStr), [todayStr]);
+  const todayChallenge = useMemo(() => getDailyChallenge(todayStr, DAILY_PASSAGE_INDEX), [todayStr]);
 
   const [challengeState, setChallengeState] = useState(() =>
     StorageService.getDailyChallengeState()

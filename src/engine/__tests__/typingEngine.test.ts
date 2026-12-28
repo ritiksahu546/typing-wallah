@@ -77,8 +77,11 @@ import {
   getDailyChallenge,
   computeNextStreak,
   ENGLISH_DAILY_ROTATION,
-  HINDI_DAILY_ROTATION
+  HINDI_DAILY_ROTATION,
+  getDailyFreePassage,
+  getDayNumber
 } from '../../utils/dailyChallenge';
+import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
@@ -3550,7 +3553,53 @@ async function runTypingEngineTests() {
     console.log('✓ Test 38 passed: CPCT official NWPM, scaled brackets, no accuracy/error cutoff, live=final time taken');
   }
 
-  console.log('\nAll 38 automated test suites passed successfully!');
+  {
+    // 39. CPCT Exact Mode + daily free passage (full free pool) + result share card
+    assert.equal(DAILY_PASSAGE_INDEX.length, PASSAGES_DATA.length, 'Daily passage index must cover every passage (regenerate: npx tsx scripts/gen-daily-index.ts)');
+    for (const row of DAILY_PASSAGE_INDEX) {
+      const full = PASSAGES_DATA.find((x) => x.id === row.id);
+      assert.ok(full && full.title === row.title && Boolean(full.isPro) === row.isPro, `Daily index row ${row.id} must match PASSAGES_DATA`);
+    }
+    const freeCount = DAILY_PASSAGE_INDEX.filter((x) => !x.isPro).length;
+    assert.ok(freeCount >= 60, 'Daily free passage pool must span the full free library, not a 7-item list');
+    // Deterministic, free-only, consecutive days differ, cycles through pool
+    const seenEng = new Set<string>();
+    for (let i = 0; i < 30; i++) {
+      const d = new Date(Date.UTC(2026, 11, 28 + i)).toISOString().slice(0, 10);
+      const pick = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'english', d, undefined, 650);
+      assert.ok(pick && !pick.isPro && pick.language === 'english', 'Daily English passage must be free');
+      assert.equal(getDailyFreePassage(DAILY_PASSAGE_INDEX, 'english', d)?.id, pick?.id, 'Daily pick must be deterministic for a date');
+      seenEng.add(pick!.id);
+    }
+    const sizedEngPool = DAILY_PASSAGE_INDEX.filter((x) => !x.isPro && x.language === 'english' && x.wordCount <= 650).length;
+    assert.equal(seenEng.size, Math.min(30, sizedEngPool), 'Consecutive days must keep giving different free English passages until the pool cycles');
+    assert.equal(getDayNumber('2026-12-29') - getDayNumber('2026-12-28'), 1);
+    const cpctHindi = getDailyFreePassage(DAILY_PASSAGE_INDEX, 'hindi', '2026-12-28', 'cpct');
+    assert.ok(cpctHindi && !cpctHindi.isPro, 'CPCT daily Hindi passage must be free');
+    assert.ok(cpctHindi!.examId === 'cpct' || cpctHindi!.targetExams?.includes('cpct'), 'CPCT daily passage must be CPCT-tagged');
+    const daily = getDailyChallenge('2026-12-28', DAILY_PASSAGE_INDEX);
+    assert.ok(PASSAGES_DATA.some((x) => x.id === daily.english.passageId && !x.isPro), 'Daily challenge English passageId must be a real free passage');
+    assert.ok(PASSAGES_DATA.some((x) => x.id === daily.hindi.passageId && !x.isPro), 'Daily challenge Hindi passageId must be a real free passage');
+    // CPCT Exact Mode section + daily launch wiring
+    const portal = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CpctPortalPage.tsx'), 'utf-8');
+    for (const id of ['cpct-exact-mode', 'cpct-exact-hindi-btn', 'cpct-exact-english-btn']) {
+      assert.ok(portal.includes(id), `CpctPortalPage must include ${id}`);
+    }
+    assert.ok(portal.includes('getDailyFreePassage'), 'CPCT Exact Mode must launch today\'s free passage');
+    const home = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(home.includes('todayChallenge.hindi.passageId'), 'Home daily Hindi must start the daily passage, not the challenge id');
+    assert.ok(home.includes('todayChallenge.formattedDate'), 'Home daily section must show the formatted date');
+    // Result share card: WhatsApp + native image share
+    const resultSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+    for (const id of ['result-whatsapp-share-btn', 'result-native-share-btn', 'result-download-png-btn', 'result-share-btn']) {
+      assert.ok(resultSrc.includes(id), `ResultModal must include ${id}`);
+    }
+    assert.ok(resultSrc.includes('wa.me/?text='), 'Result share must offer WhatsApp');
+    assert.ok(resultSrc.includes('navigator.share'), 'Result share must offer native share sheet with scorecard image');
+    console.log('✓ Test 39 passed: CPCT Exact Mode, daily free passage full-pool rotation, WhatsApp/native result share');
+  }
+
+  console.log('\nAll 39 automated test suites passed successfully!');
 }
 
 function escapeRegExpCheck(s: string): string {

@@ -209,6 +209,74 @@ export function getDaysDifference(dateStrA: string, dateStrB: string): number {
   return Math.abs(parse(dateStrA) - parse(dateStrB));
 }
 
+export interface DailyFreePassageCandidate {
+  id: string;
+  title: string;
+  language: Language;
+  examId?: ExamId;
+  targetExams?: ExamId[];
+  category: string;
+  domain?: string;
+  wordCount: number;
+  isPro?: boolean;
+}
+
+/** Whole days since epoch for a YYYY-MM-DD date (UTC, timezone-safe). */
+export function getDayNumber(dateStr: string): number {
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return 0;
+  return Math.floor(Date.UTC(parts[0], parts[1] - 1, parts[2]) / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * Aaj ka free passage: deterministic date-based pick from the FULL free
+ * (non-Pro) pool for the language, so the daily passage keeps rotating
+ * through every free passage instead of repeating a 7-item list weekly.
+ * Consecutive days always differ until the whole pool has cycled.
+ * When examId is given, passages tagged for that exam are preferred.
+ */
+export function getDailyFreePassage<T extends DailyFreePassageCandidate>(
+  passages: readonly T[],
+  language: Language,
+  dateStr: string = getTodayDateString(),
+  examId?: ExamId,
+  maxWords?: number
+): T | null {
+  let freePool = passages.filter((p) => p.language === language && !p.isPro);
+  if (maxWords) {
+    const sized = freePool.filter((p) => p.wordCount <= maxWords);
+    if (sized.length >= 7) freePool = sized;
+  }
+  if (freePool.length === 0) return null;
+  const examPool = examId
+    ? freePool.filter((p) => p.examId === examId || p.targetExams?.includes(examId))
+    : [];
+  const pool = (examPool.length > 0 ? examPool : freePool)
+    .slice()
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const day = getDayNumber(dateStr);
+  return pool[((day % pool.length) + pool.length) % pool.length];
+}
+
+function toDailyScheduleItem(
+  passage: DailyFreePassageCandidate,
+  dateStr: string
+): DailyChallengeScheduleItem {
+  const examId = passage.examId || passage.targetExams?.[0] || 'cpct';
+  return {
+    id: `dc-${passage.language === 'hindi' ? 'hin' : 'eng'}-${dateStr}-${passage.id}`,
+    passageId: passage.id,
+    title: passage.title,
+    language: passage.language,
+    examId,
+    examName: passage.domain || passage.category,
+    durationSeconds: 300,
+    targetWpm: passage.language === 'hindi' ? 20 : 30,
+    category: passage.category,
+    description: `Aaj ka free passage (${passage.wordCount} words, ${passage.category}). No login needed - roz ek naya free passage, poori free library se date ke hisaab se chuna gaya.`
+  };
+}
+
 export function getDailyChallengeSeed(dateStr: string): number {
   const parts = dateStr.split('-').map(Number);
   if (parts.length !== 3 || parts.some(isNaN)) {
@@ -218,7 +286,10 @@ export function getDailyChallengeSeed(dateStr: string): number {
   return Math.abs((year * 372 + month * 31 + day) >>> 0);
 }
 
-export function getDailyChallenge(dateStr: string = getTodayDateString()): {
+export function getDailyChallenge(
+  dateStr: string = getTodayDateString(),
+  passages?: readonly DailyFreePassageCandidate[]
+): {
   dateStr: string;
   formattedDate: string;
   english: DailyChallengeScheduleItem;
@@ -227,6 +298,12 @@ export function getDailyChallenge(dateStr: string = getTodayDateString()): {
   const seed = getDailyChallengeSeed(dateStr);
   const engIdx = seed % ENGLISH_DAILY_ROTATION.length;
   const hinIdx = seed % HINDI_DAILY_ROTATION.length;
+
+  // With the passage library available, today's free passage rotates
+  // through every free passage; without it, fall back to the fixed list.
+  // 5-minute daily drill: skip marathon-length passages when enough sized ones exist.
+  const dailyEnglish = passages ? getDailyFreePassage(passages, 'english', dateStr, undefined, 650) : null;
+  const dailyHindi = passages ? getDailyFreePassage(passages, 'hindi', dateStr, undefined, 650) : null;
 
   const parts = dateStr.split('-').map(Number);
   const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -239,8 +316,8 @@ export function getDailyChallenge(dateStr: string = getTodayDateString()): {
   return {
     dateStr,
     formattedDate,
-    english: ENGLISH_DAILY_ROTATION[engIdx],
-    hindi: HINDI_DAILY_ROTATION[hinIdx]
+    english: dailyEnglish ? toDailyScheduleItem(dailyEnglish, dateStr) : ENGLISH_DAILY_ROTATION[engIdx],
+    hindi: dailyHindi ? toDailyScheduleItem(dailyHindi, dateStr) : HINDI_DAILY_ROTATION[hinIdx]
   };
 }
 

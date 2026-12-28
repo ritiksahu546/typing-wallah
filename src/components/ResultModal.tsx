@@ -127,26 +127,64 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   const handleRetry = onTryAgain || onRestart || (() => {});
   const handleMore = onPracticeMore || onNextTest || (() => {});
 
-  const handleShare = () => {
+  const buildShareText = () => {
     const sharePath = exam ? getPathForRoute('exam-detail', exam.id) : '/typing-test';
     const shareUrl = `${SITE_BASE_URL}${sharePath}`;
     const trimmedName = includeDisplayName ? shareDisplayName.trim() : '';
     const prefix = trimmedName ? `${trimmedName} achieved` : 'I achieved';
-    const text = `${prefix} ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah! Practice free here: ${shareUrl} #TypingWallah #GovtExams`;
+    const scaled = metrics.scaledScorePercent != null ? ` (${metrics.scaledScorePercent}% scaled score)` : '';
+    const status = isQualified ? ' Qualified!' : '';
+    return `${prefix} ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah!${scaled}${status} Beat my score - roz free passage practice karo: ${shareUrl} #TypingWallah #GovtExams`;
+  };
+
+  const handleShare = () => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(buildShareText());
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }
   };
 
-  const handleDownloadScorecardPng = () => {
-    if (typeof document === 'undefined') return;
+  const handleWhatsAppShare = () => {
+    const url = `https://wa.me/?text=${encodeURIComponent(buildShareText())}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  // Native share sheet (mobile): scorecard PNG file + text, WhatsApp included.
+  // Falls back to WhatsApp text share where file sharing is unavailable.
+  const handleShareCard = async () => {
+    const canvas = buildScorecardCanvas();
+    const text = buildShareText();
+    if (canvas && typeof navigator !== 'undefined' && 'share' in navigator) {
+      try {
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+        if (blob) {
+          const file = new File([blob], `typingwallah-${examId}-${metrics.netWpm}wpm.png`, { type: 'image/png' });
+          const nav = navigator as Navigator & {
+            canShare?: (data: { files: File[] }) => boolean;
+          };
+          if (!nav.canShare || nav.canShare({ files: [file] })) {
+            await navigator.share({ title: 'Typing Wallah Result', text, files: [file] });
+            return;
+          }
+        }
+        await navigator.share({ title: 'Typing Wallah Result', text });
+        return;
+      } catch {
+        // User cancelled the share sheet or sharing failed - do nothing.
+        return;
+      }
+    }
+    handleWhatsAppShare();
+  };
+
+  const buildScorecardCanvas = (): HTMLCanvasElement | null => {
+    if (typeof document === 'undefined') return null;
     const canvas = document.createElement('canvas');
     canvas.width = 1200;
     canvas.height = 630;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) return null;
 
     // Background gradient
     const bg = ctx.createLinearGradient(0, 0, 1200, 630);
@@ -205,8 +243,15 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     ctx.fillText(`Full Mistakes: ${metrics.fullMistakes ?? 0}   •   Half Mistakes: ${metrics.halfMistakes ?? 0}   •   Backspaces: ${metrics.backspaceCount}`, 88, 502);
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     ctx.font = '20px system-ui, -apple-system, sans-serif';
-    ctx.fillText('www.typingwallah.co.in — Free Hindi & English Typing Practice', 88, 548);
+    const todayLabel = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    ctx.fillText(`www.typingwallah.co.in - Roz Free Passage - Beat My Score! - ${todayLabel}`, 88, 548);
 
+    return canvas;
+  };
+
+  const handleDownloadScorecardPng = () => {
+    const canvas = buildScorecardCanvas();
+    if (!canvas) return;
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
@@ -1061,7 +1106,28 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{downloadedPng ? 'Downloaded PNG!' : 'Download Scorecard PNG'}</span>
           </button>
+          <button
+            id="result-whatsapp-share-btn"
+            type="button"
+            onClick={handleWhatsAppShare}
+            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>WhatsApp Par Share Karo</span>
+          </button>
+          <button
+            id="result-native-share-btn"
+            type="button"
+            onClick={handleShareCard}
+            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Scorecard Image Share Karo</span>
+          </button>
         </div>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          Doston ko challenge karo — "Beat my score!" Mobile par image ke saath share hoga, desktop par WhatsApp khulega.
+        </p>
       </div>
 
       {/* Up Next — Topic & Difficulty Passage Recommendation */}

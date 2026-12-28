@@ -33,6 +33,7 @@ import {
   Flame
 } from 'lucide-react';
 import { getDailyChallenge, getTodayDateString } from '../utils/dailyChallenge';
+import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
 
 const PastePassageModal = lazy(() =>
@@ -78,7 +79,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
   const [examCategory, setExamCategory] = useState<'all' | ExamCategory>('all');
   const [isPasteModalOpen, setIsPasteModalOpen] = useState<boolean>(false);
 
-  const todayChallenge = useMemo(() => getDailyChallenge(getTodayDateString()), []);
+  const todayChallenge = useMemo(() => getDailyChallenge(getTodayDateString(), DAILY_PASSAGE_INDEX), []);
   const dailyStreak = useMemo(() => StorageService.getDailyChallengeState().currentStreak, []);
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
@@ -550,7 +551,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-800/80 text-blue-100 text-[11px] font-bold uppercase tracking-wider">
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Today's Challenge • {todayChallenge.date}</span>
+              <span>Aaj Ka Free Passage · {todayChallenge.formattedDate}</span>
               {dailyStreak > 0 && (
                 <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold inline-flex items-center gap-1">
                   <Flame className="w-3 h-3 text-amber-400" aria-hidden="true" />
@@ -559,10 +560,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               )}
             </div>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Build Exam Consistency with Today's 5-Minute Drill
+              Roz Ek Naya Free Passage — 5-Minute Daily Drill
             </h2>
             <p className="text-sm text-blue-100/90 leading-relaxed">
-              Daily deterministic practice sets calibrated for government exam speed and accuracy. Practice today's English or Hindi challenge and keep your streak alive with 100% browser-local privacy.
+              Har din ek naya free Hindi aur English passage, poori free library se date ke hisaab se chuna gaya — bina login, bina paise. Practice karo, streak banao, privacy browser me hi rehti hai.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-blue-200">
               <span className="flex items-center gap-1">
@@ -579,20 +580,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <button
               type="button"
               id="home-start-daily-hindi"
-              onClick={() => onStartTest(undefined, 'hindi', 300, 'remington_gail', todayChallenge.hindi.id)}
+              onClick={() => onStartTest(todayChallenge.hindi.examId, 'hindi', 300, 'remington_gail', todayChallenge.hindi.passageId)}
               className="px-5 py-3 rounded-xl bg-white hover:bg-blue-50 text-[#0b1f3a] font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              <span>Hindi 5m Challenge</span>
+              <span>Hindi Free Passage</span>
             </button>
             <button
               type="button"
               id="home-start-daily-english"
-              onClick={() => onStartTest(undefined, 'english', 300, undefined, todayChallenge.english.id)}
+              onClick={() => onStartTest(todayChallenge.english.examId, 'english', 300, undefined, todayChallenge.english.passageId)}
               className="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white border border-blue-500/60 font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              <span>English 5m Challenge</span>
+              <span>English Free Passage</span>
             </button>
             <a
               id="home-open-daily-hub"
