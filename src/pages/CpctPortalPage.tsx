@@ -94,6 +94,15 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
             </p>
             <p className="text-xs text-slate-900/80">
               Verify final shift timings, admit card instructions, and official notifications directly at <strong>cpct.mp.gov.in</strong>.
+              {' '}Exam date aur admit card updates ke liye{' '}
+              <a
+                href="https://www.mpexamupdates.in/job/mp-cpct-registration-january-2027"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline underline-offset-2 hover:text-slate-950"
+              >
+                MPExamUpdates par MP CPCT January 2027 post dekhein
+              </a>.
             </p>
           </div>
         </div>
