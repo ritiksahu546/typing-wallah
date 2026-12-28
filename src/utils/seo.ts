@@ -274,7 +274,7 @@ export function getPageSeoMetadata(
 
   switch (page) {
     case 'typing-test':
-      title = `Apna Passage Paste Karke Hindi Typing Practice & Test | ${TITLE_BRAND}`;
+      title = `Free Online Typing Test — Hindi & English Govt Exam Practice | ${TITLE_BRAND}`;
       description =
         'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.';
       break;
@@ -353,7 +353,7 @@ export function getPageSeoMetadata(
       break;
     case 'cpct':
     case 'cpct-portal':
-      title = `MP CPCT Typing Test January 2027 | ${TITLE_BRAND}`;
+      title = `MP CPCT Typing Test Jan 2027 — Free Mock Test & Practice | ${TITLE_BRAND}`;
       description =
         'MP CPCT January 2027 (8-10 January 2027) typing test preparation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) practice and rules.';
       break;

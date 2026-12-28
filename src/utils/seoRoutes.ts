@@ -48,7 +48,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/typing-test',
     page: 'typing-test',
-    title: `Apna Passage Paste Karke Hindi Typing Practice & Test | ${TITLE_BRAND}`,
+    title: `Free Online Typing Test — Hindi & English Govt Exam Practice | ${TITLE_BRAND}`,
     description:
       'Apna khud ka Hindi (Mangal Unicode — Remington GAIL & InScript) ya English passage paste karke 1, 2, 5, 10 (SSC), ya 15 min (CPCT) typing test dein. Live WPM, accuracy aur mistakes breakdown — text sirf browser me save hota hai.',
     h1: 'Online Government Exam Typing Test Simulator',
@@ -112,7 +112,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/mp-cpct-typing-test',
     page: 'cpct',
-    title: `MP CPCT Typing Test January 2027 | ${TITLE_BRAND}`,
+    title: `MP CPCT Typing Test Jan 2027 — Free Mock Test & Practice | ${TITLE_BRAND}`,
     description:
       'MP CPCT January 2027 (8-10 January 2027) typing test preparation with 15-minute English (30 WPM) and Hindi Mangal (20 WPM, Remington GAIL & InScript) practice and rules.',
     h1: 'MP CPCT Typing Test January 2027',
@@ -470,7 +470,7 @@ export const PRIVATE_NOINDEX_ROUTES: PrivateNoindexRoute[] = [
 export function buildExamSeoTitle(examId: ExamId): string {
   const exam = EXAMS_DATA[examId] || EXAMS_DATA.cpct;
   if (exam.id === 'cpct') {
-    return `MP CPCT Exam Pattern, Qualifying Speed & Scoring Rules | ${TITLE_BRAND}`;
+    return `MP CPCT Typing Test Jan 2027 — Pattern, Speed & Scoring | ${TITLE_BRAND}`;
   }
   return `${exam.name} Typing Test (${exam.durationMinutes} Min) | ${TITLE_BRAND}`;
 }

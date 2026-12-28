@@ -3,7 +3,9 @@
  *
  * Safeguards:
  * - Active ONLY on the exact production hostname `www.typingwallah.co.in` (disabled on localhost & previews).
- * - Strict opt-in consent gating: no gtag.js script is loaded and no events are sent until consent is granted.
+ * - Consent Mode (advanced): gtag.js loads with analytics_storage DENIED by default, so GA4 gets
+ *   cookieless aggregate pings for visitor counting; cookies + custom events only after Accept.
+ *   Explicit Deny stops all pings (ga-disable).
  * - Zero duplicate tracking: `send_page_view: false` on config + singleton script guard + consecutive path dedupe.
  * - Strict PII prevention: allowlist-only parameter sanitization strips names, emails, passwords, Firebase UIDs,
  *   and raw typed text. Never sets GA4 `user_id`.
@@ -348,10 +350,15 @@ export function sanitizeAnalyticsParams(
 
 export function isAnalyticsActive(): boolean {
   try {
-    return isAnalyticsAllowedHost() && getAnalyticsConsent() === 'granted';
+    // Active for cookieless counting unless the user explicitly denied.
+    return isAnalyticsAllowedHost() && getAnalyticsConsent() !== 'denied' && !isBrowserDoNotTrackEnabled();
   } catch {
     return false;
   }
+}
+
+export function hasGrantedAnalyticsConsent(): boolean {
+  return getAnalyticsConsent() === 'granted';
 }
 
 /**
@@ -372,7 +379,7 @@ export function initAnalytics(): boolean {
 
     runtime.ensureScriptLoaded(GA4_MEASUREMENT_ID);
     runtime.dispatchGtag('consent', 'default', {
-      analytics_storage: 'granted',
+      analytics_storage: hasGrantedAnalyticsConsent() ? 'granted' : 'denied',
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
@@ -473,7 +480,8 @@ export function trackPageView(pagePath: string, pageTitle?: string): boolean {
  */
 export function trackEvent(eventName: AnalyticsEventName, params?: AnalyticsEventParams): boolean {
   try {
-    if (!initAnalytics()) {
+    // Custom events (scores, exam choices) stay strictly opt-in.
+    if (!hasGrantedAnalyticsConsent() || !initAnalytics()) {
       return false;
     }
 
