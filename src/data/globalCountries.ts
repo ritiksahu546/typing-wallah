@@ -78,7 +78,7 @@ export const ALL_COUNTRIES: GlobalCountry[] = [INDIA_COUNTRY, ...GLOBAL_COUNTRIE
 
 /** URL slug for a country page: "South Africa" -> "south-africa", "USA" -> "usa". */
 export function countrySlug(country: GlobalCountry): string {
-  return country.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return country.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 export function countryPath(country: GlobalCountry): string {
