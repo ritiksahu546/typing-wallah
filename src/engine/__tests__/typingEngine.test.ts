@@ -5845,7 +5845,17 @@ async function runTypingEngineTests() {
     assert.ok(!speed116.includes('amber'), 'SpeedLab amber gaya, prototype rang');
     console.log('Test 116 passed: HTML compare font/breadcrumb/page-head/home same');
   }
-  console.log('\nAll 116 automated test suites passed successfully!');
+  {
+    // 117. Exams page prototype jaisa: search/country/language filter, card View test + Practice
+    const exams117 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ExamsListPage.tsx'), 'utf-8');
+    for (const t117 of ['Search exam or country','Search Federal Clerk, CPCT, Lok Sewa','All countries','All languages','matching profiles','Practice duration*','Benchmark*','View test','Practice\n                  </button>']) {
+      assert.ok(exams117.includes(t117), `Exams page prototype text: ${t117}`);
+    }
+    assert.ok(!exams117.includes('Start Mock'), 'Purana Start Mock card gaya');
+    assert.ok(exams117.includes('countryNameForExam') && exams117.includes('examLanguageLine'), 'Country + language filter asli data se');
+    console.log('Test 117 passed: exams page prototype filter + card');
+  }
+  console.log('\nAll 117 automated test suites passed successfully!');
 
 
 }

@@ -1,196 +1,204 @@
-import React, { useState } from 'react';
-import { ActivePage, ExamId } from '../types';
+import React, { useMemo, useState } from 'react';
+import { ActivePage, ExamCategory, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
-import { EXAM_SCORING_RULES } from '../data/examScoringRules';
-import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamNativeLabels } from '../data/examNativeLabels';
-import { matchesExamSearch } from '../data/globalCountries';
-import { PageHead } from '../components/PageHead';
+import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import {
-  Search,
-  Clock,
-  Play,
-  ArrowRight,
-  CheckCircle2,
-  Filter,
-  Award,
-  ShieldCheck,
-  Gauge
-} from 'lucide-react';
+  ALL_COUNTRIES,
+  countryDisplayName,
+  countryNameForExam,
+  matchesExamSearch
+} from '../data/globalCountries';
+import { PageHead } from '../components/PageHead';
 
 interface ExamsListPageProps {
   onStartTest: (examId: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
+/** Prototype card ke right side wala category label. */
+const CATEGORY_LABELS: Record<ExamCategory, string> = {
+  central_gov: 'Central government',
+  railways: 'Railways',
+  state_gov: 'State government',
+  courts: 'Courts',
+  delhi: 'Delhi government',
+  autonomous: 'Autonomous body',
+  international: 'International'
+};
+
+const ALL_EXAMS = Object.values(EXAMS_DATA);
+
+/** Card par dikhne wali language line: "English", "English · Hindi",
+ * "German (Deutsch)" — native label se, engine bucket se nahi. */
+function examLanguageLine(exam: (typeof ALL_EXAMS)[number]): string {
+  const labels = getExamNativeLabels(exam);
+  return labels.devanagariLanguage
+    ? `${labels.primaryLanguage} · ${labels.devanagariLanguage}`
+    : labels.primaryLanguage;
+}
+
+/** Language filter ke options asli data se: har exam ke native
+ * language label ka pehla shabd (English, Hindi, Nepali, German...). */
+const LANGUAGE_OPTIONS: string[] = Array.from(
+  new Set(
+    ALL_EXAMS.flatMap((exam) => {
+      const labels = getExamNativeLabels(exam);
+      const names = [labels.primaryLanguage, labels.devanagariLanguage ?? '']
+        .flatMap((label) => label.split('/'))
+        .map((label) => label.trim().split(/[\s(]/)[0])
+        .filter(Boolean);
+      return names;
+    })
+  )
+).sort((a, b) => (a === 'English' ? -1 : b === 'English' ? 1 : a.localeCompare(b)));
+
 export const ExamsListPage: React.FC<ExamsListPageProps> = ({
   onStartTest,
   onNavigate
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterType, setFilterType] = useState<'all' | 'central' | 'state' | 'court' | 'international'>('all');
+  const [country, setCountry] = useState('All countries');
+  const [language, setLanguage] = useState('All languages');
 
-  const exams = Object.values(EXAMS_DATA).filter((e) => {
-    // Word-start matching (not substring): "USA" must not return
-    // Malaysia's Setiausaha exam; "South Korea" must find Korea.
-    const matchesSearch = matchesExamSearch(e, searchTerm);
+  const exams = useMemo(
+    () =>
+      ALL_EXAMS.filter((exam) => {
+        // Word-start matching (not substring): "USA" must not return
+        // Malaysia's Setiausaha exam; "South Korea" must find Korea.
+        if (!matchesExamSearch(exam, searchTerm)) return false;
+        if (country !== 'All countries' && countryNameForExam(exam) !== country) return false;
+        if (language !== 'All languages' && !examLanguageLine(exam).includes(language)) return false;
+        return true;
+      }),
+    [searchTerm, country, language]
+  );
 
-    if (filterType === 'central') {
-      return (
-        matchesSearch &&
-        (e.category === 'central_gov' ||
-          e.category === 'railways' ||
-          e.id.includes('ssc') ||
-          e.id.includes('rrb') ||
-          e.id.includes('delhi') ||
-          e.id.includes('crpf') ||
-          e.id.includes('kvs'))
-      );
-    }
-    if (filterType === 'state') {
-      return (
-        matchesSearch &&
-        (e.category === 'state_gov' ||
-          e.id.includes('cpct') ||
-          e.id.includes('upsssc') ||
-          e.id.includes('bssc') ||
-          e.id.includes('state'))
-      );
-    }
-    if (filterType === 'court') {
-      return (
-        matchesSearch &&
-        (e.category === 'courts' || e.id.includes('court') || e.id.includes('hc') || e.id.includes('supreme'))
-      );
-    }
-    if (filterType === 'international') {
-      return matchesSearch && e.category === 'international';
-    }
-    return matchesSearch;
-  });
+  const controlClass =
+    'w-full min-h-[46px] rounded-[11px] border border-[#dfe5ee] dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-[#14233b] dark:text-white placeholder-[#53637a] dark:placeholder-slate-400 focus:outline-hidden focus:border-[#3155cb]';
+  const labelClass = 'block text-[13px] font-bold text-[#14233b] dark:text-slate-200 mb-1.5';
 
   return (
-    <div id="exams-list-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Header */}
+    <div id="exams-list-root" className="max-w-[1216px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <PageHead title="Find your typing exam" crumb="Exam practice" desc="Browse recruitment and workplace typing practice by country, language or exam name." onNavigate={onNavigate} />
 
-      {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-bold w-full md:w-auto">
-          {(['all', 'central', 'state', 'court', 'international'] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setFilterType(tab)}
-              className={`flex-1 md:flex-none px-4 py-2 rounded-lg capitalize transition-all ${
-                filterType === tab ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'
-              }`}
-            >
-              {tab === 'all' ? 'All Exams' : `${tab} Exams`}
-            </button>
-          ))}
-        </div>
-
-        <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+      {/* Prototype filters: search + country + language */}
+      <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-3.5 items-end rounded-[15px] border border-[#dfe5ee] dark:border-slate-800 bg-white dark:bg-slate-900 p-5 mb-4">
+        <div>
+          <label htmlFor="examsearch" className={labelClass}>Search exam or country</label>
           <input
-            type="text"
-            placeholder="Search exam (e.g. CPCT, SSC, RRB)..."
+            id="examsearch"
+            type="search"
+            placeholder="Search Federal Clerk, CPCT, Lok Sewa…"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-600 dark:placeholder-slate-400 focus:outline-hidden focus:border-blue-600"
+            className={`${controlClass} text-slate-900 dark:text-white`}
           />
+        </div>
+        <div>
+          <label htmlFor="examcountry" className={labelClass}>Country</label>
+          <select
+            id="examcountry"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            className={controlClass}
+          >
+            <option>All countries</option>
+            {ALL_COUNTRIES.map((c) => (
+              <option key={c.name} value={c.name}>{countryDisplayName(c)}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="examlang" className={labelClass}>Language</label>
+          <select
+            id="examlang"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            className={controlClass}
+          >
+            <option>All languages</option>
+            {LANGUAGE_OPTIONS.map((lang) => (
+              <option key={lang} value={lang}>{lang}</option>
+            ))}
+          </select>
         </div>
       </div>
 
-      {/* Exam Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {exams.map((exam) => {
-          const rule = EXAM_SCORING_RULES[exam.id];
-          const hasKdph = rule?.usesKdph && rule?.kdphTargetEnglish;
-          return (
-            <div
-              key={exam.id}
-              className="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-blue-300 transition-all space-y-4 group"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between flex-wrap gap-1.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="px-2.5 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 text-xs">
-                      {exam.shortTag}
-                    </span>
-                    {hasKdph && (
-                      <span className="px-2 py-0.5 rounded-md font-bold bg-purple-50 text-purple-700 text-[10px] tracking-wide border border-purple-200">
-                        {rule.kdphTargetEnglish?.toLocaleString()} KDPH
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-xs font-semibold text-slate-400">
-                    {exam.durationMinutes} Minutes
+      <p className="text-[13px] text-[#53637a] dark:text-slate-400 my-3" aria-live="polite">
+        {exams.length} matching profiles · {ALL_EXAMS.length} available on live platform
+      </p>
+
+      {exams.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[#dfe5ee] dark:border-slate-700 p-10 text-center text-sm text-[#53637a] dark:text-slate-400 space-y-3">
+          <p>No matching exam profiles.</p>
+          <button
+            type="button"
+            onClick={() => { setSearchTerm(''); setCountry('All countries'); setLanguage('All languages'); }}
+            className="px-4 py-2 rounded-[11px] border border-[#dfe5ee] dark:border-slate-700 font-bold text-[#3155cb] dark:text-blue-400"
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[17px]">
+          {exams.map((exam) => {
+            const examCountry = ALL_COUNTRIES.find((c) => c.name === countryNameForExam(exam));
+            const benchmark = exam.qualifyingEnglishWpm
+              ? `${exam.qualifyingEnglishWpm} WPM`
+              : getExamBenchmarkLabel(exam);
+            return (
+              <article
+                key={exam.id}
+                className="flex flex-col gap-3 rounded-[18px] border border-[#dfe5ee] dark:border-slate-800 bg-white dark:bg-slate-900 p-[22px] shadow-xs hover:shadow-md hover:border-[#3155cb] hover:-translate-y-0.5 transition-all"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f0f3fa] dark:bg-slate-800 px-2.5 py-1 text-xs font-semibold text-[#53637a] dark:text-slate-300">
+                    {examCountry?.flag} {examCountry ? countryDisplayName(examCountry) : 'International'}
+                  </span>
+                  <span className="text-[13px] text-[#53637a] dark:text-slate-400 text-right">
+                    {CATEGORY_LABELS[exam.category]}
                   </span>
                 </div>
 
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">
-                    {exam.name}
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">{exam.conductedBy}</p>
-                </div>
-
-                <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                  {exam.overview}
+                <h3 className="text-lg font-bold tracking-[-0.45px] text-[#14233b] dark:text-white m-0">
+                  {exam.name}
+                </h3>
+                <p className="text-[13px] text-[#53637a] dark:text-slate-400 m-0 flex-1">
+                  {examLanguageLine(exam)}
                 </p>
 
-                <div className="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                  <div className="flex justify-between">
-                    <span>{getExamNativeLabels(exam).primaryLanguage} Benchmark:</span>
-                    <strong className="text-blue-700 text-right">
-                      {getExamBenchmarkLabel(exam)}
-                    </strong>
+                <div className="grid grid-cols-2 gap-2.5 rounded-[11px] bg-[#f0f3fa] dark:bg-slate-800 p-3">
+                  <div>
+                    <small className="block text-xs text-[#53637a] dark:text-slate-400">Practice duration*</small>
+                    <b className="block text-[15px] text-[#14233b] dark:text-white">{exam.durationMinutes} min</b>
                   </div>
-                  <div className="flex justify-between">
-                    <span>{getExamNativeLabels(exam).devanagariLanguage ?? (exam.category === 'international' ? 'Native Script' : 'Hindi')} Benchmark:</span>
-                    <strong className="text-amber-700">
-                      {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : exam.category === 'international' ? 'See pattern' : 'N/A'}
-                    </strong>
+                  <div>
+                    <small className="block text-xs text-[#53637a] dark:text-slate-400">Benchmark*</small>
+                    <b className="block text-[15px] text-[#14233b] dark:text-white">{benchmark}</b>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Error Limit:</span>
-                    <strong className="text-rose-600">
-                      {getExamErrorLimitLabel(exam)}
-                    </strong>
-                  </div>
-                  {rule && (
-                    <div className="flex justify-between text-[11px] pt-1 border-t border-slate-50 text-slate-500">
-                      <span>Backspace:</span>
-                      <strong className={rule.backspaceAllowed ? 'text-emerald-600' : 'text-rose-600'}>
-                        {rule.backspaceAllowed ? 'Allowed' : 'Disabled in Exam'}
-                      </strong>
-                    </div>
-                  )}
                 </div>
-              </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center space-x-2">
-              <button
-                type="button"
-                onClick={() => onStartTest(exam.id, 'english', exam.durationMinutes * 60)}
-                className="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition-colors"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Start Mock</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('exam-detail', exam.id)}
-                className="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs"
-              >
-                Pattern
-              </button>
-            </div>
-          </div>
-        );
-      })}
-      </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('exam-detail', exam.id)}
+                    className="px-4 py-2.5 rounded-[11px] bg-[#3155cb] hover:bg-[#2747ad] text-white font-bold text-sm transition-colors"
+                  >
+                    View test
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onStartTest(exam.id, 'english', exam.durationMinutes * 60)}
+                    className="px-4 py-2.5 rounded-[11px] border border-[#dfe5ee] dark:border-slate-700 hover:bg-[#f0f3fa] dark:hover:bg-slate-800 text-[#14233b] dark:text-slate-200 font-bold text-sm transition-colors"
+                  >
+                    Practice
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };
