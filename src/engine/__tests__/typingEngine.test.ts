@@ -5763,7 +5763,15 @@ async function runTypingEngineTests() {
     assert.equal(err111.isQualified, false, `USA 4 errors par qualified nahi, net=${err111.netWpm} mistakes=${err111.totalMistakes}`);
     console.log('Test 111 passed: Quick Speed duration transfer, Practice Mode override fix, USA Max 3 errors har jagah');
   }
-  console.log('\nAll 111 automated test suites passed successfully!');
+  {
+    // 112. USA exam detail Error Limit card helper se — 'None' nahi, 'Max 3 errors'
+    const detail112 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ExamDetailPage.tsx'), 'utf-8');
+    assert.ok(!detail112.includes("allowedErrorPercent !== undefined ? `≤ ${exam.allowedErrorPercent}%` : 'None'"), 'Detail card purani None wali logic na rakhe');
+    assert.ok((detail112.match(/getExamErrorLimitLabel\(exam\)/g) ?? []).length >= 2, 'Detail card + modal dono helper se');
+    assert.equal(getExamErrorLimitLabel(EXAMS_DATA['usa-federal-clerk']), 'Max 3 errors');
+    console.log('Test 112 passed: USA detail Error Limit card Max 3 errors');
+  }
+  console.log('\nAll 112 automated test suites passed successfully!');
 
 
 }

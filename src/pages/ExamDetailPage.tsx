@@ -214,7 +214,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-xs">
           <span className="text-xs font-bold text-slate-400 block uppercase">Error Limit</span>
           <span className="text-2xl font-black text-rose-600">
-            {exam.allowedErrorPercent !== undefined ? `≤ ${exam.allowedErrorPercent}%` : 'None'}
+            {getExamErrorLimitLabel(exam)}
           </span>
           <span className="text-[11px] text-slate-400 block mt-0.5">{exam.accuracyRequirement.slice(0, 20)}...</span>
         </div>
