@@ -7,6 +7,8 @@ import { getPathForRoute, parseRouteFromPath, updatePageSeo } from './utils/seo'
 import { trackEvent, trackPageView } from './services/analytics';
 import { isUserPastedPassageId } from './utils/customPassage';
 import { DAILY_COMPETITION_SESSION_KEY, getTodayDateString, parseDailyCompetition, serializeDailyCompetition } from './utils/dailyChallenge';
+import { PRACTICE_SESSION_KEY, parsePracticeSession, serializePracticeSession } from './utils/practiceSession';
+import { EXAMS_DATA } from './data/exams';
 
 // Layout Components
 import { Navbar } from './components/Navbar';
@@ -158,14 +160,32 @@ function AppContent() {
     } catch { return null; }
   });
 
+  // Refresh par wahi practice exam wapas: /typing-test URL me examId
+  // nahi hota, isliye bina iske reload par default CPCT khul jata tha.
+  // Sirf reload par restore hota hai, fresh navigation par nahi.
+  const [restoredPractice] = useState(() => {
+    if (restoredDaily) return null;
+    if (!['typing-test', 'practice', 'mock-tests'].includes(initialRoute.page)) return null;
+    try {
+      const navEntry = performance.getEntriesByType('navigation')[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      if (navEntry?.type !== 'reload') return null;
+      return parsePracticeSession(
+        window.sessionStorage.getItem(PRACTICE_SESSION_KEY),
+        new Set(Object.keys(EXAMS_DATA))
+      );
+    } catch { return null; }
+  });
+
   const [activePage, setActivePage] = useState<ActivePage>(initialRoute.page);
-  const [selectedExamId, setSelectedExamId] = useState<ExamId>(restoredDaily?.context.examId || initialRoute.examId || 'cpct');
-  const [testLanguage, setTestLanguage] = useState<'english' | 'hindi'>(restoredDaily?.context.language || 'english');
-  const [testDuration, setTestDuration] = useState<number>(restoredDaily?.context.durationSeconds || 300);
-  const [hindiLayout, setHindiLayout] = useState<HindiKeyboardLayout>(restoredDaily?.layout || 'remington_gail');
-  const [selectedPassageId, setSelectedPassageId] = useState<string | undefined>(restoredDaily?.context.passageId);
+  const [selectedExamId, setSelectedExamId] = useState<ExamId>(restoredDaily?.context.examId || restoredPractice?.examId || initialRoute.examId || 'cpct');
+  const [testLanguage, setTestLanguage] = useState<'english' | 'hindi'>(restoredDaily?.context.language || restoredPractice?.language || 'english');
+  const [testDuration, setTestDuration] = useState<number>(restoredDaily?.context.durationSeconds || restoredPractice?.durationSeconds || 300);
+  const [hindiLayout, setHindiLayout] = useState<HindiKeyboardLayout>(restoredDaily?.layout || restoredPractice?.layout || 'remington_gail');
+  const [selectedPassageId, setSelectedPassageId] = useState<string | undefined>(restoredDaily?.context.passageId || restoredPractice?.passageId);
   const [dailyChallengeContext, setDailyChallengeContext] = useState<DailyChallengeContext | null>(restoredDaily?.context || null);
-  const [testMode, setTestMode] = useState<'practice' | 'exam'>(restoredDaily ? 'exam' : 'practice');
+  const [testMode, setTestMode] = useState<'practice' | 'exam'>(restoredDaily ? 'exam' : restoredPractice?.mode || 'practice');
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(() => {
     if (initialRoute.blogSlug) {
       return BLOG_POSTS.find((b) => b.slug === initialRoute.blogSlug) || BLOG_POSTS[0] || null;
@@ -237,7 +257,12 @@ function AppContent() {
     }
     if (page !== 'typing-test') {
       setDailyChallengeContext(null);
-      try { window.sessionStorage.removeItem(DAILY_COMPETITION_SESSION_KEY); } catch { /* non-fatal */ }
+      try {
+        window.sessionStorage.removeItem(DAILY_COMPETITION_SESSION_KEY);
+        if (!['practice', 'mock-tests'].includes(page)) {
+          window.sessionStorage.removeItem(PRACTICE_SESSION_KEY);
+        }
+      } catch { /* non-fatal */ }
     }
     setActivePage(page);
   };
@@ -286,6 +311,17 @@ function AppContent() {
     if (duration) setTestDuration(duration);
     if (layout) setHindiLayout(layout);
     setSelectedPassageId(passageId);
+    // Refresh par wahi exam/passage wapas aaye, default CPCT nahi.
+    try {
+      window.sessionStorage.setItem(PRACTICE_SESSION_KEY, serializePracticeSession({
+        examId: examId || selectedExamId,
+        language: lang || testLanguage,
+        durationSeconds: duration || testDuration,
+        layout: layout || hindiLayout,
+        passageId,
+        mode: isCustomPasted ? 'practice' : examId ? 'exam' : 'practice'
+      }));
+    } catch { /* non-fatal */ }
     setActivePage('typing-test');
   };
 

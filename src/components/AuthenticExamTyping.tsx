@@ -45,6 +45,7 @@ import { EarlySubmitModal } from './EarlySubmitModal';
 import { PastePassageModal, StartPastedPassagePayload } from './PastePassageModal';
 import { buildUserPastedPassage, isUserPastedPassageId } from '../utils/customPassage';
 import { DAILY_COMPETITION_SESSION_KEY, serializeDailyCompetition } from '../utils/dailyChallenge';
+import { PRACTICE_SESSION_KEY, serializePracticeSession } from '../utils/practiceSession';
 import {
   ArrowLeft,
   RotateCcw,
@@ -274,6 +275,23 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
   }, [initialExamId, initialLanguage, initialDuration, initialLayout, initialMode, initialPassageId, dailyChallengeContext]);
 
+  // Current selection session me rakho: refresh par (type kiya ho ya
+  // na ho) wahi exam/language/duration/passage wapas aaye, default
+  // CPCT nahi. Daily context apni alag key me rehta hai.
+  useEffect(() => {
+    if (dailyChallengeContext) return;
+    try {
+      window.sessionStorage.setItem(PRACTICE_SESSION_KEY, serializePracticeSession({
+        examId: selectedExamId,
+        language,
+        durationSeconds,
+        layout: keyboardLayout,
+        passageId: selectedPassageId,
+        mode: scoringMode
+      }));
+    } catch { /* non-fatal */ }
+  }, [selectedExamId, language, durationSeconds, keyboardLayout, selectedPassageId, scoringMode, dailyChallengeContext]);
+
   // Restore saved practice draft: from Dashboard/Coach, OR automatically
   // after a page refresh of a running test (same-tab marker / reload
   // navigation), so typed progress is never lost on refresh.
@@ -290,9 +308,18 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     if (draftRestoreAttemptedRef.current === restoreKey) return;
     try {
       const draft = StorageService.getResumeDraft();
-      if (!draft || draft.typedText.trim().length < 1) return;
       const fromDashboard = window.sessionStorage.getItem('tw_resume_draft') === '1';
       const explicitLaunch = window.sessionStorage.getItem('tw_explicit_launch') === '1';
+      if (!draft || draft.typedText.trim().length < 1) {
+        // Explicit flag yahin consume + guard lagao. Pehle bina draft
+        // ke flag sessionStorage me reh jata tha aur refresh par wahi
+        // flag draft restore rok deta tha — galat (default) exam khulta tha.
+        if (explicitLaunch && !fromDashboard) {
+          window.sessionStorage.removeItem('tw_explicit_launch');
+          draftRestoreAttemptedRef.current = restoreKey;
+        }
+        return;
+      }
       // Daily draft sirf usi competition context me restore ho; bina
       // context ke use normal practice bana kar score galat nahi karna.
       const draftDaily = draft.dailyChallengeContext;
@@ -304,9 +331,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           draftDaily.language === dailyChallengeContext.language &&
           draft.passageId === dailyChallengeContext.passageId
       );
-      if (draftDaily && !dailyDraftMatches) return;
-      if (dailyChallengeContext && !draftDaily) return;
       // Consume the one-shot flag so a later reload can still restore.
+      // Ye daily-mismatch returns se PEHLE hona chahiye, warna flag
+      // refresh tak rehkar sahi draft ka restore rok deta tha.
       window.sessionStorage.removeItem('tw_explicit_launch');
       // Explicit fresh launch purane normal draft ko override karega,
       // lekin wahi Daily Competition dobara khulna/refresh hona usi
@@ -315,6 +342,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         draftRestoreAttemptedRef.current = restoreKey;
         return;
       }
+      if (draftDaily && !dailyDraftMatches) return;
+      if (dailyChallengeContext && !draftDaily) return;
       const sameTabActive =
         window.sessionStorage.getItem('tw_active_draft_passage') === draft.passageId;
       const navEntry = performance.getEntriesByType('navigation')[0] as

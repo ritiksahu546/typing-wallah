@@ -35,6 +35,7 @@ import {
   buildMistakePracticeText
 } from '../typingDiagnostics';
 import { PASSAGES_DATA } from '../../data/passages';
+import { parsePracticeSession, serializePracticeSession } from '../../utils/practiceSession';
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
 import {
@@ -3158,7 +3159,7 @@ async function runTypingEngineTests() {
     assert.ok(parserSrc.includes('cleanupPage.cleanup?.()'), 'PDF.js must clean up pages after extraction');
 
     const viteCfg = fs.readFileSync(path.join(process.cwd(), 'vite.config.ts'), 'utf-8');
-    assert.ok(viteCfg.includes("cacheId: 'typingwallah-v17'"), 'PWA must set versioned cacheId');
+    assert.ok(viteCfg.includes("cacheId: 'typingwallah-v18'"), 'PWA must set versioned cacheId');
     assert.ok(viteCfg.includes('**/pdf.worker*.mjs') && viteCfg.includes('**/vendor-pdfjs*.js'), 'PWA precache must exclude large optional PDF assets');
 
     // F. Long exam-sized passage coverage (10/15-min English & Hindi)
@@ -3624,7 +3625,7 @@ async function runTypingEngineTests() {
     }
     assert.ok(portal.includes('getDailyFreePassage'), 'CPCT Exact Mode must launch today\'s free passage');
     const home = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    assert.ok(home.includes('todayChallenge.hindi.passageId'), 'Home daily Hindi must start the daily passage, not the challenge id');
+    assert.ok(home.includes("launchDaily('hindi')") && home.includes('item.passageId'), 'Home daily Hindi must start the daily passage, not the challenge id');
     assert.ok(home.includes('todayChallenge.formattedDate'), 'Home daily section must show the formatted date');
     // Result share card: WhatsApp + native image share
     const resultSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
@@ -5097,7 +5098,7 @@ async function runTypingEngineTests() {
     const vite86 = fs.readFileSync(path.resolve(process.cwd(), 'vite.config.ts'), 'utf-8');
     assert.ok(vite86.includes('injectRegister: false'), 'Auto inject band, manual registration hi');
     assert.ok(vite86.includes('skipWaiting: true') && vite86.includes('clientsClaim: true'), 'Naya worker turant control le');
-    assert.ok(vite86.includes("cacheId: 'typingwallah-v17'"), 'Cache version bump purana cache purge kare');
+    assert.ok(vite86.includes("cacheId: 'typingwallah-v18'"), 'Cache version bump purana cache purge kare');
     const vercel86 = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
     assert.ok(vercel86.includes('"/sw.js"') && vercel86.includes('no-store'), 'sw.js kabhi HTTP cache me na atke');
     console.log('Test 86 passed: SW update checks + no-store sw.js, U.S.A./U.K. search sahi desh');
@@ -5524,7 +5525,35 @@ async function runTypingEngineTests() {
     assert.ok(passages102.includes('passages-pagination') && passages102.includes('setPassagePage(1)'), 'Pagination controls + filter par page reset ho');
     console.log('Test 102 passed: Daily WPM target match, homepage search sync, passage pagination');
   }
-  console.log('\nAll 102 automated test suites passed successfully!');
+  {
+    // 103. Practice refresh wrong exam + homepage daily mismatch + llms.txt.
+    const valid103 = new Set(Object.keys(EXAMS_DATA));
+    const sess103 = parsePracticeSession(serializePracticeSession({
+      examId: 'usa-federal-clerk' as ExamId, language: 'english', durationSeconds: 600,
+      layout: 'remington_gail', passageId: 'usa-federal-clerk-eng-01', mode: 'practice'
+    }), valid103);
+    assert.equal(sess103?.examId, 'usa-federal-clerk', 'Practice session refresh par wahi exam de');
+    assert.equal(sess103?.durationSeconds, 600, 'Practice session duration rakhe');
+    assert.equal(parsePracticeSession('{"examId":"nope","language":"english","durationSeconds":300}', valid103), null, 'Galat exam session reject ho');
+    assert.equal(parsePracticeSession(null, valid103), null, 'Khali session null ho');
+    const app103 = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf-8');
+    assert.ok(app103.includes('restoredPractice') && app103.includes("navEntry?.type !== 'reload'"), 'App sirf reload par practice session restore kare');
+    assert.ok(app103.includes('serializePracticeSession'), 'Start test practice session save kare');
+    const sim103 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim103.includes('PRACTICE_SESSION_KEY'), 'Simulator current selection session me rakhe');
+    const flagIdx103 = sim103.indexOf("removeItem('tw_explicit_launch')");
+    const dailyRetIdx103 = sim103.indexOf('if (draftDaily && !dailyDraftMatches) return;');
+    assert.ok(flagIdx103 > -1 && dailyRetIdx103 > -1 && flagIdx103 < dailyRetIdx103, 'Explicit flag daily-mismatch return se pehle consume ho');
+    const home103 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(home103.includes("launchDaily('english')") && home103.includes("launchDaily('hindi')"), 'Homepage daily buttons context ke saath launch karen');
+    assert.ok(home103.includes('challengeId: item.id') && home103.includes('date: todayStr'), 'Homepage daily context Daily page jaisa ho');
+    assert.ok(home103.includes('getDailyChallenge(todayStr, DAILY_PASSAGE_INDEX)'), 'Homepage daily date rollover par refresh ho');
+    const vite103 = fs.readFileSync(path.resolve(process.cwd(), 'vite.config.ts'), 'utf-8');
+    assert.ok(vite103.includes('llms'), 'SW navigateFallback llms.txt ko SPA shell na de');
+    assert.ok(fs.existsSync(path.resolve(process.cwd(), 'public/llms.txt')), 'public/llms.txt maujood ho');
+    console.log('Test 103 passed: Practice refresh session, homepage daily context, llms.txt SW denylist');
+  }
+  console.log('\nAll 103 automated test suites passed successfully!');
 
 
 }

@@ -1,5 +1,5 @@
-import React, { useMemo, useState, lazy, Suspense } from 'react';
-import { ActivePage, ExamCategory, ExamId, HindiKeyboardLayout } from '../types';
+import React, { useEffect, useMemo, useState, lazy, Suspense } from 'react';
+import { ActivePage, DailyChallengeContext, ExamCategory, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { HOME_FAQS } from '../data/seoContent';
 import { getPathForRoute } from '../utils/seo';
@@ -49,7 +49,8 @@ interface HomePageProps {
     lang?: 'english' | 'hindi',
     duration?: number,
     layout?: HindiKeyboardLayout,
-    passageId?: string
+    passageId?: string,
+    challengeContext?: DailyChallengeContext
   ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
@@ -85,7 +86,47 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
   const [showAllHomeExams, setShowAllHomeExams] = useState<boolean>(false);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState<boolean>(false);
 
-  const todayChallenge = useMemo(() => getDailyChallenge(getTodayDateString(), DAILY_PASSAGE_INDEX), []);
+  // Daily passage date ke saath refresh ho (midnight rollover) — pehle
+  // useMemo [] ki wajah se khula homepage kal ka passage dikhata rehta
+  // tha, Daily page se mismatch hota tha.
+  const [todayStr, setTodayStr] = useState<string>(() => getTodayDateString());
+  useEffect(() => {
+    const refreshDay = () => {
+      const currentDay = getTodayDateString();
+      setTodayStr((prev) => (prev !== currentDay ? currentDay : prev));
+    };
+    const interval = window.setInterval(refreshDay, 60_000);
+    window.addEventListener('focus', refreshDay);
+    document.addEventListener('visibilitychange', refreshDay);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refreshDay);
+      document.removeEventListener('visibilitychange', refreshDay);
+    };
+  }, []);
+  const todayChallenge = useMemo(() => getDailyChallenge(todayStr, DAILY_PASSAGE_INDEX), [todayStr]);
+  // Homepage se bhi wahi Daily Competition context jaye jo Daily page
+  // bhejta hai — bina context ke simulator passage ko 300 words tak
+  // repeat/truncate kar deta tha aur card se mismatch hota tha.
+  const launchDaily = (language: 'english' | 'hindi') => {
+    const item = language === 'english' ? todayChallenge.english : todayChallenge.hindi;
+    onStartTest(
+      item.examId,
+      language,
+      item.durationSeconds,
+      language === 'hindi' ? 'remington_gail' : undefined,
+      item.passageId,
+      {
+        challengeId: item.id,
+        date: todayStr,
+        language,
+        passageId: item.passageId,
+        examId: item.examId,
+        durationSeconds: item.durationSeconds,
+        targetWpm: item.targetWpm
+      }
+    );
+  };
   const dailyStreak = useMemo(() => StorageService.getDailyChallengeState().currentStreak, []);
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
@@ -603,7 +644,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <button
               type="button"
               id="home-start-daily-hindi"
-              onClick={() => onStartTest(todayChallenge.hindi.examId, 'hindi', 300, 'remington_gail', todayChallenge.hindi.passageId)}
+              onClick={() => launchDaily('hindi')}
               className="px-5 py-3 rounded-xl bg-white hover:bg-blue-50 text-[#0b1f3a] font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
@@ -612,7 +653,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <button
               type="button"
               id="home-start-daily-english"
-              onClick={() => onStartTest(todayChallenge.english.examId, 'english', 300, undefined, todayChallenge.english.passageId)}
+              onClick={() => launchDaily('english')}
               className="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/40 font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />

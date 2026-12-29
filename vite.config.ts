@@ -59,7 +59,7 @@ export default defineConfig(() => {
           ]
         },
         workbox: {
-          cacheId: 'typingwallah-v17',
+          cacheId: 'typingwallah-v18',
           globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
           // Do NOT precache large optional PDF/DOCX vendor assets; the small filePassageParser chunk IS precached with the page/modal chunks that statically import it, so TXT import never depends on a lazy chunk fetch
           globIgnores: ['**/pdf.worker*.mjs', '**/vendor-pdfjs*.js', '**/vendor-fflate*.js'],
@@ -72,7 +72,8 @@ export default defineConfig(() => {
             /^\/api(\/|$)/i,
             /^\/__\/auth\//i,
             /^\/sitemap\.xml$/i,
-            /^\/robots\.txt$/i
+            /^\/robots\.txt$/i,
+            /^\/llms\.txt$/i
           ],
           runtimeCaching: [
             // Explicitly NEVER cache auth, Firebase, Firestore, private APIs, or analytics
