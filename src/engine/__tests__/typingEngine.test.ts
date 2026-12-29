@@ -1754,7 +1754,7 @@ async function runTypingEngineTests() {
     });
     assert.ok(engFourSec.netWpm <= 30, `Live WPM at 4 seconds must be stabilized (got ${engFourSec.netWpm})`);
 
-    // Bug #4: Early Submit scores identically to full-time completion for identical typing
+    // Bug #4: Early Submit WPM uses time actually taken, not full timer
     const sampleTyped = 'Typing speed is not an innate talent, but a technical skill honed through consistent practice.';
     const earlySubmit = calculateExamScore(sampleTyped, engDefault.content, 15, 60, 0, 'cpct', 'english', 'practice', {
       evaluationBasis: 'total_duration'
@@ -1762,8 +1762,8 @@ async function runTypingEngineTests() {
     const fullTimeSubmit = calculateExamScore(sampleTyped, engDefault.content, 60, 60, 0, 'cpct', 'english', 'practice', {
       evaluationBasis: 'total_duration'
     });
-    assert.equal(earlySubmit.grossWpm, fullTimeSubmit.grossWpm, 'Early Submit Gross WPM must not exceed full-time run');
-    assert.equal(earlySubmit.netWpm, fullTimeSubmit.netWpm, 'Early Submit Net WPM must equal full-time run for identical typing');
+    assert.ok(earlySubmit.grossWpm > fullTimeSubmit.grossWpm, 'Early Submit Gross WPM must use elapsed time, not full timer');
+    assert.ok(earlySubmit.netWpm > fullTimeSubmit.netWpm, 'Early Submit Net WPM must use elapsed time, not full timer');
 
     // Bug #6: Zero false KrutiDev claims across public exam/FAQ/blog data
     const combinedPublicText = JSON.stringify({
@@ -5939,7 +5939,19 @@ async function runTypingEngineTests() {
     assert.ok(arena123.includes('flex flex-wrap items-center gap-2 max-w-full'), 'Practice controls mobile wrap');
     console.log('Test 123 passed: responsive mobile tablet laptop auto-adjust');
   }
-  console.log('\nAll 123 automated test suites passed successfully!');
+  {
+    // 124. Early submit text, light contrast, duplicate dropdown names
+    const modal124 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/EarlySubmitModal.tsx'), 'utf-8');
+    assert.ok(modal124.includes('time you actually took') && !modal124.includes('full test duration'), 'Early submit note elapsed time bole, full duration nahi');
+    const css124 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css124.includes('.text-amber-300') && css124.includes('#92400e') && css124.includes('.text-blue-300'), 'Light mode timer/Pause/error contrast gehra');
+    const arena124 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(!arena124.includes('ex.shortTag || ex.name'), 'Exam dropdown duplicate shortTag nahi, poora naam');
+    const names124 = Object.values(EXAMS_DATA).map((e) => e.name);
+    assert.equal(new Set(names124).size, names124.length, 'Exam naam sab unique');
+    console.log('Test 124 passed: early submit elapsed WPM, light contrast, unique dropdown names');
+  }
+  console.log('\nAll 124 automated test suites passed successfully!');
 
 
 }

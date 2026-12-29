@@ -189,7 +189,7 @@ export const LEADERBOARD_SCORING_GUIDE: LeaderboardGuideData = {
     'Net WPM = Gross WPM minus exam-specific error penalties. In standard exam mode, mistakes deduct directly from net speed; in RRB NTPC exam mode, up to 5% errors are ignored free while every excess mistake deducts 10 words.',
     'KDPH (Key Depressions Per Hour) = (Total Key Depressions ÷ Test Minutes) × 60 — used to track SSC CHSL (10,500 KDPH) and SSC CGL DEST (8,000 KDPH / 2,000 keystrokes in 15 minutes).',
     'Accuracy % = (Correct Characters ÷ Total Typed Characters) × 100. Maintaining 95%+ accuracy prevents 10x penalty drops in RRB NTPC and keeps you inside the 3%–7% ceiling for Supreme Court JCA, High Courts, and SSC exams.',
-    'Fair Scoring Safeguards: Early submissions calculate Net WPM over the full selected test duration (so finishing early never inflates scores), copy-paste is blocked across all test modes, and unrealistic bot speeds (>250 WPM) are filtered out.'
+    'Fair Scoring Safeguards: Early submissions calculate Net WPM over the time actually taken, matching live WPM (untyped words earn no speed), copy-paste is blocked across all test modes, and unrealistic bot speeds (>250 WPM) are filtered out.'
   ],
   policyParagraph:
     'Guest typing tests are saved locally in your browser so you can track personal bests across exams immediately without signing up. When you sign in to a free Typing Wallah account, completed results sync to your personal Candidate Dashboard for long-term progress tracking across English and Hindi mock sessions.'

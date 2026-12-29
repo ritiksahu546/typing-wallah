@@ -456,27 +456,22 @@ export function calculateExamScore(
   const normTarget = targetText.normalize('NFC');
   const evaluationBasis = options?.evaluationBasis ?? 'elapsed';
   const isFinalSubmission = evaluationBasis === 'total_duration';
-  // Official CPCT scoring divides by the time actually taken (start to final
-  // submission), in both live and final evaluation, so live NWPM and final
-  // NWPM use the same denominator. Other exams keep the site rule below.
+  // Scoring divides by the time actually taken (start to final submission),
+  // in both live and final evaluation, so live WPM and final WPM use the
+  // same denominator. Early submit is not punished with the full timer.
   const isCpctExamMode = examId === 'cpct' && scoringMode === 'exam';
 
   // Enforce elapsed-time stabilization floors so WPM is never computed by dividing by near-zero time:
   // - Live mode ('elapsed'): 0 WPM until >=3s elapsed, stabilized with a 10s floor for the first 10s.
-  // - Final submission ('total_duration'): requires >=5s elapsed floor and divides by totalDurationSeconds
-  //   so Early Submit can never score higher than a full-time run for identical typing.
-  // - CPCT exam mode exception (official formula): final NWPM divides by elapsed
-  //   time taken, matching the live denominator instead of the full timer.
+  // - Final submission ('total_duration' basis name kept for callers): requires
+  //   >=5s elapsed and divides by elapsed time taken (15s floor so a tiny
+  //   early sample cannot inflate WPM), matching the live denominator.
   const canScoreSpeed =
     normTyped.length > 0 &&
     (isFinalSubmission ? elapsedSeconds >= 5 : elapsedSeconds >= 3);
-  const speedDenominatorSeconds = isCpctExamMode
-    ? isFinalSubmission
-      ? Math.max(elapsedSeconds, 1)
-      : Math.max(elapsedSeconds, 10)
-    : isFinalSubmission
-      ? Math.max(totalDurationSeconds, 10)
-      : Math.max(elapsedSeconds, 10);
+  const speedDenominatorSeconds = isFinalSubmission
+    ? Math.max(elapsedSeconds, Math.min(15, Math.max(totalDurationSeconds, 1)))
+    : Math.max(elapsedSeconds, 10);
   const safeElapsedMinutes = speedDenominatorSeconds / 60;
   const remainingSeconds = Math.max(0, Math.ceil(totalDurationSeconds - elapsedSeconds));
 

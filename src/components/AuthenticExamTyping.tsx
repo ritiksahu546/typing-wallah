@@ -696,10 +696,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     const finalElapsed = Math.max(1, Math.round(rawElapsed));
     const safeDurationSeconds = Math.max(10, Math.round(durationSeconds || 600), finalElapsed);
 
-    // Final submission computes WPM over totalDurationSeconds (with >=5s floor)
-    // so Early Submit can never score higher than a full-time run for identical
-    // typing -- except CPCT exam mode, where the official MAP_IT formula divides
-    // by time actually taken, matching the live NWPM denominator (see examScoring).
+    // Final submission computes WPM over time actually taken (15s floor),
+    // matching live WPM; early submit is not divided by the full timer.
     const metrics = calculateTypingMetrics(
       typedText,
       targetText,
@@ -1583,7 +1581,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           >
             {Object.values(EXAMS_DATA).map((ex) => (
               <option key={ex.id} value={ex.id} className="bg-[#18191d] text-white">
-                {ex.shortTag || ex.name}
+                {ex.name}
               </option>
             ))}
           </select>

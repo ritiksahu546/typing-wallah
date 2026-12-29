@@ -131,19 +131,16 @@ export function verifyLeaderboardSubmissionPayload(
     return { valid: false, leaderboardEligible: false, reason: 'Invalid elapsed seconds' };
   }
 
-  // Mathematical consistency check: final grossWpm is computed over total test duration
-  // (and must be 0 if elapsedSeconds < 5 to prevent instant-submit inflation).
-  // CPCT exam mode is the official exception: GWPM counts whole words over the
-  // time actually taken, so it cannot be derived from totalChars / 5 / duration.
-  // CPCT results are still cross-checked by server recomputation from typedText
-  // (resultVerification) before any leaderboard eligibility is granted.
+  // Mathematical consistency check: final grossWpm is computed over time
+  // actually taken (15s floor), matching live WPM and server recomputation.
+  const denomSeconds = Math.max(m.elapsedSeconds, Math.min(15, Math.max(result.durationSeconds, 1)));
   const expectedGrossWpm =
-    m.elapsedSeconds < 5 ? 0 : (m.totalChars / 5) / (result.durationSeconds / 60);
-  if (result.examId !== 'cpct' && Math.abs(m.grossWpm - expectedGrossWpm) > 8) {
+    m.elapsedSeconds < 5 ? 0 : (m.totalChars / 5) / (denomSeconds / 60);
+  if (result.examId !== 'cpct' && Math.abs(m.grossWpm - expectedGrossWpm) > 2) {
     return {
       valid: false,
       leaderboardEligible: false,
-      reason: 'Reported WPM does not match character count and test duration'
+      reason: 'Reported WPM does not match character count and time taken'
     };
   }
 

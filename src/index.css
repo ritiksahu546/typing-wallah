@@ -244,3 +244,11 @@ h1,h2,h3{overflow-wrap:break-word}
   .tw-page-head{padding:28px 0 20px}
   .tw-section-band{padding:22px}
 }
+
+/* Light contrast fix (29 Dec): timer/Pause/error-limit halka text gehra */
+html:not(.dark) main .text-amber-300,html:not(.dark) main .text-yellow-300,html:not(.dark) main .text-yellow-400{color:#92400e}
+html:not(.dark) main .text-blue-300{color:#2342ad}
+html:not(.dark) main .text-rose-300{color:#b91c1c}
+html:not(.dark) main .text-emerald-300{color:#065f46}
+html:not(.dark) main [class*="bg-rose-950"]{background-color:#fff0f0}
+html:not(.dark) main [class*="bg-amber-500/20"]{background-color:#fef3c7}

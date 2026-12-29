@@ -348,7 +348,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
                 <option value="all">All Exams</option>
                 {Object.values(EXAMS_DATA).map((ex) => (
                   <option key={ex.id} value={ex.id}>
-                    {ex.shortTag || ex.name}
+                    {ex.name}
                   </option>
                 ))}
               </select>
