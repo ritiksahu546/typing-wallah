@@ -461,7 +461,7 @@ export function getPageSeoMetadata(
       description = 'Restricted platform administration area for verified Typing Wallah administrators.';
       break;
     case 'about':
-      title = `About Our Exam Typing Preparation Platform | ${TITLE_BRAND}`;
+      title = `About TypingWallah Global | ${TITLE_BRAND}`;
       description =
         'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB NTPC, MP CPCT, High Court, and state clerical typing tests.';
       break;

@@ -139,6 +139,16 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
     setPassagePage(1);
   }, [activeTab, searchQuery, selectedLanguage, selectedExam, selectedDifficulty, selectedCategory]);
 
+  // Hindi layout settings sirf tab dikhao jab Hindi passage chunna mumkin
+  // ho. Japanese (ya koi non-Hindi language/exam) filter par ye controls
+  // irrelevant hain, isliye hide rahenge.
+  const showHindiLayoutSettings =
+    activeTab === 'my_library' ||
+    ((selectedLanguage === 'all' || selectedLanguage === 'Hindi') &&
+      (selectedExam === 'all' ||
+        (Boolean(EXAMS_DATA[selectedExam]?.qualifyingHindiWpm) &&
+          !selectedExam.startsWith('nepal-'))));
+
   const totalPassagePages = Math.max(1, Math.ceil(filteredPassages.length / PASSAGES_PER_PAGE));
   const safePassagePage = Math.min(passagePage, totalPassagePages);
   const pagedPassages = filteredPassages.slice(
@@ -253,6 +263,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
             </div>
           </div>
 
+          {showHindiLayoutSettings && (
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-semibold text-slate-500 dark:text-slate-400">Hindi Mangal Layout:</span>
             <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
@@ -291,6 +302,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
               </button>
             </div>
           </div>
+          )}
         </div>
       </section>
 

@@ -5989,7 +5989,7 @@ async function runTypingEngineTests() {
     const arena127 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(!arena127.includes("const nextLanguage: 'english' | 'hindi' = 'english';"), 'Exam selector English force nahi karta');
     assert.ok(arena127.includes('!nextExam.qualifyingEnglishWpm && nextExam.qualifyingHindiWpm'), 'Hindi-only exam Hindi language chunta hai');
-    assert.ok(arena127.includes('setLanguage(firstExamPassage.language)'), 'Passage hamesha naye exam ka set hota hai, purana nahi rehta');
+    assert.ok(arena127.includes('setLanguage(passageLanguage)') && arena127.includes('setSelectedPassageId(firstExamPassage.id)'), 'Passage hamesha naye exam ka set hota hai, purana nahi rehta');
     const uksssc127 = EXAMS_DATA['uksssc-junior-assistant'];
     assert.ok(!uksssc127.qualifyingEnglishWpm && uksssc127.qualifyingHindiWpm === 14, 'UKSSSC Hindi-only benchmark');
     const ukPassages127 = PASSAGES_DATA.filter((x) => x.examId === 'uksssc-junior-assistant');
@@ -6113,7 +6113,23 @@ async function runTypingEngineTests() {
     assert.ok(site132.includes("SITE_TAGLINE = 'Type with confidence. Anywhere.'"), 'Site tagline global hai');
     console.log('Test 132 passed: official language restriction, settings label, About tagline');
   }
-  console.log('\nAll 132 automated test suites passed successfully!');
+  {
+    // 133. CPCT Hindi word limit 450 sync + Japanese par Hindi settings hide
+    assert.equal(getRecommendedWordLimitForDuration(900, 'hindi'), '450', 'CPCT Hindi 15m = 450 words');
+    assert.equal(getRecommendedWordLimitForDuration(900, 'english'), '650', 'CPCT English 15m = 650 words');
+    const arena133 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena133.includes("getRecommendedWordLimitForDuration(durationSeconds, 'hindi')"), 'Hindi switch par word limit sync hota hai');
+    assert.ok(arena133.includes("getRecommendedWordLimitForDuration(durationSeconds, 'english')"), 'English switch par word limit sync hota hai');
+    assert.ok(arena133.includes('CPCT Hindi 15m = 450 words, English 15m = 650 words'), 'Official mode configured limit language se sync');
+    assert.ok(arena133.includes("draft.scoringMode === 'exam'"), 'Official draft purana galat word limit restore nahi karega');
+    assert.ok(arena133.includes('getRecommendedWordLimitForDuration(nextDuration, passageLanguage)'), 'Exam change par passage language se limit sync');
+    const passages133 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/PassagesPage.tsx'), 'utf-8');
+    assert.ok(passages133.includes('showHindiLayoutSettings'), 'Hindi layout settings conditional hai');
+    assert.ok(passages133.includes("selectedLanguage === 'all' || selectedLanguage === 'Hindi'"), 'Japanese/non-Hindi filter par Hindi settings hide');
+    assert.ok(passages133.includes('{showHindiLayoutSettings && ('), 'Hindi Mangal Layout controls guarded render hote hain');
+    console.log('Test 133 passed: CPCT Hindi 450 sync, Japanese Hindi settings hide');
+  }
+  console.log('\nAll 133 automated test suites passed successfully!');
 
 
 }

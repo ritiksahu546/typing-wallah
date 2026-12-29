@@ -465,14 +465,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         setKeyboardLayout(draft.layout);
         setScoringMode(draft.scoringMode);
         setWordLimit(
-          dailyChallengeContext
+          dailyChallengeContext || isUserPastedPassageId(draft.passageId) || examUsesFullPassageOnly(draft.examId)
             ? 'all'
-            : draft.wordLimit ||
-            (isUserPastedPassageId(draft.passageId)
-              ? 'all'
-              : examUsesFullPassageOnly(draft.examId)
-                ? 'all'
-                : getRecommendedWordLimitForDuration(draft.durationSeconds, draft.language))
+            : draft.scoringMode === 'exam'
+              ? getRecommendedWordLimitForDuration(draft.durationSeconds, draft.language)
+              : draft.wordLimit ||
+                getRecommendedWordLimitForDuration(draft.durationSeconds, draft.language)
         );
         setTypedText(draft.typedText);
         // Official Exam mode: asli exam me timer rukta nahi. Refresh ke
@@ -1607,25 +1605,27 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                     ? language
                     : 'english';
               const nextDuration = nextExam ? nextExam.durationMinutes * 60 : durationSeconds;
-              setSelectedExamId(newExam);
-              setLanguage(nextLanguage);
-              setDurationSeconds(nextDuration);
-              setSelectedCategory('All');
-              setWordLimit(
-                examUsesFullPassageOnly(newExam)
-                  ? 'all'
-                  : getRecommendedWordLimitForDuration(nextDuration, nextLanguage)
-              );
               const firstExamPassage =
                 PASSAGES_DATA.find(
                   (p) => p.language === nextLanguage && (p.examId === newExam || p.targetExams?.includes(newExam))
                 ) ||
                 PASSAGES_DATA.find((p) => p.examId === newExam || p.targetExams?.includes(newExam)) ||
                 PASSAGES_DATA.find((p) => p.language === nextLanguage);
+              const passageLanguage = firstExamPassage?.language ?? nextLanguage;
+              setSelectedExamId(newExam);
+              setLanguage(passageLanguage);
+              setDurationSeconds(nextDuration);
+              setSelectedCategory('All');
+              // Word limit hamesha passage ki asal language + duration se
+              // sync rahe (CPCT Hindi 15m = 450, English 15m = 650).
+              setWordLimit(
+                examUsesFullPassageOnly(newExam)
+                  ? 'all'
+                  : getRecommendedWordLimitForDuration(nextDuration, passageLanguage)
+              );
               // Hamesha naya passage set karo — purane exam ka passage
               // kabhi naye exam ke neeche nahi rehna chahiye.
               if (firstExamPassage) {
-                setLanguage(firstExamPassage.language);
                 setSelectedPassageId(firstExamPassage.id);
               }
               trackEvent('exam_selected', {
@@ -1930,6 +1930,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 if (isDailyChallengeLocked) return;
                 setLanguage('english');
                 setSelectedCategory('All');
+                setWordLimit(
+                  fullPassageOnly
+                    ? 'all'
+                    : getRecommendedWordLimitForDuration(durationSeconds, 'english')
+                );
                 const firstEng =
                   PASSAGES_DATA.find(
                     (p) => p.language === 'english' && isPassageTaggedForExam(p, selectedExamId)
@@ -1954,6 +1959,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 if (isDailyChallengeLocked) return;
                 setLanguage('hindi');
                 setSelectedCategory('All');
+                setWordLimit(
+                  fullPassageOnly
+                    ? 'all'
+                    : getRecommendedWordLimitForDuration(durationSeconds, 'hindi')
+                );
                 const firstHin =
                   PASSAGES_DATA.find(
                     (p) => p.language === 'hindi' && isPassageTaggedForExam(p, selectedExamId)
@@ -2048,6 +2058,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               disabled={isDailyChallengeLocked}
               onClick={() => {
                 if (isDailyChallengeLocked) return;
+                setWordLimit(
+                  fullPassageOnly || isUserPastedPassageId(activePassage.id)
+                    ? 'all'
+                    : getRecommendedWordLimitForDuration(durationSeconds, language)
+                );
                 setScoringMode('practice');
                 handleReset();
               }}
@@ -2067,8 +2082,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 if (isDailyChallengeLocked) return;
                 // Official mode me unsupported language band: SSC CGL DEST
                 // par Hindi practice se Official dabate hi English passage.
-                if (!isExamLanguageSupported(currentExam, language)) {
-                  const targetLanguage = resolveOfficialLanguage(currentExam, language);
+                const targetLanguage = isExamLanguageSupported(currentExam, language)
+                  ? language
+                  : resolveOfficialLanguage(currentExam, language);
+                if (targetLanguage !== language) {
                   const firstSupportedPassage =
                     PASSAGES_DATA.find(
                       (p) =>
@@ -2078,12 +2095,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   setLanguage(targetLanguage);
                   setSelectedCategory('All');
                   if (firstSupportedPassage) setSelectedPassageId(firstSupportedPassage.id);
-                  setWordLimit(
-                    fullPassageOnly
-                      ? 'all'
-                      : getRecommendedWordLimitForDuration(durationSeconds, targetLanguage)
-                  );
                 }
+                // Official configured limit hamesha language se sync:
+                // CPCT Hindi 15m = 450 words, English 15m = 650 words.
+                setWordLimit(
+                  fullPassageOnly || isUserPastedPassageId(activePassage.id)
+                    ? 'all'
+                    : getRecommendedWordLimitForDuration(durationSeconds, targetLanguage)
+                );
                 setScoringMode('exam');
                 handleReset();
               }}
