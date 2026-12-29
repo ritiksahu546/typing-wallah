@@ -188,7 +188,7 @@ export const EXAM_NATIVE_LABELS: Partial<Record<ExamId, ExamNativeLabels>> = {
   'sri-lanka-court-stenographer': ENGLISH_QWERTY,
   'sri-lanka-management-assistant': ENGLISH_QWERTY,
   'malaysia-data-entry-clerk': ENGLISH_QWERTY,
-  'uae-arabic-legal-typist': ENGLISH_QWERTY,
+  'uae-arabic-legal-typist': { primaryLanguage: 'Arabic / English', keyboard: 'Arabic 101 / English QWERTY' },
   'uae-medical-transcriptionist': ENGLISH_QWERTY,
   'singapore-transcript-editor': ENGLISH_QWERTY,
   'ireland-garda-control-room': {"primaryLanguage": "English", "keyboard": "Irish English QWERTY"},

@@ -527,7 +527,7 @@ export function buildExamSeoTitle(examId: ExamId): string {
     const labels = getExamNativeLabels(exam);
     const shortLanguage = labels.primaryLanguage.replace(/\s*\([^)]*\)\s*$/, '');
     // English is implied; naming it only lengthens the SERP title.
-    return shortLanguage === 'English'
+    return shortLanguage === 'English' || exam.id === 'uae-arabic-legal-typist' // name me Arabic pehle se hai
       ? `${exam.name} Typing Test | ${TITLE_BRAND}`
       : `${exam.name} ${shortLanguage} Typing Test | ${TITLE_BRAND}`;
   }

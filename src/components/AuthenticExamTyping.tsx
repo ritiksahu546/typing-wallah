@@ -2203,6 +2203,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
             <div
               ref={referenceContainerRef}
+              dir={/[\u0600-\u06FF]/.test(targetWords[0] || '') ? 'rtl' : undefined}
               className={`flex-1 overflow-y-auto select-none leading-relaxed ${fontClass} ${
                 language === 'hindi' ? 'font-hindi' : 'font-sans'
               }`}
@@ -2257,6 +2258,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <textarea
               ref={inputRef}
               value={typedText}
+              dir={/[\u0600-\u06FF]/.test(targetWords[0] || '') ? 'rtl' : undefined}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
               onPaste={(e) => {

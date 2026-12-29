@@ -1513,7 +1513,7 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     examId: "uae-arabic-legal-typist",
     overallRuleSource: 'site_standard',
     overallSourceLabel: 'Your exact notice / advert / posting — verify before applying',
-    sourceReference: "UAE Arabic Legal Typist: advert-set Arabic legal typing, Dubai adverts commonly 60-70 WPM Arabic and English, no national standard; practice benchmark 60 WPM English copy, Arabic RTL planned later (verify your exact advert)",
+    sourceReference: "UAE Arabic Legal Typist: advert-set Arabic legal typing, Dubai adverts commonly 60-70 WPM Arabic and English, no national standard; practice benchmark 60 WPM Arabic and English copy (verify your exact advert)",
     backspaceAllowed: true,
     backspaceSummary: 'Allowed in practice here; follow the correction rules of your exact assessment.',
     backspaceSource: 'site_standard',
@@ -1523,7 +1523,7 @@ export const EXAM_SCORING_RULES: Record<ExamId, ExamScoringRuleSpec> = {
     mistakeRuleSource: 'site_standard',
     netWpmFormula: "Net WPM = (gross words - mistake words) / minutes; practice benchmark 60 WPM at 95 percent accuracy target over 5 minutes.",
     netWpmSource: 'site_standard',
-    qualifyingSummary: "advert-set Arabic legal typing, Dubai adverts commonly 60-70 WPM Arabic and English, no national standard; practice benchmark 60 WPM English copy, Arabic RTL planned later (verify your exact advert)",
+    qualifyingSummary: "advert-set Arabic legal typing, Dubai adverts commonly 60-70 WPM Arabic and English, no national standard; practice benchmark 60 WPM Arabic and English copy (verify your exact advert)",
     qualifyingSource: 'site_standard'
   },
   "uae-medical-transcriptionist": {

@@ -39,6 +39,9 @@ export function getPassageContentLanguage(p: PassageLanguageSource): string {
   if (examId.startsWith('nepal-') && p.language === 'hindi') return 'Nepali';
   if (id.startsWith('nepal-nep-')) return 'Nepali';
 
+  // UAE Arabic legal passages Arabic hain, English Daily me nahi jayenge.
+  if (id.includes('uae-arabic-legal-typist-ar-')) return 'Arabic';
+
   // Malaysia: Bahasa Melayu passages alag pehchane jate hain, baki English.
   if (id.includes('-bm-') || id.startsWith('malaysia-spa-bm')) return 'Bahasa Melayu';
 

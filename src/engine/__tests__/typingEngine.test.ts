@@ -98,6 +98,7 @@ import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES }
 import { EXAMS_DATA } from '../../data/exams';
 import { ALL_COUNTRIES, GLOBAL_COUNTRIES, INDIA_COUNTRY, countryBySlug, countryPath, countrySlug, examsForCountry, examsForCountryAll, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam, POPULAR_HOME_EXAM_IDS, popularHomeExams } from '../../data/globalCountries';
 import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, getExamErrorLimitLabel, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
+import { getPassageContentLanguage, matchesDailyLanguage } from '../../utils/passageLanguage';
 import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START, DAILY_SCHEDULE_DAYS } from '../../data/dailyPassageSchedule';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
@@ -3042,8 +3043,8 @@ async function runTypingEngineTests() {
     );
 
     // E. Expanded original passage library integrity (400 passages, zero duplicate IDs)
-    assert.equal(PASSAGES_DATA.length, 625, 'Expanded library must have 625 unique built-in passages');
-    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 625, 'All passage IDs must be unique');
+    assert.equal(PASSAGES_DATA.length, 628, 'Expanded library must have 625 unique built-in passages');
+    assert.equal(new Set(PASSAGES_DATA.map((p) => p.id)).size, 628, 'All passage IDs must be unique');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'hindi').length >= 34, 'Library must have >= 34 Hindi passages');
     assert.ok(PASSAGES_DATA.filter((p) => p.language === 'english').length >= 51, 'Library must have >= 51 English passages');
 
@@ -3649,7 +3650,7 @@ async function runTypingEngineTests() {
   {
     // 40. UX audit fixes: Submit hamesha visible, Official CPCT KrutiDev band,
     // passage count sahi, Free PDF main menu me
-    assert.equal(TOTAL_BUILTIN_PASSAGES, 625, 'Homepage passage count must be the real 625');
+    assert.equal(TOTAL_BUILTIN_PASSAGES, 628, 'Homepage passage count must be the real 625');
     assert.equal(TOTAL_BUILTIN_PASSAGES, PASSAGES_DATA.length);
     const engineSrc40 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc40.includes('id="exam-submit-button-top"'), 'Header Submit button must always be visible');
@@ -4880,7 +4881,7 @@ async function runTypingEngineTests() {
       }
     }
     assert.equal(new Set(depth3.map((p) => p.content)).size, 53, 'Depth3 passage contents must all be unique (original, no repeats)');
-    assert.equal(PASSAGES_DATA.length, 625, 'Library must reach exactly 625 passages');
+    assert.equal(PASSAGES_DATA.length, 628, 'Library must reach exactly 625 passages');
     // Dedicated depth after batch 3: BSSC 22, DSSSB 19, Supreme Court 17.
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'bssc-bihar').length, 22, 'BSSC dedicated passages must be 22');
     assert.equal(PASSAGES_DATA.filter((p) => p.examId === 'dsssb').length, 19, 'DSSSB dedicated passages must be 19');
@@ -5213,7 +5214,7 @@ async function runTypingEngineTests() {
     assert.ok(batch1.every((p) => !p.isPro && p.wordCount >= 160 && !p.content.includes('\uFFFD')), 'Batch1 passages free, long, no garble');
     assert.equal(new Set(batch1.map((p) => p.content)).size, 36, 'Batch1 contents unique');
     assert.equal(Object.values(EXAMS_DATA).length, 142, 'Total exams 136');
-    assert.equal(PASSAGES_DATA.length, 625, 'Total passages 625');
+    assert.equal(PASSAGES_DATA.length, 628, 'Total passages 625');
     console.log('Test 91 passed: Global batch 1, 12 verified profiles, 36 passages, 142 exams / 625 passages');
   }
   {
@@ -5222,14 +5223,14 @@ async function runTypingEngineTests() {
     const batch2Ids = ['brazil-oficial-promotoria-mpsp', 'egypt-bpo-customer-support', 'france-secretaire-medical', 'france-stenotypiste-transcription', 'germany-kriminalpolizei-schreibdienst', 'germany-medizinischer-schreibdienst', 'ghana-court-recorder', 'ghana-us-embassy-admin-assistant', 'indonesia-billing-customer-service', 'indonesia-data-entry-specialist', 'ireland-dictaphone-typist', 'ireland-garda-control-room', 'italy-stenodattilografo', 'japan-chat-operator', 'kenya-hansard-reporter', 'kenya-judiciary-qa-transcriber', 'korea-data-entry-clerk', 'malaysia-data-entry-clerk', 'new-zealand-court-reporter', 'new-zealand-fenz-dispatcher', 'nigeria-data-entry-officer', 'nigeria-waec-typewriting', 'singapore-transcript-editor', 'south-africa-data-capturer', 'south-africa-litigation-secretary', 'spain-administrativo-servicios-generales', 'sri-lanka-court-stenographer', 'sri-lanka-management-assistant', 'uae-arabic-legal-typist', 'uae-medical-transcriptionist', 'vietnam-data-entry-operator', 'vietnam-health-records-data-entry'];
     for (const id of batch2Ids) {
       assert.ok(EXAMS_DATA[id as keyof typeof EXAMS_DATA], `Batch2 exam ${id} must exist`);
-      assert.equal(PASSAGES_DATA.filter((p) => p.examId === id).length, 3, `Batch2 exam ${id} must have 3 passages`);
+      assert.equal(PASSAGES_DATA.filter((p) => p.examId === id).length, id === 'uae-arabic-legal-typist' ? 6 : 3, `Batch2 exam ${id} passages (UAE Arabic+English 6)`);
     }
     const batch2 = PASSAGES_DATA.filter((p) => p.id.startsWith('batch2-'));
-    assert.equal(batch2.length, 96, 'Batch2 must have 96 passages');
+    assert.equal(batch2.length, 99, 'Batch2 96 + 3 Arabic passages');
     assert.ok(batch2.every((p) => !p.isPro && p.wordCount >= 100 && !p.content.includes('\uFFFD')), 'Batch2 passages free, long, no garble');
-    assert.equal(new Set(batch2.map((p) => p.content)).size, 96, 'Batch2 contents unique');
+    assert.equal(new Set(batch2.map((p) => p.content)).size, 99, 'Batch2 contents unique');
     assert.equal(Object.values(EXAMS_DATA).length, 142, 'Total exams 136');
-    assert.equal(PASSAGES_DATA.length, 625, 'Total passages 625');
+    assert.equal(PASSAGES_DATA.length, 628, 'Total passages 625');
     console.log('Test 92 passed: Global batch 2, 32 verified profiles, 96 passages, 142 exams / 625 passages');
   }
   {
@@ -5347,7 +5348,7 @@ async function runTypingEngineTests() {
       assert.ok(EXAMS_DATA[id95].officialSource.startsWith('https://'), `${id95} official source ho`);
     }
     assert.equal(Object.values(EXAMS_DATA).length, 142, 'Total exams 136');
-    assert.equal(PASSAGES_DATA.length, 625, 'Total passages 625');
+    assert.equal(PASSAGES_DATA.length, 628, 'Total passages 625');
     assert.equal(GLOBAL_COUNTRIES.length, 41, '41 international countries');
     console.log('Test 95 passed: Major trending exams, 23 verified profiles, 69 passages, 142 exams / 625 passages / 42 desh');
   }
@@ -6006,7 +6007,29 @@ async function runTypingEngineTests() {
     }
     console.log('Test 127 passed: UKSSSC passage, practice goal alag, Vietnam accents');
   }
-  console.log('\nAll 127 automated test suites passed successfully!');
+  {
+    // 128. UAE Arabic Legal Typist: asli Arabic passages + RTL + language saaf
+    const uaeAr = PASSAGES_DATA.filter((x) => x.examId === 'uae-arabic-legal-typist');
+    const arabicOnes = uaeAr.filter((x) => /[\u0600-\u06FF]/.test(x.content));
+    const englishOnes = uaeAr.filter((x) => !/[\u0600-\u06FF]/.test(x.content));
+    assert.equal(arabicOnes.length, 3, 'UAE Arabic 3 asli Arabic passages');
+    assert.equal(englishOnes.length, 3, 'UAE English 3 passages bache');
+    assert.equal(uaeAr[0].id, 'batch2-uae-arabic-legal-typist-ar-01', 'Exam Arabic passage se khulta hai, sirf English nahi');
+    for (const x of arabicOnes) {
+      assert.equal(getPassageContentLanguage(x), 'Arabic', `${x.id} content language Arabic`);
+      assert.ok(!matchesDailyLanguage(x, 'english'), `${x.id} English Daily me nahi jayega`);
+      assert.ok(x.content.split(/\s+/).length >= 80, `${x.id} poora passage hai`);
+    }
+    const labels128 = getExamNativeLabels(EXAMS_DATA['uae-arabic-legal-typist']);
+    assert.ok(labels128.primaryLanguage.includes('Arabic'), 'Native label Arabic saaf dikhata hai');
+    assert.ok(labels128.keyboard.includes('Arabic 101'), 'Arabic 101 keyboard label');
+    const arena128 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena128.includes("? 'rtl' : undefined"), 'Arabic passage RTL render hota hai');
+    const exams128 = fs.readFileSync(path.resolve(process.cwd(), 'src/data/exams.ts'), 'utf-8');
+    assert.ok(!exams128.includes('Arabic RTL practice is planned later'), 'Purana planned-later text gaya');
+    console.log('Test 128 passed: UAE Arabic passages, RTL, language saaf');
+  }
+  console.log('\nAll 128 automated test suites passed successfully!');
 
 
 }

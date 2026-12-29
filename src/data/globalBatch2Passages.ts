@@ -77,6 +77,30 @@ export const GLOBAL_BATCH2_PASSAGES: Passage[] = [
     content: "Professional work in a data capture office in Kuala Lumpur rewards patience, because a single careless entry can delay a file, confuse a colleague or trouble a member of the public. The safest habit is to read a few words ahead, keep the fingers on the home row and protect customer names, identity numbers, addresses and reference codes from the small errors that cause large delays. When a name is unfamiliar, slow down for that word alone, spell it carefully in the mind and then return to the normal rhythm of the passage. Five minutes of honest practice every day will do more than one hurried hour before an interview, because rhythm grows through regular repetition. Dates, reference numbers and amounts should be practised until the number row feels natural and the eyes no longer search for each digit. Touch typing is the foundation of this skill, so the eyes stay on the passage while the fingers learn their zones through daily repetition. After each timed attempt, count the errors honestly, note the words that caused trouble and drill them slowly before trying again at full speed. Keep a simple daily record of speed and accuracy, and aim first for fewer mistakes, because speed built on errors collapses under pressure. Within a few weeks, careful practice turns a difficult benchmark into a dependable professional habit that supervisors can trust."
   },
   {
+    id: "batch2-uae-arabic-legal-typist-ar-01", passageNumber: 626, title: "المستندات القانونية وأوراق المحكمة (Arabic Legal Documents)",
+    language: 'english', difficulty: 'hard', isPro: false, examId: "uae-arabic-legal-typist",
+    targetExams: ["uae-arabic-legal-typist"], category: 'Syllabus',
+    domain: "Arabic Legal Typist", syllabusTopic: "المستندات القانونية وأوراق المحكمة", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: "العمل في مركز لطباعة المستندات القانونية في دبي يتطلب الدقة والسرعة واحترام خصوصية العملاء في كل ملف. يبدأ اليوم بمراجعة الأعمال المعلقة وترتيب المكتب وتحديد الأولويات قبل استقبال المراجعين. يجب قراءة أسماء العملاء وأرقام جوازات السفر وتواريخ الجلسات وأرقام القضايا بعناية ثم كتابتها كما هي دون تغيير أو اختصار. الخطأ الصغير في حرف واحد قد يؤخر معاملة كاملة ويسبب إزعاجا للعميل وللموظف المسؤول. لذلك يراجع الطابع الناجح كل سطر بعد كتابته ويقارن الأسماء والتواريخ والأرقام بالمستند الأصلي قبل الطباعة. التدريب اليومي لمدة خمس دقائق يبني عادة قوية ويجعل الأصابع تعرف أماكن الحروف دون النظر إلى لوحة المفاتيح. ومع مرور الأسابيع تتحسن السرعة وتبقى الدقة عالية لأن العمل القانوني لا يقبل التخمين ولا يقبل الإهمال في أي تفصيل مهما كان صغيرا."
+  },
+  {
+    id: "batch2-uae-arabic-legal-typist-ar-02", passageNumber: 627, title: "الوكالات والإقرارات (Arabic Powers of Attorney)",
+    language: 'english', difficulty: 'hard', isPro: false, examId: "uae-arabic-legal-typist",
+    targetExams: ["uae-arabic-legal-typist"], category: 'Syllabus',
+    domain: "Arabic Legal Typist", syllabusTopic: "الوكالات والإقرارات", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: "عند كتابة الوكالات والإقرارات يجب الانتباه إلى اسم الموكل واسم الوكيل ونوع الوكالة وحدود الصلاحيات الممنوحة. كل كلمة في هذا النوع من المستندات لها أثر قانوني واضح لذلك لا يجوز إضافة عبارة أو حذف عبارة دون طلب صريح من العميل. يقرأ الطابع النص مرة أولى ثم يكتبه بهدوء ثم يراجعه مرة أخرى قبل تسليمه للتصديق. الأسماء الأجنبية تحتاج عناية خاصة لأن اختلاف حرف واحد قد يغير الاسم في السجلات الرسمية. كما يجب التأكد من تاريخ الإصدار ورقم الهوية وعنوان السكن ووسيلة الاتصال. الممارسة المنتظمة على نصوص قانونية قصيرة ترفع السرعة تدريجيا وتمنح الطابع ثقة أكبر أمام العملاء والجهات الحكومية. الهدف ليس السرعة وحدها بل سرعة نظيفة خالية من الأخطاء تحفظ وقت الجميع وتحمي سمعة مكتب الطباعة."
+  },
+  {
+    id: "batch2-uae-arabic-legal-typist-ar-03", passageNumber: 628, title: "الأسماء والتواريخ والمراجع الرسمية (Arabic Official References)",
+    language: 'english', difficulty: 'hard', isPro: false, examId: "uae-arabic-legal-typist",
+    targetExams: ["uae-arabic-legal-typist"], category: 'Syllabus',
+    domain: "Arabic Legal Typist", syllabusTopic: "الأسماء والتواريخ والمراجع الرسمية", isSyllabusPassage: true,
+    wordCount: 0, charCount: 0,
+    content: "تتعامل مراكز خدمة المتعاملين في الإمارات مع معاملات كثيرة كل يوم مثل تجديد الإقامة وإصدار التأشيرات وتصديق العقود. يحتاج الموظف إلى كتابة الاسم الكامل وتاريخ الميلاد ورقم الجواز ورقم الملف بسرعة ودقة في وقت واحد. عندما يكون الاسم طويلا أو غير مألوف يبطئ الطابع قليلا ويتهجى الحروف في ذهنه ثم يعود إلى إيقاعه الطبيعي. الأرقام أيضا تحتاج تدريبا خاصا لأن خطأ واحدا في رقم الهاتف أو رقم المعاملة قد يوقف الإجراء كله. لهذا السبب يتدرب الطابع المحترف على الأسماء والتواريخ والمراجع الرسمية حتى تصبح كتابتها عادة سهلة. خمس دقائق من التدريب الصادق كل يوم أفضل من ساعة متعجلة قبل المقابلة لأن المهارة تبنى بالتكرار الهادئ والمراجعة الدقيقة بعد كل محاولة."
+  },
+  {
     id: "batch2-uae-arabic-legal-typist-01", passageNumber: 446, title: "Legal Documents and Court Papers",
     language: 'english', difficulty: 'hard', isPro: false, examId: "uae-arabic-legal-typist",
     targetExams: ["uae-arabic-legal-typist"], category: 'Syllabus',

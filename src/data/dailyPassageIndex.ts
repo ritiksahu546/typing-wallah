@@ -7323,6 +7323,51 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "targetWpm": 50
   },
   {
+    "id": "batch2-uae-arabic-legal-typist-ar-01",
+    "title": "المستندات القانونية وأوراق المحكمة (Arabic Legal Documents)",
+    "language": "english",
+    "examId": "uae-arabic-legal-typist",
+    "targetExams": [
+      "uae-arabic-legal-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Arabic Legal Typist",
+    "wordCount": 120,
+    "contentLanguage": "Arabic",
+    "isPro": false,
+    "targetWpm": 60
+  },
+  {
+    "id": "batch2-uae-arabic-legal-typist-ar-02",
+    "title": "الوكالات والإقرارات (Arabic Powers of Attorney)",
+    "language": "english",
+    "examId": "uae-arabic-legal-typist",
+    "targetExams": [
+      "uae-arabic-legal-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Arabic Legal Typist",
+    "wordCount": 116,
+    "contentLanguage": "Arabic",
+    "isPro": false,
+    "targetWpm": 60
+  },
+  {
+    "id": "batch2-uae-arabic-legal-typist-ar-03",
+    "title": "الأسماء والتواريخ والمراجع الرسمية (Arabic Official References)",
+    "language": "english",
+    "examId": "uae-arabic-legal-typist",
+    "targetExams": [
+      "uae-arabic-legal-typist"
+    ],
+    "category": "Syllabus",
+    "domain": "Arabic Legal Typist",
+    "wordCount": 110,
+    "contentLanguage": "Arabic",
+    "isPro": false,
+    "targetWpm": 60
+  },
+  {
     "id": "batch2-uae-arabic-legal-typist-01",
     "title": "Legal Documents and Court Papers",
     "language": "english",
