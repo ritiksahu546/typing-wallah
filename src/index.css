@@ -66,20 +66,20 @@
   animation: blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* TypingWallah Global prototype design (typingwallah-global.html) */
-.tw-hero{background:linear-gradient(135deg,#3730a3,#4f46e5 45%,#7c3aed);box-shadow:0 24px 60px rgba(31,38,90,.16)}
-.tw-hl{background:linear-gradient(90deg,#fde68a,#fca5a5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tw-eyebrow{font-size:12px;font-weight:850;letter-spacing:2px}
-.tw-hero-title{letter-spacing:-.01em;word-spacing:.08em}
-.tw-stat{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45)}
-.tw-stat dt{color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.tw-nav{background:linear-gradient(180deg,rgba(238,240,255,.96),rgba(255,255,255,.96));border-bottom:1px solid #c7d2fe;box-shadow:0 8px 24px rgba(55,48,163,.08)}
-.dark .tw-nav{background:rgba(15,23,42,.96);border-bottom-color:#312e81}
-.tw-logo{background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 8px 20px rgba(79,70,229,.35)}
-.tw-footer{background:linear-gradient(160deg,#1e1b4b,#312e81 55%,#0f172a)}
-.tw-banner{background:linear-gradient(120deg,#b45309,#ea580c 55%,#db2777);box-shadow:0 24px 60px rgba(31,38,90,.16)}
-.tw-card{box-shadow:0 10px 30px rgba(31,38,90,.08)}
-.tw-card:hover{box-shadow:0 24px 60px rgba(31,38,90,.16)}
-.tw-primary{background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 8px 20px rgba(79,70,229,.35)}
-.tw-page-bg{background:linear-gradient(180deg,#eceffd,#f4f6fc 340px)}
+/* TypingWallah Global frontend design (TypingWallah-Global-Frontend.html, Ritik approved 29 Dec) */
+.tw-hero{background:#142546;box-shadow:0 12px 36px rgba(21,35,66,.14)}
+.tw-hl{color:#b9cf78}
+.tw-eyebrow{font-size:12px;font-weight:750;letter-spacing:1.3px}
+.tw-hero-title{letter-spacing:-.02em;word-spacing:.06em}
+.tw-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.tw-stat dt{color:#b9c7e2;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tw-nav{background:rgba(255,255,255,.97);border-bottom:1px solid #dfe5ee;box-shadow:0 4px 18px rgba(21,35,66,.05)}
+.dark .tw-nav{background:rgba(23,34,51,.97);border-bottom-color:#334157}
+.tw-logo{background:#3155cb;box-shadow:0 6px 15px rgba(49,85,203,.25)}
+.tw-footer{background:#142546}
+.tw-banner{background:linear-gradient(120deg,#142546,#2342ad 60%,#0b866c);box-shadow:0 12px 36px rgba(21,35,66,.14)}
+.tw-card{box-shadow:0 12px 36px rgba(21,35,66,.08)}
+.tw-card:hover{box-shadow:0 16px 42px rgba(21,35,66,.13)}
+.tw-primary{background:#3155cb;box-shadow:0 8px 20px rgba(49,85,203,.28)}
+.tw-page-bg{background:#f7f8fc}
 .dark .tw-page-bg{background:transparent}

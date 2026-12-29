@@ -4952,8 +4952,8 @@ async function runTypingEngineTests() {
     const home79 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
     const css79 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
     const global79 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    assert.ok(css79.includes('linear-gradient(135deg,#3730a3,#4f46e5 45%,#7c3aed)'), 'Prototype hero gradient required');
-    assert.ok(css79.includes('linear-gradient(120deg,#b45309,#ea580c 55%,#db2777)'), 'Prototype daily banner gradient required');
+    assert.ok(css79.includes('.tw-hero{background:#142546'), 'Global frontend navy hero required');
+    assert.ok(css79.includes('.tw-banner{background:linear-gradient(120deg,#142546,#2342ad'), 'Global frontend daily banner required');
     assert.ok(home79.includes('tw-hero') && home79.includes('tw-banner'), 'Homepage must use prototype hero/banner');
     assert.ok(home79.includes('Type faster.') && home79.includes('Get exam-ready.') && home79.includes('Free Typing Tests for Government Exams Worldwide'), 'Global SEO H1 text must stay');
     assert.ok(global79.includes('Choose your country'), 'Prototype country heading required');
@@ -4970,7 +4970,7 @@ async function runTypingEngineTests() {
     const foot80 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
     assert.ok(css80.includes('.tw-hero-title') && css80.includes('word-spacing'), 'Hero word spacing required');
     assert.ok(home80.includes('tw-hero-title') && home80.includes('tw-stat'), 'Hero title/stat classes required');
-    assert.ok(css80.includes('.tw-stat dt{color:#fff'), 'Stat labels must be white for contrast');
+    assert.ok(css80.includes('.tw-stat dt{color:#b9c7e2'), 'Stat labels must keep contrast on navy');
     assert.ok(!home80.includes('text-indigo-100/80'), 'Low-contrast stat label must be gone');
     assert.ok(nav80.includes('tw-nav') && nav80.includes('tw-logo') && nav80.includes('GLOBAL'), 'Navbar prototype style required');
     assert.ok(foot80.includes('tw-footer') && foot80.includes('{totalCountriesCount} countries') && foot80.includes('ALL_COUNTRIES.length'), 'Footer prototype/global copy with dynamic country count required');
@@ -5653,7 +5653,18 @@ async function runTypingEngineTests() {
     }
     console.log('Test 108 passed: Net 15 QUALIFIED fix, search white-on-white fix');
   }
-  console.log('\nAll 108 automated test suites passed successfully!');
+  {
+    // 109. Global frontend design (Ritik approved 29 Dec):
+    // navy hero, brand blue, lime highlight, white nav.
+    const css109 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css109.includes('.tw-hero{background:#142546'), 'Navy hero required');
+    assert.ok(css109.includes('.tw-hl{color:#b9cf78}'), 'Lime highlight required');
+    assert.ok(css109.includes('.tw-logo{background:#3155cb'), 'Brand blue logo required');
+    assert.ok(css109.includes('.tw-footer{background:#142546}'), 'Navy footer required');
+    assert.ok(!css109.includes('#7c3aed'), 'Old violet gradient must be gone');
+    console.log('Test 109 passed: global frontend navy/brand design live');
+  }
+  console.log('\nAll 109 automated test suites passed successfully!');
 
 
 }

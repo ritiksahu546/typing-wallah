@@ -171,23 +171,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
         className="w-full pt-4 pb-10 sm:pt-6 sm:pb-12"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-         <div className="tw-hero relative overflow-hidden rounded-[28px] text-white px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
+         <div className="tw-hero relative overflow-hidden rounded-[24px] text-white px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Headline, Subheading, CTAs, Real Platform Highlights */}
             <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <div className="tw-eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-indigo-100 uppercase">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" aria-hidden="true" />
+              <div className="tw-eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-[#aebeff] uppercase">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#b9cf78] shrink-0" aria-hidden="true" />
                 <span>The Global Typing Exam Platform • India + {GLOBAL_COUNTRIES.length} countries</span>
               </div>
 
               <h1 className="tw-hero-title text-4xl sm:text-6xl font-black text-white leading-[1.12]">
                 Type faster. <span className="tw-hl">Get exam-ready.</span>
-                <span className="block text-lg sm:text-2xl font-bold text-indigo-100 mt-3">
+                <span className="block text-lg sm:text-2xl font-bold text-[#d3deef] mt-3">
                   Free Typing Tests for Government Exams Worldwide
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-indigo-100/90 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-[#d3deef] leading-relaxed max-w-xl">
                 Free typing practice for government exams in India and {GLOBAL_COUNTRIES.length} countries worldwide — English, Hindi Mangal and native-language tests for clerical, court, police and data-entry roles.
               </p>
 
@@ -203,7 +203,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                       quickLang === 'hindi' ? quickHindiLayout : undefined
                     )
                   }
-                  className="px-6 py-3.5 rounded-full bg-white hover:bg-indigo-50 text-indigo-700 font-black text-sm sm:text-base shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-full bg-white hover:bg-[#edf1ff] text-[#2342ad] font-black text-sm sm:text-base shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
                   <span>Start Free Test</span>
