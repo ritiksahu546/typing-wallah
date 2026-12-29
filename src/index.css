@@ -84,3 +84,59 @@
 .tw-primary{background:#3155cb;box-shadow:0 8px 20px rgba(49,85,203,.28)}
 .tw-page-bg{background:#f7f8fc}
 .dark .tw-page-bg{background:transparent}
+
+/* Prototype page-by-page design system (TypingWallah-Global-Frontend.html):
+   inner pages + practice lab bhi wahi light tokens — bg #f7f8fc, panel #fff,
+   soft #f0f3fa, text #14233b, muted #53637a, line #dfe5ee, brand #3155cb,
+   navy #142546, mint #0b866c, radius 18, shadow. Sirf light mode; dark mode
+   prototype ke dark tokens par rehta hai. Logic/scoring untouched. */
+html:not(.dark) body{background:#f7f8fc;color:#14233b}
+html:not(.dark) main .bg-slate-50{background-color:#f7f8fc}
+html:not(.dark) main .bg-slate-100{background-color:#f0f3fa}
+html:not(.dark) main .text-slate-900,html:not(.dark) main .text-slate-950{color:#14233b}
+html:not(.dark) main .text-slate-700,html:not(.dark) main .text-slate-800{color:#2c3e5a}
+html:not(.dark) main .text-slate-500,html:not(.dark) main .text-slate-600{color:#53637a}
+html:not(.dark) main .border-slate-200,html:not(.dark) main .border-slate-300{border-color:#dfe5ee}
+html:not(.dark) main .bg-blue-600{background-color:#3155cb}
+html:not(.dark) main [class*="hover:bg-blue-700"]:hover{background-color:#2342ad}
+html:not(.dark) main .text-blue-600,html:not(.dark) main .text-blue-700{color:#3155cb}
+html:not(.dark) main .bg-blue-50{background-color:#edf1ff}
+html:not(.dark) main .rounded-2xl{border-radius:18px}
+html:not(.dark) main .shadow-sm,html:not(.dark) main .shadow{box-shadow:0 12px 36px rgba(21,35,66,.08)}
+/* Purane dark surfaces (practice lab, guide, result) -> prototype panel/soft */
+html:not(.dark) main [class*="bg-[#121316]"],html:not(.dark) main [class*="bg-[#16181d]"],
+html:not(.dark) main [class*="bg-[#18191d]"],html:not(.dark) main [class*="bg-[#1d2027]"],
+html:not(.dark) main [class*="bg-[#141519]"],html:not(.dark) main [class*="bg-[#1a1b20]"],
+html:not(.dark) main [class*="bg-[#1b1c20]"],html:not(.dark) main [class*="bg-[#0e0f12]"],
+html:not(.dark) main [class*="bg-[#16171b]"],html:not(.dark) main [class*="bg-[#16181f]"],
+html:not(.dark) main [class*="bg-[#1a1c23]"]{background-color:#fff}
+html:not(.dark) main [class*="bg-[#242730]"],html:not(.dark) main [class*="bg-[#21242d]"],
+html:not(.dark) main [class*="bg-[#2e323e]"]{background-color:#f0f3fa}
+html:not(.dark) main [class*="hover:bg-[#2f3340]"]:hover{background-color:#e2e9f7}
+html:not(.dark) main .bg-slate-800{background-color:#f0f3fa}
+html:not(.dark) main .bg-slate-900,html:not(.dark) main .bg-slate-950{background-color:#142546}
+html:not(.dark) main .border-slate-700,html:not(.dark) main .border-slate-800{border-color:#dfe5ee}
+html:not(.dark) main [class*="border-[#2c2e35]"],html:not(.dark) main [class*="border-[#374151]"],
+html:not(.dark) main [class*="border-[#333742]"]{border-color:#dfe5ee}
+/* Dark-surface par likha safed/halka text -> prototype text/muted */
+html:not(.dark) main .text-white:not([class*="bg-blue-"]):not([class*="bg-[#3155cb]"]):not([class*="bg-[#142546]"]):not([class*="bg-slate-9"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-amber-"]):not(.tw-primary){color:#14233b}
+html:not(.dark) main .text-slate-200{color:#33465e}
+html:not(.dark) main .text-slate-300,html:not(.dark) main .text-slate-400{color:#53637a}
+html:not(.dark) main .text-blue-400{color:#3155cb}
+html:not(.dark) main .text-emerald-400{color:#0b866c}
+html:not(.dark) main .text-rose-400{color:#b93d48}
+/* Navy/hero/banner ke andar safed text wapas */
+html:not(.dark) main .tw-hero .text-white,html:not(.dark) main .tw-banner .text-white,
+html:not(.dark) main [class*="bg-slate-9"] .text-white,html:not(.dark) main [class*="bg-[#142546]"] .text-white{color:#fff}
+html:not(.dark) main .tw-hero .text-slate-300,html:not(.dark) main .tw-banner .text-slate-300{color:#c3d0e8}
+html:not(.dark) main .tw-hero .text-slate-200,html:not(.dark) main .tw-banner .text-slate-200{color:#e6ecf8}
+/* Practice lab: prototype jaisa panel card + soft reference + saaf typing box */
+html:not(.dark) #typing-focus-root{background:#f7f8fc;color:#14233b}
+html:not(.dark) #typing-focus-root header{background:#fff;border-bottom:1px solid #dfe5ee;box-shadow:0 4px 18px rgba(21,35,66,.05)}
+html:not(.dark) #typing-focus-root select,html:not(.dark) #typing-focus-root input,
+html:not(.dark) #typing-focus-root textarea{background-color:#fff;color:#14233b;border-color:#dfe5ee}
+html:not(.dark) #typing-focus-root select:focus,html:not(.dark) #typing-focus-root input:focus,
+html:not(.dark) #typing-focus-root textarea:focus{border-color:#3155cb;outline:3px solid #dbe3ff;outline-offset:1px}
+html:not(.dark) main [class*="bg-slate-9"] .text-slate-200,html:not(.dark) main [class*="bg-[#142546]"] .text-slate-200{color:#e6ecf8}
+html:not(.dark) main [class*="bg-slate-9"] .text-slate-300,html:not(.dark) main [class*="bg-slate-9"] .text-slate-400,
+html:not(.dark) main [class*="bg-[#142546]"] .text-slate-300,html:not(.dark) main [class*="bg-[#142546]"] .text-slate-400{color:#c3d0e8}

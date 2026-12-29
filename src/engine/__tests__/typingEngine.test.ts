@@ -5771,7 +5771,18 @@ async function runTypingEngineTests() {
     assert.equal(getExamErrorLimitLabel(EXAMS_DATA['usa-federal-clerk']), 'Max 3 errors');
     console.log('Test 112 passed: USA detail Error Limit card Max 3 errors');
   }
-  console.log('\nAll 112 automated test suites passed successfully!');
+  {
+    // 113. Page-by-page prototype design system: practice lab + inner pages
+    const css113 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    for (const tok113 of ['#f7f8fc', '#14233b', '#53637a', '#dfe5ee', '#3155cb', '#142546', '#0b866c', '#typing-focus-root']) {
+      assert.ok(css113.includes(tok113), `Prototype token missing: ${tok113}`);
+    }
+    assert.ok(css113.includes('html:not(.dark) main'), 'Design system sirf light mode, dark untouched');
+    const app113 = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf-8');
+    assert.ok(app113.includes("bg-[#f7f8fc] dark:bg-[#121316]"), 'Practice session light prototype bg');
+    console.log('Test 113 passed: page-by-page prototype design system, practice lab light');
+  }
+  console.log('\nAll 113 automated test suites passed successfully!');
 
 
 }

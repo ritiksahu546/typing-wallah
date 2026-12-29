@@ -51,7 +51,7 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
   };
 
   return (
-    <div className="w-full h-full min-h-screen bg-[#121316]">
+    <div className="w-full h-full min-h-screen bg-[#f7f8fc] dark:bg-[#121316]">
       <AuthenticExamTyping
         user={user}
         initialExamId={initialExamId}

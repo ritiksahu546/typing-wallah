@@ -351,7 +351,7 @@ function AppContent() {
     activePage === 'mock-tests';
 
   return (
-    <div className={`min-h-screen ${isTypingSession ? 'bg-[#121316]' : 'bg-slate-50 dark:bg-slate-950'} flex flex-col text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-900 dark:selection:text-blue-100 overflow-x-hidden w-full max-w-full`}>
+    <div className={`min-h-screen ${isTypingSession ? 'bg-[#f7f8fc] dark:bg-[#121316]' : 'bg-slate-50 dark:bg-slate-950'} flex flex-col text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-900 dark:selection:text-blue-100 overflow-x-hidden w-full max-w-full`}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
