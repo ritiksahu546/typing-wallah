@@ -1766,7 +1766,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         )}
 
         {/* Right Controls: Pause/Resume, Reset Button & Settings Button */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-w-full">
           {isActive && !isFinished && (scoringMode !== 'exam' || isPaused) && (
             <button
               type="button"
@@ -1827,7 +1827,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 ? 'Exit Focus Mode (Esc)'
                 : 'Focus Mode: passage, typing box, timer and stats only'
             }
-            className={`px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-bold flex items-center gap-1.5 transition-colors ${
+            className={`px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-colors ${
               isFocusMode
                 ? 'bg-blue-600 hover:bg-blue-700 border-blue-500 text-white'
                 : 'bg-[#242730] hover:bg-[#2f3340] border-[#374151] text-slate-200'
@@ -1846,7 +1846,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <button
               type="button"
               onClick={() => setIsSettingsOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-slate-200 flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 min-h-[40px] rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-slate-200 flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Settings className="w-3.5 h-3.5 text-slate-300" />
               <span>Settings</span>

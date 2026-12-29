@@ -274,9 +274,9 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
     <div id="learn-touch-typing-page" className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
       <PageHead title="Learn touch typing" crumb="Learn" desc="Build muscle memory one lesson at a time, from the home row to comfortable, accurate typing." onNavigate={onNavigate} />
       {/* Compact Single-Row Top Bar so the entire Touch Typing Stage fits in 1 screen */}
-      <div className="bg-slate-900 text-white rounded-xl px-3.5 py-2 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <div className="flex rounded-lg bg-slate-800 p-0.5 border border-slate-700 text-xs font-bold">
+      <div className="bg-[#142546] text-white rounded-xl px-3.5 py-2 border border-[#334157] flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-3 min-w-0 max-w-full">
+          <div className="flex flex-wrap rounded-lg bg-white/10 p-0.5 border border-white/15 text-xs font-bold max-w-full">
             <button
               type="button"
               onClick={() => setActiveMode('course')}
@@ -317,7 +317,7 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCurriculumDrawerOpen(true)}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 border border-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-1.5 border border-white/15 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Layers className="w-3.5 h-3.5 text-blue-400" />
                 <span>All Lessons ({lessons.length})</span>

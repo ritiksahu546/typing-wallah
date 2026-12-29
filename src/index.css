@@ -220,3 +220,27 @@ html:not(.dark) main .text-slate-100{color:#14233b}
 .animate-in{animation:tw-fade-in .2s ease-out}
 .animate-shake{animation:tw-shake .3s ease-in-out}
 @media (max-width:640px){input,select,textarea{font-size:16px}}
+
+/* Responsive auto-adjust (Ritik 29 Dec: mobile tablet laptop sab adjust).
+   360/768/1280 headless check me overflow 0 tha, par hero H1 navy par
+   kaala (light override specificity jeet raha tha), Learn toolbar clip,
+   table/keyboard chhoti screen par squish — ye sab yahan fix. */
+html:not(.dark) main .tw-hero .text-white,html:not(.dark) main .tw-banner .text-white{color:#fff !important}
+img,video,canvas{max-width:100%;height:auto}
+main .grid>*{min-width:0}
+h1,h2,h3{overflow-wrap:break-word}
+@media (max-width:768px){
+  main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tw-page-head{padding:22px 0 16px}
+  .tw-page-head p{font-size:15px}
+  .tw-section-band{padding:18px}
+  .tw-hero-title{font-size:clamp(32px,9vw,41px)}
+}
+@media (max-width:480px){
+  .tw-crumb{margin-bottom:10px}
+  #typing-focus-root header select{max-width:100%}
+}
+@media (min-width:769px) and (max-width:1024px){
+  .tw-page-head{padding:28px 0 20px}
+  .tw-section-band{padding:22px}
+}

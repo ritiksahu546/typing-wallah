@@ -5926,7 +5926,20 @@ async function runTypingEngineTests() {
     assert.ok(!page122.includes('max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><PageHead'), 'Practice head centered container gaya');
     console.log('Test 122 passed: practice head edge align');
   }
-  console.log('\nAll 122 automated test suites passed successfully!');
+  {
+    // 123. Responsive auto-adjust: mobile/tablet/laptop, hero text dikhe
+    const css123 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css123.includes('.tw-hero .text-white') && css123.includes('color:#fff !important'), 'Hero H1 navy par safed, kaala nahi');
+    assert.ok(css123.includes('@media (max-width:768px)') && css123.includes('main table{display:block'), 'Mobile table scroll, squish nahi');
+    assert.ok(css123.includes('@media (min-width:769px) and (max-width:1024px)'), 'Tablet breakpoint alag');
+    assert.ok(css123.includes('main .grid>*{min-width:0}'), 'Grid blowout band');
+    const learn123 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LearnTouchTypingPage.tsx'), 'utf-8');
+    assert.ok(learn123.includes('bg-[#142546]') && learn123.includes('bg-white/10'), 'Learn toolbar light me invisible nahi');
+    const arena123 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena123.includes('flex flex-wrap items-center gap-2 max-w-full'), 'Practice controls mobile wrap');
+    console.log('Test 123 passed: responsive mobile tablet laptop auto-adjust');
+  }
+  console.log('\nAll 123 automated test suites passed successfully!');
 
 
 }
