@@ -2,6 +2,7 @@ import React from 'react';
 import { ActivePage, ExamId } from '../types';
 import { Keyboard, ShieldAlert, Award } from 'lucide-react';
 import { EXAMS_DATA } from '../data/exams';
+import { ALL_COUNTRIES } from '../data/globalCountries';
 import { getPathForRoute } from '../utils/seo';
 
 interface FooterProps {
@@ -10,6 +11,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const totalExamsCount = Object.keys(EXAMS_DATA).length;
+  const totalCountriesCount = ALL_COUNTRIES.length;
 
   const makeLinkProps = (page: ActivePage, examId?: ExamId) => ({
     href: getPathForRoute(page, examId),
@@ -36,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </a>
             <p className="text-sm text-slate-200 leading-relaxed max-w-sm">
-              Global typing exam platform — India + 41 countries, {totalExamsCount} exam profiles. Realistic exam interfaces, accurate WPM & penalty scoring, Hindi Mangal and native-language practice worldwide.
+              Global typing exam platform — {totalCountriesCount} countries, {totalExamsCount} exam profiles. Realistic exam interfaces, accurate WPM & penalty scoring, Hindi Mangal and native-language practice worldwide.
             </p>
             <div className="flex items-center space-x-2 text-xs text-amber-400 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/60 max-w-sm">
               <Award className="w-4 h-4 shrink-0 text-amber-400" aria-hidden="true" />

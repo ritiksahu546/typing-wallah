@@ -4973,7 +4973,7 @@ async function runTypingEngineTests() {
     assert.ok(css80.includes('.tw-stat dt{color:#fff'), 'Stat labels must be white for contrast');
     assert.ok(!home80.includes('text-indigo-100/80'), 'Low-contrast stat label must be gone');
     assert.ok(nav80.includes('tw-nav') && nav80.includes('tw-logo') && nav80.includes('GLOBAL'), 'Navbar prototype style required');
-    assert.ok(foot80.includes('tw-footer') && foot80.includes('India + 41 countries'), 'Footer prototype/global copy required');
+    assert.ok(foot80.includes('tw-footer') && foot80.includes('{totalCountriesCount} countries') && foot80.includes('ALL_COUNTRIES.length'), 'Footer prototype/global copy with dynamic country count required');
     console.log('Test 80 passed: frontend polish — hero spacing, stat contrast, navbar/footer prototype');
   }
 

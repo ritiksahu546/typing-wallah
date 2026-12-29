@@ -721,7 +721,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                 onChange={(e) => setExamSearch(e.target.value)}
                 placeholder="Search CPCT, SSC, Nepal, USA, FPSC..."
                 aria-label="Search government typing exams"
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-blue-600"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-600 dark:placeholder-slate-400 focus:outline-hidden focus:border-blue-600"
               />
             </div>
 

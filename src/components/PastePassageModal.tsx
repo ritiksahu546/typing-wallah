@@ -225,9 +225,9 @@ export const PastePassageModal: React.FC<PastePassageModalProps> = ({
             <div className="min-w-0">
               <h2
                 id="paste-passage-modal-title"
-                className="text-base sm:text-lg font-black text-white leading-tight truncate font-hindi"
+                className="text-base sm:text-lg font-black text-white leading-tight truncate"
               >
-                अपना Passage Paste करो
+                Paste Your Own Passage
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-400 truncate">
                 Paste Hindi Mangal Unicode or English text and start practicing instantly

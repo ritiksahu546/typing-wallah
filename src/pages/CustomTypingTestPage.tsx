@@ -283,7 +283,7 @@ export const CustomTypingTestPage: React.FC<CustomTypingTestPageProps> = ({
         </div>
 
         <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
-          Custom Typing Test — Apna Passage Paste Karke Practice Karein
+          Create a Custom Typing Test
         </h1>
 
         <p className="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">

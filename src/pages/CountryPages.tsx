@@ -83,7 +83,7 @@ export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
             onChange={(e) => setCountryQuery(e.target.value)}
             placeholder="Search your country or exam — e.g. Nepal, USA, South Korea, FPSC..."
             aria-label="Search countries"
-            className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-indigo-500"
+            className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-600 dark:placeholder-slate-400 focus:outline-hidden focus:border-indigo-500"
           />
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums" aria-live="polite">

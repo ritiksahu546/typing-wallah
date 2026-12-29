@@ -137,7 +137,7 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
             onChange={(e) => setCountrySearch(e.target.value)}
             placeholder="Search country or exam — India, Nepal, USA, FPSC..."
             aria-label="Search countries and international typing exams"
-            className="tw-card w-full pl-11 pr-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-700 text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-indigo-500"
+            className="tw-card w-full pl-11 pr-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-700 text-base text-slate-900 dark:text-white placeholder-slate-600 dark:placeholder-slate-400 focus:outline-hidden focus:border-indigo-500"
           />
         </div>
         <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
