@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { GLOBAL_COUNTRIES, INDIA_COUNTRY, examsForCountry, filterExamsByCountryAndSearch } from '../data/globalCountries';
@@ -18,6 +18,9 @@ interface GlobalCountriesSectionProps {
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
   selectedCountry: string;
   onSelectCountry: (country: string) => void;
+  /** Homepage ke neeche wale exam search se shared — dono sync rahen. */
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
 }
 
 /**
@@ -30,9 +33,10 @@ export const GlobalCountriesSection: React.FC<GlobalCountriesSectionProps> = ({
   onStartTest,
   onNavigate,
   selectedCountry,
-  onSelectCountry
+  onSelectCountry,
+  searchQuery: countrySearch,
+  onSearchChange: setCountrySearch
 }) => {
-  const [countrySearch, setCountrySearch] = useState<string>('');
   const setSelectedCountry = onSelectCountry;
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PASSAGES_DATA } from '../src/data/passages';
+import { EXAMS_DATA } from '../src/data/exams';
 
 // Regenerates src/data/dailyPassageIndex.ts: a lightweight passage index
 // (no passage text) so Home/Daily pages can pick today's free passage
@@ -16,7 +17,15 @@ const rows = PASSAGES_DATA.map((p) => ({
   domain: p.domain,
   wordCount: p.wordCount,
   contentLanguage: p.contentLanguage,
-  isPro: Boolean(p.isPro)
+  isPro: Boolean(p.isPro),
+  // Daily target simulator se match kare: passage ke exam ki qualifying speed.
+  targetWpm: (() => {
+    const exam = EXAMS_DATA[p.examId || p.targetExams?.[0] || 'cpct'];
+    if (!exam) return p.language === 'hindi' ? 20 : 30;
+    return p.language === 'hindi'
+      ? exam.qualifyingHindiWpm || 20
+      : exam.qualifyingEnglishWpm || 30;
+  })()
 }));
 
 const out = `import { DailyFreePassageCandidate } from '../utils/dailyChallenge';

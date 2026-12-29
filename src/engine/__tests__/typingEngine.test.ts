@@ -5501,7 +5501,30 @@ async function runTypingEngineTests() {
     assert.ok(llms101.includes('# TypingWallah') && llms101.includes('/exam/cpct'), 'llms.txt me site + exam link hon');
     console.log('Test 101 passed: AEO/GEO direct answers, pattern table, AI crawler robots, llms.txt, structured data');
   }
-  console.log('\nAll 101 automated test suites passed successfully!');
+  {
+    // 102. Daily WPM target mismatch + homepage search sync + passage pagination.
+    for (let i102 = 0; i102 < 60; i102++) {
+      const d102 = new Date(Date.UTC(2026, 11, 29 + i102)).toISOString().slice(0, 10);
+      const daily102 = getDailyChallenge(d102, DAILY_PASSAGE_INDEX);
+      for (const item102 of [daily102.english, daily102.hindi]) {
+        const exam102 = EXAMS_DATA[item102.examId];
+        const expected102 = item102.language === 'hindi'
+          ? exam102.qualifyingHindiWpm || 20
+          : exam102.qualifyingEnglishWpm || 30;
+        assert.equal(item102.targetWpm, expected102, `${d102} ${item102.language} daily target simulator target se match kare`);
+      }
+    }
+    const home102 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    const sec102 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
+    assert.ok(home102.includes('searchQuery={examSearch}') && home102.includes('onSearchChange={setExamSearch}'), 'Homepage dono search ek hi state share karen');
+    assert.ok(!sec102.includes("useState<string>('')"), 'Global section ka alag search state na ho');
+    assert.ok(home102.includes('todayChallenge.english.targetWpm') && home102.includes('todayChallenge.hindi.targetWpm'), 'Homepage daily banner target dikhaye');
+    const passages102 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/PassagesPage.tsx'), 'utf-8');
+    assert.ok(passages102.includes('PASSAGES_PER_PAGE = 24') && passages102.includes('pagedPassages.map'), 'Passage library paginated ho, 625 card ek saath nahi');
+    assert.ok(passages102.includes('passages-pagination') && passages102.includes('setPassagePage(1)'), 'Pagination controls + filter par page reset ho');
+    console.log('Test 102 passed: Daily WPM target match, homepage search sync, passage pagination');
+  }
+  console.log('\nAll 102 automated test suites passed successfully!');
 
 
 }

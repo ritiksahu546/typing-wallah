@@ -378,7 +378,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20 pt-4 sm:pt-6">
         {/* 2. TYPINGWALLAH GLOBAL — 30 COUNTRIES */}
-        <GlobalCountriesSection onStartTest={onStartTest} onNavigate={onNavigate} selectedCountry={selectedCountry} onSelectCountry={setSelectedCountry} />
+        <GlobalCountriesSection onStartTest={onStartTest} onNavigate={onNavigate} selectedCountry={selectedCountry} onSelectCountry={setSelectedCountry} searchQuery={examSearch} onSearchChange={setExamSearch} />
 
         {/* 3. PRACTICE OPTIONS CARDS (8 CARDS) */}
         <section id="practice-options-section" className="space-y-6">
@@ -591,11 +591,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-orange-50">
               <span className="flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                English: {todayChallenge.english.title}
+                English: {todayChallenge.english.title} · Target {todayChallenge.english.targetWpm} WPM
               </span>
               <span className="flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                Hindi: {todayChallenge.hindi.title}
+                Hindi: {todayChallenge.hindi.title} · Target {todayChallenge.hindi.targetWpm} WPM
               </span>
             </div>
           </div>

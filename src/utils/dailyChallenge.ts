@@ -222,6 +222,8 @@ export interface DailyFreePassageCandidate {
   wordCount: number;
   isPro?: boolean;
   contentLanguage?: string;
+  /** Exam qualifying speed for this passage language (simulator target). */
+  targetWpm?: number;
 }
 
 /** Whole days since epoch for a YYYY-MM-DD date (UTC, timezone-safe). */
@@ -303,7 +305,9 @@ function toDailyScheduleItem(
     examId,
     examName: passage.domain || passage.category,
     durationSeconds: 300,
-    targetWpm: passage.language === 'hindi' ? 20 : 30,
+    // Daily card target = simulator target (exam qualifying speed),
+    // fixed 30/20 se mismatch hota tha jab passage kisi aur exam ka ho.
+    targetWpm: passage.targetWpm || (passage.language === 'hindi' ? 20 : 30),
     category: passage.category,
     description: `Aaj ka free passage (${passage.wordCount} words, ${passage.category}). No login needed - roz ek naya free passage, poori free library se date ke hisaab se chuna gaya.`
   };

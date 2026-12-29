@@ -22,7 +22,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 427,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "eng-free-02",
@@ -40,7 +41,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Economic Policy",
     "wordCount": 425,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "eng-free-03",
@@ -57,7 +59,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Urban Governance",
     "wordCount": 282,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-04",
@@ -74,7 +77,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Environmental Science",
     "wordCount": 250,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-05",
@@ -90,7 +94,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Agricultural History",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-06",
@@ -106,7 +111,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Technology & Labor",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-07",
@@ -122,7 +128,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Agrarian Climate Policy",
     "wordCount": 59,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-08",
@@ -138,7 +145,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Wildlife Protection",
     "wordCount": 63,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-09",
@@ -154,7 +162,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Water Resources",
     "wordCount": 56,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-10",
@@ -170,7 +179,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "River Basin Ecology",
     "wordCount": 55,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-11",
@@ -185,7 +195,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Frontier Computing",
     "wordCount": 56,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-12",
@@ -201,7 +212,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Decentralized Governance",
     "wordCount": 57,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-13",
@@ -217,7 +229,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Social Justice",
     "wordCount": 57,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-14",
@@ -233,7 +246,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Industrial History",
     "wordCount": 55,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-15",
@@ -249,7 +263,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Sports & Youth Affairs",
     "wordCount": 52,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-16",
@@ -265,7 +280,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Manufacturing Policy",
     "wordCount": 56,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-17",
@@ -281,7 +297,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Educational Policy",
     "wordCount": 55,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-18",
@@ -296,7 +313,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Ecology & Biodiversity",
     "wordCount": 56,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-19",
@@ -312,7 +330,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Tribal Rights",
     "wordCount": 56,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "eng-pro-20",
@@ -328,7 +347,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Artificial Intelligence",
     "wordCount": 62,
     "contentLanguage": "English",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 40
   },
   {
     "id": "hin-free-01",
@@ -348,7 +368,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 342,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "hin-free-02",
@@ -363,7 +384,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "MP Governance",
     "wordCount": 299,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "hin-free-03",
@@ -379,7 +401,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Economic Policy",
     "wordCount": 278,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-free-04",
@@ -394,7 +417,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "State Administration",
     "wordCount": 267,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-free-05",
@@ -409,7 +433,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Railway Logistics",
     "wordCount": 324,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-pro-01",
@@ -423,7 +448,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Case Study",
     "wordCount": 108,
     "contentLanguage": "Hindi",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 30
   },
   {
     "id": "hin-pro-02",
@@ -437,7 +463,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Case Study",
     "wordCount": 98,
     "contentLanguage": "Hindi",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 30
   },
   {
     "id": "hin-pro-03",
@@ -452,7 +479,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "MP Governance",
     "wordCount": 112,
     "contentLanguage": "Hindi",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 20
   },
   {
     "id": "hin-pro-04",
@@ -468,7 +496,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Environmental Governance",
     "wordCount": 101,
     "contentLanguage": "Hindi",
-    "isPro": true
+    "isPro": true,
+    "targetWpm": 30
   },
   {
     "id": "syl-cpct-eng-01",
@@ -486,7 +515,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Computer Proficiency",
     "wordCount": 259,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "syl-cpct-eng-02",
@@ -504,7 +534,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Productivity",
     "wordCount": 242,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "syl-cpct-eng-03",
@@ -521,7 +552,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Networking & Security",
     "wordCount": 237,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "syl-ssc-eng-01",
@@ -539,7 +571,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Indian Polity",
     "wordCount": 241,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "syl-ssc-eng-02",
@@ -557,7 +590,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Indian Economy",
     "wordCount": 232,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "syl-ssc-eng-03",
@@ -574,7 +608,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Fiscal Policy & Taxation",
     "wordCount": 232,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "syl-rrb-eng-01",
@@ -591,7 +626,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "General Science",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "syl-rrb-eng-02",
@@ -609,7 +645,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Modern History",
     "wordCount": 232,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "syl-court-eng-01",
@@ -626,7 +663,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judicial System & Law",
     "wordCount": 234,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "syl-delhi-eng-01",
@@ -644,7 +682,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 207,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "syl-cpct-hin-01",
@@ -661,7 +700,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कंप्यूटर ज्ञान",
     "wordCount": 226,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "syl-cpct-hin-02",
@@ -678,7 +718,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "नेटवर्किंग एवं साइबर सुरक्षा",
     "wordCount": 218,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "syl-ssc-hin-01",
@@ -696,7 +737,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "भारतीय राजव्यवस्था",
     "wordCount": 224,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "syl-rrb-hin-01",
@@ -713,7 +755,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "सामान्य विज्ञान एवं प्रौद्योगिकी",
     "wordCount": 213,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "eng-v15-01",
@@ -730,7 +773,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Digital Governance",
     "wordCount": 115,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "eng-v15-02",
@@ -746,7 +790,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judicial Administration",
     "wordCount": 98,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "eng-v15-03",
@@ -763,7 +808,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Computer Proficiency",
     "wordCount": 91,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-v15-04",
@@ -780,7 +826,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Welfare Administration",
     "wordCount": 92,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "eng-v15-05",
@@ -796,7 +843,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Railway Transport",
     "wordCount": 84,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-v15-06",
@@ -812,7 +860,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Cybersecurity",
     "wordCount": 84,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-v15-07",
@@ -829,7 +878,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Rural Development",
     "wordCount": 85,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-v15-08",
@@ -845,7 +895,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Banking & Finance",
     "wordCount": 77,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "eng-v15-09",
@@ -862,7 +913,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Disaster Management",
     "wordCount": 76,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-v15-10",
@@ -879,7 +931,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Accountability",
     "wordCount": 73,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "eng-v15-11",
@@ -895,7 +948,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Renewable Energy",
     "wordCount": 81,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-v15-12",
@@ -912,7 +966,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Education & Libraries",
     "wordCount": 71,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "eng-v15-13",
@@ -929,7 +984,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Postal Services",
     "wordCount": 73,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "eng-v15-14",
@@ -946,7 +1002,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Health",
     "wordCount": 71,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-v15-15",
@@ -963,7 +1020,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Urban Sanitation",
     "wordCount": 74,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "hin-v15-01",
@@ -980,7 +1038,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "डिजिटल शासन",
     "wordCount": 99,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "hin-v15-02",
@@ -997,7 +1056,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "न्यायिक प्रशासन",
     "wordCount": 96,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-v15-03",
@@ -1014,7 +1074,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कृषि एवं सिंचाई",
     "wordCount": 101,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-v15-04",
@@ -1030,7 +1091,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "रेलवे परिचालन",
     "wordCount": 92,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-v15-05",
@@ -1046,7 +1108,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कला एवं संस्कृति",
     "wordCount": 85,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "hin-v15-06",
@@ -1063,7 +1126,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "नागरिक सुरक्षा",
     "wordCount": 85,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-v15-07",
@@ -1080,7 +1144,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "प्रशासनिक लेखन",
     "wordCount": 80,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-v15-08",
@@ -1097,7 +1162,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पर्यावरण एवं ऊर्जा",
     "wordCount": 88,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-v15-09",
@@ -1114,7 +1180,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "शिक्षा एवं अध्ययन",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-v15-10",
@@ -1130,7 +1197,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "साइबर सुरक्षा",
     "wordCount": 86,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "hin-v15-11",
@@ -1147,7 +1215,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "बैंकिंग एवं वित्त",
     "wordCount": 77,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-v15-12",
@@ -1164,7 +1233,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "आपदा प्रबंधन",
     "wordCount": 78,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-v15-13",
@@ -1181,7 +1251,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "लोक स्वास्थ्य",
     "wordCount": 78,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-v15-14",
@@ -1198,7 +1269,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "लोक प्रशासन",
     "wordCount": 88,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-v15-15",
@@ -1215,7 +1287,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "नगर प्रशासन",
     "wordCount": 87,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "eng-long-01",
@@ -1233,7 +1306,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Governance & Technology",
     "wordCount": 394,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-long-02",
@@ -1250,7 +1324,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judicial Administration",
     "wordCount": 354,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "eng-long-03",
@@ -1267,7 +1342,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Transport & Infrastructure",
     "wordCount": 322,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "eng-long-04",
@@ -1284,7 +1360,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Finance",
     "wordCount": 313,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "eng-long-05",
@@ -1302,7 +1379,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Environment & Sustainability",
     "wordCount": 348,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "eng-long-06",
@@ -1320,7 +1398,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Education & Human Capital",
     "wordCount": 318,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "hin-long-01",
@@ -1338,7 +1417,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "शासन एवं प्रौद्योगिकी",
     "wordCount": 254,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "hin-long-02",
@@ -1356,7 +1436,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "न्यायिक प्रशासन",
     "wordCount": 219,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-long-03",
@@ -1374,7 +1455,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "परिवहन एवं आधारभूत संरचना",
     "wordCount": 212,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-long-04",
@@ -1392,7 +1474,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कृषि एवं ग्रामीण विकास",
     "wordCount": 184,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "hin-long-05",
@@ -1410,7 +1493,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "शिक्षा एवं कौशल",
     "wordCount": 182,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "hin-long-06",
@@ -1428,7 +1512,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पर्यावरण एवं स्वास्थ्य",
     "wordCount": 192,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-01",
@@ -1444,7 +1529,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Computer Fundamentals",
     "wordCount": 158,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-02",
@@ -1460,7 +1546,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 145,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-03",
@@ -1476,7 +1563,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Internet & Safety",
     "wordCount": 130,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-04",
@@ -1492,7 +1580,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Work",
     "wordCount": 128,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-05",
@@ -1508,7 +1597,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 134,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-06",
@@ -1523,7 +1613,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Madhya Pradesh GK",
     "wordCount": 141,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-07",
@@ -1539,7 +1630,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Polity",
     "wordCount": 130,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-08",
@@ -1555,7 +1647,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Environment",
     "wordCount": 133,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-09",
@@ -1571,7 +1664,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Health",
     "wordCount": 128,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-10",
@@ -1587,7 +1681,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Agriculture",
     "wordCount": 130,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-hin-01",
@@ -1603,7 +1698,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कंप्यूटर मूल बातें",
     "wordCount": 132,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-02",
@@ -1618,7 +1714,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "मध्य प्रदेश सामान्य ज्ञान",
     "wordCount": 126,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-03",
@@ -1634,7 +1731,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ई-गवर्नेंस",
     "wordCount": 136,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-04",
@@ -1650,7 +1748,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कार्यालय कार्य",
     "wordCount": 136,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-05",
@@ -1666,7 +1765,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "टंकण मूल बातें",
     "wordCount": 130,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-06",
@@ -1682,7 +1782,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "राजव्यवस्था",
     "wordCount": 131,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-07",
@@ -1698,7 +1799,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पर्यावरण",
     "wordCount": 126,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-08",
@@ -1714,7 +1816,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "स्वास्थ्य",
     "wordCount": 131,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-09",
@@ -1730,7 +1833,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कृषि",
     "wordCount": 127,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-10",
@@ -1746,7 +1850,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "इंटरनेट और सुरक्षा",
     "wordCount": 135,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-eng-long-01",
@@ -1762,7 +1867,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 695,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-long-02",
@@ -1778,7 +1884,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 662,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-long-03",
@@ -1794,7 +1901,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 677,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-eng-long-04",
@@ -1810,7 +1918,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 680,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "cpct-hin-long-01",
@@ -1826,7 +1935,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 463,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-long-02",
@@ -1842,7 +1952,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 467,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-long-03",
@@ -1858,7 +1969,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 453,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "cpct-hin-long-04",
@@ -1874,7 +1986,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CPCT Long Mock",
     "wordCount": 458,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "nepal-nep-01",
@@ -1890,7 +2003,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "सार्वजनिक प्रशासन",
     "wordCount": 148,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "nepal-nep-02",
@@ -1906,7 +2020,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कम्प्युटर सीप",
     "wordCount": 148,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "nepal-nep-03",
@@ -1922,7 +2037,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कृषि",
     "wordCount": 143,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "nepal-nep-04",
@@ -1938,7 +2054,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "वातावरण",
     "wordCount": 145,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "nepal-eng-01",
@@ -1955,7 +2072,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Work",
     "wordCount": 183,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "nepal-eng-02",
@@ -1972,7 +2090,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 172,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "nepal-nep-05",
@@ -1988,7 +2107,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "तथ्याङ्क व्यवस्थापन",
     "wordCount": 154,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "nepal-nep-06",
@@ -2004,7 +2124,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "स्थानीय शासन",
     "wordCount": 138,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "nepal-nep-07",
@@ -2020,7 +2141,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "शिक्षा",
     "wordCount": 131,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "nepal-nep-08",
@@ -2036,7 +2158,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "केन्द्रीय बैंक",
     "wordCount": 142,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "nepal-nep-09",
@@ -2052,7 +2175,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कार्यालय कार्यविधि",
     "wordCount": 138,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "nepal-nep-10",
@@ -2068,7 +2192,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "स्वास्थ्य",
     "wordCount": 133,
     "contentLanguage": "Nepali",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "pakistan-eng-01",
@@ -2083,7 +2208,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Work",
     "wordCount": 192,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "pakistan-eng-02",
@@ -2097,7 +2223,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenography",
     "wordCount": 194,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "pakistan-eng-03",
@@ -2112,7 +2239,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 193,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "pakistan-eng-04",
@@ -2127,7 +2255,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "District Administration",
     "wordCount": 195,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "pakistan-eng-05",
@@ -2142,7 +2271,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 190,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "pakistan-eng-06",
@@ -2157,7 +2287,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 203,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "bangladesh-eng-01",
@@ -2171,7 +2302,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Work",
     "wordCount": 193,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "bangladesh-eng-02",
@@ -2185,7 +2317,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 195,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "bangladesh-eng-03",
@@ -2199,7 +2332,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 194,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "bangladesh-eng-04",
@@ -2213,7 +2347,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "District Administration",
     "wordCount": 189,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "bangladesh-eng-05",
@@ -2227,7 +2362,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenography",
     "wordCount": 190,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "bangladesh-eng-06",
@@ -2241,7 +2377,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 200,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "usa-eng-01",
@@ -2256,7 +2393,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Federal Office Work",
     "wordCount": 214,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "usa-eng-02",
@@ -2271,7 +2409,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "usa-eng-03",
@@ -2286,7 +2425,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 211,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "usa-eng-04",
@@ -2301,7 +2441,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "State Office Work",
     "wordCount": 205,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "usa-eng-05",
@@ -2316,7 +2457,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 213,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "usa-eng-06",
@@ -2331,7 +2473,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Service",
     "wordCount": 221,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "sri-lanka-eng-01",
@@ -2346,7 +2489,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 655,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "sri-lanka-eng-02",
@@ -2361,7 +2505,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 661,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "sri-lanka-eng-03",
@@ -2376,7 +2521,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 668,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "canada-eng-01",
@@ -2391,7 +2537,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "canada-eng-02",
@@ -2406,7 +2553,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 212,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "canada-eng-03",
@@ -2421,7 +2569,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "uk-nhs-eng-01",
@@ -2435,7 +2584,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Healthcare Administration",
     "wordCount": 276,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "uk-nhs-eng-02",
@@ -2449,7 +2599,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Healthcare Administration",
     "wordCount": 270,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "uk-nhs-eng-03",
@@ -2463,7 +2614,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 258,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "uk-police-eng-01",
@@ -2477,7 +2629,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Safety",
     "wordCount": 226,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "uk-police-eng-02",
@@ -2491,7 +2644,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Safety",
     "wordCount": 225,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "uk-police-eng-03",
@@ -2505,7 +2659,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "australia-aps-eng-01",
@@ -2519,7 +2674,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 267,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "australia-aps-eng-02",
@@ -2533,7 +2689,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 270,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "australia-aps-eng-03",
@@ -2547,7 +2704,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 260,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "australia-court-eng-01",
@@ -2561,7 +2719,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Reporting",
     "wordCount": 377,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "australia-court-eng-02",
@@ -2575,7 +2734,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Reporting",
     "wordCount": 370,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "australia-court-eng-03",
@@ -2589,7 +2749,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 354,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "philippines-clerk-eng-01",
@@ -2603,7 +2764,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 241,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "philippines-clerk-eng-02",
@@ -2617,7 +2779,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 243,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "philippines-clerk-eng-03",
@@ -2631,7 +2794,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 263,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "philippines-bpo-eng-01",
@@ -2645,7 +2809,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Customer Support",
     "wordCount": 236,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "philippines-bpo-eng-02",
@@ -2659,7 +2824,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Customer Support",
     "wordCount": 238,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "philippines-bpo-eng-03",
@@ -2673,7 +2839,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 285,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "uae-admin-eng-01",
@@ -2687,7 +2854,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Document Control",
     "wordCount": 242,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "uae-admin-eng-02",
@@ -2701,7 +2869,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Government Transactions",
     "wordCount": 232,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "uae-admin-eng-03",
@@ -2715,7 +2884,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Document Control",
     "wordCount": 234,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "uae-admin-eng-04",
@@ -2729,7 +2899,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 235,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "uae-admin-eng-05",
@@ -2743,7 +2914,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry",
     "wordCount": 225,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "uae-admin-eng-06",
@@ -2757,7 +2929,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 267,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "malaysia-spa-bm-01",
@@ -2771,7 +2944,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Pentadbiran Kerajaan",
     "wordCount": 191,
     "contentLanguage": "Bahasa Melayu",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "malaysia-spa-bm-02",
@@ -2785,7 +2959,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Kesetiausahaan",
     "wordCount": 193,
     "contentLanguage": "Bahasa Melayu",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "malaysia-spa-bm-03",
@@ -2799,7 +2974,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Perkhidmatan Awam",
     "wordCount": 189,
     "contentLanguage": "Bahasa Melayu",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "malaysia-spa-eng-04",
@@ -2813,7 +2989,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 210,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "malaysia-spa-eng-05",
@@ -2827,7 +3004,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 206,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "malaysia-spa-eng-06",
@@ -2841,7 +3019,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 222,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "south-africa-dpsa-eng-01",
@@ -2855,7 +3034,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 239,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "south-africa-dpsa-eng-02",
@@ -2869,7 +3049,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Capturing",
     "wordCount": 231,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "south-africa-dpsa-eng-03",
@@ -2883,7 +3064,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 234,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "south-africa-ocj-eng-01",
@@ -2897,7 +3079,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 202,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "south-africa-ocj-eng-02",
@@ -2911,7 +3094,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 208,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "south-africa-ocj-eng-03",
@@ -2925,7 +3109,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 215,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "singapore-admin-eng-01",
@@ -2939,7 +3124,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 243,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "singapore-admin-eng-02",
@@ -2953,7 +3139,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Records Management",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "singapore-admin-eng-03",
@@ -2967,7 +3154,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 246,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "singapore-banking-eng-01",
@@ -2981,7 +3169,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Banking Operations",
     "wordCount": 267,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "singapore-banking-eng-02",
@@ -2995,7 +3184,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Customer Service",
     "wordCount": 257,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "singapore-banking-eng-03",
@@ -3009,7 +3199,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 266,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "ireland-clerical-eng-01",
@@ -3023,7 +3214,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 234,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "ireland-clerical-eng-02",
@@ -3037,7 +3229,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Records Management",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "ireland-clerical-eng-03",
@@ -3051,7 +3244,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 231,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "ireland-secretary-eng-01",
@@ -3065,7 +3259,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Administration",
     "wordCount": 255,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "ireland-secretary-eng-02",
@@ -3079,7 +3274,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Administration",
     "wordCount": 261,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "ireland-secretary-eng-03",
@@ -3093,7 +3289,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 279,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "new-zealand-admin-eng-01",
@@ -3107,7 +3304,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 240,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "new-zealand-admin-eng-02",
@@ -3121,7 +3319,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Records Management",
     "wordCount": 244,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "new-zealand-admin-eng-03",
@@ -3135,7 +3334,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 238,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "new-zealand-medical-eng-01",
@@ -3149,7 +3349,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Administration",
     "wordCount": 304,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "new-zealand-medical-eng-02",
@@ -3163,7 +3364,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Administration",
     "wordCount": 270,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "new-zealand-medical-eng-03",
@@ -3177,7 +3379,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 300,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "saudi-admin-eng-01",
@@ -3191,7 +3394,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Administration",
     "wordCount": 242,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "saudi-admin-eng-02",
@@ -3205,7 +3409,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Records Management",
     "wordCount": 241,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "saudi-admin-eng-03",
@@ -3219,7 +3424,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 235,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "saudi-secretary-eng-01",
@@ -3233,7 +3439,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Administration",
     "wordCount": 277,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "saudi-secretary-eng-02",
@@ -3247,7 +3454,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Document Control",
     "wordCount": 267,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "saudi-secretary-eng-03",
@@ -3261,7 +3469,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 314,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "germany-ihk-deu-01",
@@ -3275,7 +3484,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 224,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "germany-ihk-deu-02",
@@ -3289,7 +3499,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Pattern",
     "wordCount": 226,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "germany-ihk-deu-03",
@@ -3303,7 +3514,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 218,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "germany-justiz-deu-01",
@@ -3317,7 +3529,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 266,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "germany-justiz-deu-02",
@@ -3331,7 +3544,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Office",
     "wordCount": 271,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "germany-justiz-deu-03",
@@ -3345,7 +3559,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 270,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "france-adjoint-fra-01",
@@ -3359,7 +3574,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 231,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "france-adjoint-fra-02",
@@ -3373,7 +3589,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Pattern",
     "wordCount": 238,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "france-adjoint-fra-03",
@@ -3387,7 +3604,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 225,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "france-greffier-fra-01",
@@ -3401,7 +3619,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 276,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "france-greffier-fra-02",
@@ -3415,7 +3634,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal & Medical Office",
     "wordCount": 271,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "france-greffier-fra-03",
@@ -3429,7 +3649,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 266,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "japan-wapro-jpn-01",
@@ -3443,7 +3664,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 176,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 10
   },
   {
     "id": "japan-wapro-jpn-02",
@@ -3457,7 +3679,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Business Documents",
     "wordCount": 157,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 10
   },
   {
     "id": "japan-wapro-jpn-03",
@@ -3471,7 +3694,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 158,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 10
   },
   {
     "id": "japan-bunsho-jpn-01",
@@ -3485,7 +3709,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry",
     "wordCount": 194,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 12
   },
   {
     "id": "japan-bunsho-jpn-02",
@@ -3499,7 +3724,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry",
     "wordCount": 167,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 12
   },
   {
     "id": "japan-bunsho-jpn-03",
@@ -3513,7 +3739,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 176,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 12
   },
   {
     "id": "korea-word-processor-kor-01",
@@ -3527,7 +3754,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 245,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "korea-word-processor-kor-02",
@@ -3541,7 +3769,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Business Documents",
     "wordCount": 230,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "korea-word-processor-kor-03",
@@ -3555,7 +3784,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 251,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "korea-itq-hangul-kor-01",
@@ -3569,7 +3799,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 242,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "korea-itq-hangul-kor-02",
@@ -3583,7 +3814,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry",
     "wordCount": 248,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "korea-itq-hangul-kor-03",
@@ -3597,7 +3829,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 245,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "indonesia-cpns-ind-01",
@@ -3611,7 +3844,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 188,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "indonesia-cpns-ind-02",
@@ -3625,7 +3859,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Pattern",
     "wordCount": 178,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "indonesia-cpns-ind-03",
@@ -3639,7 +3874,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 190,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "indonesia-court-ind-01",
@@ -3653,7 +3889,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 372,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "indonesia-court-ind-02",
@@ -3667,7 +3904,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 368,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "indonesia-court-ind-03",
@@ -3681,7 +3919,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 364,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "italy-concorso-ita-01",
@@ -3695,7 +3934,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 231,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "italy-concorso-ita-02",
@@ -3709,7 +3949,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Pattern",
     "wordCount": 234,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "italy-concorso-ita-03",
@@ -3723,7 +3964,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 220,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "italy-segreteria-ita-04",
@@ -3737,7 +3979,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Parliamentary Administration",
     "wordCount": 306,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 55
   },
   {
     "id": "italy-segreteria-ita-05",
@@ -3751,7 +3994,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 311,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 55
   },
   {
     "id": "italy-segreteria-ita-06",
@@ -3765,7 +4009,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 287,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 55
   },
   {
     "id": "spain-cortes-esp-01",
@@ -3779,7 +4024,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Parliamentary Administration",
     "wordCount": 544,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "spain-cortes-esp-02",
@@ -3793,7 +4039,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Parliamentary Administration",
     "wordCount": 517,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "spain-cortes-esp-03",
@@ -3807,7 +4054,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 525,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "spain-auxiliar-esp-04",
@@ -3821,7 +4069,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 237,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "spain-auxiliar-esp-05",
@@ -3835,7 +4084,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 230,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "spain-auxiliar-esp-06",
@@ -3849,7 +4099,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 229,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "brazil-admin-por-01",
@@ -3863,7 +4114,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 381,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 24
   },
   {
     "id": "brazil-admin-por-02",
@@ -3877,7 +4129,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 330,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 24
   },
   {
     "id": "brazil-admin-por-03",
@@ -3891,7 +4144,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 363,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 24
   },
   {
     "id": "brazil-escrivao-por-04",
@@ -3905,7 +4159,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Police Administration",
     "wordCount": 235,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 28
   },
   {
     "id": "brazil-escrivao-por-05",
@@ -3919,7 +4174,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Police Administration",
     "wordCount": 231,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 28
   },
   {
     "id": "brazil-escrivao-por-06",
@@ -3933,7 +4189,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 219,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 28
   },
   {
     "id": "thailand-clerical-tha-01",
@@ -3947,7 +4204,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 193,
     "contentLanguage": "Thai",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "thailand-clerical-tha-02",
@@ -3961,7 +4219,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 200,
     "contentLanguage": "Thai",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "thailand-clerical-tha-03",
@@ -3975,7 +4234,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 233,
     "contentLanguage": "Thai",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "thailand-meeting-tha-04",
@@ -3989,7 +4249,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Meeting Records",
     "wordCount": 207,
     "contentLanguage": "Thai",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "thailand-meeting-tha-05",
@@ -4003,7 +4264,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Meeting Records",
     "wordCount": 205,
     "contentLanguage": "Thai",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "thailand-meeting-tha-06",
@@ -4017,7 +4279,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Exam Preparation",
     "wordCount": 229,
     "contentLanguage": "Thai",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "vietnam-vanthu-vie-01",
@@ -4031,7 +4294,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 276,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "vietnam-vanthu-vie-02",
@@ -4045,7 +4309,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 279,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "vietnam-vanthu-vie-03",
@@ -4059,7 +4324,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 296,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "vietnam-thuky-vie-04",
@@ -4073,7 +4339,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 318,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "vietnam-thuky-vie-05",
@@ -4087,7 +4354,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Healthcare Administration",
     "wordCount": 314,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "vietnam-thuky-vie-06",
@@ -4101,7 +4369,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 319,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "kenya-psc-eng-01",
@@ -4115,7 +4384,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 284,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "kenya-psc-eng-02",
@@ -4129,7 +4399,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 283,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "kenya-psc-eng-03",
@@ -4143,7 +4414,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 276,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "kenya-secretary-eng-04",
@@ -4157,7 +4429,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 241,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "kenya-secretary-eng-05",
@@ -4171,7 +4444,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 254,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "kenya-secretary-eng-06",
@@ -4185,7 +4459,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 245,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "nigeria-confidential-eng-01",
@@ -4199,7 +4474,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 263,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "nigeria-confidential-eng-02",
@@ -4213,7 +4489,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 263,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "nigeria-confidential-eng-03",
@@ -4227,7 +4504,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 281,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "nigeria-typist-eng-04",
@@ -4241,7 +4519,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 244,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "nigeria-typist-eng-05",
@@ -4255,7 +4534,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 257,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "nigeria-typist-eng-06",
@@ -4269,7 +4549,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 247,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "ghana-secretary-eng-01",
@@ -4283,7 +4564,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 281,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "ghana-secretary-eng-02",
@@ -4297,7 +4579,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 279,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "ghana-secretary-eng-03",
@@ -4311,7 +4594,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 279,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "ghana-typist-eng-04",
@@ -4325,7 +4609,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 240,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "ghana-typist-eng-05",
@@ -4339,7 +4624,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "ghana-typist-eng-06",
@@ -4353,7 +4639,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 249,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "egypt-admin-eng-01",
@@ -4367,7 +4654,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 265,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "egypt-admin-eng-02",
@@ -4381,7 +4669,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 260,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "egypt-admin-eng-03",
@@ -4395,7 +4684,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Administration",
     "wordCount": 267,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "egypt-secretary-eng-04",
@@ -4409,7 +4699,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 265,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "egypt-secretary-eng-05",
@@ -4423,7 +4714,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 258,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "egypt-secretary-eng-06",
@@ -4437,7 +4729,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secretarial Studies",
     "wordCount": 262,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "depth-cpct-eng-01",
@@ -4453,7 +4746,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Computer Fundamentals",
     "wordCount": 166,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-cpct-eng-02",
@@ -4468,7 +4762,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Madhya Pradesh",
     "wordCount": 171,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-cpct-eng-03",
@@ -4484,7 +4779,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 164,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-cpct-eng-04",
@@ -4500,7 +4796,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Software",
     "wordCount": 160,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-cpct-hin-01",
@@ -4515,7 +4812,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "मध्य प्रदेश",
     "wordCount": 131,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "depth-cpct-hin-02",
@@ -4531,7 +4829,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कार्यालय कार्य",
     "wordCount": 139,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "depth-cpct-hin-03",
@@ -4547,7 +4846,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "स्वास्थ्य",
     "wordCount": 123,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "depth-cpct-hin-04",
@@ -4563,7 +4863,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "इंटरनेट सुरक्षा",
     "wordCount": 122,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "depth-ssc-chsl-eng-01",
@@ -4579,7 +4880,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Polity",
     "wordCount": 172,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth-ssc-chsl-eng-02",
@@ -4595,7 +4897,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Environment",
     "wordCount": 168,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth-ssc-chsl-eng-03",
@@ -4611,7 +4914,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Economy",
     "wordCount": 166,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth-ssc-chsl-eng-04",
@@ -4627,7 +4931,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "General Prose",
     "wordCount": 168,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth-ssc-chsl-hin-01",
@@ -4643,7 +4948,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "राजव्यवस्था",
     "wordCount": 128,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-ssc-chsl-hin-02",
@@ -4659,7 +4965,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पर्यावरण",
     "wordCount": 120,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-ssc-chsl-hin-03",
@@ -4675,7 +4982,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "प्रौद्योगिकी",
     "wordCount": 122,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-ssc-chsl-hin-04",
@@ -4691,7 +4999,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "सामान्य गद्य",
     "wordCount": 130,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-ssc-dest-eng-01",
@@ -4707,7 +5016,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 164,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "depth-ssc-dest-eng-02",
@@ -4723,7 +5033,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Office Work",
     "wordCount": 164,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "depth-ssc-dest-eng-03",
@@ -4739,7 +5050,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Economy",
     "wordCount": 168,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "depth-ssc-dest-eng-04",
@@ -4755,7 +5067,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 162,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 27
   },
   {
     "id": "depth-rrb-eng-01",
@@ -4771,7 +5084,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Railways",
     "wordCount": 169,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-rrb-eng-02",
@@ -4786,7 +5100,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Railways",
     "wordCount": 171,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-rrb-eng-03",
@@ -4802,7 +5117,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "General Science",
     "wordCount": 171,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-rrb-eng-04",
@@ -4817,7 +5133,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Economy",
     "wordCount": 164,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-rrb-eng-05",
@@ -4833,7 +5150,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "General Prose",
     "wordCount": 163,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth-rrb-hin-01",
@@ -4849,7 +5167,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "रेलवे",
     "wordCount": 137,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth-rrb-hin-02",
@@ -4864,7 +5183,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "रेलवे",
     "wordCount": 152,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth-rrb-hin-03",
@@ -4880,7 +5200,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "सामान्य विज्ञान",
     "wordCount": 135,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth-rrb-hin-04",
@@ -4895,7 +5216,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "अर्थव्यवस्था",
     "wordCount": 131,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth-rrb-hin-05",
@@ -4911,7 +5233,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "सामान्य गद्य",
     "wordCount": 146,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-upsssc-eng-01",
@@ -4927,7 +5250,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Uttar Pradesh",
     "wordCount": 169,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-upsssc-eng-02",
@@ -4943,7 +5267,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Rural Development",
     "wordCount": 164,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-upsssc-eng-03",
@@ -4959,7 +5284,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Health",
     "wordCount": 160,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-upsssc-eng-04",
@@ -4975,7 +5301,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Infrastructure",
     "wordCount": 164,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-upsssc-eng-05",
@@ -4991,7 +5318,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 161,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-upsssc-hin-01",
@@ -5007,7 +5335,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "उत्तर प्रदेश",
     "wordCount": 157,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-upsssc-hin-02",
@@ -5023,7 +5352,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ग्रामीण विकास",
     "wordCount": 153,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-upsssc-hin-03",
@@ -5039,7 +5369,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "जन स्वास्थ्य",
     "wordCount": 162,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-upsssc-hin-04",
@@ -5055,7 +5386,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "शिक्षा",
     "wordCount": 149,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-upsssc-hin-05",
@@ -5071,7 +5403,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "टंकण मूलभूत",
     "wordCount": 159,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-delhi-police-eng-01",
@@ -5087,7 +5420,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Police Administration",
     "wordCount": 168,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-delhi-police-eng-02",
@@ -5103,7 +5437,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Cyber Safety",
     "wordCount": 169,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-delhi-police-eng-03",
@@ -5119,7 +5454,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Police Administration",
     "wordCount": 163,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-delhi-police-eng-04",
@@ -5135,7 +5471,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Police Administration",
     "wordCount": 161,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-delhi-police-eng-05",
@@ -5151,7 +5488,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Traffic",
     "wordCount": 172,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-delhi-police-hin-01",
@@ -5167,7 +5505,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पुलिस प्रशासन",
     "wordCount": 157,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-delhi-police-hin-02",
@@ -5183,7 +5522,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "साइबर सुरक्षा",
     "wordCount": 168,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-delhi-police-hin-03",
@@ -5199,7 +5539,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पुलिस प्रशासन",
     "wordCount": 158,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-delhi-police-hin-04",
@@ -5215,7 +5556,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पुलिस प्रशासन",
     "wordCount": 160,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-delhi-police-hin-05",
@@ -5231,7 +5573,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "यातायात",
     "wordCount": 173,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "depth2-high-court-eng-01",
@@ -5247,7 +5590,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 161,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth2-high-court-eng-02",
@@ -5263,7 +5607,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Law",
     "wordCount": 162,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth2-high-court-eng-03",
@@ -5279,7 +5624,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Law",
     "wordCount": 173,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth2-high-court-eng-04",
@@ -5295,7 +5641,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Law",
     "wordCount": 169,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth2-high-court-eng-05",
@@ -5311,7 +5658,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 180,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth2-high-court-hin-01",
@@ -5327,7 +5675,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "न्यायपालिका",
     "wordCount": 165,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-high-court-hin-02",
@@ -5343,7 +5692,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "विधि",
     "wordCount": 164,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-high-court-hin-03",
@@ -5359,7 +5709,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "विधि",
     "wordCount": 172,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-high-court-hin-04",
@@ -5375,7 +5726,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "विधि",
     "wordCount": 165,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth2-high-court-hin-05",
@@ -5391,7 +5743,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "न्यायपालिका",
     "wordCount": 175,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-eng-01",
@@ -5407,7 +5760,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Bihar",
     "wordCount": 192,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-02",
@@ -5423,7 +5777,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Agriculture",
     "wordCount": 190,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-03",
@@ -5439,7 +5794,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Education",
     "wordCount": 178,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-04",
@@ -5455,7 +5811,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Health",
     "wordCount": 181,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-05",
@@ -5471,7 +5828,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Disaster Management",
     "wordCount": 187,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-06",
@@ -5487,7 +5845,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Rural Development",
     "wordCount": 175,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-07",
@@ -5503,7 +5862,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 175,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-08",
@@ -5519,7 +5879,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Women Empowerment",
     "wordCount": 176,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-eng-09",
@@ -5535,7 +5896,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 182,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-bssc-hin-01",
@@ -5551,7 +5913,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "बिहार",
     "wordCount": 141,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-02",
@@ -5567,7 +5930,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "कृषि",
     "wordCount": 138,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-03",
@@ -5583,7 +5947,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "शिक्षा",
     "wordCount": 134,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-04",
@@ -5599,7 +5964,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "जन स्वास्थ्य",
     "wordCount": 145,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-05",
@@ -5615,7 +5981,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "आपदा प्रबंधन",
     "wordCount": 157,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-06",
@@ -5631,7 +5998,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ग्रामीण विकास",
     "wordCount": 148,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-07",
@@ -5647,7 +6015,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ई-शासन",
     "wordCount": 147,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-08",
@@ -5663,7 +6032,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "महिला सशक्तिकरण",
     "wordCount": 151,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-bssc-hin-09",
@@ -5679,7 +6049,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "टंकण मूलभूत",
     "wordCount": 155,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-eng-01",
@@ -5695,7 +6066,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Delhi",
     "wordCount": 178,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-02",
@@ -5711,7 +6083,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Transport",
     "wordCount": 177,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-03",
@@ -5727,7 +6100,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Environment",
     "wordCount": 175,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-04",
@@ -5743,7 +6117,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Municipal Services",
     "wordCount": 170,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-05",
@@ -5759,7 +6134,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Education",
     "wordCount": 171,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-06",
@@ -5775,7 +6151,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Public Health",
     "wordCount": 170,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-07",
@@ -5791,7 +6168,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Water",
     "wordCount": 177,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-08",
@@ -5807,7 +6185,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Governance",
     "wordCount": 171,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-eng-09",
@@ -5823,7 +6202,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 179,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-dsssb-hin-01",
@@ -5839,7 +6219,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "दिल्ली",
     "wordCount": 147,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-02",
@@ -5855,7 +6236,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "परिवहन",
     "wordCount": 137,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-03",
@@ -5871,7 +6253,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "पर्यावरण",
     "wordCount": 140,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-04",
@@ -5887,7 +6270,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "नगर सेवाएँ",
     "wordCount": 143,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-05",
@@ -5903,7 +6287,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "शिक्षा",
     "wordCount": 138,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-06",
@@ -5919,7 +6304,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "जन स्वास्थ्य",
     "wordCount": 140,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-07",
@@ -5935,7 +6321,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "जल",
     "wordCount": 135,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-08",
@@ -5951,7 +6338,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ई-शासन",
     "wordCount": 146,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-dsssb-hin-09",
@@ -5967,7 +6355,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "टंकण मूलभूत",
     "wordCount": 148,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "depth3-sc-eng-01",
@@ -5983,7 +6372,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 180,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-02",
@@ -5999,7 +6389,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Constitution",
     "wordCount": 178,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-03",
@@ -6015,7 +6406,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Constitution",
     "wordCount": 170,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-04",
@@ -6031,7 +6423,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 175,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-05",
@@ -6047,7 +6440,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 168,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-06",
@@ -6063,7 +6457,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 171,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-07",
@@ -6079,7 +6474,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "E-Courts",
     "wordCount": 166,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-08",
@@ -6095,7 +6491,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Aid",
     "wordCount": 173,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-09",
@@ -6111,7 +6508,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 170,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-10",
@@ -6127,7 +6525,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Constitution",
     "wordCount": 172,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-11",
@@ -6143,7 +6542,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Constitution",
     "wordCount": 166,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-12",
@@ -6159,7 +6559,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Constitution",
     "wordCount": 169,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-13",
@@ -6175,7 +6576,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 178,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-14",
@@ -6191,7 +6593,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Administration",
     "wordCount": 173,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-15",
@@ -6207,7 +6610,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Typing Fundamentals",
     "wordCount": 175,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-16",
@@ -6223,7 +6627,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 167,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "depth3-sc-eng-17",
@@ -6239,7 +6644,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary",
     "wordCount": 176,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "batch1-usa-911-dispatcher-01",
@@ -6253,7 +6659,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "911",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-usa-911-dispatcher-02",
@@ -6267,7 +6674,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "911",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-usa-911-dispatcher-03",
@@ -6281,7 +6689,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "911",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-uk-legal-secretary-01",
@@ -6295,7 +6704,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Secretary",
     "wordCount": 221,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch1-uk-legal-secretary-02",
@@ -6309,7 +6719,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Secretary",
     "wordCount": 234,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch1-uk-legal-secretary-03",
@@ -6323,7 +6734,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Legal Secretary",
     "wordCount": 224,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch1-canada-911-call-taker-01",
@@ -6337,7 +6749,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "911 Call Taker",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-canada-911-call-taker-02",
@@ -6351,7 +6764,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "911 Call Taker",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-canada-911-call-taker-03",
@@ -6365,7 +6779,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "911 Call Taker",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-canada-medical-transcriptionist-01",
@@ -6379,7 +6794,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Transcriptionist",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch1-canada-medical-transcriptionist-02",
@@ -6393,7 +6809,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Transcriptionist",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch1-canada-medical-transcriptionist-03",
@@ -6407,7 +6824,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Transcriptionist",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch1-australia-triple-zero-call-taker-01",
@@ -6421,7 +6839,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Triple Zero",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-australia-triple-zero-call-taker-02",
@@ -6435,7 +6854,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Triple Zero",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-australia-triple-zero-call-taker-03",
@@ -6449,7 +6869,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Triple Zero",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-pakistan-court-stenographer-01",
@@ -6463,7 +6884,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-pakistan-court-stenographer-02",
@@ -6477,7 +6899,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-pakistan-court-stenographer-03",
@@ -6491,7 +6914,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-pakistan-data-entry-operator-01",
@@ -6505,7 +6929,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-pakistan-data-entry-operator-02",
@@ -6519,7 +6944,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-pakistan-data-entry-operator-03",
@@ -6533,7 +6959,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 233,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-bangladesh-data-entry-operator-01",
@@ -6547,7 +6974,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch1-bangladesh-data-entry-operator-02",
@@ -6561,7 +6989,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 231,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch1-bangladesh-data-entry-operator-03",
@@ -6575,7 +7004,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 221,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch1-bangladesh-stenographer-computer-operator-01",
@@ -6589,7 +7019,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenographer",
     "wordCount": 231,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch1-bangladesh-stenographer-computer-operator-02",
@@ -6603,7 +7034,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenographer",
     "wordCount": 221,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch1-bangladesh-stenographer-computer-operator-03",
@@ -6617,7 +7049,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenographer",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch1-nepal-computer-operator-01",
@@ -6631,7 +7064,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Computer Operator",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-nepal-computer-operator-02",
@@ -6645,7 +7079,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Computer Operator",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-nepal-computer-operator-03",
@@ -6659,7 +7094,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Computer Operator",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-nepal-rastra-bank-typist-01",
@@ -6673,7 +7109,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "NRB Typist",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-nepal-rastra-bank-typist-02",
@@ -6687,7 +7124,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "NRB Typist",
     "wordCount": 221,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-nepal-rastra-bank-typist-03",
@@ -6701,7 +7139,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "NRB Typist",
     "wordCount": 231,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-philippines-court-stenographer-01",
@@ -6715,7 +7154,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-philippines-court-stenographer-02",
@@ -6729,7 +7169,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch1-philippines-court-stenographer-03",
@@ -6743,7 +7184,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-sri-lanka-court-stenographer-01",
@@ -6757,7 +7199,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 226,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "batch2-sri-lanka-court-stenographer-02",
@@ -6771,7 +7214,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "batch2-sri-lanka-court-stenographer-03",
@@ -6785,7 +7229,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Stenographer",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "batch2-sri-lanka-management-assistant-01",
@@ -6799,7 +7244,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Management Assistant",
     "wordCount": 221,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-sri-lanka-management-assistant-02",
@@ -6813,7 +7259,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Management Assistant",
     "wordCount": 214,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-sri-lanka-management-assistant-03",
@@ -6827,7 +7274,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Management Assistant",
     "wordCount": 225,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-malaysia-data-entry-clerk-01",
@@ -6841,7 +7289,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Clerk",
     "wordCount": 226,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-malaysia-data-entry-clerk-02",
@@ -6855,7 +7304,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Clerk",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-malaysia-data-entry-clerk-03",
@@ -6869,7 +7319,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Clerk",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-uae-arabic-legal-typist-01",
@@ -6883,7 +7334,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Arabic Legal Typist",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-uae-arabic-legal-typist-02",
@@ -6897,7 +7349,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Arabic Legal Typist",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-uae-arabic-legal-typist-03",
@@ -6911,7 +7364,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Arabic Legal Typist",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-uae-medical-transcriptionist-01",
@@ -6925,7 +7379,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Transcriptionist",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-uae-medical-transcriptionist-02",
@@ -6939,7 +7394,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Transcriptionist",
     "wordCount": 219,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-uae-medical-transcriptionist-03",
@@ -6953,7 +7409,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medical Transcriptionist",
     "wordCount": 230,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-singapore-transcript-editor-01",
@@ -6967,7 +7424,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Transcript Editor",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-singapore-transcript-editor-02",
@@ -6981,7 +7439,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Transcript Editor",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-singapore-transcript-editor-03",
@@ -6995,7 +7454,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Transcript Editor",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-ireland-garda-control-room-01",
@@ -7009,7 +7469,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Garda Control Room",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-ireland-garda-control-room-02",
@@ -7023,7 +7484,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Garda Control Room",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-ireland-garda-control-room-03",
@@ -7037,7 +7499,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Garda Control Room",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-ireland-dictaphone-typist-01",
@@ -7051,7 +7514,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Dictaphone Typist",
     "wordCount": 226,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-ireland-dictaphone-typist-02",
@@ -7065,7 +7529,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Dictaphone Typist",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-ireland-dictaphone-typist-03",
@@ -7079,7 +7544,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Dictaphone Typist",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-new-zealand-court-reporter-01",
@@ -7093,7 +7559,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Reporter",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "batch2-new-zealand-court-reporter-02",
@@ -7107,7 +7574,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Reporter",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "batch2-new-zealand-court-reporter-03",
@@ -7121,7 +7589,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Reporter",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 70
   },
   {
     "id": "batch2-new-zealand-fenz-dispatcher-01",
@@ -7135,7 +7604,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "FENZ Dispatcher",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "batch2-new-zealand-fenz-dispatcher-02",
@@ -7149,7 +7619,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "FENZ Dispatcher",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "batch2-new-zealand-fenz-dispatcher-03",
@@ -7163,7 +7634,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "FENZ Dispatcher",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "batch2-south-africa-data-capturer-01",
@@ -7177,7 +7649,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Capturer",
     "wordCount": 226,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "batch2-south-africa-data-capturer-02",
@@ -7191,7 +7664,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Capturer",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "batch2-south-africa-data-capturer-03",
@@ -7205,7 +7679,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Capturer",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "batch2-south-africa-litigation-secretary-01",
@@ -7219,7 +7694,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Litigation Secretary",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-south-africa-litigation-secretary-02",
@@ -7233,7 +7709,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Litigation Secretary",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-south-africa-litigation-secretary-03",
@@ -7247,7 +7724,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Litigation Secretary",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "batch2-egypt-bpo-customer-support-01",
@@ -7261,7 +7739,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "BPO Customer Support",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "batch2-egypt-bpo-customer-support-02",
@@ -7275,7 +7754,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "BPO Customer Support",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "batch2-egypt-bpo-customer-support-03",
@@ -7289,7 +7769,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "BPO Customer Support",
     "wordCount": 229,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "batch2-germany-kriminalpolizei-schreibdienst-01",
@@ -7303,7 +7784,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Kriminalpolizei Schreibdienst",
     "wordCount": 198,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-germany-kriminalpolizei-schreibdienst-02",
@@ -7317,7 +7799,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Kriminalpolizei Schreibdienst",
     "wordCount": 180,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-germany-kriminalpolizei-schreibdienst-03",
@@ -7331,7 +7814,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Kriminalpolizei Schreibdienst",
     "wordCount": 171,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-germany-medizinischer-schreibdienst-01",
@@ -7345,7 +7829,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medizinischer Schreibdienst",
     "wordCount": 197,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-germany-medizinischer-schreibdienst-02",
@@ -7359,7 +7844,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medizinischer Schreibdienst",
     "wordCount": 179,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-germany-medizinischer-schreibdienst-03",
@@ -7373,7 +7859,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Medizinischer Schreibdienst",
     "wordCount": 170,
     "contentLanguage": "German",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-france-secretaire-medical-01",
@@ -7387,7 +7874,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secrétaire Médical",
     "wordCount": 214,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-france-secretaire-medical-02",
@@ -7401,7 +7889,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secrétaire Médical",
     "wordCount": 208,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-france-secretaire-medical-03",
@@ -7415,7 +7904,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Secrétaire Médical",
     "wordCount": 203,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-france-stenotypiste-transcription-01",
@@ -7429,7 +7919,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Sténotypiste",
     "wordCount": 211,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 42
   },
   {
     "id": "batch2-france-stenotypiste-transcription-02",
@@ -7443,7 +7934,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Sténotypiste",
     "wordCount": 208,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 42
   },
   {
     "id": "batch2-france-stenotypiste-transcription-03",
@@ -7457,7 +7949,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Sténotypiste",
     "wordCount": 203,
     "contentLanguage": "French",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 42
   },
   {
     "id": "batch2-italy-stenodattilografo-01",
@@ -7471,7 +7964,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenodattilografo",
     "wordCount": 207,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-italy-stenodattilografo-02",
@@ -7485,7 +7979,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenodattilografo",
     "wordCount": 191,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-italy-stenodattilografo-03",
@@ -7499,7 +7994,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Stenodattilografo",
     "wordCount": 187,
     "contentLanguage": "Italian",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-spain-administrativo-servicios-generales-01",
@@ -7513,7 +8009,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Administrativo C1",
     "wordCount": 209,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 54
   },
   {
     "id": "batch2-spain-administrativo-servicios-generales-02",
@@ -7527,7 +8024,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Administrativo C1",
     "wordCount": 193,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 54
   },
   {
     "id": "batch2-spain-administrativo-servicios-generales-03",
@@ -7541,7 +8039,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Administrativo C1",
     "wordCount": 196,
     "contentLanguage": "Spanish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 54
   },
   {
     "id": "batch2-brazil-oficial-promotoria-mpsp-01",
@@ -7555,7 +8054,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Oficial de Promotoria",
     "wordCount": 210,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 33
   },
   {
     "id": "batch2-brazil-oficial-promotoria-mpsp-02",
@@ -7569,7 +8069,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Oficial de Promotoria",
     "wordCount": 181,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 33
   },
   {
     "id": "batch2-brazil-oficial-promotoria-mpsp-03",
@@ -7583,7 +8084,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Oficial de Promotoria",
     "wordCount": 195,
     "contentLanguage": "Portuguese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 33
   },
   {
     "id": "batch2-japan-chat-operator-01",
@@ -7597,7 +8099,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Chat Operator",
     "wordCount": 166,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch2-japan-chat-operator-02",
@@ -7611,7 +8114,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Chat Operator",
     "wordCount": 178,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch2-japan-chat-operator-03",
@@ -7625,7 +8129,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Chat Operator",
     "wordCount": 177,
     "contentLanguage": "Japanese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch2-korea-data-entry-clerk-01",
@@ -7639,7 +8144,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Clerk",
     "wordCount": 122,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch2-korea-data-entry-clerk-02",
@@ -7653,7 +8159,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Clerk",
     "wordCount": 117,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch2-korea-data-entry-clerk-03",
@@ -7667,7 +8174,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Clerk",
     "wordCount": 118,
     "contentLanguage": "Korean",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "batch2-indonesia-data-entry-specialist-01",
@@ -7681,7 +8189,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Specialist",
     "wordCount": 184,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-indonesia-data-entry-specialist-02",
@@ -7695,7 +8204,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Specialist",
     "wordCount": 173,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-indonesia-data-entry-specialist-03",
@@ -7709,7 +8219,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Specialist",
     "wordCount": 159,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-indonesia-billing-customer-service-01",
@@ -7723,7 +8234,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Billing CS",
     "wordCount": 181,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-indonesia-billing-customer-service-02",
@@ -7737,7 +8249,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Billing CS",
     "wordCount": 171,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-indonesia-billing-customer-service-03",
@@ -7751,7 +8264,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Billing CS",
     "wordCount": 157,
     "contentLanguage": "Bahasa Indonesia",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-vietnam-data-entry-operator-01",
@@ -7765,7 +8279,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 226,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 28
   },
   {
     "id": "batch2-vietnam-data-entry-operator-02",
@@ -7779,7 +8294,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 28
   },
   {
     "id": "batch2-vietnam-data-entry-operator-03",
@@ -7793,7 +8309,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Operator",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 28
   },
   {
     "id": "batch2-vietnam-health-records-data-entry-01",
@@ -7807,7 +8324,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Health Records Entry",
     "wordCount": 261,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-vietnam-health-records-data-entry-02",
@@ -7821,7 +8339,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Health Records Entry",
     "wordCount": 242,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-vietnam-health-records-data-entry-03",
@@ -7835,7 +8354,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Health Records Entry",
     "wordCount": 237,
     "contentLanguage": "Vietnamese",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-kenya-hansard-reporter-01",
@@ -7849,7 +8369,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Hansard Reporter",
     "wordCount": 224,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-kenya-hansard-reporter-02",
@@ -7863,7 +8384,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Hansard Reporter",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-kenya-hansard-reporter-03",
@@ -7877,7 +8399,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Hansard Reporter",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-kenya-judiciary-qa-transcriber-01",
@@ -7891,7 +8414,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary Transcriber",
     "wordCount": 225,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-kenya-judiciary-qa-transcriber-02",
@@ -7905,7 +8429,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary Transcriber",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-kenya-judiciary-qa-transcriber-03",
@@ -7919,7 +8444,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Judiciary Transcriber",
     "wordCount": 227,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "batch2-nigeria-data-entry-officer-01",
@@ -7933,7 +8459,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Officer",
     "wordCount": 225,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-nigeria-data-entry-officer-02",
@@ -7947,7 +8474,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Officer",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-nigeria-data-entry-officer-03",
@@ -7961,7 +8489,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Data Entry Officer",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-nigeria-waec-typewriting-01",
@@ -7975,7 +8504,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "WAEC Typewriting",
     "wordCount": 221,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-nigeria-waec-typewriting-02",
@@ -7989,7 +8519,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "WAEC Typewriting",
     "wordCount": 214,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-nigeria-waec-typewriting-03",
@@ -8003,7 +8534,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "WAEC Typewriting",
     "wordCount": 225,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-ghana-court-recorder-01",
@@ -8017,7 +8549,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Recorder",
     "wordCount": 226,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-ghana-court-recorder-02",
@@ -8031,7 +8564,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Recorder",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-ghana-court-recorder-03",
@@ -8045,7 +8579,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Court Recorder",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 50
   },
   {
     "id": "batch2-ghana-us-embassy-admin-assistant-01",
@@ -8059,7 +8594,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Embassy Admin Assistant",
     "wordCount": 225,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-ghana-us-embassy-admin-assistant-02",
@@ -8073,7 +8609,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Embassy Admin Assistant",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "batch2-ghana-us-embassy-admin-assistant-03",
@@ -8087,7 +8624,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Embassy Admin Assistant",
     "wordCount": 228,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-epfo-ssa-01",
@@ -8101,7 +8639,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "EPFO SSA",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-epfo-ssa-02",
@@ -8115,7 +8654,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "EPFO SSA",
     "wordCount": 210,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-epfo-ssa-03",
@@ -8129,7 +8669,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "EPFO SSA",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-esic-udc-01",
@@ -8143,7 +8684,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ESIC UDC",
     "wordCount": 219,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-esic-udc-02",
@@ -8157,7 +8699,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ESIC UDC",
     "wordCount": 209,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-esic-udc-03",
@@ -8171,7 +8714,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "ESIC UDC",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-fci-typist-01",
@@ -8185,7 +8729,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "FCI Typist",
     "wordCount": 220,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-fci-typist-02",
@@ -8199,7 +8744,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "FCI Typist",
     "wordCount": 210,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-fci-typist-03",
@@ -8213,7 +8759,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "FCI Typist",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-kvs-jsa-01",
@@ -8227,7 +8774,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "KVS JSA",
     "wordCount": 219,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-kvs-jsa-02",
@@ -8241,7 +8789,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "KVS JSA",
     "wordCount": 209,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-kvs-jsa-03",
@@ -8255,7 +8804,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "KVS JSA",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-nvs-junior-assistant-01",
@@ -8269,7 +8819,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "NVS Junior Assistant",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-nvs-junior-assistant-02",
@@ -8283,7 +8834,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "NVS Junior Assistant",
     "wordCount": 208,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-nvs-junior-assistant-03",
@@ -8297,7 +8849,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "NVS Junior Assistant",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-drdo-ceptam-admin-01",
@@ -8311,7 +8864,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "DRDO CEPTAM",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-drdo-ceptam-admin-02",
@@ -8325,7 +8879,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "DRDO CEPTAM",
     "wordCount": 208,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-drdo-ceptam-admin-03",
@@ -8339,7 +8894,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "DRDO CEPTAM",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-rssb-ldc-01",
@@ -8353,7 +8909,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "RSSB LDC",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 18
   },
   {
     "id": "major-rssb-ldc-02",
@@ -8367,7 +8924,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "RSSB LDC",
     "wordCount": 208,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 18
   },
   {
     "id": "major-rssb-ldc-03",
@@ -8381,7 +8939,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "RSSB LDC",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 15
   },
   {
     "id": "major-up-police-computer-operator-01",
@@ -8395,7 +8954,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "UP Police Computer Operator",
     "wordCount": 219,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-up-police-computer-operator-02",
@@ -8409,7 +8969,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "UP Police Computer Operator",
     "wordCount": 209,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-up-police-computer-operator-03",
@@ -8423,7 +8984,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "UP Police Computer Operator",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "major-mp-esb-group4-01",
@@ -8437,7 +8999,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "MP ESB Group 4",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-mp-esb-group4-02",
@@ -8451,7 +9014,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "MP ESB Group 4",
     "wordCount": 208,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-mp-esb-group4-03",
@@ -8465,7 +9029,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "MP ESB Group 4",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "major-haryana-setc-clerk-01",
@@ -8479,7 +9044,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Haryana SETC",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-haryana-setc-clerk-02",
@@ -8493,7 +9059,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Haryana SETC",
     "wordCount": 206,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-haryana-setc-clerk-03",
@@ -8507,7 +9074,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Haryana SETC",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "major-uksssc-junior-assistant-01",
@@ -8521,7 +9089,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "UKSSSC Junior Assistant",
     "wordCount": 111,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 14
   },
   {
     "id": "major-uksssc-junior-assistant-02",
@@ -8535,7 +9104,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "UKSSSC Junior Assistant",
     "wordCount": 93,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 14
   },
   {
     "id": "major-uksssc-junior-assistant-03",
@@ -8549,7 +9119,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "UKSSSC Junior Assistant",
     "wordCount": 81,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 14
   },
   {
     "id": "major-wbpsc-clerkship-01",
@@ -8563,7 +9134,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "WBPSC Clerkship",
     "wordCount": 218,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "major-wbpsc-clerkship-02",
@@ -8577,7 +9149,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "WBPSC Clerkship",
     "wordCount": 208,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "major-wbpsc-clerkship-03",
@@ -8591,7 +9164,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "WBPSC Clerkship",
     "wordCount": 224,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 20
   },
   {
     "id": "major-turkey-zabit-katibi-01",
@@ -8605,7 +9179,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Zabıt Kâtibi",
     "wordCount": 116,
     "contentLanguage": "Turkish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-turkey-zabit-katibi-02",
@@ -8619,7 +9194,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Zabıt Kâtibi",
     "wordCount": 108,
     "contentLanguage": "Turkish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-turkey-zabit-katibi-03",
@@ -8633,7 +9209,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Zabıt Kâtibi",
     "wordCount": 103,
     "contentLanguage": "Turkish",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-hong-kong-clerical-officer-01",
@@ -8647,7 +9224,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "HK Clerical Officer",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-hong-kong-clerical-officer-02",
@@ -8661,7 +9239,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "HK Clerical Officer",
     "wordCount": 207,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-hong-kong-clerical-officer-03",
@@ -8675,7 +9254,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "HK Clerical Officer",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-mauritius-word-processing-operator-01",
@@ -8689,7 +9269,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Word Processing Operator",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "major-mauritius-word-processing-operator-02",
@@ -8703,7 +9284,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Word Processing Operator",
     "wordCount": 207,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "major-mauritius-word-processing-operator-03",
@@ -8717,7 +9299,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Word Processing Operator",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 25
   },
   {
     "id": "major-trinidad-clerk-typist-01",
@@ -8731,7 +9314,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Clerk Typist",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-trinidad-clerk-typist-02",
@@ -8745,7 +9329,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Clerk Typist",
     "wordCount": 207,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-trinidad-clerk-typist-03",
@@ -8759,7 +9344,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Clerk Typist",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-jamaica-secretary-01",
@@ -8773,7 +9359,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Jamaica Secretary",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-jamaica-secretary-02",
@@ -8787,7 +9374,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Jamaica Secretary",
     "wordCount": 206,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-jamaica-secretary-03",
@@ -8801,7 +9389,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Jamaica Secretary",
     "wordCount": 222,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-fiji-steno-typist-01",
@@ -8815,7 +9404,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Fiji Steno Typist",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-fiji-steno-typist-02",
@@ -8829,7 +9419,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Fiji Steno Typist",
     "wordCount": 206,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-fiji-steno-typist-03",
@@ -8843,7 +9434,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Fiji Steno Typist",
     "wordCount": 222,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-zambia-typist-01",
@@ -8857,7 +9449,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Zambia Typist",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-zambia-typist-02",
@@ -8871,7 +9464,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Zambia Typist",
     "wordCount": 206,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-zambia-typist-03",
@@ -8885,7 +9479,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Zambia Typist",
     "wordCount": 222,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-uganda-stenographer-secretary-01",
@@ -8899,7 +9494,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Uganda Stenographer Secretary",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-uganda-stenographer-secretary-02",
@@ -8913,7 +9509,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Uganda Stenographer Secretary",
     "wordCount": 207,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-uganda-stenographer-secretary-03",
@@ -8927,7 +9524,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Uganda Stenographer Secretary",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 40
   },
   {
     "id": "major-tanzania-personal-secretary-01",
@@ -8941,7 +9539,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Tanzania Personal Secretary",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "major-tanzania-personal-secretary-02",
@@ -8955,7 +9554,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Tanzania Personal Secretary",
     "wordCount": 207,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "major-tanzania-personal-secretary-03",
@@ -8969,7 +9569,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Tanzania Personal Secretary",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 60
   },
   {
     "id": "major-guyana-typist-clerk-01",
@@ -8983,7 +9584,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Guyana Typist Clerk",
     "wordCount": 217,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-guyana-typist-clerk-02",
@@ -8997,7 +9599,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Guyana Typist Clerk",
     "wordCount": 207,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-guyana-typist-clerk-03",
@@ -9011,7 +9614,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Guyana Typist Clerk",
     "wordCount": 223,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-seychelles-reporter-01",
@@ -9025,7 +9629,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Seychelles Reporter",
     "wordCount": 216,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-seychelles-reporter-02",
@@ -9039,7 +9644,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Seychelles Reporter",
     "wordCount": 206,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-seychelles-reporter-03",
@@ -9053,7 +9659,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Seychelles Reporter",
     "wordCount": 222,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 45
   },
   {
     "id": "major-capf-hc-ministerial-01",
@@ -9067,7 +9674,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CAPF HC Ministerial",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-capf-hc-ministerial-02",
@@ -9081,7 +9689,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CAPF HC Ministerial",
     "wordCount": 106,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-capf-hc-ministerial-03",
@@ -9095,7 +9704,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CAPF HC Ministerial",
     "wordCount": 75,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-cbse-junior-assistant-01",
@@ -9109,7 +9719,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CBSE Junior Assistant",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-cbse-junior-assistant-02",
@@ -9123,7 +9734,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CBSE Junior Assistant",
     "wordCount": 106,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-cbse-junior-assistant-03",
@@ -9137,7 +9749,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CBSE Junior Assistant",
     "wordCount": 75,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-army-agniveer-clerk-01",
@@ -9151,7 +9764,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Army Clerk",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-army-agniveer-clerk-02",
@@ -9165,7 +9779,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Army Clerk",
     "wordCount": 106,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-army-agniveer-clerk-03",
@@ -9179,7 +9794,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "Army Clerk",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-punjab-psssb-clerk-01",
@@ -9193,7 +9809,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "PSSSB Clerk",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-punjab-psssb-clerk-02",
@@ -9207,7 +9824,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "PSSSB Clerk",
     "wordCount": 106,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-punjab-psssb-clerk-03",
@@ -9221,7 +9839,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "PSSSB Clerk",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 30
   },
   {
     "id": "major-jkssb-junior-assistant-01",
@@ -9235,7 +9854,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "JKSSB Junior Assistant",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-jkssb-junior-assistant-02",
@@ -9249,7 +9869,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "JKSSB Junior Assistant",
     "wordCount": 106,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-jkssb-junior-assistant-03",
@@ -9263,7 +9884,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "JKSSB Junior Assistant",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 35
   },
   {
     "id": "major-cgssb-assistant-grade-3-01",
@@ -9277,7 +9899,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CGSSB Assistant Grade-3",
     "wordCount": 122,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 17
   },
   {
     "id": "major-cgssb-assistant-grade-3-02",
@@ -9291,7 +9914,8 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CGSSB Assistant Grade-3",
     "wordCount": 106,
     "contentLanguage": "English",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 17
   },
   {
     "id": "major-cgssb-assistant-grade-3-03",
@@ -9305,6 +9929,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "domain": "CGSSB Assistant Grade-3",
     "wordCount": 75,
     "contentLanguage": "Hindi",
-    "isPro": false
+    "isPro": false,
+    "targetWpm": 17
   }
 ];

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout, Language, Passage } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
 import { EXAMS_DATA } from '../data/exams';
@@ -46,6 +46,9 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
   const [selectedHindiLayout, setSelectedHindiLayout] =
     useState<HindiKeyboardLayout>('remington_gail');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  // Pagination: 625 cards ek saath render karne se page bahut lamba/slow tha.
+  const PASSAGES_PER_PAGE = 24;
+  const [passagePage, setPassagePage] = useState(1);
 
   const savedCustomPassages = useMemo(
     () => StorageService.getUserPastedLibrary(),
@@ -131,6 +134,17 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
     selectedCategory,
     searchQuery
   ]);
+
+  useEffect(() => {
+    setPassagePage(1);
+  }, [activeTab, searchQuery, selectedLanguage, selectedExam, selectedDifficulty, selectedCategory]);
+
+  const totalPassagePages = Math.max(1, Math.ceil(filteredPassages.length / PASSAGES_PER_PAGE));
+  const safePassagePage = Math.min(passagePage, totalPassagePages);
+  const pagedPassages = filteredPassages.slice(
+    (safePassagePage - 1) * PASSAGES_PER_PAGE,
+    safePassagePage * PASSAGES_PER_PAGE
+  );
 
   const handleLaunchPassage = (passage: Passage) => {
     trackEvent('passage_selected', {
@@ -381,8 +395,9 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
       <section id="passages-grid" className="space-y-4">
         <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-semibold">
           <span>
-            Showing {filteredPassages.length} of{' '}
-            {activeTab === 'my_library' ? savedCustomPassages.length : allPassages.length} passages
+            Showing {filteredPassages.length === 0 ? 0 : (safePassagePage - 1) * PASSAGES_PER_PAGE + 1}–
+            {Math.min(safePassagePage * PASSAGES_PER_PAGE, filteredPassages.length)} of {filteredPassages.length}{' '}
+            passages
           </span>
           {activeTab === 'my_library' && (
             <a
@@ -418,7 +433,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredPassages.map((passage) => {
+            {pagedPassages.map((passage) => {
               const isHindi = passage.language === 'hindi';
               return (
                 <article
@@ -489,6 +504,30 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
           </div>
         )}
       </section>
+
+      {totalPassagePages > 1 && (
+        <nav id="passages-pagination" aria-label="Passage pages" className="flex items-center justify-center gap-3 text-sm font-bold">
+          <button
+            type="button"
+            disabled={safePassagePage <= 1}
+            onClick={() => setPassagePage((v) => Math.max(1, v - 1))}
+            className="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-40 cursor-pointer"
+          >
+            ← Previous
+          </button>
+          <span className="tabular-nums text-slate-600 dark:text-slate-300">
+            Page {safePassagePage} of {totalPassagePages}
+          </span>
+          <button
+            type="button"
+            disabled={safePassagePage >= totalPassagePages}
+            onClick={() => setPassagePage((v) => Math.min(totalPassagePages, v + 1))}
+            className="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-40 cursor-pointer"
+          >
+            Next →
+          </button>
+        </nav>
+      )}
 
       {/* Structured FAQs Section */}
       <section id="passages-faqs" className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4">
