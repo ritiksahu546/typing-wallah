@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../data/touchTypingCourseCurriculum';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -21,6 +21,20 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
     }));
   }, []);
 
+  const [progress, setProgress] = useState<{ completed: string[]; next: number; bestWpm: number; streak: number } | null>(null);
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem('tw_learning_progress_guest');
+      if (!raw) return;
+      const g = JSON.parse(raw);
+      setProgress({
+        completed: Array.isArray(g.completedLessonIds) ? g.completedLessonIds.map(String) : [],
+        next: Math.max(1, Number(g.currentLessonNumber) || 1),
+        bestWpm: Math.max(0, Number(g.bestWpm) || 0),
+        streak: Math.max(0, Number(g.currentStreak) || 0),
+      });
+    } catch {}
+  }, []);
   const totalLessons = BUILTIN_COURSE_LESSONS.length;
   const freeLessonsCount = BUILTIN_COURSE_LESSONS.filter((l) => !l.isPro).length;
   const proLessonsCount = totalLessons - freeLessonsCount;
@@ -127,6 +141,26 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
         </div>
       </header>
 
+      {/* Continue where you left off (this device) */}
+      <section aria-label="Your lesson progress" className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-black text-slate-900 dark:text-white">{progress && progress.completed.length ? 'Continue where you left off' : 'Start with Lesson 1'}</h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              {progress && progress.completed.length
+                ? `${progress.completed.length} of ${totalLessons} lessons complete${progress.bestWpm ? ` • best ${progress.bestWpm} WPM` : ''}${progress.streak ? ` • ${progress.streak}-day streak` : ''}. Progress is saved on this device; sign in to sync.`
+                : 'Short structured lessons, home row first. Each lesson unlocks the next — free, no sign-up needed.'}
+            </p>
+          </div>
+          <a href={`/learn-touch-typing?lesson=${progress?.next || 1}`} className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm inline-flex items-center gap-2">
+            {progress && progress.completed.length ? `Continue Lesson ${progress.next}` : 'Start Lesson 1'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+        <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" role="progressbar" aria-valuenow={progress?.completed.length || 0} aria-valuemin={0} aria-valuemax={totalLessons}>
+          <div className="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all" style={{ width: `${Math.min(100, ((progress?.completed.length || 0) / totalLessons) * 100)}%` }} />
+        </div>
+      </section>
+
       {/* Level Jump Navigation */}
       <nav
         aria-label="Course Levels"
@@ -188,7 +222,9 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
                           <span className="text-xs font-black text-blue-700 dark:text-blue-400 tabular-nums">
                             Lesson {lesson.lessonNumber}
                           </span>
-                          {lesson.isPro ? (
+                          {progress?.completed.includes(lesson.id) ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300"><CheckCircle2 className="w-2.5 h-2.5" aria-hidden="true" /> Done</span>
+                          ) : lesson.isPro ? (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
                               <Lock className="w-2.5 h-2.5" aria-hidden="true" />
                               Advanced

@@ -38,6 +38,7 @@ import { PASSAGES_DATA } from '../../data/passages';
 import { createPracticeSessionId, draftBelongsToSession, parsePracticeSession, serializePracticeSession } from '../../utils/practiceSession';
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
+import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats } from '../../utils/speedLab';
 import {
   StorageService,
   validateTestResultPayload,
@@ -5582,7 +5583,27 @@ async function runTypingEngineTests() {
     assert.ok(sim104.includes('snap.sessionId !== practiceSessionIdRef.current'), 'Badli session ka snapshot save na ho');
     console.log('Test 104 passed: Practice session alag, completed session nayi practice override nahi karta');
   }
-  console.log('\nAll 104 automated test suites passed successfully!');
+  {
+    // 105. Speed Lab: clean test + weak-key drill + lesson progress card
+    assert.deepEqual(parseWeakKeys('{"q":3,"1":9,"z":1}'), { q: 3, z: 1 }, 'Weak keys sirf a-z rakhe');
+    assert.deepEqual(parseWeakKeys('bad'), {}, 'Kharab weak data khali');
+    assert.equal(recordWeakKey({ q: 1 }, 'Q').q, 2, 'Galat key count badhe');
+    assert.deepEqual(topWeakKeys({ q: 5, z: 9, p: 1 }, 2), ['z', 'q'], 'Sabse kamzor key pehle');
+    let seed105 = 42; const rand105 = () => { seed105 = (seed105 * 1103515245 + 12345) % 2147483648; return seed105 / 2147483648; };
+    const drill105 = buildWordStream(60, ['q', 'z'], rand105);
+    assert.equal(drill105.length, 60, 'Drill stream poora bane');
+    assert.ok(drill105.filter((w) => w.includes('q') || w.includes('z')).length >= 20, 'Weak-key drill kamzor keys wale shabd zyada de');
+    assert.deepEqual(speedStats(150, 160, 60), { wpm: 30, accuracy: 94 }, 'Speed stats sahi');
+    const lab105 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
+    assert.ok(lab105.includes('Clean Speed') && lab105.includes('Weak-Key Drill'), 'Speed Lab dono mode de');
+    assert.ok(lab105.includes('tw_weak_keys_v1') || lab105.includes('WEAK_KEYS_STORAGE_KEY'), 'Weak keys device par yaad rahen');
+    const eng105 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/EnglishTypingPage.tsx'), 'utf-8');
+    assert.ok(eng105.includes('<SpeedLab />'), 'English page par Speed Lab live ho');
+    const hub105 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LessonsHubPage.tsx'), 'utf-8');
+    assert.ok(hub105.includes('Continue where you left off') && hub105.includes('tw_learning_progress_guest'), 'Lessons hub progress + continue card de');
+    console.log('Test 105 passed: Speed Lab clean test, weak-key drill, lesson progress card');
+  }
+  console.log('\nAll 105 automated test suites passed successfully!');
 
 
 }

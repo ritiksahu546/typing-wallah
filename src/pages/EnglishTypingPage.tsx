@@ -3,6 +3,7 @@ import { ActivePage, ExamId, HindiKeyboardLayout } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
 import { ENGLISH_EXAM_BENCHMARKS, ENGLISH_TYPING_FAQS } from '../data/seoContent';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { SpeedLab } from '../components/SpeedLab';
 import {
   Keyboard,
   Clock,
@@ -75,6 +76,8 @@ export const EnglishTypingPage: React.FC<EnglishTypingPageProps> = ({
           </button>
         </div>
       </div>
+
+      <SpeedLab />
 
       {/* Duration Bar */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
