@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { PageHead } from '../components/PageHead';
 import {
   ActivePage,
   ExamId,
@@ -207,6 +208,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
   return (
     <div id="user-dashboard-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <PageHead title="My progress" crumb="My progress" desc="Track your practice history, course progress and weak keys." onNavigate={onNavigate} />
       {/* Profile Overview Card */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="flex items-center space-x-4">
@@ -224,7 +226,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
           )}
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-black text-slate-900 dark:text-white">{user.name}</h1>
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white">{user.name}</h2>
               <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800">
                 {user.isLoggedIn ? 'Registered Candidate' : 'Guest Mode'}
               </span>

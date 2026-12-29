@@ -5822,7 +5822,30 @@ async function runTypingEngineTests() {
     assert.ok(css115.includes('html:not(.dark) main textarea'), 'Typing textarea white sab page');
     console.log('Test 115 passed: light mode default, white navbar/bg/typing box');
   }
-  console.log('\nAll 115 automated test suites passed successfully!');
+  {
+    // 116. HTML file compare: Inter font, duplicate breadcrumb nahi, bache page-head, home duplicate section nahi
+    const html116 = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+    assert.ok(html116.includes('family=Inter'), 'Prototype Inter font load');
+    assert.ok(!html116.includes('Plus+Jakarta'), 'Purana Plus Jakarta font gaya');
+    const css116 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css116.includes('--font-sans: Inter, ui-sans-serif'), 'Prototype font stack');
+    assert.ok(css116.includes('font-size: 15px'), 'Prototype body 15px');
+    for (const f116 of ['BlogPage','ExamsListPage','DailyChallengePage','LeaderboardPage','LessonsHubPage','PassagesPage','WpmCalculatorPage','CustomTypingTestPage']) {
+      const src116 = fs.readFileSync(path.resolve(process.cwd(), `src/pages/${f116}.tsx`), 'utf-8');
+      assert.ok(src116.includes('<PageHead') && !src116.includes('<Breadcrumbs'), `${f116} ek hi breadcrumb (PageHead)`);
+    }
+    for (const [f116,t116] of [['LearnTouchTypingPage','Learn touch typing'],['PdfLibraryPage','Practice resources'],['UserDashboardPage','My progress'],['EnglishTypingPage','English typing test'],['EfficiencyTestPage','Office efficiency practice'],['HindiFontConverterPage','Hindi font converter']] as const) {
+      const src116 = fs.readFileSync(path.resolve(process.cwd(), `src/pages/${f116}.tsx`), 'utf-8');
+      assert.ok(src116.includes(t116), `${f116} prototype title ${t116}`);
+    }
+    const home116 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(!home116.includes('hindi-tools-section') && !home116.includes('touch-typing-course-section'), 'Home duplicate purane section gaye');
+    assert.ok(home116.includes('target-exams-section') && home116.includes('homepage-faqs'), 'Exam finder + FAQ SEO bache');
+    const speed116 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
+    assert.ok(!speed116.includes('amber'), 'SpeedLab amber gaya, prototype rang');
+    console.log('Test 116 passed: HTML compare font/breadcrumb/page-head/home same');
+  }
+  console.log('\nAll 116 automated test suites passed successfully!');
 
 
 }

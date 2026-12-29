@@ -102,27 +102,27 @@ export const SpeedLab: React.FC = () => {
     <section aria-label="Speed Lab clean typing test" className="bg-slate-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black flex items-center gap-2"><Zap className="w-5 h-5 text-amber-400" /> Speed Lab</h2>
+          <h2 className="text-xl sm:text-2xl font-black flex items-center gap-2"><Zap className="w-5 h-5 text-[#b9cf78]" /> Speed Lab</h2>
           <p className="text-xs text-slate-300">Clean speed test, no exam clutter. Weak keys are remembered on this device only.</p>
         </div>
         <div className="flex flex-wrap gap-2 text-xs font-bold">
           {(['clean', 'weak'] as Mode[]).map((m) => (
             <button key={m} type="button" onClick={() => setMode(m)}
-              className={`px-3 py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${mode === m ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-slate-200'}`}>
+              className={`px-3 py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] ${mode === m ? 'bg-[#b9cf78] text-[#142546]' : 'bg-white/10 text-slate-200'}`}>
               {m === 'clean' ? 'Clean Speed' : 'Weak-Key Drill'}
             </button>
           ))}
           {[15, 30, 60].map((s) => (
             <button key={s} type="button" onClick={() => setSeconds(s)}
-              className={`px-3 py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${seconds === s ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}`}>{s}s</button>
+              className={`px-3 py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] ${seconds === s ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}`}>{s}s</button>
           ))}
           <button type="button" onClick={() => reset()} aria-label="Restart speed test"
-            className="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 items-center gap-1"><RotateCcw className="w-3.5 h-3.5" /> Restart</button>
+            className="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] items-center gap-1"><RotateCcw className="w-3.5 h-3.5" /> Restart</button>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-6 text-sm tabular-nums" aria-live="polite">
-        <span><strong className="text-2xl font-black text-amber-400">{remaining}</strong> sec</span>
+        <span><strong className="text-2xl font-black text-[#b9cf78]">{remaining}</strong> sec</span>
         <span><strong className="text-2xl font-black">{startedAt ? stats.wpm : 0}</strong> WPM</span>
         <span><strong className="text-2xl font-black">{stats.accuracy}%</strong> accuracy</span>
         {best > 0 && <span className="text-slate-300 self-end">Best {best} WPM</span>}
@@ -135,15 +135,15 @@ export const SpeedLab: React.FC = () => {
 
       {finished ? (
         <div className="text-center py-8 space-y-3">
-          <p className="text-5xl font-black text-amber-400 tabular-nums">{stats.wpm} WPM</p>
+          <p className="text-5xl font-black text-[#b9cf78] tabular-nums">{stats.wpm} WPM</p>
           <p className="text-sm text-slate-300">{stats.accuracy}% accuracy • {seconds} seconds{weakList.length ? ` • drill your weak keys: ${weakList.join(' ').toUpperCase()}` : ''}</p>
           <div className="flex justify-center gap-2">
-            <button type="button" onClick={() => reset('clean')} className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Test Again</button>
-            <button type="button" onClick={() => { setMode('weak'); }} className="px-5 py-2.5 rounded-xl bg-white/10 text-slate-100 font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Weak-Key Drill</button>
+            <button type="button" onClick={() => reset('clean')} className="px-5 py-2.5 rounded-xl bg-[#b9cf78] text-[#142546] font-black text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Test Again</button>
+            <button type="button" onClick={() => { setMode('weak'); }} className="px-5 py-2.5 rounded-xl bg-white/10 text-slate-100 font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Weak-Key Drill</button>
           </div>
         </div>
       ) : (
-        <div onClick={() => inputRef.current?.focus()} className="tw-typing-box cursor-text rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-7 focus-within:ring-2 focus-within:ring-amber-400">
+        <div onClick={() => inputRef.current?.focus()} className="tw-typing-box cursor-text rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-7 focus-within:ring-2 focus-within:ring-[#3155cb]">
           <p className="text-xl sm:text-2xl leading-relaxed font-medium text-slate-400 select-none" aria-hidden="true">
             {visible.map((w, vi) => {
               const wi = Math.max(0, wordIdx - 2) + vi;
@@ -152,7 +152,7 @@ export const SpeedLab: React.FC = () => {
               return (
                 <span key={wi}>
                   {[...w].map((c, ci) => (
-                    <span key={ci} className={ci < typed.length ? (typed[ci] === c ? 'text-white' : 'text-rose-400 underline') : ci === typed.length ? 'text-slate-100 border-l-2 border-amber-400' : ''}>{c}</span>
+                    <span key={ci} className={ci < typed.length ? (typed[ci] === c ? 'text-white' : 'text-rose-400 underline') : ci === typed.length ? 'text-slate-100 border-l-2 border-[#3155cb]' : ''}>{c}</span>
                   ))}
                   {typed.length > w.length && <span className="text-rose-400">{typed.slice(w.length)}</span>}{' '}
                 </span>

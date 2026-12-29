@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Download, FileText, Keyboard, Printer, CalendarDays, Languages } from 'lucide-react';
 import { ActivePage, ExamId } from '../types';
+import { PageHead } from '../components/PageHead';
 import { PASSAGES_DATA } from '../data/passages';
 
 interface PdfLibraryPageProps {
@@ -165,16 +166,7 @@ export const PdfLibraryPage: React.FC<PdfLibraryPageProps> = ({ onNavigate }) =>
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <header className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
-          Free Typing PDF Library
-        </h1>
-        <p className="text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-          Download free CPCT Hindi and English typing practice passages, a keyboard practice chart,
-          and a 30-day practice plan. No login needed - share these PDFs with your study group on
-          WhatsApp or Telegram, and practice the same passages with a live timer on TypingWallah.
-        </p>
-      </header>
+      <PageHead title="Practice resources" crumb="PDF library" desc="Download or print relevant practice materials and return to a timed test when you are ready. No login needed." onNavigate={onNavigate} />
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {cards.map((card) => (

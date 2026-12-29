@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout, Language } from '../types';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import { getCpctScaledScorePercent } from '../engine/examScoring';
 import {
@@ -298,13 +297,6 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
       id="wpm-calculator-page"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
     >
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'WPM & KDPH Calculator' }
-        ]}
-        onNavigate={onNavigate}
-      />
 
       {/* Header Banner */}
       <PageHead title="Typing speed &amp; accuracy calculator" desc="Calculate standard WPM, accuracy and characters per hour. Exam-specific penalty formulas belong to each exam profile." onNavigate={onNavigate} />

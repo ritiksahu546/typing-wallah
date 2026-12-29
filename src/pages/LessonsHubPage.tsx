@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../data/touchTypingCourseCurriculum';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import { getBreadcrumbsForRoute, getPageSeoMetadata, getPathForRoute } from '../utils/seo';
 import { buildSeoJsonLdPayload } from '../utils/seoSchema';
@@ -75,13 +74,6 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
 
   return (
     <div id="lessons-hub-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Typing Lessons' }
-        ]}
-        onNavigate={onNavigate}
-      />
 
       {/* Hero Header */}
       <PageHead title="Touch typing lessons" crumb="Learn / Lessons" desc={`Explore the course sequence, resume your progress and practise at a comfortable pace. All ${totalLessons} lessons are free right now while Pro plans are coming soon; lessons unlock one by one.`} onNavigate={onNavigate} />

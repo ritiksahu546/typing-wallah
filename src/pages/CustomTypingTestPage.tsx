@@ -10,7 +10,6 @@ import {
 } from '../utils/customPassage';
 import { getActiveHindiLayouts, HINDI_LAYOUT_REGISTRY } from '../engine/hindiKeyboards';
 import { StorageService } from '../services/storageService';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import {
   AlertCircle,
@@ -268,13 +267,6 @@ export const CustomTypingTestPage: React.FC<CustomTypingTestPageProps> = ({
       id="custom-typing-test-page"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
     >
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Custom Typing Test' }
-        ]}
-        onNavigate={onNavigate}
-      />
 
       {/* Hero Header */}
       <PageHead title="Create a custom typing test" crumb="Custom practice" desc="Paste your own passage. Your text stays on this device only — save up to 20 passages privately inside your browser." onNavigate={onNavigate} />

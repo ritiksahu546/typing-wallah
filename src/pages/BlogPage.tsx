@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ActivePage, BlogPost } from '../types';
 import { BLOG_POSTS } from '../data/blogs';
 import { BLOG_HUB_FAQS } from '../data/seoContent';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import { BookOpen, Clock, ArrowRight, Search } from 'lucide-react';
 
@@ -47,13 +46,6 @@ export const BlogPage: React.FC<BlogPageProps> = ({
 
   return (
     <div id="blog-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Blog & Exam Guides' }
-        ]}
-        onNavigate={onNavigate}
-      />
       {/* Hero Header */}
       <PageHead title="Typing guides" crumb="Blog" desc="Practical guides on government typing exam syllabi, keyboard layouts, scoring formulas and qualifying benchmarks." onNavigate={onNavigate} />
 

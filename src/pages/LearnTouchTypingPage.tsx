@@ -10,7 +10,7 @@ import {
 import { translatePhysicalKeyToHindi, transliterateNewInputToHindi } from '../engine/hindiKeyboards';
 import { splitGraphemes } from '../engine/examScoring';
 import { playTypingFeedbackSound } from '../utils/soundEffects';
-import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { InteractiveHandGuide } from '../components/InteractiveHandGuide';
 import { TouchTypingKeyboard } from '../components/TouchTypingKeyboard';
 import {
@@ -272,13 +272,7 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
 
   return (
     <div id="learn-touch-typing-page" className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Learn Touch Typing' }
-        ]}
-        onNavigate={onNavigate}
-      />
+      <PageHead title="Learn touch typing" crumb="Learn" desc="Build muscle memory one lesson at a time, from the home row to comfortable, accurate typing." onNavigate={onNavigate} />
       {/* Compact Single-Row Top Bar so the entire Touch Typing Stage fits in 1 screen */}
       <div className="bg-slate-900 text-white rounded-xl px-3.5 py-2 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
@@ -703,12 +697,12 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
           <p className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
             Free 11-Level Touch Typing Curriculum
           </p>
-          <h1
+          <h2
             id="touch-typing-course-guide-heading"
             className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight"
           >
             Learn Touch Typing — Free 92-Lesson 10-Finger Course
-          </h1>
+          </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Build lasting 10-finger muscle memory from home row to 50 WPM exam readiness without looking at your keyboard. Every level introduces new keys progressively with live visual hand guides, 90% accuracy checkpoints, and bilingual English QWERTY plus Hindi Mangal (Remington GAIL and InScript) support.
           </p>
@@ -852,7 +846,7 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
             }}
             className="text-blue-700 dark:text-blue-400 hover:underline"
           >
-            All 21 Government Exam Simulators
+            All 142 Government Exam Simulators
           </a>
           <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">•</span>
           <a

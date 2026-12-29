@@ -4,7 +4,6 @@ import { StorageService } from '../services/storageService';
 import { supabaseFetchLeaderboard } from '../services/supabase';
 import { LEADERBOARD_SCORING_GUIDE } from '../data/examSeoGuides';
 import { EXAM_SPEED_BENCHMARKS } from '../data/seoContent';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import {
   Trophy,
@@ -176,13 +175,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
 
   return (
     <div id="leaderboard-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Leaderboard' }
-        ]}
-        onNavigate={onNavigate}
-      />
       {/* Hero Header */}
       <PageHead title="Typing leaderboard" desc="Compare verified results by challenge, country and language. Personal scores are shown separately." onNavigate={onNavigate} />
       <div className="tw-section-band space-y-4">

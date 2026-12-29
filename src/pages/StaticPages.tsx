@@ -43,7 +43,7 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
         onNavigate={onNavigate}
       />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white">About Typing Wallah</h1>
+        <h1 className="text-3xl font-black text-slate-900 dark:text-white">About TypingWallah</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           <strong>Typing Wallah</strong> (Tagline: <em>Practice Smart. Type Fast. Crack Your Exam.</em>) is an independent online typing practice and test preparation platform created to assist candidates in India and 41 other countries preparing for government and employer typing tests.
         </p>
@@ -94,7 +94,7 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
         onNavigate={onNavigate}
       />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white">Contact Typing Wallah</h1>
+        <h1 className="text-3xl font-black text-slate-900 dark:text-white">How can we help?</h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
           Have queries about exam guidelines, passage suggestions, or platform feedback? Reach out to our community team.
         </p>
@@ -349,10 +349,10 @@ export const PricingPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
           <span>Transparent Access</span>
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-          Practice Plans for Every Candidate
+          Choose the right practice plan
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          All core English & Hindi typing practice tests, exam simulators, and touch-typing lessons are currently open for free practice while premium subscription plans are being finalized.
+          Core typing practice is free. Premium plans are coming soon; no payment is enabled yet.
         </p>
       </div>
 

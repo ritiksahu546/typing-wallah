@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout, Language, Passage } from '../types';
 import { PASSAGES_DATA } from '../data/passages';
 import { EXAMS_DATA } from '../data/exams';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
@@ -188,13 +187,6 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
 
   return (
     <div id="passages-page-root" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Passage Library' }
-        ]}
-        onNavigate={onNavigate}
-      />
 
       {/* Hero Header */}
       <section

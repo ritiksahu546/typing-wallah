@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivePage, DailyChallengeContext, ExamId, HindiKeyboardLayout } from '../types';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
@@ -157,13 +156,6 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
 
   return (
     <div id="daily-challenge-root" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Daily Typing Challenge' }
-        ]}
-        onNavigate={onNavigate}
-      />
 
       {/* Hero Header Banner */}
       <PageHead title="Daily typing challenge" desc="Practise a shared passage, build a habit and review your progress. Choose your language." onNavigate={onNavigate} />
@@ -243,7 +235,7 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
           <h2 className="text-xl font-black">🏆 Daily Competition</h2>
           <p className="text-sm text-white/90">Today's passage is the same for everyone. Guests play free; leaderboard ranking uses server-verified scores only.</p>
         </div>
-        <button type="button" onClick={() => onNavigate('leaderboard')} className="px-5 py-2.5 rounded-xl bg-white text-orange-700 font-black text-sm cursor-pointer">Aaj ki Ranking Dekho →</button>
+        <button type="button" onClick={() => onNavigate('leaderboard')} className="px-5 py-2.5 rounded-xl bg-white text-[#2342ad] font-black text-sm cursor-pointer">View today’s ranking →</button>
       </section>
 
       {/* Two Challenge Cards: Hindi & English */}

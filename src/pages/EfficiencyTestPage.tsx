@@ -145,11 +145,11 @@ export const EfficiencyTestPage: React.FC<EfficiencyTestPageProps> = ({ onNaviga
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-800">
           <div className="max-w-2xl">
-            <div className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#3155cb] dark:text-[#9aafff] mb-2">
               Computer Efficiency Test Simulator
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              MS Word &amp; MS Excel Efficiency Tests
+              Office efficiency practice
             </h1>
             <p className="mt-2 text-sm text-slate-400 leading-relaxed">
               Practice document formatting, Find &amp; Replace, spreadsheet data entry, and Excel

@@ -51,10 +51,6 @@ export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <Breadcrumbs
-        items={[{ label: 'Home', page: 'home' }, { label: 'Countries' }]}
-        onNavigate={onNavigate}
-      />
       <PageHead title="Find typing exams in your country" crumb="Countries" desc={`Government typing exams from India and ${GLOBAL_COUNTRIES.length} countries worldwide — ${allExams.length} exam simulators, all free to practice with no sign-up.`} onNavigate={onNavigate} />
 
       <div className="space-y-2">

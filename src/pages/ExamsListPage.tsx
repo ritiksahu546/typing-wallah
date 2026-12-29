@@ -4,7 +4,6 @@ import { EXAMS_DATA } from '../data/exams';
 import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { matchesExamSearch } from '../data/globalCountries';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import {
   Search,
@@ -71,13 +70,6 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
 
   return (
     <div id="exams-list-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', page: 'home' },
-          { label: 'Government Typing Exams' }
-        ]}
-        onNavigate={onNavigate}
-      />
       {/* Header */}
       <PageHead title="Find your typing exam" crumb="Exam practice" desc="Browse recruitment and workplace typing practice by country, language or exam name." onNavigate={onNavigate} />
 

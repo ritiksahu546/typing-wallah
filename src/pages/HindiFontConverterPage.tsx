@@ -168,7 +168,7 @@ export const HindiFontConverterPage: React.FC<HindiFontConverterPageProps> = ({
         </div>
 
         <h1 className="text-2xl sm:text-4xl font-black tracking-tight font-hindi">
-          Kruti Dev 010 & DevLys ⇄ Mangal Unicode Font Converter
+          Hindi font converter
         </h1>
 
         <p className="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">

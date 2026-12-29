@@ -43,18 +43,18 @@ export const EnglishTypingPage: React.FC<EnglishTypingPageProps> = ({
         onNavigate={onNavigate}
       />
       {/* Hero */}
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
+      <div className="bg-[#142546] text-white rounded-[24px] p-6 sm:p-10 shadow-xl space-y-4">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">
           <Key className="w-3.5 h-3.5 text-blue-300" />
           <span>DEST 2000 Depressions • SSC CHSL 35 WPM</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          English Typing Master Hub
+          English typing test
         </h1>
 
         <p className="text-sm sm:text-base text-blue-100 max-w-3xl leading-relaxed">
-          High-performance English typing practice for Central and State government recruitment examinations. Track exact key depressions, stroke pacing, and mistake percentages conforming to TCS examination software standards.
+          Practice English typing for government and workplace exams worldwide. Track key depressions, speed and mistake percentage with exam-style scoring.
         </p>
 
         {/* Quick Launch */}
