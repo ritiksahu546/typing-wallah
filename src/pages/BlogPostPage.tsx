@@ -100,6 +100,13 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
         </div>
       </div>
 
+      <nav aria-label="Related guides" className="flex flex-wrap gap-x-4 gap-y-1 text-sm pt-2">
+        <a href="/blog/global-typing-exams-guide" className="font-bold text-indigo-700">Global typing exams guide</a>
+        <a href="/blog/what-is-a-good-typing-speed" className="font-bold text-indigo-700">What is a good typing speed?</a>
+        <a href="/countries" className="font-bold text-indigo-700">Typing tests by country</a>
+        <a href="/typing-speed-test" className="font-bold text-indigo-700">Free typing speed test</a>
+      </nav>
+
       {/* Practice CTA */}
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>

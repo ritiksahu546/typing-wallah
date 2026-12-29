@@ -1267,7 +1267,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 216, 'Expected 216 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 218, 'Expected 218 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1574,7 +1574,7 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 215, 'public/sitemap.xml must contain all 215 canonical public URLs (including /typing-speed-test, /lessons, country pages and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 217, 'public/sitemap.xml must contain all 217 canonical public URLs (including /typing-speed-test, /lessons, country pages and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/lessons`), 'Lessons Hub /lessons must appear in sitemap.xml');
@@ -2511,7 +2511,7 @@ async function runTypingEngineTests() {
 
     // E. Technical SEO, Routes & Prerendering
     assert.equal(STATIC_PUBLIC_ROUTES.length, 27, 'STATIC_PUBLIC_ROUTES must have 27 static routes (including /lessons and /typing-speed-test)');
-    assert.equal(getAllPublicSeoRoutes().length, 216, 'getAllPublicSeoRoutes must return 216 public routes (27 static + 1 countries index + 42 country pages + 142 exams + 4 blogs)');
+    assert.equal(getAllPublicSeoRoutes().length, 218, 'getAllPublicSeoRoutes must return 218 public routes (27 static + 1 countries index + 42 country pages + 142 exams + 6 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -3330,8 +3330,8 @@ async function runTypingEngineTests() {
     const distUrls = Array.from(sitemapDistXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
     const publicUrls = Array.from(sitemapPublicXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
 
-    assert.equal(distUrls.length, 215, 'dist/sitemap.xml must contain exactly 215 canonical URLs');
-    assert.equal(publicUrls.length, 215, 'public/sitemap.xml must contain exactly 215 canonical URLs');
+    assert.equal(distUrls.length, 217, 'dist/sitemap.xml must contain exactly 217 canonical URLs');
+    assert.equal(publicUrls.length, 217, 'public/sitemap.xml must contain exactly 217 canonical URLs');
     assert.ok(distUrls.includes(`${SITE_BASE_URL}/lessons`), 'dist/sitemap.xml must include /lessons');
     assert.deepEqual(distUrls, publicUrls, 'dist/sitemap.xml and public/sitemap.xml must match identically');
 
@@ -3443,7 +3443,7 @@ async function runTypingEngineTests() {
     assert.equal(allSchemaLessons.filter((l) => l.isAccessibleForFree).length, 92, '/lessons Course JSON-LD must mark all 92 lessons free while Pro is coming soon');
     assert.equal(allSchemaLessons.filter((l) => !l.isAccessibleForFree).length, 0, '/lessons Course JSON-LD must not mark lessons Pro while all are free');
 
-    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 215 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
+    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 217 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
   }
 
 
@@ -5500,7 +5500,7 @@ async function runTypingEngineTests() {
     const robots101 = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf-8');
     assert.ok(robots101.includes('OAI-SearchBot'), 'public robots me AI crawler allow ho');
     const llms101 = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
-    assert.ok(llms101.includes('# TypingWallah') && llms101.includes('/exam/cpct'), 'llms.txt me site + exam link hon');
+    assert.ok(llms101.includes('# TypingWallah') && llms101.includes('/mp-cpct-typing-test'), 'llms.txt me site + exam link hon');
     console.log('Test 101 passed: AEO/GEO direct answers, pattern table, AI crawler robots, llms.txt, structured data');
   }
   {
@@ -6044,7 +6044,19 @@ async function runTypingEngineTests() {
     assert.ok(css129.includes('select{min-width:0;max-width:100%}'), 'Select global clipping guard');
     console.log('Test 129 passed: mobile dropdown, touch 44px, Learn contrast, header compact');
   }
-  console.log('\nAll 129 automated test suites passed successfully!');
+  {
+    // 130. SEO: country local content, blog guides, internal links
+    const countrySeo130 = fs.readFileSync(path.resolve(process.cwd(), 'src/data/countrySeo.ts'), 'utf-8');
+    assert.ok(countrySeo130.includes('नेपालका सरकारी') && countrySeo130.includes('اختبارات الطباعة') && countrySeo130.includes('日本のタイピング'), 'Country local-language intro hai');
+    const blogs130 = fs.readFileSync(path.resolve(process.cwd(), 'src/data/blogs.ts'), 'utf-8');
+    assert.ok(blogs130.includes('global-typing-exams-guide') && blogs130.includes('what-is-a-good-typing-speed'), 'Do global blog guide hai');
+    const countryPage130 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CountryPages.tsx'), 'utf-8');
+    assert.ok(countryPage130.includes('getCountrySeoContent') && countryPage130.includes('/blog/global-typing-exams-guide'), 'Country page local content + internal link');
+    const prerender130 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    assert.ok(prerender130.includes('getCountrySeoContent(country, exams)'), 'Prerender country FAQ/local content');
+    console.log('Test 130 passed: country local SEO, blog guides, internal links');
+  }
+  console.log('\nAll 130 automated test suites passed successfully!');
 
 
 }

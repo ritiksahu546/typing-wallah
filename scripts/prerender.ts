@@ -24,6 +24,7 @@ import { EXAM_DETAILED_GUIDES, ExamGuideSection, LEADERBOARD_SCORING_GUIDE } fro
 import { BLOG_POSTS } from '../src/data/blogs';
 import { PASSAGES_DATA } from '../src/data/passages';
 import { ALL_COUNTRIES, countryBySlug, countryNameForExam, countryPath, examsForCountryAll } from '../src/data/globalCountries';
+import { getCountrySeoContent } from '../src/data/countrySeo';
 import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../src/config/plans';
 import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../src/data/touchTypingCourseCurriculum';
 import {
@@ -918,7 +919,9 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
             `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(c)))}">${escapeHtml(c.flag)} ${escapeHtml(c.name)} Typing Tests</a></li>`
         )
         .join('');
-      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Verify the exact rules in your official advertisement or notice. TypingWallah is not affiliated with any government body.</p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
+      const seo = getCountrySeoContent(country, exams);
+      const faqHtml = seo.faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('');
+      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Verify the exact rules in your official advertisement or notice. TypingWallah is not affiliated with any government body.</p></section><section lang="${escapeHtml(seo.lang)}"><h2>${escapeHtml(seo.heading)}</h2><p>${escapeHtml(seo.intro)}</p>${faqHtml}<p><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-speed-test'))}">Free typing speed test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">Daily typing challenge</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/global-typing-exams-guide'))}">Global typing exams guide</a></p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
     }
   }
 

@@ -46,21 +46,21 @@
 - [Nigeria typing tests](https://www.typingwallah.co.in/country/nigeria): 4 government typing exam profiles
 - [Ghana typing tests](https://www.typingwallah.co.in/country/ghana): 4 government typing exam profiles
 - [Egypt typing tests](https://www.typingwallah.co.in/country/egypt): 3 government typing exam profiles
-- [Türkiye typing tests](https://www.typingwallah.co.in/country/turkiye): 1 government typing exam profiles
-- [Hong Kong typing tests](https://www.typingwallah.co.in/country/hong-kong): 1 government typing exam profiles
-- [Mauritius typing tests](https://www.typingwallah.co.in/country/mauritius): 1 government typing exam profiles
-- [Trinidad and Tobago typing tests](https://www.typingwallah.co.in/country/trinidad-and-tobago): 1 government typing exam profiles
-- [Jamaica typing tests](https://www.typingwallah.co.in/country/jamaica): 1 government typing exam profiles
-- [Fiji typing tests](https://www.typingwallah.co.in/country/fiji): 1 government typing exam profiles
-- [Zambia typing tests](https://www.typingwallah.co.in/country/zambia): 1 government typing exam profiles
-- [Uganda typing tests](https://www.typingwallah.co.in/country/uganda): 1 government typing exam profiles
-- [Tanzania typing tests](https://www.typingwallah.co.in/country/tanzania): 1 government typing exam profiles
-- [Guyana typing tests](https://www.typingwallah.co.in/country/guyana): 1 government typing exam profiles
-- [Seychelles typing tests](https://www.typingwallah.co.in/country/seychelles): 1 government typing exam profiles
+- [Türkiye typing tests](https://www.typingwallah.co.in/country/turkiye): 1 government typing exam profile
+- [Hong Kong typing tests](https://www.typingwallah.co.in/country/hong-kong): 1 government typing exam profile
+- [Mauritius typing tests](https://www.typingwallah.co.in/country/mauritius): 1 government typing exam profile
+- [Trinidad and Tobago typing tests](https://www.typingwallah.co.in/country/trinidad-and-tobago): 1 government typing exam profile
+- [Jamaica typing tests](https://www.typingwallah.co.in/country/jamaica): 1 government typing exam profile
+- [Fiji typing tests](https://www.typingwallah.co.in/country/fiji): 1 government typing exam profile
+- [Zambia typing tests](https://www.typingwallah.co.in/country/zambia): 1 government typing exam profile
+- [Uganda typing tests](https://www.typingwallah.co.in/country/uganda): 1 government typing exam profile
+- [Tanzania typing tests](https://www.typingwallah.co.in/country/tanzania): 1 government typing exam profile
+- [Guyana typing tests](https://www.typingwallah.co.in/country/guyana): 1 government typing exam profile
+- [Seychelles typing tests](https://www.typingwallah.co.in/country/seychelles): 1 government typing exam profile
 
 ## Exams
 
-- [MP CPCT typing test](https://www.typingwallah.co.in/exam/cpct): 30 WPM English • 20 WPM Hindi, 15 minutes, English. Official source: https://cpct.mp.gov.in (last verified 2025-01-10)
+- [MP CPCT typing test](https://www.typingwallah.co.in/mp-cpct-typing-test): 30 WPM English • 20 WPM Hindi, 15 minutes, English. Official source: https://cpct.mp.gov.in (last verified 2025-01-10)
 - [SSC CHSL typing test](https://www.typingwallah.co.in/exam/ssc-chsl): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://ssc.gov.in (last verified 2025-01-12)
 - [SSC CGL DEST typing test](https://www.typingwallah.co.in/exam/ssc-cgl-dest): 27 WPM English, 15 minutes, English. Official source: https://ssc.gov.in (last verified 2025-01-14)
 - [SSC Selection Post typing test](https://www.typingwallah.co.in/exam/ssc-selection-post): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://ssc.gov.in (last verified 2025-01-08)
@@ -144,7 +144,7 @@
 - [Sri Lanka Court Stenographer typing test](https://www.typingwallah.co.in/exam/sri-lanka-court-stenographer): 25 WPM English, 5 minutes, English. Official source: https://nearjobs.lk (last verified 2026-12-29)
 - [Sri Lanka Management Assistant typing test](https://www.typingwallah.co.in/exam/sri-lanka-management-assistant): 30 WPM English, 5 minutes, English. Official source: https://www.ceylongazette.lk (last verified 2026-12-29)
 - [Malaysia Data Entry Clerk typing test](https://www.typingwallah.co.in/exam/malaysia-data-entry-clerk): 50 WPM English, 5 minutes, English. Official source: https://my.jooble.org (last verified 2026-12-29)
-- [UAE Arabic Legal Typist typing test](https://www.typingwallah.co.in/exam/uae-arabic-legal-typist): 60 WPM English, 5 minutes, English. Official source: https://uaejobstoday.staffkhoje.com (last verified 2026-12-29)
+- [UAE Arabic Legal Typist typing test](https://www.typingwallah.co.in/exam/uae-arabic-legal-typist): 60 WPM Arabic / English, 5 minutes, Arabic / English. Official source: https://uaejobstoday.staffkhoje.com (last verified 2026-12-29)
 - [UAE Medical Transcriptionist typing test](https://www.typingwallah.co.in/exam/uae-medical-transcriptionist): 60 WPM English, 5 minutes, English. Official source: https://www.bridgewayfirmsolutions.com (last verified 2026-12-29)
 - [Singapore Transcript Editor typing test](https://www.typingwallah.co.in/exam/singapore-transcript-editor): 50 WPM English, 5 minutes, English. Official source: https://www.mycareersfuture.gov.sg (last verified 2026-12-29)
 - [Ireland Garda Control Room Operative typing test](https://www.typingwallah.co.in/exam/ireland-garda-control-room): 40 WPM English, 5 minutes, English. Official source: https://www.publicjobs.ie (last verified 2026-12-29)

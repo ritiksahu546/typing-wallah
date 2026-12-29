@@ -121,4 +121,71 @@ A widespread myth among government exam aspirants is that using the backspace ke
 - If you notice an error 3 words back, do not backspace all the way—continue forward. Completing the word count with 95% accuracy is far better than stalling your momentum.
     `
   }
+,
+  {
+    id: 'blog-5',
+    slug: 'global-typing-exams-guide',
+    title: 'Government Typing Exams Worldwide: Speed, Rules and Free Practice by Country',
+    category: 'Exam Updates',
+    author: 'Typing Wallah Editorial Team',
+    readTime: '8 min read',
+    date: 'December 29, 2026',
+    summary:
+      'How typing tests differ across 42 countries — WPM, key depressions, Anschläge, pulsaciones and characters per minute — and how to practice each exam pattern free.',
+    tags: ['Global Typing', 'Government Exams', 'WPM', 'Typing Test'],
+    content: `
+Typing speed is measured differently around the world. Knowing your exam's unit matters more than raw speed.
+
+### The units you will meet
+- **WPM (words per minute):** India, USA, UK, Nepal and most English exams. One word counts as 5 characters.
+- **Key depressions (KDPH):** SSC CGL DEST in India counts total keystrokes per hour.
+- **Anschläge pro Minute:** Germany's IHK Tastschreiben counts keystrokes, including spaces.
+- **Pulsaciones netas:** Spain's Cortes Generales test deducts 5 pulsaciones per error.
+- **Characters per minute:** Japan's word-processor certification counts net characters in 10 minutes.
+- **Toques líquidos:** Brazil counts net keystrokes per minute in concurso exams.
+
+### Typical benchmarks
+- Clerical and data-entry roles worldwide usually ask **30–40 WPM** with 95% accuracy.
+- Secretary and court roles usually ask **40–50 WPM**.
+- Transcription and dispatch roles can ask **50–70 WPM** because audio work is faster.
+
+### How to practice your country exam
+1. Open your country page on TypingWallah and pick your exact exam profile.
+2. Practice in Practice Mode first — early submit is allowed and WPM uses time actually taken.
+3. Then switch to Official Exam mode for the full duration and official scoring.
+4. Always verify the exact rules in your official advertisement or notice; where there is no single national standard, our benchmark comes from published adverts and is stated on the exam page.
+    `
+  },
+  {
+    id: 'blog-6',
+    slug: 'what-is-a-good-typing-speed',
+    title: 'What Is a Good Typing Speed? WPM Benchmarks for Jobs and Exams',
+    category: 'Typing Tips',
+    author: 'Typing Wallah Editorial Team',
+    readTime: '6 min read',
+    date: 'December 29, 2026',
+    summary:
+      'Average typing speed is about 40 WPM. See what counts as good for data entry, clerical exams, secretaries and transcription — and how to improve.',
+    tags: ['Typing Speed', 'WPM', 'Typing Tips', 'Data Entry'],
+    content: `
+The average adult types about **40 WPM**. Anything above that is good; above 60 WPM is fast.
+
+### WPM benchmarks by goal
+- **Beginner:** 20–30 WPM — enough to start touch-typing lessons.
+- **Average:** 40 WPM — fine for general office work.
+- **Data entry / clerical exams:** 30–40 WPM with 95% accuracy is the usual qualifying range.
+- **Secretary / court typist:** 40–50 WPM.
+- **Transcription / dispatch:** 50–70 WPM.
+- **Professional:** 70+ WPM with 98% accuracy.
+
+### Accuracy beats raw speed
+Most government exams score **net WPM** — errors are deducted. Typing 50 WPM at 90% accuracy usually scores below 40 WPM at 98% accuracy. Slow down until accuracy is above 95%, then build speed.
+
+### A simple 15-minute daily routine
+1. One 60-second speed test to measure today's baseline.
+2. Five minutes of weak-key drill on your most-missed keys.
+3. One exam-pattern passage in Practice Mode.
+4. Finish with the daily challenge to keep your streak.
+    `
+  }
 ];

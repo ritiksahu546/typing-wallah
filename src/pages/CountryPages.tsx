@@ -12,6 +12,7 @@ import {
 } from '../data/globalCountries';
 import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
+import { getCountrySeoContent } from '../data/countrySeo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import { ArrowRight, Clock, Globe, Play, Search, ShieldCheck } from 'lucide-react';
@@ -133,6 +134,7 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
   const allExams = Object.values(EXAMS_DATA);
   const exams = examsForCountryAll(country, allExams);
   const otherCountries = ALL_COUNTRIES.filter((c) => c.name !== country.name);
+  const seo = getCountrySeoContent(country, exams);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -229,6 +231,25 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
           );
         })}
       </div>
+
+      <section lang={seo.lang} className="rounded-[18px] bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-800 p-6 space-y-3">
+        <h2 className="font-black text-lg text-[#0b1f3a] dark:text-white tracking-tight">{seo.heading}</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{seo.intro}</p>
+        <div className="space-y-3 pt-2">
+          {seo.faqs.map((faq) => (
+            <div key={faq.q}>
+              <h3 className="font-bold text-sm text-slate-900 dark:text-white">{faq.q}</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm pt-2 flex flex-wrap gap-x-4 gap-y-1">
+          <a href="/typing-speed-test" className="font-bold text-indigo-700 dark:text-indigo-300">Free typing speed test</a>
+          <a href="/daily-challenge" className="font-bold text-indigo-700 dark:text-indigo-300">Daily typing challenge</a>
+          <a href="/blog/global-typing-exams-guide" className="font-bold text-indigo-700 dark:text-indigo-300">Global typing exams guide</a>
+          <a href="/countries" className="font-bold text-indigo-700 dark:text-indigo-300">All countries</a>
+        </p>
+      </section>
 
       <section className="space-y-3">
         <h2 className="font-black text-lg text-[#0b1f3a] dark:text-white tracking-tight">
