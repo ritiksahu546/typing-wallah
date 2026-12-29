@@ -4,7 +4,9 @@ import { StorageService } from '../services/storageService';
 import { useAuth } from '../context/AuthContext';
 import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../config/plans';
 import { ProBuyButton } from '../components/ProBuyButton';
-import { SITE_BASE_URL } from '../config/siteConfig';
+import { SITE_BASE_URL, SITE_TAGLINE } from '../config/siteConfig';
+import { EXAMS_DATA } from '../data/exams';
+import { ALL_COUNTRIES } from '../data/globalCountries';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   AnalyticsConsentState,
@@ -44,8 +46,11 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
       />
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-6">
         <h1 className="text-3xl font-black text-slate-900 dark:text-white">About TypingWallah</h1>
+        <p className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">
+          Learn. Practice. Perform. <span className="text-blue-700 dark:text-blue-300">{SITE_TAGLINE}</span>
+        </p>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          <strong>Typing Wallah</strong> (Tagline: <em>Practice Smart. Type Fast. Crack Your Exam.</em>) is an independent online typing practice and test preparation platform created to assist candidates in India and 41 other countries preparing for government and employer typing tests.
+          <strong>TypingWallah Global</strong> is an independent online typing practice and test preparation platform for candidates in {ALL_COUNTRIES.length} countries, with {Object.keys(EXAMS_DATA).length} government and employer typing exam profiles — each with its own pattern, language and keyboard, and free core practice with no account required.
         </p>
 
         <h3 className="text-xl font-bold text-slate-900 dark:text-white pt-2">Our Mission</h3>

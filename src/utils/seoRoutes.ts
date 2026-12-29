@@ -398,11 +398,11 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/about',
     page: 'about',
-    title: `About Our Exam Typing Preparation Platform | ${TITLE_BRAND}`,
+    title: `About TypingWallah Global | ${TITLE_BRAND}`,
     description:
-      'Learn how Typing Wallah helps Indian government exam aspirants prepare for SSC, RRB NTPC, MP CPCT, High Court, and state clerical typing tests.',
-    h1: 'About Typing Wallah',
-    summary: 'Typing Wallah is an independent online typing practice and test preparation platform built for candidates in India and 41 other countries preparing for government and employer typing tests.',
+      'Type with confidence. Anywhere. TypingWallah Global helps candidates in 42 countries prepare for government and employer typing tests with exam-specific patterns, languages and keyboards.',
+    h1: 'About TypingWallah',
+    summary: 'Learn. Practice. Perform. Type with confidence. Anywhere. TypingWallah Global is an independent typing practice platform with 142 government and employer typing exam profiles across 42 countries.',
     changefreq: 'monthly',
     priority: '0.60',
     breadcrumbs: [

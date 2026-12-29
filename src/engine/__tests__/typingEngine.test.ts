@@ -97,7 +97,7 @@ import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
 import { ALL_COUNTRIES, GLOBAL_COUNTRIES, INDIA_COUNTRY, countryBySlug, countryPath, countrySlug, examsForCountry, examsForCountryAll, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam, POPULAR_HOME_EXAM_IDS, popularHomeExams } from '../../data/globalCountries';
-import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, getExamErrorLimitLabel, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
+import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, getExamErrorLimitLabel, getExamSupportedLanguages, isExamLanguageSupported, resolveOfficialLanguage, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
 import { getPassageContentLanguage, matchesDailyLanguage } from '../../utils/passageLanguage';
 import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START, DAILY_SCHEDULE_DAYS } from '../../data/dailyPassageSchedule';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
@@ -6085,7 +6085,35 @@ async function runTypingEngineTests() {
     assert.equal(Math.ceil(Object.keys(EXAMS_DATA).length / 24), 6, '142 exams = 6 pages');
     console.log('Test 131 passed: CGL English only, Submit white, exams pagination');
   }
-  console.log('\nAll 131 automated test suites passed successfully!');
+  {
+    // 132. Official mode language restriction, settings label, About tagline
+    const cgl132 = EXAMS_DATA['ssc-cgl-dest'];
+    assert.deepEqual(getExamSupportedLanguages(cgl132), ['english'], 'SSC CGL DEST official sirf English');
+    assert.equal(isExamLanguageSupported(cgl132, 'hindi'), false, 'CGL official Hindi band');
+    assert.equal(resolveOfficialLanguage(cgl132, 'hindi'), 'english', 'CGL Hindi se Official = English');
+    const uk132 = EXAMS_DATA['uksssc-junior-assistant'];
+    assert.deepEqual(getExamSupportedLanguages(uk132), ['hindi'], 'UKSSSC official sirf Hindi');
+    assert.equal(resolveOfficialLanguage(uk132, 'english'), 'hindi', 'UKSSSC English se Official = Hindi');
+    // Saare 142: supported language benchmark se match, koi exam khaali nahi
+    for (const exam of Object.values(EXAMS_DATA)) {
+      const supported = getExamSupportedLanguages(exam);
+      assert.ok(supported.length >= 1, `${exam.id} official language hai`);
+      assert.equal(supported.includes('english'), Boolean(exam.qualifyingEnglishWpm), `${exam.id} English support benchmark se match`);
+      assert.equal(supported.includes('hindi'), Boolean(exam.qualifyingHindiWpm), `${exam.id} Hindi support benchmark se match`);
+    }
+    const arena132 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena132.includes("scoringMode === 'exam' && hindiSupported"), 'Official me Hindi button sirf Hindi exam par');
+    assert.ok(arena132.includes("scoringMode === 'practice' || englishSupported"), 'Official me English button sirf English exam par');
+    assert.ok(arena132.includes('officialLanguageMismatch') && arena132.includes('resolveOfficialLanguage(currentExam, language)'), 'Official guard draft/initial raste bhi band karta hai');
+    assert.ok(arena132.includes('aria-label="Close settings"'), 'Settings close accessible name hai');
+    const about132 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/StaticPages.tsx'), 'utf-8');
+    assert.ok(about132.includes('Learn. Practice. Perform.') && about132.includes('SITE_TAGLINE'), 'About global tagline');
+    assert.ok(!about132.includes('Practice Smart'), 'About purani tagline gayi');
+    const site132 = fs.readFileSync(path.resolve(process.cwd(), 'src/config/siteConfig.ts'), 'utf-8');
+    assert.ok(site132.includes("SITE_TAGLINE = 'Type with confidence. Anywhere.'"), 'Site tagline global hai');
+    console.log('Test 132 passed: official language restriction, settings label, About tagline');
+  }
+  console.log('\nAll 132 automated test suites passed successfully!');
 
 
 }

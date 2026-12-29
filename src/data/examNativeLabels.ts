@@ -266,6 +266,30 @@ export function getExamNativeLabels(exam: ExamInfo): ExamNativeLabels {
   return base;
 }
 
+/**
+ * Official Exam mode me sirf exam ki supported language chalegi.
+ * English bucket = primary language (international exams me native),
+ * Hindi bucket = Devanagari benchmark wala exam. Benchmark hi sach hai:
+ * SSC CGL DEST English-only hai, UKSSSC Hindi-only.
+ */
+export function getExamSupportedLanguages(exam: ExamInfo): Language[] {
+  const supported: Language[] = [];
+  if (exam.qualifyingEnglishWpm) supported.push('english');
+  if (exam.qualifyingHindiWpm) supported.push('hindi');
+  return supported.length > 0 ? supported : ['english'];
+}
+
+export function isExamLanguageSupported(exam: ExamInfo, language: Language): boolean {
+  return getExamSupportedLanguages(exam).includes(language);
+}
+
+/** Official mode ke liye sahi language: supported hai to wahi, warna pehli supported. */
+export function resolveOfficialLanguage(exam: ExamInfo, language: Language): Language {
+  return isExamLanguageSupported(exam, language)
+    ? language
+    : getExamSupportedLanguages(exam)[0];
+}
+
 export function getExamLanguageLabel(exam: ExamInfo, language: Language): string {
   const labels = getExamNativeLabels(exam);
   return language === 'hindi'

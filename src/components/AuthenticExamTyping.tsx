@@ -19,6 +19,9 @@ import {
   getExamErrorLimitLabel,
   getExamLanguageLabel,
   getExamNativeLabels,
+  getExamSupportedLanguages,
+  isExamLanguageSupported,
+  resolveOfficialLanguage,
   examDevanagariIsNepali,
   isPassageTaggedForExam
 } from '../data/examNativeLabels';
@@ -514,6 +517,14 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const nativeLabels = getExamNativeLabels(currentExam);
   const activeLanguageLabel = getExamLanguageLabel(currentExam, language);
   const fullPassageOnly = examUsesFullPassageOnly(selectedExamId);
+  // Official Exam mode: sirf exam ki supported language (SSC CGL DEST
+  // English-only — Hindi passage/keyboard official me band; Practice
+  // Mode alag hai, wahan Hindi practice chal sakti hai).
+  const supportedLanguages = getExamSupportedLanguages(currentExam);
+  const englishSupported = supportedLanguages.includes('english');
+  const hindiSupported = supportedLanguages.includes('hindi');
+  const officialLanguageMismatch =
+    scoringMode === 'exam' && !isExamLanguageSupported(currentExam, language);
 
   // Enforce per-exam Backspace rule automatically in Official Exam mode
   useEffect(() => {
@@ -1055,6 +1066,34 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     }
   }, [dailyChallengeContext, activePassage.id, rotatePracticeSession]);
 
+  // Official language guard: kisi bhi raste se (mode switch, exam change,
+  // draft restore, initial props) unsupported language official mode me
+  // aa jaye to supported language + usi exam ka passage set karke reset.
+  // Daily Challenge locked hai, use nahi chhedte.
+  useEffect(() => {
+    if (!officialLanguageMismatch || isDailyChallengeLocked) return;
+    const targetLanguage = resolveOfficialLanguage(currentExam, language);
+    const firstSupportedPassage =
+      PASSAGES_DATA.find(
+        (p) => p.language === targetLanguage && isPassageTaggedForExam(p, selectedExamId)
+      ) ||
+      (targetLanguage === 'hindi' && examDevanagariIsNepali(selectedExamId)
+        ? undefined
+        : PASSAGES_DATA.find((p) => p.language === targetLanguage));
+    setLanguage(targetLanguage);
+    setSelectedCategory('All');
+    if (firstSupportedPassage) setSelectedPassageId(firstSupportedPassage.id);
+    if (!isUserPastedPassageId(selectedPassageId)) {
+      setWordLimit(
+        fullPassageOnly
+          ? 'all'
+          : getRecommendedWordLimitForDuration(durationSeconds, targetLanguage)
+      );
+    }
+    handleReset();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [officialLanguageMismatch, isDailyChallengeLocked, selectedExamId]);
+
   // Settings modal focus trap: Tab/Shift+Tab cycle inside the modal,
   // Escape closes, and focus returns to the button that opened it.
   useEffect(() => {
@@ -1562,7 +1601,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               const nextLanguage: 'english' | 'hindi' =
                 nextExam && !nextExam.qualifyingEnglishWpm && nextExam.qualifyingHindiWpm
                   ? 'hindi'
-                  : 'english';
+                  : scoringMode === 'exam' &&
+                      nextExam &&
+                      isExamLanguageSupported(nextExam, language)
+                    ? language
+                    : 'english';
               const nextDuration = nextExam ? nextExam.durationMinutes * 60 : durationSeconds;
               setSelectedExamId(newExam);
               setLanguage(nextLanguage);
@@ -1878,6 +1921,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-400 font-semibold">Sections</span>
           <div className="flex rounded-md bg-[#242730] p-0.5 text-xs font-bold">
+            {(scoringMode === 'practice' || englishSupported) && (
             <button
               type="button"
               disabled={isDailyChallengeLocked}
@@ -1899,7 +1943,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             >
               {nativeLabels.primaryLanguage} Typing
             </button>
-            {(!isInternationalExam || nativeLabels.devanagariLanguage) && (
+            )}
+            {((scoringMode === 'practice' && (!isInternationalExam || nativeLabels.devanagariLanguage)) ||
+              (scoringMode === 'exam' && hindiSupported)) && (
             <button
               type="button"
               disabled={isDailyChallengeLocked}
@@ -2019,6 +2065,25 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               disabled={isDailyChallengeLocked}
               onClick={() => {
                 if (isDailyChallengeLocked) return;
+                // Official mode me unsupported language band: SSC CGL DEST
+                // par Hindi practice se Official dabate hi English passage.
+                if (!isExamLanguageSupported(currentExam, language)) {
+                  const targetLanguage = resolveOfficialLanguage(currentExam, language);
+                  const firstSupportedPassage =
+                    PASSAGES_DATA.find(
+                      (p) =>
+                        p.language === targetLanguage &&
+                        isPassageTaggedForExam(p, selectedExamId)
+                    ) || PASSAGES_DATA.find((p) => p.language === targetLanguage);
+                  setLanguage(targetLanguage);
+                  setSelectedCategory('All');
+                  if (firstSupportedPassage) setSelectedPassageId(firstSupportedPassage.id);
+                  setWordLimit(
+                    fullPassageOnly
+                      ? 'all'
+                      : getRecommendedWordLimitForDuration(durationSeconds, targetLanguage)
+                  );
+                }
                 setScoringMode('exam');
                 handleReset();
               }}
@@ -2499,9 +2564,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSettingsOpen(false)}
+                aria-label="Close settings"
+                title="Close settings"
                 className="p-1 text-slate-400 hover:text-white"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 

@@ -1,5 +1,5 @@
 export const SITE_NAME = 'Typing Wallah';
-export const SITE_TAGLINE = 'Practice Smart. Type Fast. Crack Your Exam.';
+export const SITE_TAGLINE = 'Type with confidence. Anywhere.';
 export const SITE_DEFAULT_DESCRIPTION =
   'Free typing test platform for government exams in India and 40+ countries worldwide — English, Hindi Mangal and native-language practice, no sign-up needed.';
 
