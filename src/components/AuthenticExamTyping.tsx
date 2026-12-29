@@ -16,6 +16,7 @@ import { getExamScoringRule } from '../data/examScoringRules';
 import {
   examUsesFullPassageOnly,
   getExamBenchmarkLabel,
+  getExamErrorLimitLabel,
   getExamLanguageLabel,
   getExamNativeLabels,
   examDevanagariIsNepali,
@@ -2432,9 +2433,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   <div className="flex items-center justify-between text-slate-300 tabular-nums">
                     <span className="text-slate-400">Error Limit:</span>
                     <span className="font-mono font-semibold text-amber-300">
-                      {currentExam.allowedErrorPercent !== undefined
-                        ? `≤ ${currentExam.allowedErrorPercent}%`
-                        : 'None (NWPM only)'}
+                      {getExamErrorLimitLabel(currentExam)}
                     </span>
                   </div>
                 </div>
@@ -2454,7 +2453,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 <p>• Kindly type the highlighted word to proceed further.</p>
                 <p>• Kindly note, you can edit the text contents that you have typed.</p>
                 <p>• Correct/Wrong words turn Green/Red respectively.</p>
-                <p>• Kindly note, it is mandatory for you to type the entire text contents to submit.</p>
+                <p>• {scoringMode === 'exam'
+                  ? 'Kindly note, it is mandatory for you to type the entire text contents to submit.'
+                  : 'Practice Mode: you may submit early; Official Exam mode needs the entire text.'}</p>
                 <p>• Upon timeout, the system will automatically submit your response.</p>
               </div>
 

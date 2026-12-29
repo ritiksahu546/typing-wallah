@@ -268,6 +268,13 @@ export function getExamBenchmarkLabel(exam: ExamInfo): string {
   return parts.join(' • ') || `${exam.durationMinutes}-minute skill test`;
 }
 
+/** Error limit ek hi jagah se: percent, ya max mistake words (USA: 3), ya none. */
+export function getExamErrorLimitLabel(exam: ExamInfo): string {
+  if (exam.allowedErrorPercent !== undefined) return `\u2264 ${exam.allowedErrorPercent}%`;
+  if (exam.maxErrorWords !== undefined) return `Max ${exam.maxErrorWords} errors`;
+  return 'None (NWPM only)';
+}
+
 export function examUsesFullPassageOnly(examId: ExamId): boolean {
   return Boolean(EXAM_NATIVE_LABELS[examId]?.fullPassageOnly);
 }

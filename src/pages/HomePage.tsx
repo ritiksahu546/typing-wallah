@@ -34,6 +34,7 @@ import { getDailyChallenge, getTodayDateString } from '../utils/dailyChallenge';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
+import { SPEED_LAB_SECONDS_KEY } from '../utils/speedLab';
 import {
   ALL_COUNTRIES,
   countryDisplayName,
@@ -385,8 +386,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                 </div>
                 <a
                   id="quick-start-test-btn"
-                  href={getPathForRoute('typing-speed-test')}
-                  onClick={(e) => handleAnchorNav(e, 'typing-speed-test')}
+                  href={`${getPathForRoute('typing-speed-test')}?seconds=${quickSeconds}`}
+                  onClick={(e) => {
+                    try { window.sessionStorage.setItem(SPEED_LAB_SECONDS_KEY, String(quickSeconds)); } catch { /* non-fatal */ }
+                    handleAnchorNav(e, 'typing-speed-test');
+                  }}
                   className="tw-primary block w-full py-3 px-[17px] rounded-[11px] hover:opacity-95 text-white font-bold text-sm text-center transition-opacity"
                 >
                   Start typing →

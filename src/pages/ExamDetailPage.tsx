@@ -4,7 +4,7 @@ import { EXAMS_DATA } from '../data/exams';
 import { EXAM_DETAILED_GUIDES } from '../data/examSeoGuides';
 import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { PASSAGES_DATA } from '../data/passages';
-import { getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels } from '../data/examNativeLabels';
+import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamLanguageLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../data/examAeo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
@@ -31,7 +31,9 @@ interface ExamDetailPageProps {
     lang?: 'english' | 'hindi',
     duration?: number,
     layout?: HindiKeyboardLayout,
-    passageId?: string
+    passageId?: string,
+    challengeContext?: undefined,
+    mode?: 'exam' | 'practice'
   ) => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
@@ -100,7 +102,9 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
       modalLang,
       modalDuration,
       modalLang === 'hindi' ? modalLayout : undefined,
-      modalPassageId
+      modalPassageId,
+      undefined,
+      modalMode
     );
   };
 
@@ -729,9 +733,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                 <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
                   <span className="text-slate-400 block text-[11px]">Max Error Limit</span>
                   <span className="font-bold text-rose-600 dark:text-rose-400 text-sm">
-                    {exam.allowedErrorPercent !== undefined
-                      ? `≤ ${exam.allowedErrorPercent}%`
-                      : 'None (NWPM only)'}
+                    {getExamErrorLimitLabel(exam)}
                   </span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">

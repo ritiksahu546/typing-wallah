@@ -1040,7 +1040,8 @@ export function calculateExamScore(
       const netWords = Math.max(0, grossWords - effectiveMistakeWords);
       netWpm = canScoreSpeed ? Math.max(0, Math.round(netWords / safeElapsedMinutes)) : 0;
       const errorWords = mistakesDetail.totalMistakes;
-      isQualified = netWpm >= reqSpeed && errorWords <= 3;
+      const maxErrorWords = examConfig?.maxErrorWords ?? 3;
+      isQualified = netWpm >= reqSpeed && errorWords <= maxErrorWords;
       qualificationReason = isQualified
         ? `Qualified! Net speed ${netWpm} WPM with ${errorWords} mistake word(s) meets the OPM federal standard (>= ${reqSpeed} WPM, three or fewer errors). Verify proof rules in your USAJobs announcement.`
         : netWpm < reqSpeed

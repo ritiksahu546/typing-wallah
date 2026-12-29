@@ -10,7 +10,7 @@ import {
   examsForCountryAll,
   matchesCountrySearch
 } from '../data/globalCountries';
-import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
+import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ArrowRight, Clock, Globe, Play, Search, ShieldCheck } from 'lucide-react';
@@ -220,9 +220,7 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
                   <div className="flex justify-between gap-2">
                     <span>Error Limit:</span>
                     <strong className="text-rose-600">
-                      {exam.allowedErrorPercent !== undefined
-                        ? `≤ ${exam.allowedErrorPercent}%`
-                        : 'None (NWPM only)'}
+                      {getExamErrorLimitLabel(exam)}
                     </strong>
                   </div>
                 </div>

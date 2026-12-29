@@ -1099,6 +1099,7 @@ export const EXAMS_DATA: Record<ExamId, ExamInfo> = {
       'The US Office of Personnel Management (OPM) qualification standard for clerical and administrative support positions requires 40 words per minute for Clerk-Typist positions at GS-2 to GS-4 and for Office Automation Clerk and Assistant positions at any grade, measured on a five minute sample with three or fewer errors. Applicants may prove proficiency by a performance test, a certificate from an authorised organisation, or self-certification that an agency may verify; test results and certificates are accepted for three years. Always verify the exact requirement in your USAJobs announcement. Practice here is free and guest-first; it is not an official OPM test or certificate.',
     qualifyingEnglishWpm: 40,
     durationMinutes: 5,
+    maxErrorWords: 3,
     accuracyRequirement: '40 WPM on a 5-minute sample with three or fewer errors (OPM standard)',
     supportedKeyboards: ['standard'],
     scoringMethod: 'Net WPM = (Gross Words - Mistake Words) / Minutes, qualified only at >= 40 WPM with three or fewer mistake words in this simulator',

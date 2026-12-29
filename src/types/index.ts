@@ -183,6 +183,8 @@ export interface ExamInfo {
   accuracyRequirement: string;
   /** Official error-percentage limit, when the exam has one. CPCT has none (NWPM only). */
   allowedErrorPercent?: number;
+  /** Official max mistake words in the sample (USA Federal Clerk: 3), percent ki jagah. */
+  maxErrorWords?: number;
   supportedKeyboards: ('standard' | HindiKeyboardLayout)[];
   patternSummary: string[];
   instructions: string[];

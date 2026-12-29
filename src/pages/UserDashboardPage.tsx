@@ -9,6 +9,7 @@ import {
 } from '../types';
 import { StorageService } from '../services/storageService';
 import { EXAMS_DATA } from '../data/exams';
+import { getExamErrorLimitLabel } from '../data/examNativeLabels';
 import { useAuth } from '../context/AuthContext';
 import { SITE_BASE_URL } from '../config/siteConfig';
 import { getTodayDateString } from '../utils/dailyChallenge';
@@ -511,7 +512,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                 </h3>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Qualifying speed requirement: <strong>{targetWpm} Net WPM</strong> {targetExamInfo.keyDepressionsTarget ? `(${targetExamInfo.keyDepressionsTarget.toLocaleString()} KDPH)` : ''} · Max error limit: <strong>{targetExamInfo.allowedErrorPercent !== undefined ? `≤ ${targetExamInfo.allowedErrorPercent}%` : 'None (NWPM only)'}</strong>
+                Qualifying speed requirement: <strong>{targetWpm} Net WPM</strong> {targetExamInfo.keyDepressionsTarget ? `(${targetExamInfo.keyDepressionsTarget.toLocaleString()} KDPH)` : ''} · Max error limit: <strong>{getExamErrorLimitLabel(targetExamInfo)}</strong>
               </p>
             </div>
             <div className="flex items-center gap-2 self-start sm:self-center">

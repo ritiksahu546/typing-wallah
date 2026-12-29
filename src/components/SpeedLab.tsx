@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, Zap, Target } from 'lucide-react';
 import {
-  WEAK_KEYS_STORAGE_KEY, SPEED_LAB_BEST_KEY, parseWeakKeys, recordWeakKey,
+  WEAK_KEYS_STORAGE_KEY, SPEED_LAB_BEST_KEY, SPEED_LAB_SECONDS_KEY,
+  parseSpeedLabSeconds, parseWeakKeys, recordWeakKey,
   topWeakKeys, buildWordStream, speedStats, scoreTypedWord, WeakKeyCounts,
 } from '../utils/speedLab';
 
@@ -10,7 +11,19 @@ type Mode = 'clean' | 'weak';
 /** Original clean speed test + weak-key drill. No exam clutter, guest free. */
 export const SpeedLab: React.FC = () => {
   const [mode, setMode] = useState<Mode>('clean');
-  const [seconds, setSeconds] = useState(30);
+  // Homepage Quick card par chuni duration (15/30/60) yahi khule —
+  // pehle hamesha 30s khulta tha. ?seconds= link aur session handoff dono.
+  const [seconds, setSeconds] = useState<number>(() => {
+    if (typeof window === 'undefined') return 30;
+    const fromUrl = parseSpeedLabSeconds(new URLSearchParams(window.location.search).get('seconds'));
+    if (fromUrl) return fromUrl;
+    try {
+      const handed = parseSpeedLabSeconds(window.sessionStorage.getItem(SPEED_LAB_SECONDS_KEY));
+      window.sessionStorage.removeItem(SPEED_LAB_SECONDS_KEY);
+      if (handed) return handed;
+    } catch { /* non-fatal */ }
+    return 30;
+  });
   const [weak, setWeak] = useState<WeakKeyCounts>(() =>
     typeof window === 'undefined' ? {} : parseWeakKeys(window.localStorage.getItem(WEAK_KEYS_STORAGE_KEY)));
   const [best, setBest] = useState<number>(() =>

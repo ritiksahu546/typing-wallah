@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import { EXAM_SCORING_RULES } from '../data/examScoringRules';
-import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
+import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { matchesExamSearch } from '../data/globalCountries';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
@@ -176,9 +176,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
                   <div className="flex justify-between">
                     <span>Error Limit:</span>
                     <strong className="text-rose-600">
-                      {exam.allowedErrorPercent !== undefined
-                        ? `≤ ${exam.allowedErrorPercent}%`
-                        : 'None (NWPM only)'}
+                      {getExamErrorLimitLabel(exam)}
                     </strong>
                   </div>
                   {rule && (

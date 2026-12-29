@@ -276,7 +276,8 @@ function AppContent() {
     duration?: number,
     layout?: HindiKeyboardLayout,
     passageId?: string,
-    challengeContext?: DailyChallengeContext
+    challengeContext?: DailyChallengeContext,
+    mode?: 'exam' | 'practice'
   ) => {
     const isCustomPasted = isUserPastedPassageId(passageId);
     // Explicit fresh launch wins over any saved draft. Dashboard resume
@@ -297,9 +298,13 @@ function AppContent() {
         window.sessionStorage.removeItem(DAILY_COMPETITION_SESSION_KEY);
       }
     } catch { /* non-fatal */ }
+    // Launch par chuna mode hi simulator me khule — pehle examId hote hi
+    // hamesha Official Exam ho jata tha, Practice Mode select karne par bhi.
+    const resolvedMode: 'exam' | 'practice' =
+      isCustomPasted ? 'practice' : mode ?? (examId ? 'exam' : 'practice');
     if (examId) {
       setSelectedExamId(examId);
-      setTestMode(isCustomPasted ? 'practice' : 'exam');
+      setTestMode(resolvedMode);
       trackEvent('exam_selected', {
         exam_type: examId,
         typing_language: lang,
@@ -308,7 +313,7 @@ function AppContent() {
         selection_source: challengeContext ? 'daily_challenge' : 'start_test'
       });
     } else {
-      setTestMode('practice');
+      setTestMode(resolvedMode);
     }
     if (lang) setTestLanguage(lang);
     if (duration) setTestDuration(duration);
@@ -327,7 +332,7 @@ function AppContent() {
         durationSeconds: duration || testDuration,
         layout: layout || hindiLayout,
         passageId,
-        mode: isCustomPasted ? 'practice' : examId ? 'exam' : 'practice',
+        mode: resolvedMode,
         sessionId: resumeSessionId || createPracticeSessionId(),
         completed: false
       }));

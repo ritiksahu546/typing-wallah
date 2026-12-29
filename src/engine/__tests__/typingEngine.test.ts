@@ -38,7 +38,7 @@ import { PASSAGES_DATA } from '../../data/passages';
 import { createPracticeSessionId, draftBelongsToSession, parsePracticeSession, serializePracticeSession } from '../../utils/practiceSession';
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
-import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats, scoreTypedWord } from '../../utils/speedLab';
+import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats, scoreTypedWord, parseSpeedLabSeconds } from '../../utils/speedLab';
 import {
   StorageService,
   validateTestResultPayload,
@@ -97,7 +97,7 @@ import { DAILY_PASSAGE_INDEX } from '../../data/dailyPassageIndex';
 import { TOTAL_BUILTIN_PASSAGES, TOTAL_BUILTIN_LESSONS, FEATURED_HOME_PASSAGES } from '../../data/homeSummary';
 import { EXAMS_DATA } from '../../data/exams';
 import { ALL_COUNTRIES, GLOBAL_COUNTRIES, INDIA_COUNTRY, countryBySlug, countryPath, countrySlug, examsForCountry, examsForCountryAll, matchesCountrySearch, matchesExamSearch, filterExamsByCountryAndSearch, countryNameForExam, POPULAR_HOME_EXAM_IDS, popularHomeExams } from '../../data/globalCountries';
-import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
+import { EXAM_NATIVE_LABELS, examUsesFullPassageOnly, getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels, getExamErrorLimitLabel, examDevanagariIsNepali, isPassageTaggedForExam } from '../../data/examNativeLabels';
 import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START, DAILY_SCHEDULE_DAYS } from '../../data/dailyPassageSchedule';
 import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
@@ -1908,8 +1908,8 @@ async function runTypingEngineTests() {
       const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
       const prerenderHomeH1 = homeHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
       assert.ok(
-        prerenderHomeH1 && prerenderHomeH1[1].toLowerCase().includes('typing test'),
-        'Pre-rendered homepage H1 must include "typing test"'
+        prerenderHomeH1 && prerenderHomeH1[1].includes('Type with confidence.') && prerenderHomeH1[1].includes('Anywhere.'),
+        'Pre-rendered homepage H1 prototype wala ho: Type with confidence. Anywhere.'
       );
 
       for (const route of getAllPublicSeoRoutes()) {
@@ -5732,7 +5732,38 @@ async function runTypingEngineTests() {
     }
     console.log('Test 110 passed: poora prototype frontend same-to-same, metrics dynamic, nav/footer/mobile labels prototype');
   }
-  console.log('\nAll 110 automated test suites passed successfully!');
+  {
+    // 111. Quick Speed duration transfer + Practice Mode override + USA error limit
+    assert.equal(parseSpeedLabSeconds('15'), 15);
+    assert.equal(parseSpeedLabSeconds('60'), 60);
+    assert.equal(parseSpeedLabSeconds('45'), null, 'sirf 15/30/60 valid');
+    assert.equal(parseSpeedLabSeconds(null), null);
+    const home111 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(home111.includes('SPEED_LAB_SECONDS_KEY') && home111.includes('?seconds=${quickSeconds}'), 'Quick card chuni duration Speed Lab ko bheje');
+    const lab111 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
+    assert.ok(lab111.includes('parseSpeedLabSeconds') && lab111.includes('SPEED_LAB_SECONDS_KEY'), 'Speed Lab handed duration se khule');
+    const app111 = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf-8');
+    assert.ok(app111.includes("mode?: 'exam' | 'practice'") && app111.includes('resolvedMode'), 'Launch mode App tak pahunche, examId par zabardasti Official nahi');
+    const detail111 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ExamDetailPage.tsx'), 'utf-8');
+    assert.ok(detail111.includes('modalMode\n    );') || detail111.includes('undefined,\n      modalMode'), 'Modal ka chuna mode launch me jaye');
+    assert.ok(detail111.includes('getExamErrorLimitLabel(exam)'), 'Exam modal error limit helper se');
+    // USA: data, label aur scoring teeno ek baat — Max 3 errors
+    const fed111 = EXAMS_DATA['usa-federal-clerk'];
+    assert.equal(fed111.maxErrorWords, 3, 'USA Federal max 3 errors data me');
+    assert.equal(getExamErrorLimitLabel(fed111), 'Max 3 errors');
+    assert.equal(getExamErrorLimitLabel(EXAMS_DATA['canada-federal-secretary']), '\u2264 5%');
+    assert.equal(getExamErrorLimitLabel(EXAMS_DATA['cpct']), 'None (NWPM only)');
+    const words111 = Array.from({ length: 210 }, (_, i) => `word${i}`);
+    const target111 = words111.join(' ');
+    const clean111 = calculateExamScore(words111.slice(0, 205).join(' '), target111, 300, 300, 0, 'usa-federal-clerk', 'english', 'exam');
+    assert.equal(clean111.isQualified, true, `USA clean 41 WPM qualified ho, net=${clean111.netWpm}`);
+    const wrong111 = [...words111.slice(0, 205)];
+    for (const i of [10, 50, 90, 130]) wrong111[i] = 'zzzz';
+    const err111 = calculateExamScore(wrong111.join(' '), target111, 300, 300, 0, 'usa-federal-clerk', 'english', 'exam');
+    assert.equal(err111.isQualified, false, `USA 4 errors par qualified nahi, net=${err111.netWpm} mistakes=${err111.totalMistakes}`);
+    console.log('Test 111 passed: Quick Speed duration transfer, Practice Mode override fix, USA Max 3 errors har jagah');
+  }
+  console.log('\nAll 111 automated test suites passed successfully!');
 
 
 }
