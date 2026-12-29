@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivePage, ExamId } from '../types';
 import { getPathForRoute } from '../utils/seo';
-import { Home, Keyboard, GraduationCap, Trophy, User } from 'lucide-react';
+import { Home, Keyboard, Target, GraduationCap, BarChart3 } from 'lucide-react';
 
 interface MobileBottomNavProps {
   activePage: ActivePage;
@@ -11,8 +11,7 @@ interface MobileBottomNavProps {
 
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   activePage,
-  onNavigate,
-  isLoggedIn
+  onNavigate
 }) => {
   const items: {
     id: string;
@@ -29,32 +28,32 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       matchPages: ['home']
     },
     {
-      id: 'mobile-bottom-practice',
-      label: 'Practice',
-      page: 'typing-test',
+      id: 'mobile-bottom-speed',
+      label: 'Speed',
+      page: 'typing-speed-test',
       icon: Keyboard,
-      matchPages: ['typing-test', 'practice', 'mock-tests', 'hindi-typing', 'english-typing']
+      matchPages: ['typing-speed-test', 'typing-test', 'practice', 'mock-tests']
+    },
+    {
+      id: 'mobile-bottom-exams',
+      label: 'Exams',
+      page: 'exams',
+      icon: Target,
+      matchPages: ['exams', 'exam-detail', 'cpct', 'cpct-portal', 'countries', 'country']
     },
     {
       id: 'mobile-bottom-learn',
       label: 'Learn',
       page: 'touch-typing',
       icon: GraduationCap,
-      matchPages: ['touch-typing', 'efficiency-test']
+      matchPages: ['touch-typing', 'lessons', 'efficiency-test']
     },
     {
-      id: 'mobile-bottom-leaderboard',
-      label: 'Leaderboard',
-      page: 'leaderboard',
-      icon: Trophy,
-      matchPages: ['leaderboard']
-    },
-    {
-      id: 'mobile-bottom-profile',
-      label: isLoggedIn ? 'Profile' : 'Dashboard',
+      id: 'mobile-bottom-progress',
+      label: 'Progress',
       page: 'dashboard',
-      icon: User,
-      matchPages: ['dashboard', 'referrals', 'pricing']
+      icon: BarChart3,
+      matchPages: ['dashboard', 'referrals', 'pricing', 'leaderboard']
     }
   ];
 

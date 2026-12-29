@@ -76,7 +76,8 @@
 .tw-nav{background:rgba(255,255,255,.97);border-bottom:1px solid #dfe5ee;box-shadow:0 4px 18px rgba(21,35,66,.05)}
 .dark .tw-nav{background:rgba(23,34,51,.97);border-bottom-color:#334157}
 .tw-logo{background:#3155cb;box-shadow:0 6px 15px rgba(49,85,203,.25)}
-.tw-footer{background:#142546}
+.tw-footer{background:#fff}
+.dark .tw-footer{background:transparent}
 .tw-banner{background:linear-gradient(120deg,#142546,#2342ad 60%,#0b866c);box-shadow:0 12px 36px rgba(21,35,66,.14)}
 .tw-card{box-shadow:0 12px 36px rgba(21,35,66,.08)}
 .tw-card:hover{box-shadow:0 16px 42px rgba(21,35,66,.13)}

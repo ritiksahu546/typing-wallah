@@ -1872,12 +1872,18 @@ async function runTypingEngineTests() {
     assert.ok(cpctPortalMeta.title.includes('MP CPCT Typing Test'), '/mp-cpct-typing-test must own the primary MP CPCT Typing Test keyword');
     assert.ok(cpctDetailMeta.title.includes('Exam Pattern'), '/exam/cpct must differentiate toward Exam Pattern & Scoring Rules');
 
-    // 5. Homepage H1 carries primary keyword "typing test"
+    // 5. Homepage H1 prototype wala (Ritik correction 29 Dec);
+    // SEO title tag primary keyword "typing test" carry karta hai.
     const homePageSrc = fs.readFileSync(path.join(rootDir, 'src/pages/HomePage.tsx'), 'utf-8');
     const homeH1Match = homePageSrc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
     assert.ok(
-      homeH1Match && homeH1Match[1].toLowerCase().includes('typing test'),
-      'Homepage H1 must carry the primary keyword "typing test"'
+      homeH1Match && homeH1Match[1].includes('Type with confidence.') && homeH1Match[1].includes('Anywhere.'),
+      'Homepage H1 prototype wala ho: Type with confidence. Anywhere.'
+    );
+    const indexHtml27 = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
+    assert.ok(
+      indexHtml27.includes('<title>Free Typing Test for Government Exams Worldwide | TypingWallah</title>'),
+      'Homepage SEO title tag same rahe'
     );
 
     // 6. Verify pre-rendered dist/ pages for OG image, FAQPage on all 43 exams, CPCT canonical, Homepage H1, and expanded word counts
@@ -4841,11 +4847,10 @@ async function runTypingEngineTests() {
     }
     assert.equal(covered.size, intl.length, 'Country dropdown must cover every international exam exactly once');
     const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    assert.ok(homeSrc.includes('GlobalCountriesSection'), 'Homepage must render the global countries section');
+    assert.ok(homeSrc.includes('Find typing exams in your country'), 'Homepage must render the prototype country finder');
     assert.ok(homeSrc.includes("'international'"), 'Homepage exam filters must include International');
-    const sectionSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    for (const id of ['global-countries-section', 'home-country-search-input', 'home-country-selector', 'global-international-exams']) {
-      assert.ok(sectionSrc.includes(id), `Global section must contain #${id}`);
+    for (const id of ['global-countries-section', 'home-country-search-input', 'home-region-filter', 'home-country-grid']) {
+      assert.ok(homeSrc.includes(id), `Prototype country section must contain #${id}`);
     }
     console.log('Test 75 passed: TypingWallah Global homepage — 30 countries, 54 international exams covered exactly once, 69 total exams, country search/selector/section present, no country cards');
   }
@@ -4945,20 +4950,17 @@ async function runTypingEngineTests() {
   }
 
   {
-    // 79. Prototype frontend: live homepage uses the
-    // typingwallah-global.html design (indigo gradient hero,
-    // orange daily banner, choose-your-country cards) while
-    // SEO H1 text stays unchanged.
+    // 79. Prototype frontend poora same-to-same (Ritik correction
+    // 29 Dec: sirf theme nahi, TypingWallah-Global-Frontend.html ka
+    // poora home() text samet). SEO title tag same rehta hai.
     const home79 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
     const css79 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
-    const global79 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
     assert.ok(css79.includes('.tw-hero{background:#142546'), 'Global frontend navy hero required');
-    assert.ok(css79.includes('.tw-banner{background:linear-gradient(120deg,#142546,#2342ad'), 'Global frontend daily banner required');
-    assert.ok(home79.includes('tw-hero') && home79.includes('tw-banner'), 'Homepage must use prototype hero/banner');
-    assert.ok(home79.includes('Type faster.') && home79.includes('Get exam-ready.') && home79.includes('Free Typing Tests for Government Exams Worldwide'), 'Global SEO H1 text must stay');
-    assert.ok(global79.includes('Choose your country'), 'Prototype country heading required');
-    assert.ok(global79.includes('rounded-[18px]'), 'Prototype card radius required');
-    console.log('Test 79 passed: prototype global frontend on live homepage, SEO H1 unchanged');
+    assert.ok(home79.includes('tw-hero'), 'Homepage must use prototype navy hero');
+    assert.ok(home79.includes('Learn. Practice. Perform.') && home79.includes('Type with confidence.') && home79.includes('Anywhere.'), 'Prototype hero eyebrow/H1 required');
+    assert.ok(home79.includes('Find typing exams in your country'), 'Prototype country heading required');
+    assert.ok(home79.includes('rounded-[18px]'), 'Prototype card radius required');
+    console.log('Test 79 passed: prototype global frontend poora same-to-same on live homepage');
   }
 
   {
@@ -4969,11 +4971,11 @@ async function runTypingEngineTests() {
     const nav80 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
     const foot80 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
     assert.ok(css80.includes('.tw-hero-title') && css80.includes('word-spacing'), 'Hero word spacing required');
-    assert.ok(home80.includes('tw-hero-title') && home80.includes('tw-stat'), 'Hero title/stat classes required');
+    assert.ok(home80.includes('tw-hero-title'), 'Hero title class required');
     assert.ok(css80.includes('.tw-stat dt{color:#b9c7e2'), 'Stat labels must keep contrast on navy');
     assert.ok(!home80.includes('text-indigo-100/80'), 'Low-contrast stat label must be gone');
     assert.ok(nav80.includes('tw-nav') && nav80.includes('tw-logo') && nav80.includes('GLOBAL'), 'Navbar prototype style required');
-    assert.ok(foot80.includes('tw-footer') && foot80.includes('{totalCountriesCount} countries') && foot80.includes('ALL_COUNTRIES.length'), 'Footer prototype/global copy with dynamic country count required');
+    assert.ok(foot80.includes('tw-footer') && foot80.includes('Typing practice for learners, job seekers, and exam candidates worldwide.'), 'Footer prototype copy required');
     console.log('Test 80 passed: frontend polish — hero spacing, stat contrast, navbar/footer prototype');
   }
 
@@ -4997,9 +4999,9 @@ async function runTypingEngineTests() {
     assert.deepEqual(countryNames81('South Korea'), ['Korea'], 'South Korea country search must show Korea only');
     assert.deepEqual(countryNames81('India'), ['India'], 'India country search must show India only');
     assert.deepEqual(countryNames81('USA'), ['USA'], 'USA country search still USA only');
-    const section81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    assert.ok(section81.includes('INDIA_COUNTRY'), 'Country dropdown must include India');
-    assert.ok(section81.includes('All Countries (India +'), 'Country selector must label India + 30');
+    const section81 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(section81.includes('ALL_COUNTRIES'), 'Country grid must include India + 41 international');
+    assert.ok(section81.includes('Browse all countries'), 'Country section must link all countries');
     const sim81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(sim81.includes('draftRestoreAttemptedRef'), 'Draft restore must run once, not override new sessions');
     assert.ok(sim81.includes('settingsModalRef') && sim81.includes('aria-modal="true"'), 'Settings modal needs focus trap ref + dialog semantics');
@@ -5009,25 +5011,22 @@ async function runTypingEngineTests() {
     assert.ok(!list81.includes('fullName.toLowerCase().includes'), 'Exam directory substring search must be gone');
     const foot81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
     assert.ok(!foot81.includes('text-slate-400') && !foot81.includes('text-slate-500'), 'Footer low-contrast slate-400/500 text must be gone');
-    assert.ok(foot81.includes('text-slate-100 hover:text-amber-300'), 'Footer links must be high contrast');
+    assert.ok(foot81.includes('text-[#53637a]') && foot81.includes('hover:text-[#3155cb]'), 'Footer prototype links must be readable on white');
     console.log('Test 81 passed: ChatGPT audit P1 — session override guard, settings focus trap, exam search USA/Malaysia, South Korea alias, India dropdown, footer contrast');
   }
 
   {
-    // 82. Country cards removed (Ritik, 29 Dec): select-country
-    // dropdown already hai, cards jagah le rahe the. Sirf dropdown
-    // + search rakho, filter sync bana rahe.
-    const sec82 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    assert.ok(!sec82.includes('global-country-grid'), 'Country card grid must be gone');
-    assert.ok(!sec82.includes('POPULAR_COUNTRIES'), 'Popular country cards list must be gone');
-    assert.ok(!sec82.includes('home-country-view-all'), 'View All countries toggle must be gone');
-    assert.ok(!sec82.includes('showAllCountries'), 'Show-all countries state must be gone');
-    assert.ok(sec82.includes('home-country-selector'), 'Select country dropdown must stay');
-    assert.ok(sec82.includes('home-country-search-input'), 'Country/exam search must stay');
-    assert.ok(sec82.includes('All Countries (India +'), 'Dropdown must list India + 41 countries');
-    assert.ok(sec82.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, countrySearch)'), 'Filter sync must stay: selected country only');
-    assert.ok(sec82.includes('internationalExams.slice(0, 3)'), 'Only 3 popular exams on homepage');
-    console.log('Test 82 passed: country cards removed, dropdown + search only, filter sync intact');
+    // 82. Prototype country cards (Ritik correction 29 Dec: poora
+    // frontend same-to-same) — purana dropdown-only faisla supersede.
+    // Pehle 12 prototype order me, search + region filter kaam kare.
+    const sec82 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(sec82.includes('PROTOTYPE_COUNTRY_ORDER'), 'Prototype country order list must exist');
+    assert.ok(sec82.includes('home-country-grid'), 'Country card grid must exist');
+    assert.ok(sec82.includes('home-country-search-input'), 'Country search must stay');
+    assert.ok(sec82.includes('home-region-filter'), 'Region filter must exist');
+    assert.ok(sec82.includes('matchesCountryRegion') && sec82.includes('matchesCountrySearch'), 'Search + region filter logic must be wired');
+    assert.ok(sec82.includes('countryPath(country)'), 'Country card must link asli /country/<slug> route');
+    console.log('Test 82 passed: prototype country cards grid, search + region filter, asli country routes');
   }
 
   {
@@ -5041,7 +5040,7 @@ async function runTypingEngineTests() {
     assert.ok(sim83.includes("removeItem('tw_explicit_launch')"), 'Explicit flag must be one-shot so reload restore still works');
     assert.ok(sim83.includes('draft.examId !== initialExamId'), 'Draft from another exam must not override explicit exam launch');
     const home83 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    assert.ok(home83.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, examSearch)'), 'Homepage must use /exams search logic via country filter helper');
+    assert.ok(home83.includes("filterExamsByCountryAndSearch(allExams, 'all', examSearch)"), 'Homepage must use /exams search logic via country filter helper');
     assert.ok(!home83.includes('fullName.toLowerCase().includes'), 'Homepage substring search must be gone');
     const all83 = Object.values(EXAMS_DATA);
     const usa83 = all83.filter((e) => matchesExamSearch(e, 'USA'));
@@ -5062,10 +5061,9 @@ async function runTypingEngineTests() {
     assert.ok(filterExamsByCountryAndSearch(all82, 'all', 'South Korea').length === 3, 'All + South Korea search = 3 Korea exams');
     assert.ok(!filterExamsByCountryAndSearch(all82, 'all', 'USA').some((e) => e.id.startsWith('malaysia')), 'All + USA search me Malaysia nahi');
     const home82 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    assert.ok(home82.includes('selectedCountry={selectedCountry}') && home82.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, examSearch)'), 'Homepage exam list country filter se sync honi chahiye');
-    const sec82 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    assert.ok(sec82.includes('filterExamsByCountryAndSearch(allExams, selectedCountry, countrySearch)'), 'Global section exams search se sync hone chahiye');
-    console.log('Test 84 passed: country filter sync — select kiya desh hi dikhe, search usi ke andar');
+    assert.ok(home82.includes("filterExamsByCountryAndSearch(allExams, 'all', examSearch)"), 'Homepage exam finder search helper se chale');
+    assert.ok(home82.includes('matchesCountrySearch(country, exams, countrySearch)'), 'Country grid search word-start logic se chale');
+    console.log('Test 84 passed: country filter data logic + homepage search wiring');
   }
 
   {
@@ -5356,7 +5354,6 @@ async function runTypingEngineTests() {
     const globalFiles96 = [
       'index.html',
       'src/pages/HomePage.tsx',
-      'src/components/GlobalCountriesSection.tsx',
       'src/pages/CountryPages.tsx',
       'src/pages/LeaderboardPage.tsx',
       'src/pages/DailyChallengePage.tsx',
@@ -5374,7 +5371,7 @@ async function runTypingEngineTests() {
       }
     }
     const home96 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    assert.ok(home96.includes('Free Typing Tests for Government Exams Worldwide'), 'Homepage H1 global English ho');
+    assert.ok(home96.includes('Type with confidence.'), 'Homepage H1 prototype global English ho');
     assert.ok(home96.includes('Hindi Mangal'), 'Homepage par Hindi Mangal option phir bhi dikhe');
     const index96 = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
     assert.ok(index96.includes('Free Typing Test for Government Exams Worldwide'), 'Homepage title global English ho');
@@ -5517,10 +5514,10 @@ async function runTypingEngineTests() {
       }
     }
     const home102 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
-    const sec102 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/GlobalCountriesSection.tsx'), 'utf-8');
-    assert.ok(home102.includes('searchQuery={examSearch}') && home102.includes('onSearchChange={setExamSearch}'), 'Homepage dono search ek hi state share karen');
-    assert.ok(!sec102.includes("useState<string>('')"), 'Global section ka alag search state na ho');
-    assert.ok(home102.includes('todayChallenge.english.targetWpm') && home102.includes('todayChallenge.hindi.targetWpm'), 'Homepage daily banner target dikhaye');
+    // Prototype home: country search aur exam finder search alag
+    // state (prototype country grid sirf desh filter karta hai).
+    assert.ok(home102.includes('countrySearch') && home102.includes('examSearch'), 'Homepage country + exam search dono hon');
+    assert.ok(home102.includes('targetWpm: item.targetWpm'), 'Homepage daily launch sahi target context bheje');
     const passages102 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/PassagesPage.tsx'), 'utf-8');
     assert.ok(passages102.includes('PASSAGES_PER_PAGE = 24') && passages102.includes('pagedPassages.map'), 'Passage library paginated ho, 625 card ek saath nahi');
     assert.ok(passages102.includes('passages-pagination') && passages102.includes('setPassagePage(1)'), 'Pagination controls + filter par page reset ho');
@@ -5660,11 +5657,82 @@ async function runTypingEngineTests() {
     assert.ok(css109.includes('.tw-hero{background:#142546'), 'Navy hero required');
     assert.ok(css109.includes('.tw-hl{color:#b9cf78}'), 'Lime highlight required');
     assert.ok(css109.includes('.tw-logo{background:#3155cb'), 'Brand blue logo required');
-    assert.ok(css109.includes('.tw-footer{background:#142546}'), 'Navy footer required');
+    assert.ok(css109.includes('.tw-footer{background:#fff}'), 'Prototype white footer required');
     assert.ok(!css109.includes('#7c3aed'), 'Old violet gradient must be gone');
     console.log('Test 109 passed: global frontend navy/brand design live');
   }
-  console.log('\nAll 109 automated test suites passed successfully!');
+  {
+    // 110. Poora prototype frontend same-to-same (Ritik correction
+    // 29 Dec): hero text, nav labels, metrics dynamic real data se.
+    const home110 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    const nav110 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    const foot110 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
+    const bottom110 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/MobileBottomNav.tsx'), 'utf-8');
+    for (const text110 of [
+      'Learn. Practice. Perform.',
+      'Type with confidence.',
+      'Free typing tests, guided lessons, and country-specific exam practice. Build real speed and accuracy on your own terms.',
+      'Start free speed test',
+      'Find my exam',
+      'No account required for core practice.',
+      'Quick speed test',
+      'English · Standard QWERTY',
+      'The',
+      'way to build speed is through steady and accurate practice.',
+      'Want an exam timer?',
+      'What would you like to do?',
+      'Start with your goal.',
+      'Test your speed',
+      'Prepare for an exam',
+      'Learn touch typing',
+      'Find typing exams in your country',
+      'Practice based on the requirements that matter to you.',
+      'e.g. United States, India, Germany',
+      'Browse all countries',
+      'Practice exams',
+      'Country-specific benchmarks and test formats.',
+      'Full directory',
+      '* Benchmarks shown are practice targets; confirm official recruitment notices before preparing.',
+      'Daily practice',
+      'A little better every day.',
+      'Build consistency with a new daily typing passage and track your own progress.',
+      'Personal practice',
+      'Continue learning.',
+      'More ways to practice',
+      'Tools for every typing goal.',
+      'Custom passage',
+      'Use your own text privately.',
+      'WPM calculator',
+      'Understand speed and accuracy.',
+      'Review local results and weak keys.'
+    ]) {
+      assert.ok(home110.includes(text110), `Prototype homepage text missing: ${text110}`);
+    }
+    assert.ok(!home110.includes('Demo examples'), 'Live homepage par demo jhooth nahi hoga');
+    // Metrics dynamic: hardcoded 42/142/625/92 strip me nahi
+    assert.ok(home110.includes('{ALL_COUNTRIES.length}') && home110.includes('{allExams.length}'), 'Metrics countries/exams dynamic hon');
+    assert.ok(home110.includes('{TOTAL_BUILTIN_PASSAGES}') && home110.includes('{TOTAL_BUILTIN_LESSONS}'), 'Metrics passages/lessons dynamic hon');
+    assert.equal(ALL_COUNTRIES.length, 42, 'Countries real count 42');
+    assert.equal(Object.values(EXAMS_DATA).length, 142, 'Exam profiles real count 142');
+    // Nav labels prototype
+    for (const label110 of ['Speed Test', 'Exam Practice', 'Learn', 'Daily Challenge', 'More', 'Countries', 'Passage Library', 'Custom Practice', 'Tools', 'Leaderboard', 'My Progress', 'Plans', 'Guides', 'My progress', 'Start typing']) {
+      assert.ok(nav110.includes(label110), `Prototype nav label missing: ${label110}`);
+    }
+    assert.ok(nav110.includes('TypingWallah') && nav110.includes('GLOBAL'), 'Brand TypingWallah + GLOBAL ho');
+    assert.ok(nav110.includes('nav-login-btn') && nav110.includes('onOpenAuth'), 'Login button kaam karta rahe');
+    // Footer prototype
+    for (const text110 of ['Typing practice for learners, job seekers, and exam candidates worldwide.', 'Independent practice platform. Not affiliated with any examination authority.', 'Practice', 'Explore', 'Platform', 'Typing speed test', 'Exam simulators', 'Touch typing lessons', 'Typing tools', 'Invite friends', 'Privacy & terms', 'Independent learning platform.']) {
+      assert.ok(foot110.includes(text110), `Prototype footer text missing: ${text110}`);
+    }
+    assert.ok(!foot110.includes('Frontend design prototype'), 'Prototype demo note live footer par nahi');
+    assert.ok(foot110.includes("makeLinkProps('privacy')") && foot110.includes("makeLinkProps('terms')") && foot110.includes("makeLinkProps('disclaimer')"), 'Legal links gayab na hon');
+    // Mobile bottom nav labels prototype
+    for (const label110 of ["label: 'Home'", "label: 'Speed'", "label: 'Exams'", "label: 'Learn'", "label: 'Progress'"]) {
+      assert.ok(bottom110.includes(label110), `Mobile bottom nav label missing: ${label110}`);
+    }
+    console.log('Test 110 passed: poora prototype frontend same-to-same, metrics dynamic, nav/footer/mobile labels prototype');
+  }
+  console.log('\nAll 110 automated test suites passed successfully!');
 
 
 }

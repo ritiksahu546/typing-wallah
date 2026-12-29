@@ -5,7 +5,6 @@ import { HOME_FAQS } from '../data/seoContent';
 import { getPathForRoute } from '../utils/seo';
 import {
   HOME_GUIDE_PREVIEWS,
-  QUICK_TEST_SAMPLE_PREVIEWS,
   TOTAL_BUILTIN_LESSONS,
   TOTAL_BUILTIN_PASSAGES
 } from '../data/homeSummary';
@@ -17,7 +16,6 @@ import {
   Hand,
   FileSpreadsheet,
   ClipboardPaste,
-  Calendar,
   Search,
   CheckCircle2,
   Clock,
@@ -28,16 +26,26 @@ import {
   BookOpen,
   ChevronDown,
   Lock,
-  Wrench,
-  ShieldCheck,
-  Flame
+  Flame,
+  Calculator,
+  Plus
 } from 'lucide-react';
 import { getDailyChallenge, getTodayDateString } from '../utils/dailyChallenge';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
-import { GlobalCountriesSection } from '../components/GlobalCountriesSection';
-import { GLOBAL_COUNTRIES, filterExamsByCountryAndSearch, popularHomeExams } from '../data/globalCountries';
+import {
+  ALL_COUNTRIES,
+  countryDisplayName,
+  countryNameForExam,
+  countryPath,
+  countrySlug,
+  examsForCountryAll,
+  filterExamsByCountryAndSearch,
+  matchesCountryRegion,
+  matchesCountrySearch,
+  popularHomeExams
+} from '../data/globalCountries';
 
 const PastePassageModal = lazy(() =>
   import('../components/PastePassageModal').then((m) => ({ default: m.PastePassageModal }))
@@ -52,7 +60,7 @@ interface HomePageProps {
     passageId?: string,
     challengeContext?: DailyChallengeContext
   ) => void;
-  onNavigate: (page: ActivePage, examId?: ExamId) => void;
+  onNavigate: (page: ActivePage, examId?: ExamId, countrySlug?: string) => void;
 }
 
 const EXAM_CATEGORY_FILTERS: { id: 'all' | ExamCategory; label: string }[] = [
@@ -66,25 +74,73 @@ const EXAM_CATEGORY_FILTERS: { id: 'all' | ExamCategory; label: string }[] = [
   { id: 'international', label: 'International 🌍' }
 ];
 
-const QUICK_DURATIONS: { seconds: number; label: string }[] = [
-  { seconds: 60, label: '1m' },
-  { seconds: 180, label: '3m' },
-  { seconds: 300, label: '5m' },
-  { seconds: 600, label: '10m' },
-  { seconds: 900, label: '15m' },
-  { seconds: 1800, label: '30m' }
+/** Prototype homepage country grid order (pehle 12), real data se. */
+const PROTOTYPE_COUNTRY_ORDER = [
+  'USA',
+  'UK',
+  'India',
+  'Indonesia',
+  'Germany',
+  'France',
+  'Nepal',
+  'Australia',
+  'Philippines',
+  'Sri Lanka',
+  'South Africa',
+  'Singapore'
 ];
+
+const REGION_OPTIONS = ['All regions', 'Asia', 'Europe', 'Americas', 'Africa', 'Oceania'];
+
+/** Prototype "Practice exams" cards, real EXAMS_DATA profiles. */
+const PROTOTYPE_EXAM_IDS: ExamId[] = ['usa-federal-clerk', 'cpct', 'nepal-lok-sewa'];
+
+const EXAM_CATEGORY_LABELS: Record<ExamCategory, string> = {
+  central_gov: 'Central government',
+  railways: 'Railways',
+  state_gov: 'State government',
+  courts: 'Courts',
+  delhi: 'Delhi government',
+  autonomous: 'Autonomous body',
+  international: 'International'
+};
+
+/** Local lesson progress (guest/account cache) — heavy learning
+ * service homepage bundle me nahi, sirf localStorage summary. */
+function readLocalLessonProgress(): { currentLesson: number; completed: number } {
+  let currentLesson = 1;
+  let completed = 0;
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith('tw_learning_progress_')) continue;
+      const parsed = JSON.parse(window.localStorage.getItem(key) || '{}') as {
+        currentLessonNumber?: number;
+        completedLessonIds?: unknown[];
+      };
+      if (typeof parsed.currentLessonNumber === 'number') {
+        currentLesson = Math.max(currentLesson, parsed.currentLessonNumber);
+      }
+      if (Array.isArray(parsed.completedLessonIds)) {
+        completed = Math.max(completed, parsed.completedLessonIds.length);
+      }
+    }
+  } catch {
+    // Progress summary kabhi homepage ko block nahi kare.
+  }
+  return { currentLesson, completed };
+}
 
 export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [quickLang, setQuickLang] = useState<'english' | 'hindi'>('english');
-  const [quickHindiLayout, setQuickHindiLayout] = useState<HindiKeyboardLayout>('remington_gail');
-  const [quickDuration, setQuickDuration] = useState<number>(300);
+  const [quickSeconds, setQuickSeconds] = useState<number>(30);
+  const [countrySearch, setCountrySearch] = useState<string>('');
+  const [regionFilter, setRegionFilter] = useState<string>('All regions');
   const [examSearch, setExamSearch] = useState<string>('');
   const [examCategory, setExamCategory] = useState<'all' | ExamCategory>('all');
-  const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [showAllHomeExams, setShowAllHomeExams] = useState<boolean>(false);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState<boolean>(false);
+  const [lessonProgress] = useState(readLocalLessonProgress);
 
   // Daily passage date ke saath refresh ho (midnight rollover) — pehle
   // useMemo [] ki wajah se khula homepage kal ka passage dikhata rehta
@@ -131,19 +187,44 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
 
-  // Country filter sync: jo desh upar select kiya, neeche sirf usi
-  // ke exams; search usi selection ke andar chalta hai.
+  const countriesWithExams = useMemo(
+    () =>
+      ALL_COUNTRIES.map((country) => ({
+        country,
+        exams: examsForCountryAll(country, allExams)
+      })),
+    [allExams]
+  );
+
+  const isCountryFilterActive = countrySearch.trim() !== '' || regionFilter !== 'All regions';
+  const visibleCountries = useMemo(() => {
+    if (!isCountryFilterActive) {
+      return PROTOTYPE_COUNTRY_ORDER.map((name) =>
+        countriesWithExams.find((entry) => entry.country.name === name)
+      ).filter((entry): entry is (typeof countriesWithExams)[number] => Boolean(entry));
+    }
+    return countriesWithExams.filter(
+      ({ country, exams }) =>
+        matchesCountryRegion(country, regionFilter) &&
+        matchesCountrySearch(country, exams, countrySearch)
+    );
+  }, [countriesWithExams, countrySearch, regionFilter, isCountryFilterActive]);
+
+  const prototypeExams = useMemo(
+    () => PROTOTYPE_EXAM_IDS.map((id) => EXAMS_DATA[id]).filter(Boolean),
+    []
+  );
+
   const filteredExams = useMemo(() => {
-    return filterExamsByCountryAndSearch(allExams, selectedCountry, examSearch).filter(
+    return filterExamsByCountryAndSearch(allExams, 'all', examSearch).filter(
       (exam) => examCategory === 'all' || exam.category === examCategory
     );
-  }, [allExams, examSearch, examCategory, selectedCountry]);
+  }, [allExams, examSearch, examCategory]);
 
   // Kuch select na ho to sirf popular 12 exam — saare cards ek saath
-  // page ko bahut lamba kar dete the. Country/search/category chunte
-  // hi usi ke poore results dikhte hain; "View All" se sab khulta hai.
-  const isDefaultExamView =
-    selectedCountry === 'all' && !examSearch.trim() && examCategory === 'all';
+  // page ko bahut lamba kar dete the. Search/category chunte hi usi
+  // ke poore results dikhte hain; "View All" se sab khulta hai.
+  const isDefaultExamView = !examSearch.trim() && examCategory === 'all';
   const visibleExams = useMemo(() => {
     if (isDefaultExamView && !showAllHomeExams) return popularHomeExams(allExams);
     return filteredExams;
@@ -152,522 +233,507 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
   const handleAnchorNav = (
     e: React.MouseEvent<HTMLAnchorElement>,
     page: ActivePage,
-    examId?: ExamId
+    examId?: ExamId,
+    slug?: string
   ) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
-      onNavigate(page, examId);
+      onNavigate(page, examId, slug);
     }
   };
+
+  const sectionHeading = (
+    title: string,
+    description: string,
+    link?: { page: ActivePage; label: string }
+  ) => (
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div>
+        <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#14233b] dark:text-white tracking-tight leading-tight">
+          {title}
+        </h2>
+        <p className="text-sm text-[#53637a] dark:text-slate-400 mt-1">{description}</p>
+      </div>
+      {link && (
+        <a
+          href={getPathForRoute(link.page)}
+          onClick={(e) => handleAnchorNav(e, link.page)}
+          className="text-sm font-bold text-[#3155cb] dark:text-blue-300 hover:underline shrink-0"
+        >
+          {link.label} →
+        </a>
+      )}
+    </div>
+  );
+
+  const featureCard = (
+    Icon: React.FC<{ className?: string }>,
+    title: string,
+    description: string,
+    page: ActivePage,
+    cta: string
+  ) => (
+    <div className="rounded-[18px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-800 p-5 sm:p-6 flex flex-col hover:shadow-[0_12px_36px_rgba(21,35,66,0.08)] hover:border-[#3155cb] hover:-translate-y-0.5 transition-all">
+      <div className="w-[43px] h-[43px] rounded-xl bg-[#edf1ff] dark:bg-blue-950/70 text-[#3155cb] dark:text-blue-300 flex items-center justify-center mb-4">
+        <Icon className="w-6 h-6" aria-hidden="true" />
+      </div>
+      <h3 className="font-bold text-lg text-[#14233b] dark:text-white tracking-tight mb-2">{title}</h3>
+      <p className="text-sm text-[#53637a] dark:text-slate-400 leading-relaxed flex-1 mb-3">{description}</p>
+      <a
+        href={getPathForRoute(page)}
+        onClick={(e) => handleAnchorNav(e, page)}
+        className="text-sm font-bold text-[#3155cb] dark:text-blue-300 hover:underline"
+      >
+        {cta} →
+      </a>
+    </div>
+  );
 
   return (
     <div
       id="homepage-root"
       className="w-full max-w-full overflow-x-hidden tw-page-bg dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-16 lg:pb-20"
     >
-      {/* 1. HERO + INTERACTIVE QUICK TYPING TEST (RIGHT SIDE ON DESKTOP) */}
-      <section
-        id="hero-section"
-        className="w-full pt-4 pb-10 sm:pt-6 sm:pb-12"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-         <div className="tw-hero relative overflow-hidden rounded-[24px] text-white px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Column: Headline, Subheading, CTAs, Real Platform Highlights */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <div className="tw-eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-[#aebeff] uppercase">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#b9cf78] shrink-0" aria-hidden="true" />
-                <span>The Global Typing Exam Platform • India + {GLOBAL_COUNTRIES.length} countries</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 space-y-12 sm:space-y-14">
+        {/* 1. PROTOTYPE HERO — TypingWallah-Global-Frontend.html home() */}
+        <section id="hero-section">
+          <div className="tw-hero relative overflow-hidden rounded-[24px] text-white px-5 py-8 sm:px-10 sm:py-11 lg:px-[42px]">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-[42px] items-center relative z-10">
+              <div>
+                <p className="tw-eyebrow uppercase text-[#aebeff] mb-2.5">Learn. Practice. Perform.</p>
+                <h1 className="tw-hero-title text-[41px] sm:text-6xl lg:text-[65px] font-extrabold text-white leading-[1.04] tracking-tight mb-5">
+                  Type with confidence.
+                  <br />
+                  <em className="tw-hl not-italic">Anywhere.</em>
+                </h1>
+                <p className="text-[15px] sm:text-[17px] text-[#d3deef] leading-relaxed max-w-[520px] mb-6">
+                  Free typing tests, guided lessons, and country-specific exam practice. Build real speed and accuracy on your own terms.
+                </p>
+                <div className="flex flex-wrap items-stretch sm:items-center gap-2.5">
+                  <a
+                    id="hero-start-typing-cta"
+                    href={getPathForRoute('typing-speed-test')}
+                    onClick={(e) => handleAnchorNav(e, 'typing-speed-test')}
+                    className="flex-1 sm:flex-none px-[17px] py-3 rounded-[11px] bg-white hover:bg-[#edf1ff] text-[#173477] font-bold text-sm text-center transition-colors"
+                  >
+                    Start free speed test →
+                  </a>
+                  <a
+                    id="hero-explore-exams-cta"
+                    href={getPathForRoute('exams')}
+                    onClick={(e) => handleAnchorNav(e, 'exams')}
+                    className="flex-1 sm:flex-none px-[17px] py-3 rounded-[11px] bg-white/5 hover:bg-white/15 text-white font-bold text-sm border border-white/35 text-center transition-colors"
+                  >
+                    Find my exam
+                  </a>
+                </div>
+                <p className="text-[13px] text-[#b9c7e2] mt-4">No account required for core practice.</p>
               </div>
 
-              <h1 className="tw-hero-title text-4xl sm:text-6xl font-black text-white leading-[1.12]">
-                Type faster. <span className="tw-hl">Get exam-ready.</span>
-                <span className="block text-lg sm:text-2xl font-bold text-[#d3deef] mt-3">
-                  Free Typing Tests for Government Exams Worldwide
-                </span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#d3deef] leading-relaxed max-w-xl">
-                Free typing practice for government exams in India and {GLOBAL_COUNTRIES.length} countries worldwide — English, Hindi Mangal and native-language tests for clerical, court, police and data-entry roles.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-                <button
-                  id="hero-start-typing-cta"
-                  type="button"
-                  onClick={() =>
-                    onStartTest(
-                      undefined,
-                      quickLang,
-                      quickDuration,
-                      quickLang === 'hindi' ? quickHindiLayout : undefined
-                    )
-                  }
-                  className="px-6 py-3.5 rounded-full bg-white hover:bg-[#edf1ff] text-[#2342ad] font-black text-sm sm:text-base shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Play className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
-                  <span>Start Free Test</span>
-                </button>
-
-                <a
-                  id="hero-explore-exams-cta"
-                  href={getPathForRoute('exams')}
-                  onClick={(e) => handleAnchorNav(e, 'exams')}
-                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base border border-white/30 transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Explore Exams</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
-
-              {/* Honest built-in platform facts (zero fake user/rating numbers) */}
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-xl">
-                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px]">Exam Profiles</dt>
-                  <dd className="text-2xl font-black text-white tabular-nums">{allExams.length}</dd>
-                </div>
-                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px]">Passages</dt>
-                  <dd className="text-2xl font-black text-white tabular-nums">{TOTAL_BUILTIN_PASSAGES}</dd>
-                </div>
-                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px]">Countries</dt>
-                  <dd className="text-2xl font-black text-white tabular-nums">{GLOBAL_COUNTRIES.length}+</dd>
-                </div>
-                <div className="tw-stat rounded-2xl px-3 py-2.5 backdrop-blur-sm">
-                  <dt className="text-[11px]">Course Lessons</dt>
-                  <dd className="text-2xl font-black text-white tabular-nums">{TOTAL_BUILTIN_LESSONS}</dd>
-                </div>
-              </dl>
-            </div>
-
-            {/* Right Column: Interactive Quick Typing Test Card */}
-            <div className="lg:col-span-6">
+              {/* Hero demo card — Start typing asli speed test kholta hai */}
               <div
                 id="quick-typing-test-card"
-                className="tw-card rounded-[18px] bg-white dark:bg-slate-950 border border-white/40 dark:border-slate-800 p-4 sm:p-6 space-y-4 text-slate-900 dark:text-slate-100"
+                className="rounded-[19px] bg-[#fdfdff] text-[#14233b] border border-white/35 p-4 sm:p-6 shadow-[0_15px_45px_rgba(0,0,0,0.2)]"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-lg sm:text-xl font-bold">Quick speed test</h2>
+                  <span className="px-2.5 py-1 rounded-full bg-[#e6f7ef] text-[#13735b] text-xs font-bold shrink-0">
+                    Free
+                  </span>
+                </div>
+                <p className="text-[13px] text-[#54647a] mt-1 mb-3">English · Standard QWERTY</p>
+                <div
+                  className="flex gap-1 p-1 rounded-[11px] bg-[#f2f5fb] border border-[#dce3ef]"
+                  role="group"
+                  aria-label="Quick test duration"
+                >
+                  {[15, 30, 60].map((seconds) => (
+                    <button
+                      key={seconds}
+                      id={`quick-dur-${seconds}`}
+                      type="button"
+                      aria-pressed={quickSeconds === seconds}
+                      onClick={() => setQuickSeconds(seconds)}
+                      className={`flex-1 min-h-9 px-3 py-2 rounded-lg text-[13px] font-bold tabular-nums transition-colors cursor-pointer ${
+                        quickSeconds === seconds
+                          ? 'bg-[#3155cb] text-white'
+                          : 'text-[#43526b] hover:text-[#14233b]'
+                      }`}
+                    >
+                      {seconds} sec
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-3 gap-2.5 border-y border-[#e6eaf2] py-4 my-4">
                   <div>
-                    <h2 className="text-base sm:text-lg font-black text-[#0b1f3a] dark:text-white">
-                      Quick Typing Test
-                    </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Configure language, keyboard &amp; duration to start immediately.
-                    </p>
+                    <b className="block text-2xl font-extrabold tracking-tight tabular-nums">{quickSeconds}s</b>
+                    <small className="text-xs text-[#65758d]">Time</small>
                   </div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 whitespace-nowrap shrink-0">
-                    Guest Mode
-                  </span>
-                </div>
-
-                {/* Language Selector */}
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Language
-                  </span>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      id="quick-lang-english"
-                      type="button"
-                      onClick={() => setQuickLang('english')}
-                      className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
-                        quickLang === 'english'
-                          ? 'bg-[#0b1f3a] dark:bg-blue-700 border-[#0b1f3a] dark:border-blue-600 text-white'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400'
-                      }`}
-                    >
-                      English
-                    </button>
-                    <button
-                      id="quick-lang-hindi"
-                      type="button"
-                      onClick={() => setQuickLang('hindi')}
-                      className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
-                        quickLang === 'hindi'
-                          ? 'bg-[#0b1f3a] dark:bg-blue-700 border-[#0b1f3a] dark:border-blue-600 text-white'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400'
-                      }`}
-                    >
-                      Hindi (Mangal)
-                    </button>
+                  <div>
+                    <b className="block text-2xl font-extrabold tracking-tight tabular-nums">0</b>
+                    <small className="text-xs text-[#65758d]">WPM</small>
+                  </div>
+                  <div>
+                    <b className="block text-2xl font-extrabold tracking-tight">—</b>
+                    <small className="text-xs text-[#65758d]">Accuracy</small>
                   </div>
                 </div>
-
-                {/* Keyboard Selector */}
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Keyboard Layout
-                  </span>
-                  {quickLang === 'english' ? (
-                    <div className="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between">
-                      <span>Standard US QWERTY</span>
-                      <Keyboard className="w-4 h-4 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden="true" />
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-3 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setQuickHindiLayout('remington_gail')}
-                        className={`py-2 px-1.5 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold border transition-colors cursor-pointer ${
-                          quickHindiLayout === 'remington_gail'
-                            ? 'bg-blue-50 dark:bg-blue-950/70 border-blue-600 text-blue-800 dark:text-blue-300'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        Rem. GAIL
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setQuickHindiLayout('remington_cbi')}
-                        className={`py-2 px-1.5 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold border transition-colors cursor-pointer ${
-                          quickHindiLayout === 'remington_cbi'
-                            ? 'bg-blue-50 dark:bg-blue-950/70 border-blue-600 text-blue-800 dark:text-blue-300'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        Rem. CBI
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setQuickHindiLayout('inscript')}
-                        className={`py-2 px-1.5 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold border transition-colors cursor-pointer ${
-                          quickHindiLayout === 'inscript'
-                            ? 'bg-blue-50 dark:bg-blue-950/70 border-blue-600 text-blue-800 dark:text-blue-300'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        InScript
-                      </button>
-                    </div>
-                  )}
+                <div className="font-mono text-base sm:text-[19px] leading-[1.65] bg-[#f0f3fa] text-[#40516a] p-3 sm:p-4 rounded-xl mb-4">
+                  <span className="text-[#16866d]">The</span>{' '}
+                  <span className="bg-[#dbe3ff] text-[#233fa5] px-[3px] py-0.5 border-b-2 border-[#3155cb]">best</span>{' '}
+                  way to build speed is through steady and accurate practice.
                 </div>
-
-                {/* Duration Selector: 1, 3, 5, 10, 15, 30 min */}
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Duration
-                  </span>
-                  <div className="grid grid-cols-6 gap-1.5">
-                    {QUICK_DURATIONS.map((opt) => (
-                      <button
-                        key={opt.seconds}
-                        id={`quick-dur-${opt.seconds}`}
-                        type="button"
-                        onClick={() => setQuickDuration(opt.seconds)}
-                        className={`py-2 rounded-lg text-xs font-bold tabular-nums border transition-colors cursor-pointer ${
-                          quickDuration === opt.seconds
-                            ? 'bg-blue-700 border-blue-700 text-white'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Sample Passage Preview */}
-                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                    Sample Passage Preview
-                  </span>
-                  <p
-                    className={`text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed line-clamp-3 ${
-                      quickLang === 'hindi' ? 'font-hindi' : 'font-sans'
-                    }`}
+                <a
+                  id="quick-start-test-btn"
+                  href={getPathForRoute('typing-speed-test')}
+                  onClick={(e) => handleAnchorNav(e, 'typing-speed-test')}
+                  className="tw-primary block w-full py-3 px-[17px] rounded-[11px] hover:opacity-95 text-white font-bold text-sm text-center transition-opacity"
+                >
+                  Start typing →
+                </a>
+                <p className="text-[13px] text-[#54647a] text-center mt-2.5">
+                  Want an exam timer?{' '}
+                  <a
+                    href={getPathForRoute('exams')}
+                    onClick={(e) => handleAnchorNav(e, 'exams')}
+                    className="font-bold text-[#3155cb] hover:underline"
                   >
-                    {QUICK_TEST_SAMPLE_PREVIEWS[quickLang]}
-                  </p>
-                </div>
-
-                {/* Actions */}
-                <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                  <button
-                    id="quick-start-test-btn"
-                    type="button"
-                    onClick={() =>
-                      onStartTest(
-                        undefined,
-                        quickLang,
-                        quickDuration,
-                        quickLang === 'hindi' ? quickHindiLayout : undefined
-                      )
-                    }
-                    className="tw-primary flex-1 py-3 px-4 rounded-full hover:opacity-95 text-white font-bold text-sm transition-opacity flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <Play className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
-                    <span>Start {quickDuration / 60}-Min Test</span>
-                  </button>
-
-                  <button
-                    id="home-paste-passage-btn"
-                    type="button"
-                    onClick={() => setIsPasteModalOpen(true)}
-                    className="py-3 px-4 rounded-xl bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-slate-800 text-[#0b1f3a] dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer font-hindi"
-                  >
-                    <ClipboardPaste className="w-4 h-4 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden="true" />
-                    <span>अपना Passage Paste करो</span>
-                  </button>
-                </div>
+                    Choose an exam
+                  </a>
+                </p>
               </div>
             </div>
           </div>
-         </div>
-        </div>
-      </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20 pt-4 sm:pt-6">
-        {/* 2. TYPINGWALLAH GLOBAL — 30 COUNTRIES */}
-        <GlobalCountriesSection onStartTest={onStartTest} onNavigate={onNavigate} selectedCountry={selectedCountry} onSelectCountry={setSelectedCountry} searchQuery={examSearch} onSearchChange={setExamSearch} />
-
-        {/* 3. PRACTICE OPTIONS CARDS (8 CARDS) */}
-        <section id="practice-options-section" className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          {/* Metrics strip — saare counts real data se, hardcoded nahi */}
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center py-5 mt-4 border-b border-[#dfe5ee] dark:border-slate-800">
+            <div className="sm:border-r sm:border-[#dfe5ee] dark:sm:border-slate-800">
+              <dd className="text-2xl sm:text-[27px] font-extrabold tracking-tight text-[#14233b] dark:text-white tabular-nums">
+                {ALL_COUNTRIES.length}
+              </dd>
+              <dt className="text-[13px] text-[#53637a] dark:text-slate-400">Countries</dt>
+            </div>
+            <div className="sm:border-r sm:border-[#dfe5ee] dark:sm:border-slate-800">
+              <dd className="text-2xl sm:text-[27px] font-extrabold tracking-tight text-[#14233b] dark:text-white tabular-nums">
+                {allExams.length}
+              </dd>
+              <dt className="text-[13px] text-[#53637a] dark:text-slate-400">Exam profiles</dt>
+            </div>
+            <div className="sm:border-r sm:border-[#dfe5ee] dark:sm:border-slate-800">
+              <dd className="text-2xl sm:text-[27px] font-extrabold tracking-tight text-[#14233b] dark:text-white tabular-nums">
+                {TOTAL_BUILTIN_PASSAGES}
+              </dd>
+              <dt className="text-[13px] text-[#53637a] dark:text-slate-400">Practice passages</dt>
+            </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-                Practice Options
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0b1f3a] dark:text-white tracking-tight">
-                Choose How You Want to Practice
-              </h2>
+              <dd className="text-2xl sm:text-[27px] font-extrabold tracking-tight text-[#14233b] dark:text-white tabular-nums">
+                {TOTAL_BUILTIN_LESSONS}
+              </dd>
+              <dt className="text-[13px] text-[#53637a] dark:text-slate-400">Guided lessons</dt>
+            </div>
+          </dl>
+        </section>
+
+        {/* 2. WHAT WOULD YOU LIKE TO DO? */}
+        <section id="goal-section">
+          {sectionHeading('What would you like to do?', 'Start with your goal.')}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {featureCard(
+              Keyboard,
+              'Test your speed',
+              'See your WPM and accuracy in a short, distraction-free test.',
+              'typing-speed-test',
+              'Start speed test'
+            )}
+            {featureCard(
+              Target,
+              'Prepare for an exam',
+              'Find the right country, language and recruitment exam format.',
+              'exams',
+              'Explore exams'
+            )}
+            {featureCard(
+              BookOpen,
+              'Learn touch typing',
+              'Improve finger placement and build confidence step by step.',
+              'touch-typing',
+              'Start learning'
+            )}
+          </div>
+        </section>
+
+        {/* 3. FIND TYPING EXAMS IN YOUR COUNTRY */}
+        <section id="global-countries-section">
+          {sectionHeading(
+            'Find typing exams in your country',
+            'Practice based on the requirements that matter to you.',
+            { page: 'countries', label: `All ${ALL_COUNTRIES.length} countries` }
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-3 p-4 sm:p-5 bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-800 rounded-[15px] mb-4 items-end">
+            <div>
+              <label htmlFor="home-country-search-input" className="block text-[13px] font-bold text-[#14233b] dark:text-slate-100 mb-1.5">
+                Search by country
+              </label>
+              <input
+                id="home-country-search-input"
+                type="search"
+                value={countrySearch}
+                onChange={(e) => setCountrySearch(e.target.value)}
+                placeholder="e.g. United States, India, Germany"
+                autoComplete="off"
+                className="w-full min-h-[46px] px-3.5 py-2.5 rounded-[11px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-600 dark:placeholder-slate-400 focus:outline-hidden focus:border-[#3155cb]"
+              />
+            </div>
+            <div>
+              <label htmlFor="home-region-filter" className="block text-[13px] font-bold text-[#14233b] dark:text-slate-100 mb-1.5">
+                Region
+              </label>
+              <select
+                id="home-region-filter"
+                value={regionFilter}
+                onChange={(e) => setRegionFilter(e.target.value)}
+                className="w-full min-h-[46px] px-3.5 py-2.5 rounded-[11px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-hidden focus:border-[#3155cb] cursor-pointer"
+              >
+                {REGION_OPTIONS.map((region) => (
+                  <option key={region} value={region}>
+                    {region}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* English Typing */}
-            <a
-              href={getPathForRoute('english-typing')}
-              onClick={(e) => handleAnchorNav(e, 'english-typing')}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-                  <Keyboard className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-base text-[#0b1f3a] dark:text-white">English Typing</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  US QWERTY speed &amp; accuracy tests for SSC, Railway, and Court exams.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 pt-1">
-                Open Hub <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-
-            {/* Hindi Typing */}
-            <a
-              href={getPathForRoute('hindi-typing')}
-              onClick={(e) => handleAnchorNav(e, 'hindi-typing')}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-                  <Globe className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-base text-[#0b1f3a] dark:text-white">Hindi Typing</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Mangal Unicode practice with Devanagari matra &amp; conjunct scoring.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 pt-1">
-                Open Hub <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-
-            {/* Mangal Typing */}
-            <button
-              type="button"
-              onClick={() => onStartTest('cpct', 'hindi', 900, 'remington_gail')}
-              className="text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between cursor-pointer"
-            >
-              <div className="space-y-2">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-base text-[#0b1f3a] dark:text-white">Mangal Typing</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Verified Remington GAIL &amp; InScript layouts for MP CPCT, UPSSSC, BSSC.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 pt-1">
-                Start 15m Mock <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </button>
-
-            {/* Kruti Dev Typing (Live, Unicode output) */}
-            <a
-              href={getPathForRoute('hindi-typing')}
-              onClick={(e) => handleAnchorNav(e, 'hindi-typing')}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="w-9 h-9 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
-                    <Wrench className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                    Live
+          {visibleCountries.length === 0 ? (
+            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-[#dfe5ee] dark:border-slate-700 p-8 text-center text-sm text-[#53637a] dark:text-slate-400">
+              No country matched &ldquo;{countrySearch}&rdquo;. Try clearing your search filter.{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  setCountrySearch('');
+                  setRegionFilter('All regions');
+                }}
+                className="font-bold text-[#3155cb] dark:text-blue-300 hover:underline cursor-pointer"
+              >
+                Clear filter
+              </button>
+            </div>
+          ) : (
+            <div id="home-country-grid" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {visibleCountries.map(({ country, exams }) => (
+                <a
+                  key={country.name}
+                  href={countryPath(country)}
+                  onClick={(e) => handleAnchorNav(e, 'country', undefined, countrySlug(country))}
+                  className="flex items-center gap-3 min-h-[85px] p-3.5 rounded-[14px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-800 hover:border-[#3155cb] hover:bg-[#edf1ff] dark:hover:bg-blue-950/40 transition-colors min-w-0"
+                >
+                  <span className="text-[28px] leading-none shrink-0" aria-hidden="true">
+                    {country.flag}
                   </span>
-                </div>
-                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">Kruti Dev Typing</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Verified Kruti Dev 010 layout — type in Kruti style and get clean Mangal Unicode output. The converter is free too.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-amber-700 dark:text-amber-400 inline-flex items-center gap-1 pt-1">
-                Practice Kruti Dev <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-
-            {/* Learn Touch Typing */}
-            <a
-              href={getPathForRoute('touch-typing')}
-              onClick={(e) => handleAnchorNav(e, 'touch-typing')}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-                  <Hand className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-base text-[#0b1f3a] dark:text-white">Learn Touch Typing</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {TOTAL_BUILTIN_LESSONS} guided beginner-to-exam lessons with hand placement guide.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 pt-1">
-                Start Course <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-
-            {/* Custom Passage */}
-            <button
-              type="button"
-              onClick={() => setIsPasteModalOpen(true)}
-              className="text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between cursor-pointer"
-            >
-              <div className="space-y-2">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-                  <ClipboardPaste className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-base text-[#0b1f3a] dark:text-white">Custom Passage</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Paste your own Hindi Mangal or English text privately in browser storage.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 pt-1">
-                Paste Text <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </button>
-
-            {/* Daily Challenge */}
-            <a
-              href={getPathForRoute('daily-challenge')}
-              onClick={(e) => handleAnchorNav(e, 'daily-challenge')}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                    <Calendar className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 flex items-center gap-1">
-                    🔥 Daily
+                  <span className="min-w-0">
+                    <strong className="block text-sm text-[#14233b] dark:text-white truncate">
+                      {countryDisplayName(country)}
+                    </strong>
+                    <span className="block text-xs text-[#53637a] dark:text-slate-400 tabular-nums">
+                      {exams.length} exam {exams.length === 1 ? 'profile' : 'profiles'}
+                    </span>
                   </span>
-                </div>
-                <h3 className="font-bold text-base text-[#0b1f3a] dark:text-white">Daily Challenge</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  5-minute daily Hindi &amp; English speed drills with private streak tracking.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 pt-1">
-                Open Challenge <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-
-            {/* Efficiency Test */}
+                  <span className="ml-auto text-lg text-[#3155cb] dark:text-blue-300 hidden sm:block" aria-hidden="true">
+                    ›
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+          <div className="mt-4">
             <a
-              href={getPathForRoute('efficiency-test')}
-              onClick={(e) => handleAnchorNav(e, 'efficiency-test')}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-5 space-y-2.5 transition-colors flex flex-col justify-between"
+              href={getPathForRoute('countries')}
+              onClick={(e) => handleAnchorNav(e, 'countries')}
+              className="text-sm font-bold text-[#3155cb] dark:text-blue-300 hover:underline"
             >
-              <div className="space-y-2">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-                  <FileSpreadsheet className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-base text-[#0b1f3a] dark:text-white">Efficiency Test</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  MS Word formatting &amp; MS Excel formula papers in Practice &amp; Exam modes.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 pt-1">
-                Open Hub <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
+              Browse all countries →
             </a>
           </div>
         </section>
 
-        {/* 3. DAILY TYPING CHALLENGE (LIVE INTERACTIVE 5-MINUTE SETS) */}
-        <section
-          id="daily-challenge-section"
-          className="tw-banner rounded-[24px] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-        >
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider">
-              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Today's Free Passage · {todayChallenge.formattedDate}</span>
-              {dailyStreak > 0 && (
-                <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold inline-flex items-center gap-1">
-                  <Flame className="w-3 h-3 text-amber-400" aria-hidden="true" />
-                  {dailyStreak} Day Streak
+        {/* 4. PRACTICE EXAMS */}
+        <section id="practice-exams-section">
+          {sectionHeading('Practice exams', 'Country-specific benchmarks and test formats.', {
+            page: 'exams',
+            label: 'Full directory'
+          })}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {prototypeExams.map((exam) => {
+              const countryName = countryNameForExam(exam);
+              const country = ALL_COUNTRIES.find((entry) => entry.name === countryName);
+              const labels = getExamNativeLabels(exam);
+              const languages = [labels.primaryLanguage];
+              if (exam.qualifyingHindiWpm) languages.push(labels.devanagariLanguage ?? 'Hindi');
+              const defaultLang: 'english' | 'hindi' = exam.qualifyingEnglishWpm ? 'english' : 'hindi';
+              return (
+                <article
+                  key={exam.id}
+                  className="rounded-[18px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-800 p-5 sm:p-6 flex flex-col gap-3 hover:shadow-[0_12px_36px_rgba(21,35,66,0.08)] hover:border-[#3155cb] hover:-translate-y-0.5 transition-all"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-[#f0f3fa] dark:bg-slate-800 text-[#53637a] dark:text-slate-300 text-xs font-bold truncate">
+                      {country?.flag} {country ? countryDisplayName(country) : countryName}
+                    </span>
+                    <span className="text-xs text-[#53637a] dark:text-slate-400 shrink-0">
+                      {EXAM_CATEGORY_LABELS[exam.category]}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-lg text-[#14233b] dark:text-white tracking-tight">{exam.name}</h3>
+                  <p className="text-[13px] text-[#53637a] dark:text-slate-400 flex-1">{languages.join(' / ')}</p>
+                  <div className="grid grid-cols-2 gap-2.5 p-3 bg-[#f0f3fa] dark:bg-slate-800/70 rounded-[11px]">
+                    <div>
+                      <small className="block text-xs text-[#53637a] dark:text-slate-400">Practice duration*</small>
+                      <b className="text-[15px] text-[#14233b] dark:text-white tabular-nums">{exam.durationMinutes} min</b>
+                    </div>
+                    <div>
+                      <small className="block text-xs text-[#53637a] dark:text-slate-400">Benchmark*</small>
+                      <b className="text-[15px] text-[#14233b] dark:text-white">{getExamBenchmarkLabel(exam)}</b>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5">
+                    <a
+                      href={getPathForRoute('exam-detail', exam.id)}
+                      onClick={(e) => handleAnchorNav(e, 'exam-detail', exam.id)}
+                      className="tw-primary px-[17px] py-3 rounded-[11px] hover:opacity-95 text-white font-bold text-sm transition-opacity"
+                    >
+                      View test
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onStartTest(exam.id, defaultLang, exam.durationMinutes * 60)}
+                      className="px-[17px] py-3 rounded-[11px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-700 text-[#14233b] dark:text-slate-100 font-bold text-sm hover:border-[#3155cb] transition-colors cursor-pointer"
+                    >
+                      Practice
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <p className="text-xs text-[#53637a] dark:text-slate-400 mt-3">
+            * Benchmarks shown are practice targets; confirm official recruitment notices before preparing.
+          </p>
+        </section>
+
+        {/* 5. DAILY + PERSONAL PRACTICE SPLIT */}
+        <section id="daily-personal-section">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="rounded-[18px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-800 p-6 sm:p-7">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 rounded-full bg-[#e4f7f1] dark:bg-emerald-950/60 text-[#0b866c] dark:text-emerald-300 text-xs font-bold">
+                  Daily practice
                 </span>
-              )}
+                <span className="text-[13px] text-[#53637a] dark:text-slate-400 inline-flex items-center gap-2">
+                  {dailyStreak > 0 && (
+                    <span className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-300">
+                      <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+                      {dailyStreak} day streak
+                    </span>
+                  )}
+                  5 minutes
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-[26px] font-extrabold text-[#14233b] dark:text-white tracking-tight mt-3 mb-2">
+                A little better every day.
+              </h2>
+              <p className="text-sm text-[#53637a] dark:text-slate-400 leading-relaxed mb-4">
+                Build consistency with a new daily typing passage and track your own progress.
+              </p>
+              <a
+                id="home-open-daily-hub"
+                href={getPathForRoute('daily-challenge')}
+                onClick={(e) => handleAnchorNav(e, 'daily-challenge')}
+                className="tw-primary inline-block px-[17px] py-3 rounded-[11px] hover:opacity-95 text-white font-bold text-sm transition-opacity"
+              >
+                Open today&apos;s challenge →
+              </a>
+              <p className="text-xs text-[#53637a] dark:text-slate-400 mt-3">
+                {todayChallenge.formattedDate} ·{' '}
+                <button
+                  type="button"
+                  id="home-start-daily-english"
+                  onClick={() => launchDaily('english')}
+                  className="font-bold text-[#3155cb] dark:text-blue-300 hover:underline cursor-pointer"
+                >
+                  English passage
+                </button>{' '}
+                ·{' '}
+                <button
+                  type="button"
+                  id="home-start-daily-hindi"
+                  onClick={() => launchDaily('hindi')}
+                  className="font-bold text-[#3155cb] dark:text-blue-300 hover:underline cursor-pointer"
+                >
+                  Hindi passage
+                </button>
+              </p>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              A New Free Passage Every Day — 5-Minute Daily Drill
-            </h2>
-            <p className="text-sm text-orange-50/95 leading-relaxed">
-              A new free Hindi and English passage every day, picked by date from the full free library — no sign-up, no payment. Practice daily, build your streak, and keep your data private in your browser.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-orange-50">
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                English: {todayChallenge.english.title} · Target {todayChallenge.english.targetWpm} WPM
+            <div className="rounded-[18px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-800 p-6 sm:p-7">
+              <span className="px-2.5 py-1 rounded-full bg-[#edf1ff] dark:bg-blue-950/70 text-[#3155cb] dark:text-blue-300 text-xs font-bold">
+                Personal practice
               </span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                Hindi: {todayChallenge.hindi.title} · Target {todayChallenge.hindi.targetWpm} WPM
-              </span>
+              <h2 className="text-2xl sm:text-[26px] font-extrabold text-[#14233b] dark:text-white tracking-tight mt-3 mb-2">
+                Continue learning.
+              </h2>
+              <p className="text-sm text-[#53637a] dark:text-slate-400 leading-relaxed mb-4">
+                {lessonProgress.currentLesson > 1
+                  ? `Resume Lesson ${lessonProgress.currentLesson} and keep building muscle memory.`
+                  : 'Learn home-row keys and work through the guided course.'}
+              </p>
+              <div
+                className="h-[7px] rounded-full bg-[#dfe5ee] dark:bg-slate-800 overflow-hidden mb-4"
+                role="progressbar"
+                aria-valuenow={lessonProgress.completed}
+                aria-valuemin={0}
+                aria-valuemax={TOTAL_BUILTIN_LESSONS}
+                aria-label="Guided lessons completed"
+              >
+                <div
+                  className="h-full bg-[#3155cb] transition-all"
+                  style={{
+                    width: `${Math.min(100, (lessonProgress.completed / TOTAL_BUILTIN_LESSONS) * 100)}%`
+                  }}
+                />
+              </div>
+              <a
+                href={getPathForRoute('touch-typing')}
+                onClick={(e) => handleAnchorNav(e, 'touch-typing')}
+                className="inline-block px-[17px] py-3 rounded-[11px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-700 text-[#14233b] dark:text-slate-100 font-bold text-sm hover:border-[#3155cb] transition-colors"
+              >
+                {lessonProgress.currentLesson > 1 ? 'Continue lesson →' : 'Start lesson 1 →'}
+              </a>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 shrink-0">
-            <button
-              type="button"
-              id="home-start-daily-hindi"
-              onClick={() => launchDaily('hindi')}
-              className="px-5 py-3 rounded-xl bg-white hover:bg-blue-50 text-[#0b1f3a] font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm"
-            >
-              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              <span>Hindi Free Passage</span>
-            </button>
-            <button
-              type="button"
-              id="home-start-daily-english"
-              onClick={() => launchDaily('english')}
-              className="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/40 font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-            >
-              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              <span>English Free Passage</span>
-            </button>
+        </section>
+
+        {/* 6. MORE WAYS TO PRACTICE */}
+        <section id="more-ways-section">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#14233b] dark:text-white tracking-tight leading-tight">
+                More ways to practice
+              </h2>
+              <p className="text-sm text-[#53637a] dark:text-slate-400 mt-1">Tools for every typing goal.</p>
+            </div>
             <a
-              id="home-open-daily-hub"
-              href={getPathForRoute('daily-challenge')}
-              onClick={(e) => handleAnchorNav(e, 'daily-challenge')}
-              className="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+              href="#hindi-tools-section"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('hindi-tools-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-sm font-bold text-[#3155cb] dark:text-blue-300 hover:underline shrink-0"
             >
-              <span>Full Hub</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              All tools →
             </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {featureCard(BookOpen, 'Passages', 'Practice texts in multiple languages.', 'passages', 'Open library')}
+            {featureCard(Plus, 'Custom passage', 'Use your own text privately.', 'custom-typing-test', 'Create test')}
+            {featureCard(Calculator, 'WPM calculator', 'Understand speed and accuracy.', 'wpm-calculator', 'Calculate')}
+            {featureCard(BarChart3, 'My progress', 'Review local results and weak keys.', 'dashboard', 'View progress')}
           </div>
         </section>
 
@@ -692,20 +758,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             </a>
           </div>
 
-          {selectedCountry !== 'all' && (
-            <div className="flex items-center gap-2 text-xs font-bold text-indigo-700 dark:text-indigo-300">
-              <span className="px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800">
-                Showing {filteredExams.length} exams for {selectedCountry}
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedCountry('all')}
-                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer"
-              >
-                Show all countries ✕
-              </button>
-            </div>
-          )}
 
           {/* Search & Category Filters */}
           <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
@@ -948,6 +1000,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline pt-1"
               >
                 Open Hindi Typing Hub <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={getPathForRoute('hindi-typing')}
+                onClick={(e) => handleAnchorNav(e, 'hindi-typing')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline pt-1 ml-4"
+              >
+                Practice Kruti Dev <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
 
@@ -1194,9 +1253,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
         <Suspense fallback={null}>
           <PastePassageModal
             isOpen={isPasteModalOpen}
-            initialLanguage={quickLang}
-            initialDurationSeconds={quickDuration}
-            initialLayout={quickHindiLayout}
+            initialLanguage="english"
+            initialDurationSeconds={300}
+            initialLayout="remington_gail"
             onClose={() => setIsPasteModalOpen(false)}
             onStartPractice={({ passage, language, durationSeconds, layout, examId }) => {
               onStartTest(examId, language, durationSeconds, layout, passage.id);

@@ -59,7 +59,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'home',
     title: `Free Typing Test for Government Exams Worldwide | ${TITLE_BRAND}`,
     description: SITE_DEFAULT_DESCRIPTION,
-    h1: 'Free Online Typing Test. Prepare for Your Exam.',
+    h1: 'Type with confidence. Anywhere.',
     summary:
       'Free online typing practice in English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL & InScript) with official exam timers, mistake evaluation, and progressive touch-typing lessons.',
     changefreq: 'daily',

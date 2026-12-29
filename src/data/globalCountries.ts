@@ -11,6 +11,9 @@ export interface GlobalCountry {
   flag: string;
   stateMatch: string;
   aliases?: string[];
+  /** Prototype homepage region filter: Asia / Europe / Americas /
+   * Africa / Oceania (Türkiye dono Asia aur Europe me dikhta hai). */
+  region: string;
 }
 
 /** India is the home country: shown first in the grid, but not counted
@@ -20,51 +23,52 @@ export const INDIA_COUNTRY: GlobalCountry = {
   name: 'India',
   flag: '🇮🇳',
   stateMatch: 'India',
-  aliases: ['Bharat']
+  aliases: ['Bharat'],
+  region: 'Asia'
 };
 
 export const GLOBAL_COUNTRIES: GlobalCountry[] = [
-  { name: 'Nepal', flag: '🇳🇵', stateMatch: 'Nepal' },
-  { name: 'Pakistan', flag: '🇵🇰', stateMatch: 'Pakistan' },
-  { name: 'Bangladesh', flag: '🇧🇩', stateMatch: 'Bangladesh' },
-  { name: 'USA', flag: '🇺🇸', stateMatch: 'United States', aliases: ['America', 'United States of America'] },
-  { name: 'Sri Lanka', flag: '🇱🇰', stateMatch: 'Sri Lanka' },
-  { name: 'Canada', flag: '🇨🇦', stateMatch: 'Canada' },
-  { name: 'UK', flag: '🇬🇧', stateMatch: 'United Kingdom', aliases: ['Britain', 'England'] },
-  { name: 'Australia', flag: '🇦🇺', stateMatch: 'Australia' },
-  { name: 'Philippines', flag: '🇵🇭', stateMatch: 'Philippines' },
-  { name: 'UAE', flag: '🇦🇪', stateMatch: 'UAE', aliases: ['United Arab Emirates', 'Emirates'] },
-  { name: 'Malaysia', flag: '🇲🇾', stateMatch: 'Malaysia' },
-  { name: 'South Africa', flag: '🇿🇦', stateMatch: 'South Africa' },
-  { name: 'Singapore', flag: '🇸🇬', stateMatch: 'Singapore' },
-  { name: 'Ireland', flag: '🇮🇪', stateMatch: 'Ireland' },
-  { name: 'New Zealand', flag: '🇳🇿', stateMatch: 'New Zealand' },
-  { name: 'Saudi Arabia', flag: '🇸🇦', stateMatch: 'Saudi Arabia' },
-  { name: 'Germany', flag: '🇩🇪', stateMatch: 'Germany' },
-  { name: 'France', flag: '🇫🇷', stateMatch: 'France' },
-  { name: 'Japan', flag: '🇯🇵', stateMatch: 'Japan' },
-  { name: 'Korea', flag: '🇰🇷', stateMatch: 'Korea', aliases: ['South Korea'] },
-  { name: 'Indonesia', flag: '🇮🇩', stateMatch: 'Indonesia' },
-  { name: 'Italy', flag: '🇮🇹', stateMatch: 'Italy' },
-  { name: 'Spain', flag: '🇪🇸', stateMatch: 'Spain' },
-  { name: 'Brazil', flag: '🇧🇷', stateMatch: 'Brazil' },
-  { name: 'Thailand', flag: '🇹🇭', stateMatch: 'Thailand' },
-  { name: 'Vietnam', flag: '🇻🇳', stateMatch: 'Vietnam' },
-  { name: 'Kenya', flag: '🇰🇪', stateMatch: 'Kenya' },
-  { name: 'Nigeria', flag: '🇳🇬', stateMatch: 'Nigeria' },
-  { name: 'Ghana', flag: '🇬🇭', stateMatch: 'Ghana' },
-  { name: 'Egypt', flag: '🇪🇬', stateMatch: 'Egypt' },
-  { name: 'Türkiye', flag: '🇹🇷', stateMatch: 'Türkiye', aliases: ['Turkey'] },
-  { name: 'Hong Kong', flag: '🇭🇰', stateMatch: 'Hong Kong' },
-  { name: 'Mauritius', flag: '🇲🇺', stateMatch: 'Mauritius' },
-  { name: 'Trinidad and Tobago', flag: '🇹🇹', stateMatch: 'Trinidad and Tobago' },
-  { name: 'Jamaica', flag: '🇯🇲', stateMatch: 'Jamaica' },
-  { name: 'Fiji', flag: '🇫🇯', stateMatch: 'Fiji' },
-  { name: 'Zambia', flag: '🇿🇲', stateMatch: 'Zambia' },
-  { name: 'Uganda', flag: '🇺🇬', stateMatch: 'Uganda' },
-  { name: 'Tanzania', flag: '🇹🇿', stateMatch: 'Tanzania' },
-  { name: 'Guyana', flag: '🇬🇾', stateMatch: 'Guyana' },
-  { name: 'Seychelles', flag: '🇸🇨', stateMatch: 'Seychelles' }
+  { name: 'Nepal', flag: '🇳🇵', stateMatch: 'Nepal', region: 'Asia' },
+  { name: 'Pakistan', flag: '🇵🇰', stateMatch: 'Pakistan', region: 'Asia' },
+  { name: 'Bangladesh', flag: '🇧🇩', stateMatch: 'Bangladesh', region: 'Asia' },
+  { name: 'USA', flag: '🇺🇸', stateMatch: 'United States', aliases: ['America', 'United States of America'], region: 'Americas' },
+  { name: 'Sri Lanka', flag: '🇱🇰', stateMatch: 'Sri Lanka', region: 'Asia' },
+  { name: 'Canada', flag: '🇨🇦', stateMatch: 'Canada', region: 'Americas' },
+  { name: 'UK', flag: '🇬🇧', stateMatch: 'United Kingdom', aliases: ['Britain', 'England'], region: 'Europe' },
+  { name: 'Australia', flag: '🇦🇺', stateMatch: 'Australia', region: 'Oceania' },
+  { name: 'Philippines', flag: '🇵🇭', stateMatch: 'Philippines', region: 'Asia' },
+  { name: 'UAE', flag: '🇦🇪', stateMatch: 'UAE', aliases: ['United Arab Emirates', 'Emirates'], region: 'Asia' },
+  { name: 'Malaysia', flag: '🇲🇾', stateMatch: 'Malaysia', region: 'Asia' },
+  { name: 'South Africa', flag: '🇿🇦', stateMatch: 'South Africa', region: 'Africa' },
+  { name: 'Singapore', flag: '🇸🇬', stateMatch: 'Singapore', region: 'Asia' },
+  { name: 'Ireland', flag: '🇮🇪', stateMatch: 'Ireland', region: 'Europe' },
+  { name: 'New Zealand', flag: '🇳🇿', stateMatch: 'New Zealand', region: 'Oceania' },
+  { name: 'Saudi Arabia', flag: '🇸🇦', stateMatch: 'Saudi Arabia', region: 'Asia' },
+  { name: 'Germany', flag: '🇩🇪', stateMatch: 'Germany', region: 'Europe' },
+  { name: 'France', flag: '🇫🇷', stateMatch: 'France', region: 'Europe' },
+  { name: 'Japan', flag: '🇯🇵', stateMatch: 'Japan', region: 'Asia' },
+  { name: 'Korea', flag: '🇰🇷', stateMatch: 'Korea', aliases: ['South Korea'], region: 'Asia' },
+  { name: 'Indonesia', flag: '🇮🇩', stateMatch: 'Indonesia', region: 'Asia' },
+  { name: 'Italy', flag: '🇮🇹', stateMatch: 'Italy', region: 'Europe' },
+  { name: 'Spain', flag: '🇪🇸', stateMatch: 'Spain', region: 'Europe' },
+  { name: 'Brazil', flag: '🇧🇷', stateMatch: 'Brazil', region: 'Americas' },
+  { name: 'Thailand', flag: '🇹🇭', stateMatch: 'Thailand', region: 'Asia' },
+  { name: 'Vietnam', flag: '🇻🇳', stateMatch: 'Vietnam', region: 'Asia' },
+  { name: 'Kenya', flag: '🇰🇪', stateMatch: 'Kenya', region: 'Africa' },
+  { name: 'Nigeria', flag: '🇳🇬', stateMatch: 'Nigeria', region: 'Africa' },
+  { name: 'Ghana', flag: '🇬🇭', stateMatch: 'Ghana', region: 'Africa' },
+  { name: 'Egypt', flag: '🇪🇬', stateMatch: 'Egypt', region: 'Africa' },
+  { name: 'Türkiye', flag: '🇹🇷', stateMatch: 'Türkiye', aliases: ['Turkey'], region: 'Asia / Europe' },
+  { name: 'Hong Kong', flag: '🇭🇰', stateMatch: 'Hong Kong', region: 'Asia' },
+  { name: 'Mauritius', flag: '🇲🇺', stateMatch: 'Mauritius', region: 'Africa' },
+  { name: 'Trinidad and Tobago', flag: '🇹🇹', stateMatch: 'Trinidad and Tobago', region: 'Americas' },
+  { name: 'Jamaica', flag: '🇯🇲', stateMatch: 'Jamaica', region: 'Americas' },
+  { name: 'Fiji', flag: '🇫🇯', stateMatch: 'Fiji', region: 'Oceania' },
+  { name: 'Zambia', flag: '🇿🇲', stateMatch: 'Zambia', region: 'Africa' },
+  { name: 'Uganda', flag: '🇺🇬', stateMatch: 'Uganda', region: 'Africa' },
+  { name: 'Tanzania', flag: '🇹🇿', stateMatch: 'Tanzania', region: 'Africa' },
+  { name: 'Guyana', flag: '🇬🇾', stateMatch: 'Guyana', region: 'Americas' },
+  { name: 'Seychelles', flag: '🇸🇨', stateMatch: 'Seychelles', region: 'Africa' }
 ];
 
 export function examsForCountry(country: GlobalCountry, exams: ExamInfo[]): ExamInfo[] {
@@ -79,6 +83,25 @@ export const ALL_COUNTRIES: GlobalCountry[] = [INDIA_COUNTRY, ...GLOBAL_COUNTRIE
 /** URL slug for a country page: "South Africa" -> "south-africa", "USA" -> "usa". */
 export function countrySlug(country: GlobalCountry): string {
   return country.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/** Prototype homepage par poora naam: USA -> United States, UK ->
+ * United Kingdom, UAE -> United Arab Emirates, Korea -> South Korea. */
+const COUNTRY_DISPLAY_NAMES: Record<string, string> = {
+  USA: 'United States',
+  UK: 'United Kingdom',
+  UAE: 'United Arab Emirates',
+  Korea: 'South Korea'
+};
+
+export function countryDisplayName(country: GlobalCountry): string {
+  return COUNTRY_DISPLAY_NAMES[country.name] ?? country.name;
+}
+
+/** Region filter: 'All regions' sab; Türkiye 'Asia / Europe' dono me. */
+export function matchesCountryRegion(country: GlobalCountry, region: string): boolean {
+  if (!region || region === 'All regions') return true;
+  return country.region.split(' / ').includes(region);
 }
 
 export function countryPath(country: GlobalCountry): string {
