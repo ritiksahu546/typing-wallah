@@ -1492,6 +1492,7 @@ function generateLlmsTxt(baseUrl: string): string {
     `- [All typing exams](${baseUrl}/exams): directory of every exam simulator`,
     `- [Typing tests by country](${baseUrl}/countries): country-wise exam index`,
     `- [Free typing test](${baseUrl}/typing-test): general timed practice`,
+    `- [Typing speed test](${baseUrl}/typing-speed-test): clean 15, 30 or 60 second WPM and accuracy test with a weak-key drill, free for guests`,
     `- [Hindi typing test](${baseUrl}/hindi-typing-test): Mangal Unicode practice`,
     `- [Daily typing challenge](${baseUrl}/daily-challenge): one shared passage every day`,
     `- [WPM calculator](${baseUrl}/wpm-calculator): speed, accuracy and KDPH calculator`,

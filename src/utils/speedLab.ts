@@ -50,8 +50,32 @@ export function buildWordStream(count: number, weakKeys: string[] = [], rand: ()
 
 export function speedStats(correctChars: number, totalTyped: number, elapsedSeconds: number) {
   const minutes = Math.max(elapsedSeconds, 1) / 60;
+  const safeTotal = Math.max(0, totalTyped);
+  const safeCorrect = Math.min(Math.max(0, correctChars), safeTotal);
   return {
-    wpm: Math.round(correctChars / 5 / minutes),
-    accuracy: totalTyped ? Math.round((correctChars / totalTyped) * 100) : 100,
+    wpm: Math.round(safeCorrect / 5 / minutes),
+    accuracy: safeTotal ? Math.round((safeCorrect / safeTotal) * 100) : 100,
+  };
+}
+
+/**
+ * Keystroke accuracy for one submitted word (space included).
+ * Correct = matching letter positions, plus the space only when the
+ * whole word is exact. Total = typed letters + the space keystroke.
+ * Missing letters make the space incorrect and are reported as weak
+ * keys; extra letters count in the total with no correct credit.
+ */
+export function scoreTypedWord(word: string, typed: string) {
+  let correct = 0;
+  const weakExpected: string[] = [];
+  [...typed].forEach((c, i) => {
+    if (word[i] === c) correct++;
+    else if (word[i]) weakExpected.push(word[i]);
+  });
+  if (typed.length < word.length) weakExpected.push(...word.slice(typed.length));
+  return {
+    correct: correct + (typed === word ? 1 : 0),
+    total: typed.length + 1,
+    weakExpected,
   };
 }

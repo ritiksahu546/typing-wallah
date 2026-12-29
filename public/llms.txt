@@ -7,6 +7,7 @@
 - [All typing exams](https://www.typingwallah.co.in/exams): directory of every exam simulator
 - [Typing tests by country](https://www.typingwallah.co.in/countries): country-wise exam index
 - [Free typing test](https://www.typingwallah.co.in/typing-test): general timed practice
+- [Typing speed test](https://www.typingwallah.co.in/typing-speed-test): clean 15, 30 or 60 second WPM and accuracy test with a weak-key drill, free for guests
 - [Hindi typing test](https://www.typingwallah.co.in/hindi-typing-test): Mangal Unicode practice
 - [Daily typing challenge](https://www.typingwallah.co.in/daily-challenge): one shared passage every day
 - [WPM calculator](https://www.typingwallah.co.in/wpm-calculator): speed, accuracy and KDPH calculator

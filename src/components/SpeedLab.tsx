@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { RotateCcw, Zap, Target } from 'lucide-react';
 import {
   WEAK_KEYS_STORAGE_KEY, SPEED_LAB_BEST_KEY, parseWeakKeys, recordWeakKey,
-  topWeakKeys, buildWordStream, speedStats, WeakKeyCounts,
+  topWeakKeys, buildWordStream, speedStats, scoreTypedWord, WeakKeyCounts,
 } from '../utils/speedLab';
 
 type Mode = 'clean' | 'weak';
@@ -67,16 +67,14 @@ export const SpeedLab: React.FC = () => {
     if (e.key === ' ') {
       e.preventDefault();
       if (!typed) return;
-      let correct = 0;
-      [...typed].forEach((c, i) => {
-        if (word[i] === c) correct++;
-        else if (word[i]) setWeak((w) => {
-          const next = recordWeakKey(w, word[i]);
-          try { window.localStorage.setItem(WEAK_KEYS_STORAGE_KEY, JSON.stringify(next)); } catch {}
-          return next;
-        });
+      const scored = scoreTypedWord(word, typed);
+      if (scored.weakExpected.length) setWeak((w) => {
+        let next = w;
+        for (const k of scored.weakExpected) next = recordWeakKey(next, k);
+        try { window.localStorage.setItem(WEAK_KEYS_STORAGE_KEY, JSON.stringify(next)); } catch {}
+        return next;
       });
-      setDone((d) => [...d, { correct: correct + (typed === word ? 1 : 0), total: typed.length + 1 }]);
+      setDone((d) => [...d, { correct: scored.correct, total: scored.total }]);
       setWordIdx((i) => i + 1); setTyped('');
     } else if (e.key === 'Backspace') {
       setTyped((t) => t.slice(0, -1));

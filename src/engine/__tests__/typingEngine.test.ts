@@ -38,7 +38,7 @@ import { PASSAGES_DATA } from '../../data/passages';
 import { createPracticeSessionId, draftBelongsToSession, parsePracticeSession, serializePracticeSession } from '../../utils/practiceSession';
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
-import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats } from '../../utils/speedLab';
+import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats, scoreTypedWord } from '../../utils/speedLab';
 import {
   StorageService,
   validateTestResultPayload,
@@ -5615,7 +5615,28 @@ async function runTypingEngineTests() {
     assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/typing-speed-test'), 'typing-speed-test SEO route ho');
     console.log('Test 106 passed: Speed Lab SEO page, Tab focus, contrast');
   }
-  console.log('\nAll 106 automated test suites passed successfully!');
+  {
+    // 107. Homepage nav Speed Test link + llms.txt + accuracy count verify
+    const nav107 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    assert.ok(nav107.includes('id="nav-speed-test"') && nav107.includes("makeLinkProps('typing-speed-test')"), 'Desktop nav me Speed Test link ho');
+    assert.ok(nav107.includes('id="mobile-nav-speed-test"'), 'Mobile nav me Speed Test link ho');
+    const pre107 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    assert.ok(pre107.includes('/typing-speed-test): clean 15, 30 or 60 second'), 'llms.txt generator me Speed Test page ho');
+    // Accuracy count: exact word + space sab correct
+    assert.deepEqual(scoreTypedWord('the', 'the'), { correct: 4, total: 4, weakExpected: [] }, 'Exact word 100%');
+    // Ek galat letter: 2 sahi + space galat = 2/4
+    assert.deepEqual(scoreTypedWord('the', 'tha'), { correct: 2, total: 4, weakExpected: ['e'] }, 'Galat letter count sahi');
+    // Adhoora word: missing letter weak, space galat = 2/3
+    assert.deepEqual(scoreTypedWord('the', 'th'), { correct: 2, total: 3, weakExpected: ['e'] }, 'Missing letter count sahi');
+    // Extra letter: total badhe, correct credit nahi = 3/5
+    assert.deepEqual(scoreTypedWord('the', 'thex'), { correct: 3, total: 5, weakExpected: [] }, 'Extra letter count sahi');
+    assert.equal(speedStats(2, 4, 60).accuracy, 50, 'Accuracy percent sahi');
+    assert.equal(speedStats(0, 0, 60).accuracy, 100, 'Khali test accuracy 100');
+    assert.equal(speedStats(120, 100, 60).accuracy, 100, 'Accuracy 100 se upar kabhi nahi');
+    assert.equal(speedStats(-5, 100, 60).accuracy, 0, 'Accuracy 0 se neeche kabhi nahi');
+    console.log('Test 107 passed: Nav Speed Test link, llms.txt update, accuracy count verify');
+  }
+  console.log('\nAll 107 automated test suites passed successfully!');
 
 
 }
