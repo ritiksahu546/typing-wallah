@@ -5636,7 +5636,24 @@ async function runTypingEngineTests() {
     assert.equal(speedStats(-5, 100, 60).accuracy, 0, 'Accuracy 0 se neeche kabhi nahi');
     console.log('Test 107 passed: Nav Speed Test link, llms.txt update, accuracy count verify');
   }
-  console.log('\nAll 107 automated test suites passed successfully!');
+  {
+    // 108. Net 15 par QUALIFIED nahi + search white-on-white fix
+    const words108 = Array.from({ length: 100 }, (_, i) => `word${i}`);
+    const passage108 = words108.join(' ');
+    for (const exam108 of ['cpct', 'ssc-chsl', 'rrb-ntpc', 'usa-federal-clerk'] as const) {
+      const m108 = calculateExamScore(words108.slice(0, 15).join(' ') + ' ', passage108, 60, 900, 0, exam108, 'english');
+      assert.equal(m108.isQualified, false, `${exam108}: Net 15 par QUALIFIED nahi dikhe`);
+    }
+    const calc108 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/WpmCalculatorPage.tsx'), 'utf-8');
+    assert.ok(calc108.includes('netWpm < presetConfig.targetWpm'), 'Calculator DEST me bhi net target check ho');
+    for (const f108 of ['src/pages/ExamsListPage.tsx', 'src/pages/BlogPage.tsx', 'src/components/PassageSelectorModal.tsx', 'src/pages/HomePage.tsx', 'src/pages/CountryPages.tsx', 'src/pages/PassagesPage.tsx']) {
+      const src108 = fs.readFileSync(path.resolve(process.cwd(), f108), 'utf-8');
+      const search108 = src108.split('placeholder="Search')[1] || '';
+      assert.ok(search108.slice(0, 400).includes('text-slate-900'), `${f108} search text white-on-white na ho`);
+    }
+    console.log('Test 108 passed: Net 15 QUALIFIED fix, search white-on-white fix');
+  }
+  console.log('\nAll 108 automated test suites passed successfully!');
 
 
 }

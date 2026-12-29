@@ -1858,6 +1858,14 @@ export function calculateExamScore(
     }
   }
 
+  // Hard guard: kabhi bhi target se kam Net WPM par QUALIFIED nahi.
+  // (KD-based cases me bhi net speed target se neeche ho to pass nahi;
+  // KDPH-unit exam SSC CGL DEST isse alag hai, wahan kdph target hai.)
+  if (isQualified && speedUnit === 'WPM' && netWpm < targetSpeed) {
+    isQualified = false;
+    qualificationReason = `Not Qualified: Net speed ${netWpm} WPM is below the target of ${targetSpeed} WPM.`;
+  }
+
   // Calculate performance Grade. CPCT has no A+/A/B/C grade: its score card
   // shows NWPM with a language-wise scaled score percentage instead.
   let grade: string = 'Unqualified';

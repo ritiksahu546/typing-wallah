@@ -233,7 +233,10 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
     } else if (presetConfig.id === 'ssc-cgl-dest') {
       // SSC CGL DEST: primarily key depressions & error %
       netWpm = Math.max(0, Math.round((grossWpm - equivalentMistakes / mins) * 10) / 10);
-      if (kdph < presetConfig.targetKdph) {
+      if (netWpm < presetConfig.targetWpm) {
+        qualifyingStatus = 'disqualified';
+        disqualificationReason = `Net WPM (${netWpm}) is below the qualifying cutoff of ${presetConfig.targetWpm} WPM.`;
+      } else if (kdph < presetConfig.targetKdph) {
         qualifyingStatus = 'disqualified';
         disqualificationReason = `KDPH (${kdph}) is below target 8000 KDPH.`;
       } else if (
