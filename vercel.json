@@ -53,6 +53,11 @@
       "source": "/terms",
       "destination": "/terms-and-conditions",
       "permanent": true
+    },
+    {
+      "source": "/speed-test",
+      "destination": "/typing-speed-test",
+      "permanent": true
     }
   ],
   "headers": [

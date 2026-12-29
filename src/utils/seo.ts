@@ -51,6 +51,8 @@ export function getPathForRoute(
       return '/';
     case 'typing-test':
       return '/typing-test';
+    case 'typing-speed-test':
+      return '/typing-speed-test';
     case 'custom-typing-test':
       return '/custom-typing-test';
     case 'daily-challenge':
@@ -134,6 +136,7 @@ export function parseRouteFromPath(pathname: string): RouteParseResult {
   if (clean === '/' || clean === '/index.html') return { page: 'home' };
   if (clean === '/login') return { page: 'home', openAuthModal: true };
   if (clean === '/typing-test') return { page: 'typing-test' };
+  if (clean === '/typing-speed-test' || clean === '/speed-test') return { page: 'typing-speed-test' };
   if (clean === '/custom-typing-test') return { page: 'custom-typing-test' };
   if (clean === '/daily-challenge') return { page: 'daily-challenge' };
   if (clean === '/passages') return { page: 'passages' };
@@ -214,6 +217,8 @@ export function getBreadcrumbsForRoute(
       return [home];
     case 'typing-test':
       return [home, { label: 'Typing Test', path: '/typing-test' }];
+    case 'typing-speed-test':
+      return [home, { label: 'Typing Speed Test', path: '/typing-speed-test' }];
     case 'custom-typing-test':
       return [home, { label: 'Custom Typing Test', path: '/custom-typing-test' }];
     case 'daily-challenge':
@@ -310,6 +315,11 @@ export function getPageSeoMetadata(
       title = `Free Online Typing Test — Government Exam Practice Worldwide | ${TITLE_BRAND}`;
       description =
         'Free typing tests for government exams in India and 40+ countries worldwide — English, Hindi Mangal (Remington GAIL, InScript, Kruti Dev) and native-language practice. 1–15 min timers, live Net WPM, accuracy and mistake breakdown, no sign-up needed.';
+      break;
+    case 'typing-speed-test':
+      title = `Free Typing Speed Test — WPM Test in 15, 30 & 60 Seconds | ${TITLE_BRAND}`;
+      description =
+        'Free typing speed test with live WPM and accuracy in 15, 30 or 60 seconds, plus a Weak-Key Drill that rebuilds practice around the keys you miss. No sign-up needed.';
       break;
     case 'custom-typing-test':
       title = `Custom Typing Test — Paste Your Own Hindi & English Passage | ${TITLE_BRAND}`;

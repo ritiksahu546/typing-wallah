@@ -1264,7 +1264,7 @@ async function runTypingEngineTests() {
     const distRoot = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(path.join(distRoot, 'index.html'))) {
       const publicRoutes = getAllPublicSeoRoutes();
-      assert.equal(publicRoutes.length, 215, 'Expected 209 public pre-rendered SEO routes');
+      assert.equal(publicRoutes.length, 216, 'Expected 216 public pre-rendered SEO routes');
 
       const seenTitles = new Set<string>();
       const seenDescriptions = new Set<string>();
@@ -1571,7 +1571,7 @@ async function runTypingEngineTests() {
     const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
     const sitemapXml = fs.readFileSync(sitemapPath, 'utf-8');
     const sitemapUrls = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    assert.equal(sitemapUrls.length, 214, 'public/sitemap.xml must contain all 214 canonical public URLs (including /lessons, country pages and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
+    assert.equal(sitemapUrls.length, 215, 'public/sitemap.xml must contain all 215 canonical public URLs (including /typing-speed-test, /lessons, country pages and 3 verified Hindi layout pages, excluding canonicalized /exam/cpct)');
     assert.ok(!sitemapUrls.includes(`${SITE_BASE_URL}/exam/cpct`), 'Canonicalized /exam/cpct must not appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/mp-cpct-typing-test`), 'Primary /mp-cpct-typing-test must appear in sitemap.xml');
     assert.ok(sitemapUrls.includes(`${SITE_BASE_URL}/lessons`), 'Lessons Hub /lessons must appear in sitemap.xml');
@@ -2501,8 +2501,8 @@ async function runTypingEngineTests() {
     assert.equal(sanitizedPassageSelect.passage_category, 'Editorial');
 
     // E. Technical SEO, Routes & Prerendering
-    assert.equal(STATIC_PUBLIC_ROUTES.length, 26, 'STATIC_PUBLIC_ROUTES must have 26 static routes (including /lessons)');
-    assert.equal(getAllPublicSeoRoutes().length, 215, 'getAllPublicSeoRoutes must return 215 public routes (26 static + 1 countries index + 42 country pages + 142 exams + 4 blogs)');
+    assert.equal(STATIC_PUBLIC_ROUTES.length, 27, 'STATIC_PUBLIC_ROUTES must have 27 static routes (including /lessons and /typing-speed-test)');
+    assert.equal(getAllPublicSeoRoutes().length, 216, 'getAllPublicSeoRoutes must return 216 public routes (27 static + 1 countries index + 42 country pages + 142 exams + 4 blogs)');
     assert.ok(VALID_STATIC_PATHS.has('/daily-challenge'), 'VALID_STATIC_PATHS must include /daily-challenge');
     assert.ok(VALID_STATIC_PATHS.has('/passages'), 'VALID_STATIC_PATHS must include /passages');
     assert.ok(VALID_STATIC_PATHS.has('/lessons'), 'VALID_STATIC_PATHS must include /lessons');
@@ -3321,8 +3321,8 @@ async function runTypingEngineTests() {
     const distUrls = Array.from(sitemapDistXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
     const publicUrls = Array.from(sitemapPublicXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
 
-    assert.equal(distUrls.length, 214, 'dist/sitemap.xml must contain exactly 214 canonical URLs');
-    assert.equal(publicUrls.length, 214, 'public/sitemap.xml must contain exactly 214 canonical URLs');
+    assert.equal(distUrls.length, 215, 'dist/sitemap.xml must contain exactly 215 canonical URLs');
+    assert.equal(publicUrls.length, 215, 'public/sitemap.xml must contain exactly 215 canonical URLs');
     assert.ok(distUrls.includes(`${SITE_BASE_URL}/lessons`), 'dist/sitemap.xml must include /lessons');
     assert.deepEqual(distUrls, publicUrls, 'dist/sitemap.xml and public/sitemap.xml must match identically');
 
@@ -3434,7 +3434,7 @@ async function runTypingEngineTests() {
     assert.equal(allSchemaLessons.filter((l) => l.isAccessibleForFree).length, 92, '/lessons Course JSON-LD must mark all 92 lessons free while Pro is coming soon');
     assert.equal(allSchemaLessons.filter((l) => !l.isAccessibleForFree).length, 0, '/lessons Course JSON-LD must not mark lessons Pro while all are free');
 
-    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 214 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
+    console.log(`✓ Test 37 passed: SEO upgrade verified (${publicRoutes.length} prerendered routes, 215 sitemap URLs, MP CPCT Jan 2027 8 FAQs, /lessons 92 unique lessons & Course schema)`);
   }
 
 
@@ -5603,7 +5603,19 @@ async function runTypingEngineTests() {
     assert.ok(hub105.includes('Continue where you left off') && hub105.includes('tw_learning_progress_guest'), 'Lessons hub progress + continue card de');
     console.log('Test 105 passed: Speed Lab clean test, weak-key drill, lesson progress card');
   }
-  console.log('\nAll 105 automated test suites passed successfully!');
+  {
+    // 106. Speed Lab SEO page + Tab focus + contrast
+    const lab106 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
+    assert.ok(!lab106.includes("e.key === 'Tab') { e.preventDefault"), 'Tab focus hijack nahi ho');
+    assert.ok(lab106.includes("if (e.key === 'Tab') return;"), 'Tab se focus aage badhe');
+    assert.ok(lab106.includes('focus-visible:ring-2') && lab106.includes('focus-within:ring-2'), 'Focus ring dikhe');
+    assert.ok(!lab106.includes('text-slate-500') && !lab106.includes('text-slate-600'), 'Speed Lab low-contrast text na ho');
+    const page106 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/TypingSpeedTestPage.tsx'), 'utf-8');
+    assert.ok(page106.includes('<SpeedLab />') && page106.includes('Free Typing Speed Test'), 'Alag Speed Lab SEO page ho');
+    assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/typing-speed-test'), 'typing-speed-test SEO route ho');
+    console.log('Test 106 passed: Speed Lab SEO page, Tab focus, contrast');
+  }
+  console.log('\nAll 106 automated test suites passed successfully!');
 
 
 }

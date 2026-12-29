@@ -27,6 +27,9 @@ const AuthModal = lazy(() =>
 const TypingTestPage = lazy(() =>
   import('./pages/TypingTestPage').then((m) => ({ default: m.TypingTestPage }))
 );
+const TypingSpeedTestPage = lazy(() =>
+  import('./pages/TypingSpeedTestPage').then((m) => ({ default: m.TypingSpeedTestPage }))
+);
 const CustomTypingTestPage = lazy(() =>
   import('./pages/CustomTypingTestPage').then((m) => ({ default: m.CustomTypingTestPage }))
 );
@@ -387,6 +390,10 @@ function AppContent() {
               user={profile}
               onNavigate={handleNavigate}
             />
+          )}
+
+          {activePage === 'typing-speed-test' && (
+            <TypingSpeedTestPage onNavigate={handleNavigate} />
           )}
 
           {activePage === 'custom-typing-test' && (

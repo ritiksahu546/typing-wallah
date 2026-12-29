@@ -466,6 +466,7 @@ export interface CoachPreferences {
 export type ActivePage =
   | 'home'
   | 'typing-test'
+  | 'typing-speed-test'
   | 'custom-typing-test'
   | 'efficiency-test'
   | 'daily-challenge'

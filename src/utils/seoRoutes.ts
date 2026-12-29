@@ -83,6 +83,22 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     ]
   },
   {
+    path: '/typing-speed-test',
+    page: 'typing-speed-test',
+    title: `Free Typing Speed Test — WPM Test in 15, 30 & 60 Seconds | ${TITLE_BRAND}`,
+    description:
+      'Free typing speed test with live WPM and accuracy in 15, 30 or 60 seconds, plus a Weak-Key Drill that rebuilds practice around the keys you miss. No sign-up needed.',
+    h1: 'Free Typing Speed Test — Check Your WPM in 15, 30 or 60 Seconds',
+    summary:
+      'Clean English typing speed test with live words per minute (WPM) and accuracy, 15/30/60-second rounds, a personal best saved on your device, and a Weak-Key Drill that targets the keys you miss most. Free for guests, no sign-up.',
+    changefreq: 'weekly',
+    priority: '0.92',
+    breadcrumbs: [
+      { label: 'Home', path: '/' },
+      { label: 'Typing Speed Test', path: '/typing-speed-test' }
+    ]
+  },
+  {
     path: '/custom-typing-test',
     page: 'custom-typing-test',
     title: `Custom Typing Test — Paste Your Own Hindi & English Passage | ${TITLE_BRAND}`,
@@ -860,6 +876,8 @@ export const VALID_STATIC_PATHS = new Set<string>([
   '/',
   '/index.html',
   '/typing-test',
+  '/typing-speed-test',
+  '/speed-test',
   '/custom-typing-test',
   '/daily-challenge',
   '/passages',

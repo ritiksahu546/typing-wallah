@@ -171,6 +171,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  id="footer-nav-typing-speed-test"
+                  {...makeLinkProps('typing-speed-test')}
+                  className="text-slate-100 hover:text-amber-300 focus-visible:text-amber-300 transition-colors text-left"
+                >
+                  Typing Speed Test (Speed Lab)
+                </a>
+              </li>
+              <li>
+                <a
                   id="footer-nav-wpm-calculator"
                   {...makeLinkProps('wpm-calculator')}
                   className="text-slate-100 hover:text-amber-300 focus-visible:text-amber-300 transition-colors text-left"
