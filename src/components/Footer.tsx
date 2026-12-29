@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       e.preventDefault();
       onNavigate('home');
       setTimeout(() => {
-        document.getElementById('hindi-tools-section')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('more-ways-section')?.scrollIntoView({ behavior: 'smooth' });
       }, 150);
     }
   };
@@ -112,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     {link.label}
                   </a>
                   {column.heading === 'Explore' && link.id === 'footer-nav-touch-typing' && (
-                    <a id="footer-nav-tools" href="/#hindi-tools-section" onClick={scrollToTools} className={linkClass}>
+                    <a id="footer-nav-tools" href="/#more-ways-section" onClick={scrollToTools} className={linkClass}>
                       Typing tools
                     </a>
                   )}

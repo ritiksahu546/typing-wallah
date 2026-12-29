@@ -1,4 +1,5 @@
-import {StrictMode} from 'react';
+import {StrictMode, Component} from 'react';
+import type {ReactNode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
@@ -43,10 +44,38 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   });
 }
 
+class RootErrorBoundary extends Component<{children: ReactNode}, {failed: boolean}> {
+  state = {failed: false};
+  declare props: {children: ReactNode};
+  static getDerivedStateFromError() { return {failed: true}; }
+  componentDidCatch(error: unknown) {
+    // Stale lazy chunk after a deploy: reload once to fetch the new build.
+    const msg = String((error as Error)?.message || error || '');
+    if (/chunk|dynamically imported|Loading/i.test(msg) && !sessionStorage.getItem('tw_chunk_reload')) {
+      sessionStorage.setItem('tw_chunk_reload', '1');
+      window.location.reload();
+    }
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <main style={{maxWidth: 560, margin: '80px auto', padding: 24, textAlign: 'center', fontFamily: 'system-ui, sans-serif'}}>
+          <h1>Page load nahi hua</h1>
+          <p>Something went wrong while loading this page. Reload karke dobara try karo.</p>
+          <button type="button" onClick={() => window.location.reload()} style={{padding: '10px 22px', borderRadius: 12, background: '#3155cb', color: '#fff', border: 0, cursor: 'pointer'}}>Reload page</button>
+        </main>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
+    <RootErrorBoundary>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </RootErrorBoundary>
   </StrictMode>,
 );

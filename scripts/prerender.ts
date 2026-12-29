@@ -23,7 +23,7 @@ import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../
 import { EXAM_DETAILED_GUIDES, ExamGuideSection, LEADERBOARD_SCORING_GUIDE } from '../src/data/examSeoGuides';
 import { BLOG_POSTS } from '../src/data/blogs';
 import { PASSAGES_DATA } from '../src/data/passages';
-import { ALL_COUNTRIES, countryBySlug, countryPath, examsForCountryAll } from '../src/data/globalCountries';
+import { ALL_COUNTRIES, countryBySlug, countryNameForExam, countryPath, examsForCountryAll } from '../src/data/globalCountries';
 import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../src/config/plans';
 import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../src/data/touchTypingCourseCurriculum';
 import {
@@ -110,7 +110,7 @@ function renderBenchmarkTableHtml(
 
   const bodyRows = rows
     .map((row) => {
-      const link = `<a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${row.examId}`))}">${escapeHtml(row.examName)}</a>`;
+      const link = `<a href="${escapeHtml(toCanonicalUrl(baseUrl, examHref(row.examId)))}">${escapeHtml(row.examName)}</a>`;
       if (mode === 'both') {
         return `<tr><td>${link}</td><td>${escapeHtml(row.durationLabel)}</td><td>${escapeHtml(row.englishTarget)}</td><td>${escapeHtml(row.hindiTarget)}</td><td>${escapeHtml(row.errorRule)}</td></tr>`;
       }
@@ -157,7 +157,7 @@ function buildJsonLd(route: PublicSeoRoute, baseUrl: string): string {
       : {})
   });
 
-  return JSON.stringify(payload);
+  return JSON.stringify(payload).replace(/</g, '\\u003c');
 }
 
 interface RelatedLinkItem {
@@ -259,6 +259,10 @@ function buildRelatedLinksHtml(route: PublicSeoRoute, baseUrl: string): string {
   return `<section aria-label="Related Typing Resources" style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0"><h2>Related Typing Tests &amp; Preparation Resources</h2><ul>${listHtml}</ul></section>`;
 }
 
+function examHref(examId: string): string {
+  return examId === 'cpct' ? '/mp-cpct-typing-test' : `/exam/${examId}`;
+}
+
 function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
   const examsList = Object.values(EXAMS_DATA);
 
@@ -266,7 +270,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     const examLinks = examsList
       .map(
         (ex) =>
-          `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${ex.id}`))}">${escapeHtml(ex.name)} Typing Test</a> — ${escapeHtml(ex.fullName)} (${ex.durationMinutes} min)</li>`
+          `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, examHref(ex.id)))}">${escapeHtml(ex.name)} Typing Test</a> — ${escapeHtml(ex.fullName)} (${ex.durationMinutes} min)</li>`
       )
       .join('');
     const guideLinks = BLOG_POSTS.map(
@@ -287,6 +291,30 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <ul>${guideLinks}</ul>
       </section>
       ${renderFaqSectionHtml('Frequently Asked Questions', HOME_FAQS)}`;
+  }
+
+  if (route.page === 'typing-speed-test') {
+    return `
+      <section>
+        <h2>What Is a Good Typing Speed?</h2>
+        <p>An average adult types about 40 words per minute (WPM). Around 60 WPM is good for office work, 70 WPM and above is fast, and most government clerical typing tests ask for 30 to 40 WPM with high accuracy. This free typing speed test measures your clean English WPM and accuracy in 15, 30 or 60 seconds, with no sign-up.</p>
+        <ul>
+          <li><strong>Below 30 WPM:</strong> beginner — daily short practice and touch-typing lessons help most.</li>
+          <li><strong>30-40 WPM:</strong> enough for many clerical and data-entry typing tests.</li>
+          <li><strong>40-60 WPM:</strong> average to good office typing speed.</li>
+          <li><strong>60+ WPM:</strong> fast — suitable for secretarial and transcription roles.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How WPM and Accuracy Are Calculated</h2>
+        <p>Gross WPM is (characters typed including spaces divided by 5) divided by minutes. Net WPM counts only correctly typed words, so accuracy matters as much as speed. The weak-key drill tracks the keys you miss most and builds practice words around them.</p>
+      </section>
+      ${renderFaqSectionHtml('Typing Speed Test Frequently Asked Questions', [
+        { question: 'How can I test my typing speed for free?', answer: 'Choose 15, 30 or 60 seconds on this page and start typing. Your WPM and accuracy appear instantly, free and without an account.' },
+        { question: 'What is a good typing speed for a government job?', answer: 'Most government clerical typing tests require 30 to 40 WPM. TypingWallah has exam-specific simulators for 142 exams across 42 countries with their exact benchmarks.' },
+        { question: 'Is a 15-second typing test accurate?', answer: 'A 15-second test is a quick snapshot and usually reads higher than a 1-minute test. For a reliable score, use 60 seconds.' },
+        { question: 'How do I improve my typing accuracy?', answer: 'Slow down until you can type with 95% or higher accuracy, then build speed. The weak-key drill on this page targets your most-missed keys.' }
+      ])}`;
   }
 
   if (route.page === 'typing-test') {
@@ -733,13 +761,21 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     const exam = EXAMS_DATA[route.examId];
     const highlights = exam.patternSummary.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
     const instructionsList = exam.instructions.map((ins) => `<li>${escapeHtml(ins)}</li>`).join('');
-    const faqHtml = renderFaqSectionHtml(`${exam.name} Frequently Asked Questions`, mergeExamFaqs(exam));
+    const directQuestions = new Set(buildExamDirectAnswers(exam).map((d) => d.question));
+    const extraFaqs = mergeExamFaqs(exam).filter((f) => !directQuestions.has(f.question));
+    const faqHtml = extraFaqs.length
+      ? renderFaqSectionHtml(`${exam.name} Frequently Asked Questions`, extraFaqs)
+      : '';
     const relatedExams = examsList
       .filter((e) => e.id !== exam.id)
+      .sort((a, b) => {
+        const same = (e: typeof exam) => (countryNameForExam(e) === countryNameForExam(exam) ? 0 : 1);
+        return same(a) - same(b);
+      })
       .slice(0, 6)
       .map(
         (e) =>
-          `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${e.id}`))}">${escapeHtml(e.name)} Typing Test</a></li>`
+          `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, examHref(e.id)))}">${escapeHtml(e.name)} Typing Test</a></li>`
       )
       .join('');
     const detailedGuideHtml = renderGuideSectionsHtml(EXAM_DETAILED_GUIDES[exam.id]?.sections);
@@ -852,7 +888,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     const examCards = examsList
       .map(
         (ex) =>
-          `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${ex.id}`))}"><strong>${escapeHtml(ex.name)}</strong> (${escapeHtml(ex.fullName)})</a>: ${escapeHtml(ex.overview)}</li>`
+          `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, examHref(ex.id)))}"><strong>${escapeHtml(ex.name)}</strong> (${escapeHtml(ex.fullName)})</a>: ${escapeHtml(ex.overview)}</li>`
       )
       .join('');
     return `<section><h2>All ${examsList.length} Government Typing Exam Simulators</h2><ul>${examCards}</ul></section>`;
@@ -861,7 +897,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
   if (route.page === 'countries') {
     const countryCards = ALL_COUNTRIES.map((country) => {
       const exams = examsForCountryAll(country, examsList);
-      return `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(country)))}"><strong>${escapeHtml(country.flag)} ${escapeHtml(country.name)} Typing Tests</strong></a> — ${exams.length} government typing exam profiles, free practice without login.</li>`;
+      return `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(country)))}"><strong>${escapeHtml(country.flag)} ${escapeHtml(country.name)} Typing Tests</strong></a> — ${exams.length} government typing exam profile${exams.length === 1 ? '' : 's'}, free practice without login.</li>`;
     }).join('');
     return `<section><h2>Typing Tests by Country (India + ${ALL_COUNTRIES.length - 1} Countries)</h2><ul>${countryCards}</ul></section>`;
   }
@@ -873,7 +909,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       const examCards = exams
         .map(
           (ex) =>
-            `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/exam/${ex.id}`))}"><strong>${escapeHtml(ex.name)}</strong> (${escapeHtml(ex.fullName)})</a> — ${ex.durationMinutes} min, ${escapeHtml(getExamNativeLabels(ex).primaryLanguage)}, ${escapeHtml(getExamBenchmarkLabel(ex))}: ${escapeHtml(ex.overview)}</li>`
+            `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, examHref(ex.id)))}"><strong>${escapeHtml(ex.name)}</strong> (${escapeHtml(ex.fullName)})</a> — ${ex.durationMinutes} min, ${escapeHtml(getExamNativeLabels(ex).primaryLanguage)}, ${escapeHtml(getExamBenchmarkLabel(ex))}: ${escapeHtml(ex.overview)}</li>`
         )
         .join('');
       const otherLinks = ALL_COUNTRIES.filter((c) => c.name !== country.name)
@@ -1414,7 +1450,16 @@ function build404Html(templateHtml: string, baseUrl: string): string {
 }
 
 function generateSitemapXml(routes: PublicSeoRoute[], baseUrl: string): string {
-  const lastmod = new Date().toISOString().split('T')[0];
+  const buildDate = new Date().toISOString().split('T')[0];
+  const lastmodFor = (route: PublicSeoRoute): string => {
+    if (route.examId && EXAMS_DATA[route.examId]?.lastVerified) return EXAMS_DATA[route.examId].lastVerified;
+    if (route.blogSlug) {
+      const post = BLOG_POSTS.find((p) => p.slug === route.blogSlug);
+      const parsed = post ? new Date(post.date) : null;
+      if (parsed && !Number.isNaN(parsed.getTime())) return parsed.toISOString().split('T')[0];
+    }
+    return buildDate;
+  };
   const urls = routes
     .filter((route) => !route.excludeFromSitemap)
     .map((route) => {
@@ -1422,7 +1467,7 @@ function generateSitemapXml(routes: PublicSeoRoute[], baseUrl: string): string {
       return [
         '  <url>',
         `    <loc>${escapeXml(loc)}</loc>`,
-        `    <lastmod>${lastmod}</lastmod>`,
+        `    <lastmod>${lastmodFor(route)}</lastmod>`,
         `    <changefreq>${route.changefreq}</changefreq>`,
         `    <priority>${route.priority}</priority>`,
         '  </url>'
@@ -1444,6 +1489,7 @@ const AI_CRAWLERS = [
   'GPTBot',
   'ClaudeBot',
   'Claude-SearchBot',
+  'Claude-User',
   'PerplexityBot',
   'Perplexity-User',
   'Google-Extended',
@@ -1476,11 +1522,11 @@ function generateLlmsTxt(baseUrl: string): string {
   const exams = Object.values(EXAMS_DATA);
   const countryLines = ALL_COUNTRIES.map((country) => {
     const count = examsForCountryAll(country, exams).length;
-    return `- [${country.name} typing tests](${baseUrl}${countryPath(country)}): ${count} government typing exam profiles`;
+    return `- [${country.name} typing tests](${baseUrl}${countryPath(country)}): ${count} government typing exam profile${count === 1 ? '' : 's'}`;
   });
   const examLines = exams.map(
     (exam) =>
-      `- [${exam.name} typing test](${baseUrl}/exam/${exam.id}): ${getExamBenchmarkLabel(exam)}, ${exam.durationMinutes} minutes, ${getExamNativeLabels(exam).primaryLanguage}. Official source: ${exam.officialSource} (last verified ${exam.lastVerified})`
+      `- [${exam.name} typing test](${baseUrl}${examHref(exam.id)}): ${getExamBenchmarkLabel(exam)}, ${exam.durationMinutes} minutes, ${getExamNativeLabels(exam).primaryLanguage}. Official source: ${exam.officialSource} (last verified ${exam.lastVerified})`
   );
   return [
     '# TypingWallah',

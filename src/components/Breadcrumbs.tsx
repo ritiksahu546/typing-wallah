@@ -20,7 +20,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, onNavigate, cla
   if (!items.length) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-1 text-xs text-slate-500 ${className}`}>
+    <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-1 text-xs text-slate-600 dark:text-slate-400 ${className}`}>
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
@@ -30,7 +30,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, onNavigate, cla
             <li key={`${item.label}-${idx}`} className="inline-flex items-center gap-1">
               {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />}
               {isLast || !item.page ? (
-                <span className="font-semibold text-slate-700" aria-current="page">
+                <span className="font-semibold text-slate-800 dark:text-slate-200" aria-current="page">
                   {item.label}
                 </span>
               ) : (

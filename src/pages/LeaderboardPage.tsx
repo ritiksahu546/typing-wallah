@@ -179,7 +179,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
       <PageHead title="Typing leaderboard" desc="Compare verified results by challenge, country and language. Personal scores are shown separately." onNavigate={onNavigate} />
       <div className="tw-section-band space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-400/20 text-amber-800 dark:text-amber-200 border border-amber-300/30 text-xs font-bold uppercase tracking-wider">
             <Trophy className="w-3.5 h-3.5 text-amber-300" />
             <span>Leaderboard</span>
           </div>
@@ -188,7 +188,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             type="button"
             onClick={fetchOnlineScores}
             disabled={isLoadingFirestore}
-            className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-800 dark:text-emerald-300 border border-emerald-400/30 text-xs font-bold transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoadingFirestore ? 'animate-spin' : ''}`} />
             <span>{isLoadingFirestore ? 'Syncing...' : 'Refresh Scores'}</span>

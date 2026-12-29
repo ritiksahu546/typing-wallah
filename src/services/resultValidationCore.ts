@@ -17,6 +17,7 @@ export interface ResultVerificationOutcome {
   leaderboardEligible: boolean;
   serverRecomputed?: boolean;
   reason?: string;
+  recomputedMetrics?: { netWpm: number; grossWpm: number; accuracy: number };
 }
 
 export interface RateLimitOutcome {

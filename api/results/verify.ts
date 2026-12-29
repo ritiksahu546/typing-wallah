@@ -100,9 +100,6 @@ function isAllowedOrigin(origin: string): boolean {
     if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.vercel.app')) {
       return true;
     }
-    if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.run.app')) {
-      return true;
-    }
   } catch {
     return false;
   }
@@ -327,9 +324,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           'Server verified; leaderboard publishing activates after SUPABASE_SERVICE_ROLE_KEY is set in Vercel.';
       } else {
         try {
-          const challengeDate = /^\d{4}-\d{2}-\d{2}$/.test(String(context?.challengeDate || ''))
-            ? String(context?.challengeDate)
-            : null;
+          // Daily date is server-derived (IST today, yesterday grace for
+          // midnight submissions) — a client cannot forge past/future
+          // daily entries.
+          const istNow = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+          const istToday = istNow.toISOString().slice(0, 10);
+          const istYesterday = new Date(istNow.getTime() - 86400000).toISOString().slice(0, 10);
+          const claimedDate = String(context?.challengeDate || '');
+          const challengeDate =
+            claimedDate === istToday || claimedDate === istYesterday ? claimedDate : null;
+          const pub = verification.recomputedMetrics || result.metrics;
           const entryKey = challengeDate
             ? `${verifiedUid}_daily_${challengeDate}_${result.language}`
             : `${verifiedUid}_${result.examId}_${result.language}`;
@@ -337,10 +341,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
             entry_key: entryKey,
             user_id: verifiedUid,
             username: verifiedName,
-            net_wpm: result.metrics.netWpm,
-            gross_wpm: result.metrics.grossWpm,
-            accuracy: result.metrics.accuracy,
-            exam_name: result.examName,
+            net_wpm: pub.netWpm,
+            gross_wpm: pub.grossWpm,
+            accuracy: pub.accuracy,
+            exam_name: String(result.examName || '').slice(0, 80),
             exam_id: result.examId,
             language: result.language,
             challenge_date: challengeDate,

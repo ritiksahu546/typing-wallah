@@ -179,3 +179,7 @@ html:not(.dark) main .tw-typing-box .text-slate-100{color:#14233b}
 /* HTML file compare (29 Dec): prototype shell 1216px, heading weight 800, mono passage */
 main .max-w-7xl{max-width:1216px}
 .font-black{font-weight:800}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

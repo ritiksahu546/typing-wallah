@@ -45,6 +45,7 @@ export function verifyAndScoreResultServerSide(
 
   let leaderboardEligible = baseCheck.leaderboardEligible;
   let serverRecomputed = false;
+  let recomputedMetrics: { netWpm: number; grossWpm: number; accuracy: number } | undefined;
   let reason = baseCheck.reason;
 
   // Reject automated paste or inhuman keystroke burst telemetry for leaderboard eligibility
@@ -87,11 +88,12 @@ export function verifyAndScoreResultServerSide(
           { evaluationBasis: 'total_duration' }
         );
         serverRecomputed = true;
+        recomputedMetrics = { netWpm: recomputed.netWpm, grossWpm: recomputed.grossWpm, accuracy: recomputed.accuracy };
 
         if (
-          Math.abs(recomputed.grossWpm - result.metrics.grossWpm) > 8 ||
-          Math.abs(recomputed.netWpm - result.metrics.netWpm) > 8 ||
-          Math.abs(recomputed.accuracy - result.metrics.accuracy) > 5
+          Math.abs(recomputed.grossWpm - result.metrics.grossWpm) > 2 ||
+          Math.abs(recomputed.netWpm - result.metrics.netWpm) > 2 ||
+          Math.abs(recomputed.accuracy - result.metrics.accuracy) > 2
         ) {
           return {
             valid: false,
@@ -126,6 +128,7 @@ export function verifyAndScoreResultServerSide(
     valid: true,
     leaderboardEligible,
     serverRecomputed,
+    recomputedMetrics,
     reason: leaderboardEligible ? undefined : reason
   };
 }

@@ -5868,7 +5868,28 @@ async function runTypingEngineTests() {
     }
     console.log('Test 118 passed: navbar + bottom nav prototype same');
   }
-  console.log('\nAll 118 automated test suites passed successfully!');
+  {
+    // 119. Full audit fix: security headers, leaderboard server metrics/date, SEO, UI
+    const vercel119 = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
+    for (const h119 of ['X-Content-Type-Options','frame-ancestors','Referrer-Policy','Permissions-Policy']) {
+      assert.ok(vercel119.includes(h119), `Security header ${h119}`);
+    }
+    const verify119 = fs.readFileSync(path.resolve(process.cwd(), 'api/results/verify.ts'), 'utf-8');
+    assert.ok(verify119.includes('recomputedMetrics') && verify119.includes('istToday'), 'Leaderboard recomputed metrics + server IST date');
+    assert.ok(!verify119.includes('.run.app'), 'CORS run.app wildcard gaya');
+    const pre119 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    assert.ok(pre119.includes("route.page === 'typing-speed-test'") && pre119.includes('What Is a Good Typing Speed?'), 'Speed test AEO rich content');
+    assert.ok(pre119.includes('examHref') && pre119.includes('countryNameForExam'), 'CPCT canonical link + related same country');
+    assert.ok(pre119.includes('lastmodFor') && pre119.includes('Claude-User'), 'Sitemap real lastmod + Claude-User robots');
+    const main119 = fs.readFileSync(path.resolve(process.cwd(), 'src/main.tsx'), 'utf-8');
+    assert.ok(main119.includes('RootErrorBoundary'), 'ErrorBoundary live');
+    const nav119 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    assert.ok(!nav119.includes('hindi-tools-section'), 'Dead anchor gaya');
+    const contact119 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/StaticPages.tsx'), 'utf-8');
+    assert.ok(contact119.includes('mailto:typingwallahh@gmail.com') && !contact119.includes('Message Received'), 'Contact form honest mailto, fake success nahi');
+    console.log('Test 119 passed: full audit security/SEO/UI fix');
+  }
+  console.log('\nAll 119 automated test suites passed successfully!');
 
 
 }

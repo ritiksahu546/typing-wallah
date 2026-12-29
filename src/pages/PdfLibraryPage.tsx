@@ -4,6 +4,8 @@ import { ActivePage, ExamId } from '../types';
 import { PageHead } from '../components/PageHead';
 import { PASSAGES_DATA } from '../data/passages';
 
+const escapeHtml = (v: string) => v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
 interface PdfLibraryPageProps {
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
@@ -92,7 +94,7 @@ export const PdfLibraryPage: React.FC<PdfLibraryPageProps> = ({ onNavigate }) =>
     const w = window.open('', '_blank');
     if (!w) return;
     const body = cpctHindi
-      .map((p, i) => `<h2>गद्यांश ${i + 1}: ${p.title} (${p.wordCount} शब्द)</h2><p>${p.content}</p>`)
+      .map((p, i) => `<h2>गद्यांश ${i + 1}: ${escapeHtml(p.title)} (${p.wordCount} शब्द)</h2><p>${escapeHtml(p.content)}</p>`)
       .join('');
     w.document.write(
       `<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>CPCT Hindi Typing Practice Passages - TypingWallah</title>` +

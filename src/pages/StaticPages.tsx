@@ -81,6 +81,9 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`TypingWallah contact: ${formData.name}`);
+    const body = encodeURIComponent(`${formData.message}\n\nFrom: ${formData.name} <${formData.email}>`);
+    window.location.href = `mailto:typingwallahh@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -102,16 +105,18 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
         {submitted ? (
           <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 space-y-2 text-center">
             <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400 mx-auto" />
-            <h4 className="font-bold text-base">Message Received</h4>
+            <h4 className="font-bold text-base">Your email app should open now</h4>
             <p className="text-xs text-emerald-700 dark:text-emerald-300">
-              Thank you for reaching out. We will review your inquiry shortly.
+              Press Send in your email app to deliver your message. If nothing opened, write to typingwallahh@gmail.com directly.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Your Name</label>
+              <label htmlFor="contact-name" className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Your Name</label>
               <input
+                id="contact-name"
+                autoComplete="name"
                 required
                 type="text"
                 value={formData.name}
@@ -121,8 +126,10 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+              <label htmlFor="contact-email" className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
               <input
+                id="contact-email"
+                autoComplete="email"
                 required
                 type="email"
                 value={formData.email}
@@ -132,8 +139,9 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Message / Question</label>
+              <label htmlFor="contact-message" className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Message / Question</label>
               <textarea
+                id="contact-message"
                 required
                 rows={4}
                 value={formData.message}
