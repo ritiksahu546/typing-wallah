@@ -143,7 +143,7 @@ export const SpeedLab: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div onClick={() => inputRef.current?.focus()} className="cursor-text rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-7 focus-within:ring-2 focus-within:ring-amber-400">
+        <div onClick={() => inputRef.current?.focus()} className="tw-typing-box cursor-text rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-7 focus-within:ring-2 focus-within:ring-amber-400">
           <p className="text-xl sm:text-2xl leading-relaxed font-medium text-slate-400 select-none" aria-hidden="true">
             {visible.map((w, vi) => {
               const wi = Math.max(0, wordIdx - 2) + vi;

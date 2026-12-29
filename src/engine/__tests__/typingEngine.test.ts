@@ -1834,7 +1834,7 @@ async function runTypingEngineTests() {
 
     // 2. index.html contains favicon links, apple-touch-icon, theme-color, og:image, and twitter:image
     const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
-    assert.ok(indexHtml.includes('<meta name="theme-color" content="#0b1f3a" />'), 'index.html must include theme-color meta tag');
+    assert.ok(indexHtml.includes('<meta name="theme-color" content="#ffffff" />'), 'index.html must include theme-color meta tag (light white navbar)');
     assert.ok(indexHtml.includes('rel="icon" href="/favicon.ico"'), 'index.html must link /favicon.ico');
     assert.ok(indexHtml.includes('rel="apple-touch-icon"'), 'index.html must link apple-touch-icon');
     assert.ok(indexHtml.includes(`property="og:image" content="${SITE_BASE_URL}/og-image.png"`), 'index.html must set og:image');
@@ -5807,7 +5807,22 @@ async function runTypingEngineTests() {
     assert.ok(css114.includes('.tw-page-head h1'), 'Prototype page-head CSS');
     console.log('Test 114 passed: har page prototype page-head same-to-same');
   }
-  console.log('\nAll 114 automated test suites passed successfully!');
+  {
+    // 115. Light mode default: white navbar, bg #f7f8fc, white typing box
+    const theme115 = fs.readFileSync(path.resolve(process.cwd(), 'src/context/ThemeContext.tsx'), 'utf-8');
+    assert.ok(theme115.includes("tw_theme_v2"), 'Nayi theme key — purana saved dark reset');
+    assert.ok(theme115.includes("return 'light'"), 'Default light, system dark ignore');
+    assert.ok(!theme115.includes('prefers-color-scheme'), 'System dark se default dark nahi');
+    const html115 = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+    assert.ok(html115.includes('tw_theme_v2') && html115.includes('class="light"'), 'Paint se pehle light');
+    const css115 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css115.includes('html:not(.dark) .tw-nav{background:#fff}'), 'White navbar light me');
+    assert.ok(css115.includes('html:not(.dark) body,html:not(.dark) #root{background:#f7f8fc'), 'Page bg #f7f8fc sab page');
+    assert.ok(css115.includes('html:not(.dark) main .tw-typing-box{background:#fff'), 'White typing box');
+    assert.ok(css115.includes('html:not(.dark) main textarea'), 'Typing textarea white sab page');
+    console.log('Test 115 passed: light mode default, white navbar/bg/typing box');
+  }
+  console.log('\nAll 115 automated test suites passed successfully!');
 
 
 }

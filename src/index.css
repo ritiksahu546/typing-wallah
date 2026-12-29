@@ -73,7 +73,7 @@
 .tw-hero-title{letter-spacing:-.02em;word-spacing:.06em}
 .tw-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .tw-stat dt{color:#b9c7e2;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.tw-nav{background:rgba(255,255,255,.97);border-bottom:1px solid #dfe5ee;box-shadow:0 4px 18px rgba(21,35,66,.05)}
+.tw-nav{background:#fff;border-bottom:1px solid #dfe5ee;box-shadow:0 4px 18px rgba(21,35,66,.05)}
 .dark .tw-nav{background:rgba(23,34,51,.97);border-bottom-color:#334157}
 .tw-logo{background:#3155cb;box-shadow:0 6px 15px rgba(49,85,203,.25)}
 .tw-footer{background:#fff}
@@ -159,3 +159,17 @@ html:not(.dark) main [class*="bg-[#142546]"] .text-slate-300,html:not(.dark) mai
 .dark .tw-pill{background:#202d40;color:#a9b9d0}
 .dark .tw-pill.green{background:#173e39;color:#67d9b9}
 .dark .tw-pill.blue{background:#253658;color:#9aafff}
+
+/* Light mode pakka (Ritik, Chrome me dark dikh raha tha): default light,
+   white navbar, page bg #f7f8fc, white typing box — sab page. */
+html:not(.dark){color-scheme:light;background:#f7f8fc}
+html:not(.dark) body,html:not(.dark) #root{background:#f7f8fc;color:#14233b}
+html:not(.dark) .tw-nav{background:#fff}
+html:not(.dark) .tw-footer{background:#fff}
+html:not(.dark) main textarea,html:not(.dark) main input:not([type="checkbox"]):not([type="radio"]),
+html:not(.dark) main select{background-color:#fff;color:#14233b;border-color:#dfe5ee}
+html:not(.dark) main .tw-typing-box{background:#fff;border-color:#dfe5ee;color:#14233b}
+html:not(.dark) main .tw-typing-box .text-slate-400{color:#53637a}
+html:not(.dark) main .tw-typing-box .text-slate-300{color:#53637a}
+html:not(.dark) main .tw-typing-box .text-white{color:#0b866c}
+html:not(.dark) main .tw-typing-box .text-slate-100{color:#14233b}

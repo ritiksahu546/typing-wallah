@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Paint se pehle theme: default light (prototype), sirf user ne khud
+      // dark chuna ho (tw_theme_v2) tabhi dark. Purani tw_theme ignore.
+      try {
+        if (localStorage.getItem('tw_theme_v2') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        }
+      } catch (e) {}
+    </script>
+    <style>html{background:#f7f8fc}html.dark{background:#0b1220}</style>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

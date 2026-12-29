@@ -8,21 +8,23 @@ interface ThemeContextType {
   setTheme: (t: Theme) => void;
 }
 
+// Prototype (TypingWallah-Global-Frontend.html) light-first hai. Purani
+// 'tw_theme' key me sabke paas default 'dark' save ho gaya tha, isliye Chrome
+// me light design ki jagah dark dikh raha tha. Nayi key = ek baar light par
+// reset; uske baad user ka toggle hi chalega.
+const THEME_KEY = 'tw_theme_v2';
+
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {}
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
-    const saved = localStorage.getItem('tw_theme');
+    const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
-    // Check system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'dark'; // Default to sleek modern dark theme as preferred by user
+    return 'light'; // Default light — prototype design light hai
   });
 
   useEffect(() => {
@@ -30,11 +32,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
+      root.style.colorScheme = 'dark';
     } else {
       root.classList.add('light');
       root.classList.remove('dark');
+      root.style.colorScheme = 'light';
     }
-    localStorage.setItem('tw_theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
   const toggleTheme = () => {
