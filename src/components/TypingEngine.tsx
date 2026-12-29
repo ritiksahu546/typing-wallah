@@ -180,6 +180,8 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
       language: passage.language,
       keyboardLayout,
       durationSeconds: safeDurationSeconds,
+      elapsedSeconds: finalElapsed,
+      mode: mode === 'exam' ? 'exam' : 'practice',
       passageTitle: passage.title,
       passageId: passage.id,
       metrics: finalMetrics

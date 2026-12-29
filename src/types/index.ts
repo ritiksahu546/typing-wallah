@@ -320,6 +320,8 @@ export interface TestResultRecord {
   language: Language;
   keyboardLayout?: HindiKeyboardLayout | 'standard';
   durationSeconds: number;
+  elapsedSeconds?: number;
+  mode?: 'exam' | 'practice';
   passageTitle: string;
   passageId: string;
   metrics: TypingMetrics;

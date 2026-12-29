@@ -318,7 +318,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                 {examName} Evaluation
               </span>
               <span className="text-xs text-white/80 capitalize">
-                {displayLanguage} • Duration: {formattedDuration}
+                {displayLanguage} • Time taken: {result.elapsedSeconds != null ? `${result.elapsedSeconds} sec` : formattedDuration} • Test duration: {formattedDuration}
               </span>
               {metrics.scoringFormulaName && (
                 <span className="bg-black/20 text-white/90 text-[10px] px-2 py-0.5 rounded-md font-mono">
@@ -426,10 +426,10 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tabular-nums">
             {metrics.netWpm}
           </div>
-          <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">
+          <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
             Net Speed (WPM)
           </div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">Official Formula Applied</div>
+          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">{result.mode === 'exam' ? 'Official Formula Applied' : 'Practice Formula'}</div>
         </div>
 
         {/* Gross WPM */}
@@ -440,10 +440,10 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <div className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-slate-100 tabular-nums">
             {metrics.grossWpm}
           </div>
-          <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">
+          <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
             Gross Speed (WPM)
           </div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">Raw Keystrokes / 5</div>
+          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">Raw Keystrokes / 5</div>
         </div>
 
         {/* Accuracy */}
@@ -456,10 +456,10 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           }`}>
             {metrics.accuracy}%
           </div>
-          <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">
+          <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
             Accuracy
           </div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">{examId === 'cpct' ? 'Reference only - CPCT qualifies on NWPM' : 'Practice target: 90%+'}</div>
+          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">{examId === 'cpct' ? 'Reference only - CPCT qualifies on NWPM' : 'Practice target: 90%+'}</div>
         </div>
 
         {/* Key Depressions & KDPH */}
@@ -470,10 +470,10 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tabular-nums">
             {metrics.kdph ? metrics.kdph : metrics.keyDepressions}
           </div>
-          <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">
+          <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
             {metrics.kdph ? 'KDPH (Depressions/Hr)' : 'Key Depressions'}
           </div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
+          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">
             {metrics.kdph ? `${metrics.keyDepressions} total strokes` : 'Standard key depressions'}
           </div>
         </div>
@@ -488,7 +488,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               <span className="font-bold text-slate-900 dark:text-white block">
                 Comparison with Your Previous Attempt ({previousAttempt.passageTitle})
               </span>
-              <span className="text-slate-500 dark:text-slate-400">
+              <span className="text-slate-700 dark:text-slate-300">
                 Previous Score: {previousAttempt.metrics.netWpm} Net WPM at {previousAttempt.metrics.accuracy}% accuracy
               </span>
             </div>
@@ -538,30 +538,30 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-sm">
           <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 text-xs block">Correct Chars</span>
+            <span className="text-slate-700 dark:text-slate-300 text-xs block">Correct Chars</span>
             <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{metrics.correctChars}</span>
           </div>
 
           <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 text-xs block">Incorrect Chars</span>
+            <span className="text-slate-700 dark:text-slate-300 text-xs block">Incorrect Chars</span>
             <span className="text-lg font-bold text-rose-600 dark:text-rose-400 tabular-nums">{metrics.incorrectChars}</span>
           </div>
 
           <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 text-xs block">Error Count</span>
+            <span className="text-slate-700 dark:text-slate-300 text-xs block">Error Count</span>
             <span className="text-lg font-bold text-rose-600 dark:text-rose-400 tabular-nums">
               {metrics.incorrectChars ?? metrics.errors}
             </span>
           </div>
 
           <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 text-xs block">Backspaces</span>
+            <span className="text-slate-700 dark:text-slate-300 text-xs block">Backspaces</span>
             <span className="text-lg font-bold text-slate-800 dark:text-slate-100 tabular-nums">{metrics.backspaceCount}</span>
           </div>
 
           <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 text-xs block">Test Duration</span>
-            <span className="text-lg font-bold text-slate-800 dark:text-slate-100 tabular-nums">{formattedDuration}</span>
+            <span className="text-slate-700 dark:text-slate-300 text-xs block">Test Duration</span>
+            <span className="text-lg font-bold text-slate-800 dark:text-slate-100 tabular-nums">{result.elapsedSeconds != null ? `${result.elapsedSeconds} sec / ${formattedDuration}` : formattedDuration}</span>
           </div>
         </div>
 
@@ -594,21 +594,21 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 tabular-nums">
             <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">{isCpctResult ? 'Correct Words' : 'Full Mistakes'}</span>
+              <span className="text-[10px] text-slate-700 dark:text-slate-300 block">{isCpctResult ? 'Correct Words' : 'Full Mistakes'}</span>
               <strong className="text-sm font-bold text-rose-600 dark:text-rose-400">
                 {isCpctResult ? (metrics.correctWords ?? 0) : (metrics.fullMistakes ?? 0)}
               </strong>
             </div>
 
             <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">{isCpctResult ? 'Incorrect Words' : 'Half Mistakes'}</span>
+              <span className="text-[10px] text-slate-700 dark:text-slate-300 block">{isCpctResult ? 'Incorrect Words' : 'Half Mistakes'}</span>
               <strong className="text-sm font-bold text-amber-600 dark:text-amber-400">
                 {isCpctResult ? (metrics.incorrectWords ?? metrics.fullMistakes ?? 0) : (metrics.halfMistakes ?? 0)}
               </strong>
             </div>
 
             <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Error %</span>
+              <span className="text-[10px] text-slate-700 dark:text-slate-300 block">Error %</span>
               <strong className="text-sm font-bold text-slate-900 dark:text-white">
                 {displayErrorPercent}%
                 {metrics.allowedErrorPercent !== undefined ? (
@@ -624,7 +624,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             </div>
 
             <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Backspace Count</span>
+              <span className="text-[10px] text-slate-700 dark:text-slate-300 block">Backspace Count</span>
               <strong className="text-sm font-bold text-slate-900 dark:text-white">
                 {metrics.backspaceCount}
               </strong>
@@ -632,7 +632,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
             {showKdphBreakdown && (
               <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block">KDPH</span>
+                <span className="text-[10px] text-slate-700 dark:text-slate-300 block">KDPH</span>
                 <strong className="text-sm font-bold text-purple-600 dark:text-purple-400">
                   {metrics.kdph}
                   {kdphTarget && (
@@ -733,7 +733,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                 <Crosshair className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                 <span>Exam Target Gap</span>
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-700 dark:text-slate-300">
                 Actual score vs {diagnostics.examTargetGap.examName} qualifying benchmark.
               </p>
               <div className="space-y-2.5 text-xs tabular-nums">
@@ -776,7 +776,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                     <span className="text-slate-600 dark:text-slate-300 font-semibold">
                       Accuracy ({diagnostics.examTargetGap.actualAccuracy}%)
                     </span>
-                    <span className="font-black text-slate-500 dark:text-slate-400">
+                    <span className="font-black text-slate-700 dark:text-slate-300">
                       Reference only — no CPCT cutoff
                     </span>
                   </div>
@@ -907,7 +907,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
                 Weak Keys &amp; Missed Words
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-700 dark:text-slate-300">
                 Extracted strictly from your current completed attempt.
               </p>
             </div>
@@ -1000,7 +1000,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
           <div className="overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase text-[10px] sticky top-0">
+              <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 uppercase text-[10px] sticky top-0">
                 <tr>
                   <th className="px-3 py-2">#</th>
                   <th className="px-3 py-2">Expected</th>
@@ -1073,7 +1073,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-bold text-slate-900 dark:text-white text-sm">Shareable Scorecard</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-slate-700 dark:text-slate-300">
               Generated locally in your browser. Display name is excluded by default.
             </p>
           </div>
@@ -1127,7 +1127,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             <span>Share Scorecard Image</span>
           </button>
         </div>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+        <p className="text-[11px] text-slate-700 dark:text-slate-300">
           Challenge your friends — "Beat my score!" On mobile the image shares directly; on desktop WhatsApp will open.
         </p>
       </div>
@@ -1156,7 +1156,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
               {upNext.passage.title}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{upNext.reason}</p>
+            <p className="text-xs text-slate-700 dark:text-slate-300">{upNext.reason}</p>
           </div>
 
           <button

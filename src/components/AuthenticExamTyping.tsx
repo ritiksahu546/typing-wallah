@@ -718,6 +718,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       language,
       keyboardLayout: language === 'hindi' ? keyboardLayout : 'standard',
       durationSeconds: safeDurationSeconds,
+      elapsedSeconds: finalElapsed,
+      mode: scoringMode,
       passageTitle: activePassage.title,
       passageId: activePassage.id,
       metrics
@@ -2303,12 +2305,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         {/* 5. RIGHT SIDEBAR: CANDIDATE PROFILE, OFFICIAL COUNT TABLE, INSTRUCTIONS, SUBMIT BUTTON (Focus Mode me chhupa) */}
         {!isFocusMode && (
         <div
-          className={`bg-[#18191d] border-l border-[#2c2e35] transition-all duration-200 flex flex-col fixed lg:static inset-y-0 right-0 z-40 lg:z-10 ${
+          className={`bg-[#18191d] border-l border-[#2c2e35] transition-all duration-200 flex flex-col overflow-x-hidden min-w-0 fixed lg:static inset-y-0 right-0 z-40 lg:z-10 ${
             isSidebarOpen ? 'w-[280px] sm:w-[300px] p-4 shadow-2xl lg:shadow-none' : 'w-0 overflow-hidden p-0 border-l-0'
           }`}
         >
           {isSidebarOpen && (
-            <div className="flex-1 flex flex-col justify-between overflow-y-auto space-y-4 text-xs">
+            <div className="flex-1 flex flex-col justify-between overflow-y-auto overflow-x-hidden min-w-0 space-y-4 text-xs">
               {/* Top Profile Card */}
               <div className="flex flex-col items-center text-center pb-3 border-b border-[#2c2e35]">
                 <div className="w-14 h-14 rounded-full bg-slate-700 border-2 border-blue-500/80 flex items-center justify-center text-slate-200 shadow-md mb-2 overflow-hidden">

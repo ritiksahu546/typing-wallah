@@ -5951,7 +5951,18 @@ async function runTypingEngineTests() {
     assert.equal(new Set(names124).size, names124.length, 'Exam naam sab unique');
     console.log('Test 124 passed: early submit elapsed WPM, light contrast, unique dropdown names');
   }
-  console.log('\nAll 124 automated test suites passed successfully!');
+  {
+    // 125. Practice Formula label, elapsed alag, result contrast, sidebar scroll
+    const res125 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+    assert.ok(res125.includes("'Practice Formula'") && res125.includes("result.mode === 'exam'"), 'Practice result Practice Formula, official sirf exam mode');
+    assert.ok(res125.includes('Time taken:') && res125.includes('Test duration:'), 'Elapsed aur configured duration alag');
+    assert.ok(!res125.includes('text-slate-400 dark:text-slate-500'), 'Result light contrast gehra');
+    const arena125 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena125.includes('elapsedSeconds: finalElapsed') && arena125.includes('mode: scoringMode'), 'Result record elapsed+mode');
+    assert.ok(arena125.includes('overflow-y-auto overflow-x-hidden'), 'Sidebar horizontal scroll band');
+    console.log('Test 125 passed: practice formula, elapsed time, contrast, sidebar');
+  }
+  console.log('\nAll 125 automated test suites passed successfully!');
 
 
 }
