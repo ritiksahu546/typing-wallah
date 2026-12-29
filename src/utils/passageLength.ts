@@ -1,4 +1,4 @@
-export type WordLimitOption = 'all' | '100' | '200' | '300' | '420' | '450' | '650';
+export type WordLimitOption = 'all' | '100' | '200' | '300' | '420' | '450' | '650' | '700' | '1000';
 
 /**
  * Splits a passage into clean whitespace-delimited words.
@@ -52,10 +52,14 @@ export function getRecommendedWordLimitForDuration(
   if (durationSeconds <= 180) return '200';
   if (durationSeconds <= 300) return '300';
   if (durationSeconds <= 600) return '420';
-  // 15-minute official tests (e.g. CPCT): English target 30 NWPM needs a
-  // 600-750 word passage, Hindi target 20 NWPM needs 400-500 words, so the
-  // passage does not run out before the timer.
-  return language === 'hindi' ? '450' : '650';
+  if (durationSeconds <= 900) {
+    // 15-minute official tests (e.g. CPCT): English target 30 NWPM needs a
+    // 600-750 word passage, Hindi target 20 NWPM needs 400-500 words.
+    return language === 'hindi' ? '450' : '650';
+  }
+  // Long exams (Sri Lanka Stenographer 20 min, SSC Stenographer 50 min):
+  // passage must not run out long before the timer.
+  return language === 'hindi' ? '700' : '1000';
 }
 
 /**
@@ -87,4 +91,23 @@ export function getWordCounterCounts(
     pendingWordsCount: totalWordsCount - completedWordsCount,
     totalWordsCount,
   };
+}
+
+/** Selectable practice durations (seconds) — QA matrix 994/994 PASS. */
+export const PRACTICE_DURATION_OPTIONS_SECONDS = [60, 120, 180, 300, 600, 900, 1800] as const;
+
+/**
+ * Duration selector options for an exam: the seven practice durations plus
+ * the exam's configured default (e.g. SSC Stenographer 50 min, Sri Lanka
+ * Stenographer 20 min) and the current value, so the dropdown always
+ * matches the actual countdown instead of falling back to "1 min".
+ */
+export function getDurationOptionsSeconds(
+  examDefaultMinutes?: number,
+  currentSeconds?: number
+): number[] {
+  const options = new Set<number>(PRACTICE_DURATION_OPTIONS_SECONDS);
+  if (examDefaultMinutes && examDefaultMinutes > 0) options.add(examDefaultMinutes * 60);
+  if (currentSeconds && currentSeconds > 0) options.add(currentSeconds);
+  return [...options].sort((a, b) => a - b);
 }

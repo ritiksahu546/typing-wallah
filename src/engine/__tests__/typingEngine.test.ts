@@ -103,7 +103,9 @@ import { HOME_FAQS, HINDI_TYPING_FAQS } from '../../data/seoContent';
 import { BLOG_POSTS } from '../../data/blogs';
 import {
   buildPassageWords,
+  getDurationOptionsSeconds,
   getRecommendedWordLimitForDuration,
+  PRACTICE_DURATION_OPTIONS_SECONDS,
   splitPassageWords
 } from '../../utils/passageLength';
 import { PAYMENTS_ENABLED, FREE_PLAN, UPCOMING_PAID_PLANS } from '../../config/plans';
@@ -1718,7 +1720,7 @@ async function runTypingEngineTests() {
     assert.equal(getRecommendedWordLimitForDuration(600), '420');
     assert.equal(getRecommendedWordLimitForDuration(900, 'english'), '650');
     assert.equal(getRecommendedWordLimitForDuration(900, 'hindi'), '450');
-    assert.equal(getRecommendedWordLimitForDuration(1200, 'english'), '650');
+    assert.equal(getRecommendedWordLimitForDuration(1200, 'english'), '1000');
 
     const engDefault = PASSAGES_DATA.find((p) => p.id === 'eng-free-01');
     const engSecond = PASSAGES_DATA.find((p) => p.id === 'eng-free-02');
@@ -2251,7 +2253,7 @@ async function runTypingEngineTests() {
     const typingSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(homeSrc.includes('Paste your own passage'), 'HomePage paste button English (global UI)');
     assert.ok(typingSrc.includes('Paste Your Passage'), 'Typing test paste button English (global UI)');
-    assert.ok(typingSrc.includes('<option value="120">2 min</option>'), 'Typing test duration selector must support 2 min');
+    assert.ok(typingSrc.includes('getDurationOptionsSeconds(currentExam.durationMinutes') && getDurationOptionsSeconds(5).includes(120), 'Typing test duration selector must support 2 min');
 
     console.log('✓ Test 29 passed: Apna Passage Paste Karo (validation, Hindi/English scoring, localStorage-only privacy, presets, SEO)');
   }
@@ -5962,7 +5964,26 @@ async function runTypingEngineTests() {
     assert.ok(arena125.includes('overflow-y-auto overflow-x-hidden'), 'Sidebar horizontal scroll band');
     console.log('Test 125 passed: practice formula, elapsed time, contrast, sidebar');
   }
-  console.log('\nAll 125 automated test suites passed successfully!');
+  {
+    // 126. Timer default selector me hamesha mile (SSC Steno 50, Sri Lanka 20)
+    // QA matrix 29Dec2026: dropdown 1 min vs countdown 50:00/20:00 FAIL tha.
+    assert.deepEqual(getDurationOptionsSeconds(50, 3000), [60, 120, 180, 300, 600, 900, 1800, 3000], 'SSC Stenographer 50 min option + 7 practice durations');
+    assert.deepEqual(getDurationOptionsSeconds(20, 1200), [60, 120, 180, 300, 600, 900, 1200, 1800], 'Sri Lanka Stenographer 20 min option sorted');
+    assert.deepEqual(getDurationOptionsSeconds(15, 900), [...PRACTICE_DURATION_OPTIONS_SECONDS], 'Default pehle se list me ho to duplicate nahi');
+    for (const exam of Object.values(EXAMS_DATA)) {
+      const opts = getDurationOptionsSeconds(exam.durationMinutes, exam.durationMinutes * 60);
+      assert.ok(opts.includes(exam.durationMinutes * 60), `${exam.name} default duration selector me hai`);
+      for (const sec of PRACTICE_DURATION_OPTIONS_SECONDS) assert.ok(opts.includes(sec), `${exam.name} ${sec / 60} min practice option bacha hai`);
+    }
+    assert.equal(getRecommendedWordLimitForDuration(1200), '1000', '20 min long passage');
+    assert.equal(getRecommendedWordLimitForDuration(3000, 'hindi'), '700', '50 min Hindi long passage');
+    assert.equal(getRecommendedWordLimitForDuration(900), '650', '15 min English pehle jaisa');
+    const arena126 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena126.includes('getDurationOptionsSeconds(currentExam.durationMinutes, durationSeconds)'), 'Selector exam default se banta hai');
+    assert.ok(arena126.includes('(exam default)'), 'Default option label saaf');
+    console.log('Test 126 passed: timer default selector SSC 50 / Sri Lanka 20, 142 exam options');
+  }
+  console.log('\nAll 126 automated test suites passed successfully!');
 
 
 }

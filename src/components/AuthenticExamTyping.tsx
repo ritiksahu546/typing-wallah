@@ -35,6 +35,7 @@ import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
 import {
   buildPassageWords,
+  getDurationOptionsSeconds,
   getRecommendedWordLimitForDuration,
   WordLimitOption
 } from '../utils/passageLength';
@@ -1756,8 +1757,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 <option value="200">200 words</option>
                 <option value="300">300 words</option>
                 <option value="420">420 words</option>
-                <option value="450">450w{isInternationalExam ? '' : ' (Hindi 15m)'}</option>
-                <option value="650">650w{isInternationalExam ? '' : ' (English 15m)'}</option>
+                <option value="450">450 words{isInternationalExam ? '' : ' (Hindi 15m)'}</option>
+                <option value="650">650 words{isInternationalExam ? '' : ' (English 15m)'}</option>
+                <option value="700">700 words{isInternationalExam ? '' : ' (Hindi long)'}</option>
+                <option value="1000">1000 words (long exam)</option>
                 <option value="all">All</option>
               </>
             )}
@@ -2036,13 +2039,11 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               title={isDailyChallengeLocked ? 'Duration locked during Daily Challenge' : 'Test duration'}
               className="px-2 py-1 rounded bg-[#242730] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <option value="60">1 min</option>
-              <option value="120">2 min</option>
-              <option value="180">3 min</option>
-              <option value="300">5 min</option>
-              <option value="600">10 min</option>
-              <option value="900">15 min</option>
-              <option value="1800">30 min</option>
+              {getDurationOptionsSeconds(currentExam.durationMinutes, durationSeconds).map((sec) => (
+                <option key={sec} value={sec}>
+                  {sec / 60} min{sec === currentExam.durationMinutes * 60 ? ' (exam default)' : ''}
+                </option>
+              ))}
             </select>
           </div>
 

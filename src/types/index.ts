@@ -449,7 +449,7 @@ export interface ResumePracticeDraft {
   typedText: string;
   elapsedSeconds: number;
   scoringMode: 'exam' | 'practice';
-  wordLimit?: '100' | '200' | '300' | '420' | '450' | '650' | 'all';
+  wordLimit?: '100' | '200' | '300' | '420' | '450' | '650' | '700' | '1000' | 'all';
   dailyChallengeContext?: DailyChallengeContext;
   // Jis practice session me draft bana, usi ki id (session alag rakho).
   sessionId?: string;
