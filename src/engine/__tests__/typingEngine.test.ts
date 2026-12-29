@@ -5983,7 +5983,30 @@ async function runTypingEngineTests() {
     assert.ok(arena126.includes('(exam default)'), 'Default option label saaf');
     console.log('Test 126 passed: timer default selector SSC 50 / Sri Lanka 20, 142 exam options');
   }
-  console.log('\nAll 126 automated test suites passed successfully!');
+  {
+    // 127. UKSSSC stale passage, CPCT practice PASS alag, Vietnam accents
+    const arena127 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(!arena127.includes("const nextLanguage: 'english' | 'hindi' = 'english';"), 'Exam selector English force nahi karta');
+    assert.ok(arena127.includes('!nextExam.qualifyingEnglishWpm && nextExam.qualifyingHindiWpm'), 'Hindi-only exam Hindi language chunta hai');
+    assert.ok(arena127.includes('setLanguage(firstExamPassage.language)'), 'Passage hamesha naye exam ka set hota hai, purana nahi rehta');
+    const uksssc127 = EXAMS_DATA['uksssc-junior-assistant'];
+    assert.ok(!uksssc127.qualifyingEnglishWpm && uksssc127.qualifyingHindiWpm === 14, 'UKSSSC Hindi-only benchmark');
+    const ukPassages127 = PASSAGES_DATA.filter((x) => x.examId === 'uksssc-junior-assistant');
+    assert.ok(ukPassages127.length >= 3 && ukPassages127.every((x) => x.language === 'hindi'), 'UKSSSC passages Hindi hain');
+    const res127 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+    assert.ok(res127.includes("const isPracticeResult = result.mode !== 'exam'"), 'Practice result alag pehchana jata hai');
+    assert.ok(res127.includes("'Practice Goal Met'") && res127.includes('not official qualification'), 'Practice par Qualified/PASS nahi, Practice Goal Met');
+    assert.ok(res127.includes("'PRACTICE GOAL MET'"), 'Scorecard par bhi practice label');
+    const vn127 = PASSAGES_DATA.filter((x) => x.examId === 'vietnam-health-records-data-entry');
+    assert.equal(vn127.length, 3, 'Vietnam health records 3 passages');
+    for (const x of vn127) {
+      const accented = (x.content.match(/[\u00C0-\u1EF9]/g) || []).length;
+      assert.ok(accented > 100, `${x.id} accents wapas (${accented})`);
+      assert.ok(!x.content.includes('Cong viec') && !x.content.includes('ho so suc khoe'), `${x.id} bina-accent text nahi`);
+    }
+    console.log('Test 127 passed: UKSSSC passage, practice goal alag, Vietnam accents');
+  }
+  console.log('\nAll 127 automated test suites passed successfully!');
 
 
 }

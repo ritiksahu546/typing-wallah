@@ -1556,7 +1556,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               if (isDailyChallengeLocked) return;
               const newExam = e.target.value as ExamId;
               const nextExam = EXAMS_DATA[newExam];
-              const nextLanguage: 'english' | 'hindi' = 'english';
+              // Hindi-only exam (UKSSSC) par English force karne se us
+              // exam ka passage milta hi nahi tha aur purane exam ka
+              // passage reh jata tha. Exam ki apni language chuno.
+              const nextLanguage: 'english' | 'hindi' =
+                nextExam && !nextExam.qualifyingEnglishWpm && nextExam.qualifyingHindiWpm
+                  ? 'hindi'
+                  : 'english';
               const nextDuration = nextExam ? nextExam.durationMinutes * 60 : durationSeconds;
               setSelectedExamId(newExam);
               setLanguage(nextLanguage);
@@ -1567,10 +1573,18 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                   ? 'all'
                   : getRecommendedWordLimitForDuration(nextDuration, nextLanguage)
               );
-              const firstExamPassage = PASSAGES_DATA.find(
-                (p) => p.language === nextLanguage && (p.examId === newExam || p.targetExams?.includes(newExam))
-              );
-              if (firstExamPassage) setSelectedPassageId(firstExamPassage.id);
+              const firstExamPassage =
+                PASSAGES_DATA.find(
+                  (p) => p.language === nextLanguage && (p.examId === newExam || p.targetExams?.includes(newExam))
+                ) ||
+                PASSAGES_DATA.find((p) => p.examId === newExam || p.targetExams?.includes(newExam)) ||
+                PASSAGES_DATA.find((p) => p.language === nextLanguage);
+              // Hamesha naya passage set karo — purane exam ka passage
+              // kabhi naye exam ke neeche nahi rehna chahiye.
+              if (firstExamPassage) {
+                setLanguage(firstExamPassage.language);
+                setSelectedPassageId(firstExamPassage.id);
+              }
               trackEvent('exam_selected', {
                 exam_type: newExam,
                 typing_language: language,

@@ -81,6 +81,9 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     [examId]
   );
   const isQualified = !!metrics.isQualified;
+  // Practice goal aur official qualification alag rakho: practice
+  // mode me target milna official PASS/QUALIFIED nahi hai.
+  const isPracticeResult = result.mode !== 'exam';
   const displayLanguage = exam ? getExamLanguageLabel(exam, language) : language;
 
   const upNext = useMemo(
@@ -135,7 +138,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     const trimmedName = includeDisplayName ? shareDisplayName.trim() : '';
     const prefix = trimmedName ? `${trimmedName} achieved` : 'I achieved';
     const scaled = metrics.scaledScorePercent != null ? ` (${metrics.scaledScorePercent}% scaled score)` : '';
-    const status = isQualified ? ' Qualified!' : '';
+    const status = isQualified ? (isPracticeResult ? ' Practice goal met!' : ' Qualified!') : '';
     return `${prefix} ${metrics.netWpm} Net WPM with ${metrics.accuracy}% accuracy in ${examName} typing test on Typing Wallah!${scaled}${status} Beat my score — practice a free passage every day: ${shareUrl} #TypingWallah #GovtExams`;
   };
 
@@ -214,7 +217,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
     ctx.fillStyle = '#dbeafe';
     ctx.font = '24px system-ui, -apple-system, sans-serif';
-    const subMeta = `${displayLanguage.toUpperCase()} • Duration: ${formattedDuration} • ${isQualified ? 'QUALIFIED' : 'NEEDS PRACTICE'}`;
+    const subMeta = `${displayLanguage.toUpperCase()} • Duration: ${formattedDuration} • ${isQualified ? (isPracticeResult ? 'PRACTICE GOAL MET' : 'QUALIFIED') : 'NEEDS PRACTICE'}`;
     ctx.fillText(subMeta, 88, 222);
 
     // Metric boxes
@@ -296,8 +299,9 @@ export const ResultModal: React.FC<ResultModalProps> = ({
 
   const grade = metrics.grade || (isQualified ? 'A' : 'Unqualified');
   const isCpctResult = examId === 'cpct' && metrics.scaledScorePercent !== undefined;
-  const qualifiedBadgeLabel =
-    metrics.scaledScorePercent != null
+  const qualifiedBadgeLabel = isPracticeResult
+    ? 'Practice Goal Met'
+    : metrics.scaledScorePercent != null
       ? `Qualified • ${metrics.scaledScorePercent}% Scaled Score`
       : grade.includes('Scaled')
         ? `Qualified • ${grade}`
@@ -344,7 +348,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                 <div className="text-sm font-black uppercase tracking-wider text-emerald-200">
                   {qualifiedBadgeLabel}
                 </div>
-                <div className="text-[11px] text-white/80">Meets Exam Cutoff</div>
+                <div className="text-[11px] text-white/80">{isPracticeResult ? 'Practice target reached — not official qualification' : 'Meets Exam Cutoff'}</div>
               </div>
             ) : (
               <div>
@@ -522,7 +526,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <FileCheck className={`w-5 h-5 shrink-0 mt-0.5 ${isQualified ? 'text-emerald-600' : 'text-amber-600'}`} />
           <div className="space-y-1">
             <div className="font-bold">
-              {isQualified ? 'Qualification Status: PASS' : 'Qualification Status: NEEDS PRACTICE'}
+              {isQualified ? (isPracticeResult ? 'Practice Goal: MET (not official qualification)' : 'Qualification Status: PASS') : 'Qualification Status: NEEDS PRACTICE'}
             </div>
             <p className="leading-relaxed">{metrics.qualificationReason}</p>
           </div>
