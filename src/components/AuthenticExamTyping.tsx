@@ -1594,7 +1594,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               handleReset();
             }}
             title={isDailyChallengeLocked ? 'Locked during Daily Challenge' : 'Select exam'}
-            className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full min-w-0 max-w-full sm:w-auto px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {Object.values(EXAMS_DATA).map((ex) => (
               <option key={ex.id} value={ex.id} className="bg-[#18191d] text-white">
@@ -1761,7 +1761,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               handleReset();
             }}
             title={fullPassageOnly ? 'Full character-count passage (word limit does not apply)' : isDailyChallengeLocked ? 'Word limit locked for Daily Challenge' : 'Word limit'}
-            className="px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="min-w-0 max-w-full px-2.5 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {fullPassageOnly ? (
               <option value="all">Full passage</option>

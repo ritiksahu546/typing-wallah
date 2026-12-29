@@ -252,3 +252,6 @@ html:not(.dark) main .text-rose-300{color:#b91c1c}
 html:not(.dark) main .text-emerald-300{color:#065f46}
 html:not(.dark) main [class*="bg-rose-950"]{background-color:#fff0f0}
 html:not(.dark) main [class*="bg-amber-500/20"]{background-color:#fef3c7}
+
+/* Mobile fix (29 Dec audit): dropdown clipping band, touch target */
+select{min-width:0;max-width:100%}

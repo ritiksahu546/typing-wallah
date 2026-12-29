@@ -317,7 +317,7 @@ export const LearnTouchTypingPage: React.FC<LearnTouchTypingPageProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCurriculumDrawerOpen(true)}
-                className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-1.5 border border-white/15 transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] px-3 py-2 rounded-lg bg-[#f0f3fa] hover:bg-[#e2e9f7] text-[#14233b] dark:bg-white/10 dark:hover:bg-white/20 dark:text-white font-bold text-xs flex items-center gap-1.5 border border-[#dfe5ee] dark:border-white/15 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Layers className="w-3.5 h-3.5 text-blue-400" />
                 <span>All Lessons ({lessons.length})</span>

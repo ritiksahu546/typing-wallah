@@ -6029,7 +6029,22 @@ async function runTypingEngineTests() {
     assert.ok(!exams128.includes('Arabic RTL practice is planned later'), 'Purana planned-later text gaya');
     console.log('Test 128 passed: UAE Arabic passages, RTL, language saaf');
   }
-  console.log('\nAll 128 automated test suites passed successfully!');
+  {
+    // 129. Mobile fix: dropdown width, touch 44px, Learn contrast, header compact
+    const arena129 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena129.includes('w-full min-w-0 max-w-full sm:w-auto'), 'Exam dropdown mobile par clip nahi hoga');
+    const speed129 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
+    assert.ok((speed129.match(/min-h-\[44px\]/g) || []).length >= 5, 'SpeedLab buttons 44px touch target');
+    assert.ok(!speed129.includes('px-3 py-1.5 rounded-full'), 'SpeedLab purana 26px button gaya');
+    const learn129 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LearnTouchTypingPage.tsx'), 'utf-8');
+    assert.ok(learn129.includes('bg-[#f0f3fa] hover:bg-[#e2e9f7] text-[#14233b] dark:bg-white/10'), 'All Lessons light/dark dono me readable');
+    const head129 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/TypingTestPage.tsx'), 'utf-8');
+    assert.ok(head129.includes('[&_.tw-page-head]:!pt-3') && head129.includes('[&_h1]:!text-[26px]'), 'Practice header compact, typing box upar');
+    const css129 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css129.includes('select{min-width:0;max-width:100%}'), 'Select global clipping guard');
+    console.log('Test 129 passed: mobile dropdown, touch 44px, Learn contrast, header compact');
+  }
+  console.log('\nAll 129 automated test suites passed successfully!');
 
 
 }

@@ -108,16 +108,16 @@ export const SpeedLab: React.FC = () => {
         <div className="flex flex-wrap gap-2 text-xs font-bold">
           {(['clean', 'weak'] as Mode[]).map((m) => (
             <button key={m} type="button" onClick={() => setMode(m)}
-              className={`px-3 py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] ${mode === m ? 'bg-[#b9cf78] text-[#142546]' : 'bg-white/10 text-slate-200'}`}>
+              className={`min-h-[44px] px-4 py-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] ${mode === m ? 'bg-[#b9cf78] text-[#142546]' : 'bg-white/10 text-slate-200'}`}>
               {m === 'clean' ? 'Clean Speed' : 'Weak-Key Drill'}
             </button>
           ))}
           {[15, 30, 60].map((s) => (
             <button key={s} type="button" onClick={() => setSeconds(s)}
-              className={`px-3 py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] ${seconds === s ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}`}>{s}s</button>
+              className={`min-h-[44px] min-w-[44px] px-4 py-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] ${seconds === s ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}`}>{s}s</button>
           ))}
           <button type="button" onClick={() => reset()} aria-label="Restart speed test"
-            className="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] items-center gap-1"><RotateCcw className="w-3.5 h-3.5" /> Restart</button>
+            className="min-h-[44px] px-4 py-2 rounded-full bg-white/10 text-slate-100 inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] items-center gap-1"><RotateCcw className="w-3.5 h-3.5" /> Restart</button>
         </div>
       </div>
 
@@ -138,8 +138,8 @@ export const SpeedLab: React.FC = () => {
           <p className="text-5xl font-black text-[#b9cf78] tabular-nums">{stats.wpm} WPM</p>
           <p className="text-sm text-slate-300">{stats.accuracy}% accuracy • {seconds} seconds{weakList.length ? ` • drill your weak keys: ${weakList.join(' ').toUpperCase()}` : ''}</p>
           <div className="flex justify-center gap-2">
-            <button type="button" onClick={() => reset('clean')} className="px-5 py-2.5 rounded-xl bg-[#b9cf78] text-[#142546] font-black text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Test Again</button>
-            <button type="button" onClick={() => { setMode('weak'); }} className="px-5 py-2.5 rounded-xl bg-white/10 text-slate-100 font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Weak-Key Drill</button>
+            <button type="button" onClick={() => reset('clean')} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#b9cf78] text-[#142546] font-black text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Test Again</button>
+            <button type="button" onClick={() => { setMode('weak'); }} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white/10 text-slate-100 font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Weak-Key Drill</button>
           </div>
         </div>
       ) : (
