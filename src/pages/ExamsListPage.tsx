@@ -5,6 +5,7 @@ import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { matchesExamSearch } from '../data/globalCountries';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import {
   Search,
   Clock,
@@ -78,20 +79,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
         onNavigate={onNavigate}
       />
       {/* Header */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">
-          <Award className="w-3.5 h-3.5 text-blue-300" />
-          <span>Complete Examination Directory</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          Government Typing Exam Simulators
-        </h1>
-
-        <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-          Select any official central, state or international government typing recruitment examination to view its syllabus, qualifying WPM requirements, and launch dedicated mock tests.
-        </p>
-      </div>
+      <PageHead title="Find your typing exam" crumb="Exam practice" desc="Browse recruitment and workplace typing practice by country, language or exam name." onNavigate={onNavigate} />
 
       {/* Filter and Search Bar */}
       <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">

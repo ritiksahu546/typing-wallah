@@ -3,6 +3,7 @@ import { ActivePage, BlogPost } from '../types';
 import { BLOG_POSTS } from '../data/blogs';
 import { BLOG_HUB_FAQS } from '../data/seoContent';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { BookOpen, Clock, ArrowRight, Search } from 'lucide-react';
 
 interface BlogPageProps {
@@ -54,20 +55,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
         onNavigate={onNavigate}
       />
       {/* Hero Header */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">
-          <BookOpen className="w-3.5 h-3.5 text-blue-300" />
-          <span>Typing Guides & Knowledge Base</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          Typing Wallah Blog &amp; Exam Guides
-        </h1>
-
-        <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-          Practical guides on Indian government typing exam syllabi, Mangal InScript vs. Remington GAIL keyboard layouts, SSC CGL DEST 2,000 key-depression formulas, MP CPCT qualifying benchmarks, and backspace pacing rules.
-        </p>
-      </div>
+      <PageHead title="Typing guides" crumb="Blog" desc="Practical guides on government typing exam syllabi, keyboard layouts, scoring formulas and qualifying benchmarks." onNavigate={onNavigate} />
 
       {/* Category Filters & Search */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">

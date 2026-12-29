@@ -13,6 +13,7 @@ import {
 import { getExamBenchmarkLabel, getExamErrorLimitLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { ArrowRight, Clock, Globe, Play, Search, ShieldCheck } from 'lucide-react';
 
 interface CountryPagesProps {
@@ -54,21 +55,7 @@ export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
         items={[{ label: 'Home', page: 'home' }, { label: 'Countries' }]}
         onNavigate={onNavigate}
       />
-      <div className="bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
-          <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>TypingWallah Global</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          Typing Tests by Country
-        </h1>
-        <p className="text-sm sm:text-base text-indigo-100 max-w-3xl leading-relaxed">
-          Your Country. Your Exam. Your Success. Government typing exams from India and{' '}
-          {GLOBAL_COUNTRIES.length}{' '}
-          countries worldwide — {allExams.length} government typing exam simulators, all free
-          to practice with no sign-up. Choose your country to see all its typing exams on one page.
-        </p>
-      </div>
+      <PageHead title="Find typing exams in your country" crumb="Countries" desc={`Government typing exams from India and ${GLOBAL_COUNTRIES.length} countries worldwide — ${allExams.length} exam simulators, all free to practice with no sign-up.`} onNavigate={onNavigate} />
 
       <div className="space-y-2">
         <div className="relative max-w-xl">

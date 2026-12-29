@@ -11,6 +11,7 @@ import {
 import { getActiveHindiLayouts, HINDI_LAYOUT_REGISTRY } from '../engine/hindiKeyboards';
 import { StorageService } from '../services/storageService';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import {
   AlertCircle,
   BookMarked,
@@ -276,20 +277,7 @@ export const CustomTypingTestPage: React.FC<CustomTypingTestPageProps> = ({
       />
 
       {/* Hero Header */}
-      <header className="rounded-3xl bg-[#0b1f3a] text-white p-6 sm:p-10 shadow-xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-wider text-blue-200">
-          <Lock className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />
-          <span>100% Browser-Local Privacy • Zero Server Upload</span>
-        </div>
-
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
-          Create a Custom Typing Test
-        </h1>
-
-        <p className="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
-          Paste your own Hindi (Mangal Unicode) or English paragraph, choose a verified keyboard layout and exam duration preset, and launch straight into the TypingWallah split-screen simulator. Save up to 20 passages privately inside your browser.
-        </p>
-      </header>
+      <PageHead title="Create a custom typing test" crumb="Custom practice" desc="Paste your own passage. Your text stays on this device only — save up to 20 passages privately inside your browser." onNavigate={onNavigate} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Composer Form */}

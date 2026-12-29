@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout, Language } from '../types';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { getCpctScaledScorePercent } from '../engine/examScoring';
 import {
   Calculator,
@@ -306,19 +307,8 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
       />
 
       {/* Header Banner */}
-      <header className="rounded-3xl bg-[#0b1f3a] text-white p-6 sm:p-10 shadow-xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-500/20 border border-blue-400/30 text-xs font-bold uppercase tracking-wider text-blue-200">
-          <Calculator className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-          <span>Official Typing Speed, KDPH & Mistake Deduction Calculator</span>
-        </div>
-
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
-          Typing Speed (WPM) & KDPH Calculator
-        </h1>
-
-        <p className="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
-          Calculate your Gross WPM, Net WPM, KDPH (Key Depressions Per Hour), Error Percentage, and qualification status according to official SSC CHSL, CGL DEST, MP CPCT, and RRB NTPC evaluation rules.
-        </p>
+      <PageHead title="Typing speed &amp; accuracy calculator" desc="Calculate standard WPM, accuracy and characters per hour. Exam-specific penalty formulas belong to each exam profile." onNavigate={onNavigate} />
+      <div className="tw-section-band space-y-4">
 
         {/* Preset Selector Chips */}
         <div className="pt-2 flex flex-wrap items-center gap-2">
@@ -333,7 +323,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-blue-600 text-white shadow-xs ring-2 ring-blue-400/40'
-                    : 'bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white'
+                    : 'bg-[#f0f3fa] hover:bg-[#edf1ff] text-[#53637a] hover:text-[#14233b] dark:bg-slate-800 dark:text-slate-300'
                 }`}
               >
                 {p.name}
@@ -341,7 +331,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
             );
           })}
         </div>
-      </header>
+      </div>
 
       {/* Main Calculator Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

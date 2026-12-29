@@ -5,6 +5,7 @@ import { supabaseFetchLeaderboard } from '../services/supabase';
 import { LEADERBOARD_SCORING_GUIDE } from '../data/examSeoGuides';
 import { EXAM_SPEED_BENCHMARKS } from '../data/seoContent';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import {
   Trophy,
   Info,
@@ -183,7 +184,8 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         onNavigate={onNavigate}
       />
       {/* Hero Header */}
-      <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4 border border-slate-800">
+      <PageHead title="Typing leaderboard" desc="Compare verified results by challenge, country and language. Personal scores are shown separately." onNavigate={onNavigate} />
+      <div className="tw-section-band space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold uppercase tracking-wider">
             <Trophy className="w-3.5 h-3.5 text-amber-300" />
@@ -201,15 +203,9 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           </button>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          Leaderboard
-        </h1>
+        
 
-        <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-          Track your completed typing test scores across MP CPCT, SSC, RRB, and High Court test categories alongside available public entries. No fabricated or simulated profiles are shown.
-        </p>
-
-        <div className="bg-white/5 border border-white/15 rounded-2xl p-3.5 text-xs text-white/90 flex items-start space-x-2.5 max-w-2xl">
+        <div className="bg-[#f0f3fa] dark:bg-slate-800 border border-[#dfe5ee] dark:border-slate-700 rounded-2xl p-3.5 text-xs text-[#53637a] dark:text-slate-300 flex items-start space-x-2.5 max-w-2xl">
           <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
           <p>
             <strong>Verification Policy:</strong> Global rankings display <strong>only server-verified scores</strong> validated through Typing Wallah&apos;s backend telemetry endpoint. Unverified local device attempts are never mixed into global rankings and appear separately below for your personal tracking.

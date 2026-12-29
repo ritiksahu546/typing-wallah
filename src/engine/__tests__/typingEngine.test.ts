@@ -5608,7 +5608,7 @@ async function runTypingEngineTests() {
     assert.ok(lab106.includes('focus-visible:ring-2') && lab106.includes('focus-within:ring-2'), 'Focus ring dikhe');
     assert.ok(!lab106.includes('text-slate-500') && !lab106.includes('text-slate-600'), 'Speed Lab low-contrast text na ho');
     const page106 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/TypingSpeedTestPage.tsx'), 'utf-8');
-    assert.ok(page106.includes('<SpeedLab />') && page106.includes('Free Typing Speed Test'), 'Alag Speed Lab SEO page ho');
+    assert.ok(page106.includes('<SpeedLab />') && page106.includes('Free typing speed test'), 'Alag Speed Lab SEO page ho');
     assert.ok(getAllPublicSeoRoutes().some((r) => r.path === '/typing-speed-test'), 'typing-speed-test SEO route ho');
     console.log('Test 106 passed: Speed Lab SEO page, Tab focus, contrast');
   }
@@ -5782,7 +5782,32 @@ async function runTypingEngineTests() {
     assert.ok(app113.includes("bg-[#f7f8fc] dark:bg-[#121316]"), 'Practice session light prototype bg');
     console.log('Test 113 passed: page-by-page prototype design system, practice lab light');
   }
-  console.log('\nAll 113 automated test suites passed successfully!');
+  {
+    // 114. Har inner page par prototype page-head (title+desc same-to-same)
+    const heads114: Array<[string, string]> = [
+      ['ExamsListPage', 'Find your typing exam'],
+      ['DailyChallengePage', 'Daily typing challenge'],
+      ['LeaderboardPage', 'Typing leaderboard'],
+      ['LessonsHubPage', 'Touch typing lessons'],
+      ['PassagesPage', 'Passage library'],
+      ['CustomTypingTestPage', 'Create a custom typing test'],
+      ['WpmCalculatorPage', 'Typing speed &amp; accuracy calculator'],
+      ['TypingSpeedTestPage', 'Free typing speed test'],
+      ['CountryPages', 'Find typing exams in your country'],
+      ['BlogPage', 'Typing guides'],
+      ['TypingTestPage', 'Typing practice'],
+    ];
+    for (const [file114, title114] of heads114) {
+      const src114 = fs.readFileSync(path.resolve(process.cwd(), `src/pages/${file114}.tsx`), 'utf-8');
+      assert.ok(src114.includes('<PageHead'), `${file114} par PageHead hona chahiye`);
+      assert.ok(src114.includes(title114), `${file114} prototype title: ${title114}`);
+      assert.ok(!src114.includes('bg-gradient-to-r from-slate-900 via-blue-950'), `${file114} purana gradient header gaya`);
+    }
+    const css114 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css114.includes('.tw-page-head h1'), 'Prototype page-head CSS');
+    console.log('Test 114 passed: har page prototype page-head same-to-same');
+  }
+  console.log('\nAll 114 automated test suites passed successfully!');
 
 
 }

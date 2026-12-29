@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../data/touchTypingCourseCurriculum';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { getBreadcrumbsForRoute, getPageSeoMetadata, getPathForRoute } from '../utils/seo';
 import { buildSeoJsonLdPayload } from '../utils/seoSchema';
 import { getSiteBaseUrl } from '../config/siteConfig';
@@ -83,19 +84,8 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
       />
 
       {/* Hero Header */}
-      <header className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">
-          <BookOpen className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-          <span>Complete Touch Typing Curriculum</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-          All {totalLessons} Touch Typing Lessons by Level
-        </h1>
-
-        <p className="text-sm sm:text-base text-blue-100 max-w-3xl leading-relaxed">
-          Browse the complete structured curriculum across {COURSE_LEVELS.length} progressive levels — from tactile Home Row anchors (Level 1, Lessons 1–{freeLessonsCount}) to speed sprints and government exam preparation mocks (Levels 2–11, {proLessonsCount} guided lessons). All {totalLessons} lessons are free right now while Pro plans are coming soon; lessons unlock one by one as you complete the previous lesson.
-        </p>
+      <PageHead title="Touch typing lessons" crumb="Learn / Lessons" desc={`Explore the course sequence, resume your progress and practise at a comfortable pace. All ${totalLessons} lessons are free right now while Pro plans are coming soon; lessons unlock one by one.`} onNavigate={onNavigate} />
+      <div className="tw-section-band space-y-4">
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
@@ -139,7 +129,7 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
             <strong className="text-2xl font-black text-amber-300 tabular-nums">{proLessonsCount}</strong>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Continue where you left off (this device) */}
       <section aria-label="Your lesson progress" className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-3">

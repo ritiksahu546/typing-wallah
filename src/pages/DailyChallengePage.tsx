@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivePage, DailyChallengeContext, ExamId, HindiKeyboardLayout } from '../types';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
 import {
@@ -165,26 +166,17 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
       />
 
       {/* Hero Header Banner */}
-      <section
-        id="daily-challenge-hero"
-        className="rounded-3xl bg-[#0b1f3a] text-white p-6 sm:p-10 border border-blue-900/60 shadow-xl space-y-6"
-      >
+      <PageHead title="Daily typing challenge" desc="Practise a shared passage, build a habit and review your progress. Choose your language." onNavigate={onNavigate} />
+      <section id="daily-challenge-hero" className="tw-section-band space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-500/20 text-blue-200 border border-blue-400/30 text-xs font-bold uppercase tracking-wider">
-              <Calendar className="w-3.5 h-3.5 text-blue-300" aria-hidden="true" />
-              <span>Today: {todayChallenge.formattedDate}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              Daily Typing Challenge
-            </h1>
-            <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
-              Build dependable exam typing speed and unbroken consistency with date-specific Hindi (Mangal Unicode) and English government recruitment passages.
-            </p>
+            <span className="tw-pill blue">Daily practice</span>
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#14233b] dark:text-white">Five minutes for better typing.</h2>
+            <p className="text-sm text-[#53637a] dark:text-slate-300">Today: {todayChallenge.formattedDate} — date-specific Hindi (Mangal Unicode) and English passages, same for everyone.</p>
           </div>
 
           {/* Streak Counter Card */}
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 flex items-center gap-6 shrink-0 shadow-lg">
+          <div className="bg-[#f0f3fa] dark:bg-slate-800 rounded-2xl p-5 border border-[#dfe5ee] dark:border-slate-700 flex items-center gap-6 shrink-0 shadow-lg">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center shrink-0">
                 <Flame className="w-7 h-7 fill-current" aria-hidden="true" />

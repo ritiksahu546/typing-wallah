@@ -140,3 +140,22 @@ html:not(.dark) #typing-focus-root textarea:focus{border-color:#3155cb;outline:3
 html:not(.dark) main [class*="bg-slate-9"] .text-slate-200,html:not(.dark) main [class*="bg-[#142546]"] .text-slate-200{color:#e6ecf8}
 html:not(.dark) main [class*="bg-slate-9"] .text-slate-300,html:not(.dark) main [class*="bg-slate-9"] .text-slate-400,
 html:not(.dark) main [class*="bg-[#142546]"] .text-slate-300,html:not(.dark) main [class*="bg-[#142546]"] .text-slate-400{color:#c3d0e8}
+
+/* Prototype page-head + section-band + pill (TypingWallah-Global-Frontend.html) */
+.tw-page-head{padding:34px 0 23px}
+.tw-crumb{font-size:13px;color:#53637a;margin-bottom:15px}
+.dark .tw-crumb{color:#a9b9d0}
+.tw-crumb a{color:#3155cb;font-weight:600}
+.dark .tw-crumb a{color:#9aafff}
+.tw-page-head h1{font-size:clamp(30px,4vw,45px);line-height:1.1;letter-spacing:-1.6px;margin:0 0 10px;font-weight:800;color:#14233b}
+.dark .tw-page-head h1{color:#ecf1fa}
+.tw-page-head p{color:#53637a;max-width:760px;font-size:16px;margin:0;line-height:1.55}
+.dark .tw-page-head p{color:#a9b9d0}
+.tw-section-band{padding:28px;border:1px solid #dfe5ee;background:#fff;border-radius:18px}
+.dark .tw-section-band{border-color:#334157;background:#172233}
+.tw-pill{display:inline-flex;align-items:center;gap:5px;background:#f0f3fa;color:#53637a;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:650}
+.tw-pill.green{background:#e4f7f1;color:#0b866c}
+.tw-pill.blue{background:#edf1ff;color:#3155cb}
+.dark .tw-pill{background:#202d40;color:#a9b9d0}
+.dark .tw-pill.green{background:#173e39;color:#67d9b9}
+.dark .tw-pill.blue{background:#253658;color:#9aafff}

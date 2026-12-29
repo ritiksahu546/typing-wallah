@@ -2,6 +2,7 @@ import React from 'react';
 import { Zap, Target, Keyboard, Gauge } from 'lucide-react';
 import { SpeedLab } from '../components/SpeedLab';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { ActivePage } from '../types';
 
 interface Props { onNavigate: (page: ActivePage) => void; }
@@ -9,18 +10,7 @@ interface Props { onNavigate: (page: ActivePage) => void; }
 /** Dedicated SEO landing page for the clean Speed Lab test. */
 export const TypingSpeedTestPage: React.FC<Props> = ({ onNavigate }) => (
   <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-8">
-    <Breadcrumbs items={[{ label: 'Home', page: 'home' }, { label: 'Typing Speed Test' }]} onNavigate={onNavigate} />
-    <header className="space-y-3">
-      <p className="text-xs font-black uppercase tracking-widest text-blue-700 dark:text-blue-300 inline-flex items-center gap-1.5">
-        <Zap className="w-4 h-4" /> Speed Lab
-      </p>
-      <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Free Typing Speed Test — Check Your WPM in 15, 30 or 60 Seconds</h1>
-      <p className="text-slate-700 dark:text-slate-300 max-w-3xl">
-        A clean English typing speed test with live WPM and accuracy, no sign-up and no exam clutter.
-        Finish a round and the Weak-Key Drill builds your next test around the keys you miss most, so
-        practice targets your actual weak spots instead of random words.
-      </p>
-    </header>
+    <PageHead title="Free typing speed test" crumb="Speed test" desc="Check your WPM and accuracy. Train the keys you miss most." onNavigate={onNavigate} />
 
     <SpeedLab />
 

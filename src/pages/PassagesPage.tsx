@@ -3,6 +3,7 @@ import { ActivePage, ExamId, HindiKeyboardLayout, Language, Passage } from '../t
 import { PASSAGES_DATA } from '../data/passages';
 import { EXAMS_DATA } from '../data/exams';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHead } from '../components/PageHead';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
 import { formatDifficultyLabel } from '../utils/passageRecommendations';
@@ -201,18 +202,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
         className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-4"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-[#0b1f3a] dark:text-blue-200 text-xs font-bold uppercase tracking-wider">
-              <BookOpen className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-              <span>Comprehensive Practice Bank</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#0b1f3a] dark:text-white tracking-tight">
-              Passage Library — Typing Passages in {languageOptions.length} Languages
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Explore {allPassages.length} curated government exam passages from India and countries worldwide — English, Hindi, Nepali, German, French, Japanese and more. Filter by language or exam below.
-            </p>
-          </div>
+          <div className="max-w-2xl [&_.tw-page-head]:!py-0"><PageHead title="Passage library" desc={`Browse ${allPassages.length} practice texts by language and difficulty — English, Hindi, Nepali, German, French, Japanese and more.`} onNavigate={onNavigate} /></div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button

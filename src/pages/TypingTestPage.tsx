@@ -6,6 +6,7 @@ import { getPathForRoute } from '../utils/seo';
 import { StorageService } from '../services/storageService';
 import { SubscriptionModal } from '../components/SubscriptionModal';
 import { AuthenticExamTyping } from '../components/AuthenticExamTyping';
+import { PageHead } from '../components/PageHead';
 
 interface TypingTestPageProps {
   initialExamId?: ExamId;
@@ -52,6 +53,7 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
 
   return (
     <div className="w-full h-full min-h-screen bg-[#f7f8fc] dark:bg-[#121316]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><PageHead title="Typing practice" crumb="Practice" desc="A focused practice workspace with clear live metrics and locally saved results." onNavigate={onNavigate} /></div>
       <AuthenticExamTyping
         user={user}
         initialExamId={initialExamId}
@@ -78,12 +80,10 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
               <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
                 Typing Wallah Exam-Grade Simulator
               </p>
-              <h1
-                id="typing-simulator-guide-heading"
+              <h2 id="typing-simulator-guide-heading"
                 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight"
               >
-                Online Government Exam Typing Test Simulator
-              </h1>
+                Online Government Exam Typing Test Simulator</h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 Practice timed English (QWERTY) and Hindi (Mangal Unicode — Remington GAIL and InScript) typing tests using the same split-screen layout, countdown timer, and mistake evaluation standards used across Indian central and state recruitment exams. Choose 1, 2, 3, 5, 10, or 15-minute durations, paste your own custom passage (stored privately in your browser), and switch between Practice Mode and Exam Mode at any time.
               </p>
