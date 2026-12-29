@@ -75,9 +75,9 @@
 .tw-hero-title{letter-spacing:-.02em;word-spacing:.06em}
 .tw-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .tw-stat dt{color:#b9c7e2;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.tw-nav{background:#fff;border-bottom:1px solid #dfe5ee;box-shadow:0 4px 18px rgba(21,35,66,.05)}
-.dark .tw-nav{background:rgba(23,34,51,.97);border-bottom-color:#334157}
-.tw-logo{background:#3155cb;box-shadow:0 6px 15px rgba(49,85,203,.25)}
+.tw-nav{background:#fff;border-bottom:1px solid #dfe5ee}
+.dark .tw-nav{background:#172233;border-bottom-color:#334157}
+.tw-logo{background:#3155cb;box-shadow:0 6px 15px rgba(49,85,203,.19)}
 .tw-footer{background:#fff}
 .dark .tw-footer{background:transparent}
 .tw-banner{background:linear-gradient(120deg,#142546,#2342ad 60%,#0b866c);box-shadow:0 12px 36px rgba(21,35,66,.14)}

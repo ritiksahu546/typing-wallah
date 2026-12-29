@@ -5855,7 +5855,20 @@ async function runTypingEngineTests() {
     assert.ok(exams117.includes('countryNameForExam') && exams117.includes('examLanguageLine'), 'Country + language filter asli data se');
     console.log('Test 117 passed: exams page prototype filter + card');
   }
-  console.log('\nAll 117 automated test suites passed successfully!');
+  {
+    // 118. Navbar poora prototype jaisa: brand mark, gap, button, breakpoint, bottom nav
+    const nav118 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    for (const t118 of ['max-w-[1376px]','min-[1121px]:px-[27px]','min-[1121px]:gap-6','min-[851px]:h-[72px]','w-[39px]','⌨','tracking-[-0.65px]','More ▾','☾','My progress','Start typing →','min-[851px]:inline-flex','☰']) {
+      assert.ok(nav118.includes(t118), `Navbar prototype: ${t118}`);
+    }
+    assert.ok(!nav118.includes('backdrop-blur'), 'Navbar prototype me blur nahi, solid panel');
+    const bottom118 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/MobileBottomNav.tsx'), 'utf-8');
+    for (const t118 of ['◈','◎','▤','▥','min-[851px]:hidden','text-[20px]']) {
+      assert.ok(bottom118.includes(t118), `Bottom nav prototype: ${t118}`);
+    }
+    console.log('Test 118 passed: navbar + bottom nav prototype same');
+  }
+  console.log('\nAll 118 automated test suites passed successfully!');
 
 
 }

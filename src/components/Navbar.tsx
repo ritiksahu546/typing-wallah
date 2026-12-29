@@ -1,12 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ActivePage, ExamId, UserProfile } from '../types';
 import {
-  Keyboard,
   ChevronDown,
-  Menu,
-  X,
-  Sun,
-  Moon,
   LogOut,
   User
 } from 'lucide-react';
@@ -116,14 +111,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   const navLinkClass = (isActive: boolean) =>
-    `px-2.5 py-2 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+    `px-2 py-2 min-[1121px]:px-2.5 min-[1121px]:py-[9px] rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
       isActive
         ? 'text-[#3155cb] dark:text-blue-300 bg-[#edf1ff] dark:bg-blue-950/60'
         : 'text-[#53637a] dark:text-slate-300 hover:bg-[#f0f3fa] dark:hover:bg-slate-800 hover:text-[#14233b] dark:hover:text-white'
     }`;
 
   const menuItemClass =
-    'block w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-[#f0f3fa] dark:hover:bg-slate-700/60 hover:text-[#14233b] dark:hover:text-white';
+    'block w-full text-left px-[11px] py-[11px] rounded-[7px] text-sm text-slate-700 dark:text-slate-200 hover:bg-[#f0f3fa] dark:hover:bg-slate-700/60 hover:text-[#14233b] dark:hover:text-white';
 
   const moreItems: { id: string; label: string; page: ActivePage }[] = [
     { id: 'dropdown-more-countries', label: 'Countries', page: 'countries' },
@@ -138,25 +133,23 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       id="main-navbar"
-      className="tw-nav sticky top-0 z-40 w-full max-w-full backdrop-blur-md transition-colors duration-200"
+      className="tw-nav sticky top-0 z-[25] w-full max-w-full transition-colors duration-200"
     >
-      <div className="w-full max-w-[1376px] mx-auto px-3 sm:px-5 lg:px-[27px]">
-        <div className="flex items-center gap-2 sm:gap-3 lg:gap-5 h-16 lg:h-[72px] min-w-0">
+      <div className="w-full max-w-[1376px] mx-auto px-3 min-[561px]:px-5 min-[1121px]:px-[27px]">
+        <div className="flex items-center gap-3 min-[1121px]:gap-6 h-16 min-[851px]:h-[72px] min-w-0">
           {/* Brand — TypingWallah + GLOBAL (prototype) */}
           <a
             id="brand-logo-container"
             {...makeLinkProps('home')}
             className="flex items-center gap-2.5 cursor-pointer shrink-0 min-w-0 whitespace-nowrap text-left"
           >
-            <div className="tw-logo w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0">
-              <Keyboard className="w-5 h-5" aria-hidden="true" />
-            </div>
+            <div className="tw-logo w-[34px] h-[34px] min-[561px]:w-[39px] min-[561px]:h-9 rounded-xl grid place-items-center text-white shrink-0 text-[23px] leading-none" aria-hidden="true">⌨</div>
             <span className="leading-none">
-              <span className="block text-[17px] sm:text-[19px] font-extrabold tracking-tight text-[#14233b] dark:text-white">
+              <span className="block text-[17px] min-[1121px]:text-[19px] font-extrabold tracking-[-0.65px] leading-[1.1] text-[#14233b] dark:text-white">
                 TypingWallah
               </span>
-              <span className="block text-[9px] font-semibold tracking-[2px] text-[#53637a] dark:text-slate-400 uppercase mt-0.5">
-                GLOBAL
+              <span className="block text-[8px] min-[561px]:text-[9px] font-semibold tracking-[2px] leading-[1.1] text-[#53637a] dark:text-slate-400 uppercase">
+                Global
               </span>
             </span>
           </a>
@@ -164,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Primary Desktop Navigation — prototype labels */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex flex-1 min-w-0 items-center gap-1 text-[13px] font-semibold"
+            className="hidden min-[851px]:flex flex-1 min-w-0 items-center gap-px min-[1121px]:gap-[5px] text-xs min-[1121px]:text-[13px] font-[650]"
           >
             <a
               id="nav-home"
@@ -225,18 +218,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
                 className={`flex items-center gap-1 ${navLinkClass(false)}`}
               >
-                <span>More</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform ${moreDropdownOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
+<span>More ▾</span>
               </button>
 
               {moreDropdownOpen && (
                 <div
                   id="more-menu-dropdown"
                   role="menu"
-                  className="absolute left-0 mt-2 w-[225px] max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-800 rounded-xl shadow-[0_12px_36px_rgba(21,35,66,0.12)] border border-[#dfe5ee] dark:border-slate-700 p-1.5 z-50 max-h-[calc(100vh-6rem)] overflow-y-auto"
+                  className="absolute left-0 top-[calc(100%+12px)] w-[225px] max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-800 rounded-xl shadow-[0_12px_36px_rgba(21,35,66,0.12)] border border-[#dfe5ee] dark:border-slate-700 p-1.5 z-50 max-h-[calc(100vh-6rem)] overflow-y-auto"
                 >
                   {moreItems.slice(0, 3).map((item) => (
                     <a key={item.id} id={item.id} role="menuitem" {...makeLinkProps(item.page)} className={menuItemClass}>
@@ -290,21 +279,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="theme-toggle-btn"
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-[11px] bg-[#f0f3fa] dark:bg-slate-800 border border-[#dfe5ee] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0 min-w-[42px] min-h-[42px] flex items-center justify-center"
+              className="rounded-[11px] bg-[#f0f3fa] dark:bg-[#202d40] border border-[#dfe5ee] dark:border-[#334157] text-[#14233b] dark:text-[#ecf1fa] transition-colors cursor-pointer shrink-0 min-w-[42px] min-h-[42px] grid place-items-center"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label="Toggle theme"
             >
-              {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-amber-400" aria-hidden="true" />
-              ) : (
-                <Moon className="w-5 h-5 text-slate-600" aria-hidden="true" />
-              )}
+<span className="text-[19px] leading-none" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
             </button>
 
             <a
               id="nav-my-progress"
               {...makeLinkProps('dashboard')}
-              className="hidden xl:inline-flex px-[17px] py-3 rounded-[11px] bg-white dark:bg-slate-800 border border-[#dfe5ee] dark:border-slate-700 text-[#14233b] dark:text-slate-100 hover:bg-[#f0f3fa] dark:hover:bg-slate-700 font-bold text-sm transition-colors whitespace-nowrap shrink-0"
+              className="hidden min-[1121px]:inline-flex items-center justify-center min-h-11 px-[17px] py-3 rounded-[11px] bg-white dark:bg-[#172233] border border-[#dfe5ee] dark:border-[#334157] text-[#14233b] dark:text-[#ecf1fa] font-[720] text-sm leading-[1.25] whitespace-nowrap shrink-0 transition-transform hover:-translate-y-px"
             >
               My progress
             </a>
@@ -391,18 +376,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                 id="nav-login-btn"
                 type="button"
                 onClick={onOpenAuth}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-2.5 rounded-[11px] border border-[#dfe5ee] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#14233b] dark:text-slate-100 hover:bg-[#f0f3fa] dark:hover:bg-slate-700 font-bold text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="hidden min-[851px]:inline-flex items-center justify-center gap-1.5 min-h-11 px-[17px] py-3 rounded-[11px] border border-[#dfe5ee] dark:border-[#334157] bg-white dark:bg-[#172233] text-[#14233b] dark:text-[#ecf1fa] font-[720] text-sm leading-[1.25] cursor-pointer whitespace-nowrap shrink-0 transition-transform hover:-translate-y-px"
               >
                 <User className="w-4 h-4 text-[#3155cb] dark:text-blue-400 shrink-0" aria-hidden="true" />
-                <span className="hidden xl:inline">Login / Sign Up</span>
-                <span className="xl:hidden">Login</span>
+                <span className="hidden min-[1121px]:inline">Login / Sign Up</span>
+                <span className="min-[1121px]:hidden">Login</span>
               </button>
             )}
 
             <a
               id="header-start-test-cta"
               {...makeLinkProps('typing-speed-test')}
-              className="tw-primary hidden sm:inline-flex px-[17px] py-3 rounded-[11px] hover:opacity-95 text-white font-bold text-sm transition-opacity items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+              className="tw-primary hidden min-[851px]:inline-flex items-center justify-center min-h-11 px-[17px] py-3 rounded-[11px] border border-[#3155cb] hover:bg-[#2645b3] text-white font-[720] text-sm leading-[1.25] shrink-0 cursor-pointer whitespace-nowrap transition-transform hover:-translate-y-px"
             >
               <span>Start typing →</span>
             </a>
@@ -413,10 +398,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu-drawer"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-[11px] bg-[#f0f3fa] dark:bg-slate-800 border border-[#dfe5ee] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shrink-0 min-w-[42px] min-h-[42px] flex items-center justify-center"
+              className="min-[851px]:hidden rounded-[11px] bg-[#f0f3fa] dark:bg-[#202d40] border border-[#dfe5ee] dark:border-[#334157] text-[#14233b] dark:text-[#ecf1fa] transition-colors shrink-0 min-w-[42px] min-h-[42px] grid place-items-center text-lg leading-none"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+              <span aria-hidden="true">{mobileMenuOpen ? '✕' : '☰'}</span>
             </button>
           </div>
         </div>
@@ -427,7 +412,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav
           id="mobile-menu-drawer"
           aria-label="Mobile Navigation"
-          className="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-1.5 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="min-[851px]:hidden bg-white dark:bg-[#172233] border-b border-[#dfe5ee] dark:border-[#334157] px-4 pt-2 pb-6 space-y-1.5 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
           {user.isLoggedIn && (
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 mb-2">

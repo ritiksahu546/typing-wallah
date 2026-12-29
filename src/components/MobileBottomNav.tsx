@@ -1,7 +1,6 @@
 import React from 'react';
 import { ActivePage, ExamId } from '../types';
 import { getPathForRoute } from '../utils/seo';
-import { Home, Keyboard, Target, GraduationCap, BarChart3 } from 'lucide-react';
 
 interface MobileBottomNavProps {
   activePage: ActivePage;
@@ -17,42 +16,42 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     id: string;
     label: string;
     page: ActivePage;
-    icon: React.FC<{ className?: string }>;
+    icon: string;
     matchPages: ActivePage[];
   }[] = [
     {
       id: 'mobile-bottom-home',
       label: 'Home',
       page: 'home',
-      icon: Home,
+      icon: '◈',
       matchPages: ['home']
     },
     {
       id: 'mobile-bottom-speed',
       label: 'Speed',
       page: 'typing-speed-test',
-      icon: Keyboard,
+      icon: '⌨',
       matchPages: ['typing-speed-test', 'typing-test', 'practice', 'mock-tests']
     },
     {
       id: 'mobile-bottom-exams',
       label: 'Exams',
       page: 'exams',
-      icon: Target,
+      icon: '◎',
       matchPages: ['exams', 'exam-detail', 'cpct', 'cpct-portal', 'countries', 'country']
     },
     {
       id: 'mobile-bottom-learn',
       label: 'Learn',
       page: 'touch-typing',
-      icon: GraduationCap,
+      icon: '▤',
       matchPages: ['touch-typing', 'lessons', 'efficiency-test']
     },
     {
       id: 'mobile-bottom-progress',
       label: 'Progress',
       page: 'dashboard',
-      icon: BarChart3,
+      icon: '▥',
       matchPages: ['dashboard', 'referrals', 'pricing', 'leaderboard']
     }
   ];
@@ -61,11 +60,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     <nav
       id="mobile-bottom-nav"
       aria-label="Mobile Bottom Navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_-8px_rgba(15,23,42,0.12)]"
+      className="min-[851px]:hidden fixed bottom-0 inset-x-0 z-20 bg-white dark:bg-[#172233] border-t border-[#dfe5ee] dark:border-[#334157] px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))]"
     >
-      <div className="grid grid-cols-5 h-16 max-w-lg mx-auto">
+      <div className="flex justify-around">
         {items.map((item) => {
-          const Icon = item.icon;
           const isActive = item.matchPages.includes(activePage);
           return (
             <a
@@ -79,19 +77,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   onNavigate(item.page);
                 }
               }}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors min-h-[44px] px-1 ${
-                isActive
-                  ? 'text-blue-700 dark:text-blue-400'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              className={`flex-1 min-w-0 grid justify-items-center gap-0.5 text-[11px] font-[640] p-[3px] text-center ${
+                isActive ? 'text-[#3155cb] dark:text-[#9aafff]' : 'text-[#53637a] dark:text-[#a9b9d0]'
               }`}
             >
-              <span
-                className={`p-1 rounded-lg transition-colors ${
-                  isActive ? 'bg-blue-50 dark:bg-blue-950/60' : ''
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </span>
+<span className="text-[20px] leading-[1.1]" aria-hidden="true">{item.icon}</span>
               <span className="truncate max-w-full leading-tight">{item.label}</span>
             </a>
           );
