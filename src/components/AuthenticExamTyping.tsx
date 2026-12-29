@@ -594,12 +594,6 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     return targetWords.join(' ');
   }, [targetWords]);
 
-  // Word length metric
-  const avgWordLength = useMemo(() => {
-    if (targetWords.length === 0) return '5.00';
-    const totalChars = targetWords.reduce((sum, w) => sum + w.length, 0);
-    return (totalChars / targetWords.length).toFixed(2);
-  }, [targetWords]);
 
   // Typed words parsing
   const typedWords = useMemo(() => {
@@ -1548,6 +1542,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             onClick={() => onNavigate('home')}
             className="p-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-slate-300 transition-colors"
             title="Go to Home"
+            aria-label="Go to Home"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -1602,6 +1597,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 if (!isDailyChallengeLocked) setIsPassageDropdownOpen(!isPassageDropdownOpen);
               }}
               title={isDailyChallengeLocked ? 'Passage locked for Daily Challenge' : 'Change passage'}
+              aria-haspopup="dialog"
+              aria-expanded={isPassageDropdownOpen}
               className="px-3 py-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-xs font-medium text-slate-200 flex items-center gap-1.5 max-w-[200px] sm:max-w-[280px] truncate transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span className="truncate">
@@ -1621,6 +1618,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                     <input
                       type="text"
                       placeholder="Search passage by name or number..."
+                      aria-label="Search passage"
                       value={passageSearchQuery}
                       onChange={(e) => setPassageSearchQuery(e.target.value)}
                       className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#242730] border border-[#374151] text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-blue-500"
@@ -1735,13 +1733,8 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             title={isDailyChallengeLocked ? 'Locked during Daily Challenge' : isInternationalExam ? `Paste your own ${nativeLabels.primaryLanguage} text` : 'Paste your own Hindi Mangal Unicode or English text'}
           >
             <ClipboardPaste className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{isInternationalExam ? 'Paste Your Passage' : 'अपना Passage Paste करो'}</span>
+            <span>Paste Your Passage</span>
           </button>
-
-          {/* Average Word Length Display */}
-          <div className="px-2.5 py-1.5 rounded-lg bg-[#242730] border border-[#374151] text-xs font-medium text-slate-300 hidden md:block">
-            Word Length: <strong className="text-white font-mono">{avgWordLength}</strong>
-          </div>
 
           {/* Word Limit Dropdown (e.g. 100w, 200w, 300w, 420w, All) */}
           <select
@@ -1759,36 +1752,16 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               <option value="all">Full passage</option>
             ) : (
               <>
-                <option value="100">100w</option>
-                <option value="200">200w</option>
-                <option value="300">300w</option>
-                <option value="420">420w</option>
+                <option value="100">100 words</option>
+                <option value="200">200 words</option>
+                <option value="300">300 words</option>
+                <option value="420">420 words</option>
                 <option value="450">450w{isInternationalExam ? '' : ' (Hindi 15m)'}</option>
                 <option value="650">650w{isInternationalExam ? '' : ' (English 15m)'}</option>
                 <option value="all">All</option>
               </>
             )}
           </select>
-
-          {/* Category Chips in Header Bar */}
-          <div className="hidden lg:flex items-center gap-1 text-xs">
-            {availableCategories.filter((c) => c !== 'All').slice(0, 4).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(selectedCategory === cat ? 'All' : cat);
-                }}
-                className={`px-2.5 py-1 rounded-md transition-colors text-xs font-medium ${
-                  selectedCategory.toLowerCase() === cat.toLowerCase()
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-[#242730] text-slate-300 hover:bg-[#2f3340] border border-[#374151]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
         </div>
         )}
 
@@ -1838,6 +1811,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             onClick={() => handleReset(true)}
             className="p-1.5 rounded-lg bg-[#242730] hover:bg-[#2f3340] border border-[#374151] text-slate-300 transition-colors"
             title="Reset Typing Test"
+            aria-label="Reset typing test"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -1890,6 +1864,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <button
               type="button"
               disabled={isDailyChallengeLocked}
+              aria-pressed={language === 'english'}
               onClick={() => {
                 if (isDailyChallengeLocked) return;
                 setLanguage('english');
@@ -1905,12 +1880,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 language === 'english' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              {nativeLabels.primaryLanguage} Typing Actual
+              {nativeLabels.primaryLanguage} Typing
             </button>
             {(!isInternationalExam || nativeLabels.devanagariLanguage) && (
             <button
               type="button"
               disabled={isDailyChallengeLocked}
+              aria-pressed={language === 'hindi'}
               onClick={() => {
                 if (isDailyChallengeLocked) return;
                 setLanguage('hindi');
@@ -1930,7 +1906,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 language === 'hindi' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              {nativeLabels.devanagariLanguage ?? 'Hindi'} Typing Actual
+              {nativeLabels.devanagariLanguage ?? 'Hindi'} Typing
             </button>
             )}
           </div>
@@ -2108,10 +2084,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       <div className="h-[3px] bg-blue-600 w-full" />
 
       {/* 3. QUESTION TYPE BAR (Focus Mode me chhupa) */}
-      {!isFocusMode && (
+      {!isFocusMode && isDailyChallengeLocked && (
       <div className="bg-[#18191d] px-4 py-1.5 border-b border-[#2c2e35] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-300">Question Type: Typing</span>
           {isDailyChallengeLocked && dailyChallengeContext && (
             <span
               id="daily-challenge-locked-badge"
@@ -2201,12 +2176,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           <div
             ref={passageBoxRef}
             className={`flex-1 scroll-mt-24 bg-[#1b1c20] border border-[#2c2e35] rounded-xl p-4 sm:p-5 overflow-y-auto shadow-inner relative flex flex-col ${
-              isFocusMode ? 'min-h-0' : 'min-h-[220px] max-h-[340px]'
+              isFocusMode ? 'min-h-0' : 'min-h-[160px] max-h-[26dvh] sm:min-h-[220px] sm:max-h-[340px]'
             }`}
           >
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">
-              <span>Reference Passage (मूल पाठ)</span>
-              <span className="font-mono text-[10px] text-slate-500">
+              <span>Reference Passage</span>
+              <span className="font-mono text-[11px] text-slate-400">
                 Word {Math.min(currentWordIndex + 1, targetWords.length)} of {targetWords.length}
               </span>
             </div>
@@ -2254,12 +2229,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           {/* Lower Box: Real Typing Textarea where candidate types */}
           <div
             className={`flex-1 bg-[#1b1c20] border border-[#2c2e35] focus-within:border-blue-500 rounded-xl p-4 sm:p-5 shadow-inner relative flex flex-col transition-colors ${
-              isFocusMode ? 'min-h-0' : 'min-h-[220px] max-h-[340px]'
+              isFocusMode ? 'min-h-0' : 'min-h-[160px] max-h-[26dvh] sm:min-h-[220px] sm:max-h-[340px]'
             }`}
           >
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">
-              <span>Typing Area (अभ्यर्थी टंकण क्षेत्र)</span>
-              <span className="text-[10px] text-slate-500 font-mono">
+              <span>Typing Area</span>
+              <span className="text-[11px] text-slate-400 font-mono">
                 Keystrokes: {effectiveKeystrokes}
               </span>
             </div>
@@ -2293,7 +2268,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
               autoCapitalize="none"
               autoCorrect="off"
               autoComplete="off"
-              autoFocus
+              autoFocus={typeof window !== 'undefined' && window.innerWidth >= 1024}
               aria-label="Exam typing input area"
               className={`w-full flex-1 bg-transparent text-white resize-none focus:outline-hidden leading-relaxed custom-scrollbar ${fontClass} ${
                 language === 'hindi' ? 'font-hindi' : 'font-sans'
@@ -2347,7 +2322,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
                 </div>
                 <h3 className="font-bold text-sm text-white">{candidateName}</h3>
                 <p className="text-[11px] text-blue-400 font-medium mt-0.5">
-                  You are viewing {activeLanguageLabel} Typing Actual
+                  You are viewing {activeLanguageLabel} Typing
                 </p>
               </div>
 

@@ -547,15 +547,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               ))}
             </div>
           )}
-          <div className="mt-4">
-            <a
-              href={getPathForRoute('countries')}
-              onClick={(e) => handleAnchorNav(e, 'countries')}
-              className="text-sm font-bold text-[#3155cb] dark:text-blue-300 hover:underline"
-            >
-              Browse all countries →
-            </a>
-          </div>
         </section>
 
         {/* 4. PRACTICE EXAMS */}
@@ -722,13 +713,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               </h2>
               <p className="text-sm text-[#53637a] dark:text-slate-400 mt-1">Tools for every typing goal.</p>
             </div>
-            <a
-              href={getPathForRoute('hindi-typing')}
-              onClick={(e) => handleAnchorNav(e, 'hindi-typing')}
-              className="text-sm font-bold text-[#3155cb] dark:text-blue-300 hover:underline shrink-0"
-            >
-              All tools →
-            </a>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {featureCard(BookOpen, 'Passages', 'Practice texts in multiple languages.', 'passages', 'Open library')}
@@ -737,7 +721,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
             {featureCard(BarChart3, 'My progress', 'Review local results and weak keys.', 'dashboard', 'View progress')}
           </div>
           <p className="mt-3 text-sm">
-            <a href={getPathForRoute('custom-typing-test')} onClick={(e) => handleAnchorNav(e, 'custom-typing-test')} className="font-bold text-[#3155cb] hover:underline">अपना Passage Paste करो →</a>{' · '}<a href={getPathForRoute('hindi-typing')} onClick={(e) => handleAnchorNav(e, 'hindi-typing')} className="font-bold text-[#3155cb] hover:underline">Practice Kruti Dev 010 & Hindi Mangal</a><span className="text-[#53637a]"> · DevLys: Pending Verify</span>
+            <a href={getPathForRoute('custom-typing-test')} onClick={(e) => handleAnchorNav(e, 'custom-typing-test')} className="font-bold text-[#3155cb] hover:underline">Paste your own passage →</a>{' · '}<a href={getPathForRoute('hindi-typing')} onClick={(e) => handleAnchorNav(e, 'hindi-typing')} className="font-bold text-[#3155cb] hover:underline">Practice Kruti Dev 010 & Hindi Mangal</a>
           </p>
         </section>
 

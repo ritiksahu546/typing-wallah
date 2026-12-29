@@ -595,7 +595,7 @@ function AppContent() {
 
       {/* Universal Footer with Trust Disclaimer (hidden during typing test sessions) */}
       {!isTypingSession && (
-        <div className="pb-16 lg:pb-0">
+        <div className="pb-[calc(60px+env(safe-area-inset-bottom))] min-[851px]:pb-0">
           <Footer onNavigate={handleNavigate} />
         </div>
       )}

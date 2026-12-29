@@ -2249,8 +2249,8 @@ async function runTypingEngineTests() {
     // F. UI presence checks on HomePage & AuthenticExamTyping
     const homeSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
     const typingSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
-    assert.ok(homeSrc.includes('अपना Passage Paste करो'), 'HomePage must display the Hindi paste button');
-    assert.ok(typingSrc.includes('अपना Passage Paste करो'), 'Typing test interface must display the Hindi paste button');
+    assert.ok(homeSrc.includes('Paste your own passage'), 'HomePage paste button English (global UI)');
+    assert.ok(typingSrc.includes('Paste Your Passage'), 'Typing test paste button English (global UI)');
     assert.ok(typingSrc.includes('<option value="120">2 min</option>'), 'Typing test duration selector must support 2 min');
 
     console.log('✓ Test 29 passed: Apna Passage Paste Karo (validation, Hindi/English scoring, localStorage-only privacy, presets, SEO)');
@@ -3683,7 +3683,7 @@ async function runTypingEngineTests() {
     const homeSrc41 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
     assert.ok(homeSrc41.includes('Practice Kruti Dev'), 'Homepage KrutiDev card must be live, not pending');
     assert.ok(!homeSrc41.includes('Not yet released'), 'Homepage must not call KrutiDev unreleased');
-    assert.equal((homeSrc41.match(/Pending Verify/g) || []).length, 1, 'Only DevLys stays Pending Verify on homepage');
+    assert.ok(!homeSrc41.includes('DevLys: Pending Verify'), 'Internal DevLys status public nahi (deep UI audit)');
     const engineSrc41 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(engineSrc41.includes("block: 'start'"), 'Reset/Try Again must scroll the passage box to the top so the passage stays visible');
     assert.ok(!engineSrc41.includes("block: 'center'"), 'Reset/Try Again must not center the typing box (that cuts off the passage above)');
@@ -4939,7 +4939,7 @@ async function runTypingEngineTests() {
       assert.ok(chars >= 550 && chars <= 650, `${p.id} must stay near Grade 2 character target, got ${chars}`);
     }
     const simSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
-    assert.ok(simSrc.includes('{nativeLabels.primaryLanguage} Typing Actual'), 'Simulator primary tab must use native label');
+    assert.ok(simSrc.includes('{nativeLabels.primaryLanguage} Typing'), 'Simulator primary tab must use native label');
     assert.ok(simSrc.includes('fullPassageOnly ?'), 'Simulator must force full passage for Japan');
     assert.ok(!simSrc.includes('English Typing Actual'), 'Simulator must not hardcode English tab');
     assert.ok(!simSrc.includes('Hindi Typing Actual'), 'Simulator must not hardcode Hindi tab');
@@ -5001,7 +5001,7 @@ async function runTypingEngineTests() {
     assert.deepEqual(countryNames81('USA'), ['USA'], 'USA country search still USA only');
     const section81 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
     assert.ok(section81.includes('ALL_COUNTRIES'), 'Country grid must include India + 41 international');
-    assert.ok(section81.includes('Browse all countries'), 'Country section must link all countries');
+    assert.ok(section81.includes('All ${ALL_COUNTRIES.length} countries'), 'Country section must link all countries');
     const sim81 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
     assert.ok(sim81.includes('draftRestoreAttemptedRef'), 'Draft restore must run once, not override new sessions');
     assert.ok(sim81.includes('settingsModalRef') && sim81.includes('aria-modal="true"'), 'Settings modal needs focus trap ref + dialog semantics');
@@ -5688,7 +5688,6 @@ async function runTypingEngineTests() {
       'Find typing exams in your country',
       'Practice based on the requirements that matter to you.',
       'e.g. United States, India, Germany',
-      'Browse all countries',
       'Practice exams',
       'Country-specific benchmarks and test formats.',
       'Full directory',
@@ -5900,7 +5899,27 @@ async function runTypingEngineTests() {
     assert.ok(css120.includes('html:not(.dark) #typing-focus-root .bg-amber-500{background-color:#edf1ff'), 'Paste button prototype tint, orange nahi');
     console.log('Test 120 passed: practice lab prototype light/dark panel');
   }
-  console.log('\nAll 120 automated test suites passed successfully!');
+  {
+    // 121. Deep UI/UX audit: practice saaf, invisible text, dead filter, focus/touch
+    const arena121 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(!arena121.includes('Question Type: Typing') && !arena121.includes('Word Length:'), 'Practice duplicate bar/chip gaya');
+    assert.ok(!arena121.includes('Typing Actual') && arena121.includes('300 words'), 'Practice label saaf English');
+    assert.ok(arena121.includes('aria-expanded={isPassageDropdownOpen}') && arena121.includes("aria-pressed={language === 'english'}"), 'Practice aria state');
+    assert.ok(arena121.includes('26dvh'), 'Mobile passage height viewport-relative');
+    const css121 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css121.includes(':focus-visible{outline:3px') && css121.includes('#typing-focus-root button{min-height:40px}'), 'Focus visible + touch target');
+    assert.ok(css121.includes('@keyframes tw-fade-in') && css121.includes('overflow-x: clip'), 'Dead animation + sticky-safe overflow');
+    const daily121 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/DailyChallengePage.tsx'), 'utf-8');
+    assert.ok(!daily121.includes('text-3xl font-black text-white'), 'Daily light invisible text fix');
+    const blog121 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/BlogPage.tsx'), 'utf-8');
+    assert.ok(blog121.includes('new Set(BLOG_POSTS.map') && blog121.includes('No guides match'), 'Blog dead filter + empty state fix');
+    const lb121 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
+    assert.ok(lb121.includes('Loading verified scores'), 'Leaderboard loading honest');
+    const home121 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+    assert.ok(!home121.includes('All tools') && !home121.includes('DevLys: Pending'), 'Home galat link + internal status gaya');
+    console.log('Test 121 passed: deep UI/UX audit fix');
+  }
+  console.log('\nAll 121 automated test suites passed successfully!');
 
 
 }

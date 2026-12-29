@@ -174,33 +174,33 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
                 <Flame className="w-7 h-7 fill-current" aria-hidden="true" />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-200 block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#53637a] dark:text-blue-200 block">
                   Current Streak
                 </span>
-                <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                <div className="text-2xl sm:text-3xl font-black text-[#14233b] dark:text-white tabular-nums">
                   {challengeState.currentStreak}{' '}
-                  <span className="text-sm font-semibold text-blue-200">
+                  <span className="text-sm font-semibold text-[#53637a] dark:text-blue-200">
                     {challengeState.currentStreak === 1 ? 'Day' : 'Days'}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="border-l border-white/20 pl-6">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-200 block">
+            <div className="border-l border-[#dfe5ee] dark:border-white/20 pl-6">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#53637a] dark:text-blue-200 block">
                 Best Streak
               </span>
-              <div className="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">
+              <div className="text-xl sm:text-2xl font-black text-amber-700 dark:text-amber-300 tabular-nums">
                 {challengeState.bestStreak}{' '}
-                <span className="text-xs font-semibold text-blue-200">Days</span>
+                <span className="text-xs font-semibold text-[#53637a] dark:text-blue-200">Days</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* 7-Day Activity Strip */}
-        <div className="border-t border-white/15 pt-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-blue-200 font-semibold">
+        <div className="border-t border-[#dfe5ee] dark:border-white/15 pt-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#53637a] dark:text-blue-200 font-semibold">
             <span>Last 7 Days Activity</span>
             <span>{challengeState.history.length} Total Challenges Completed</span>
           </div>
@@ -210,10 +210,10 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
                 key={day.dateStr}
                 className={`p-2.5 rounded-xl border text-center transition-colors ${
                   day.isToday
-                    ? 'bg-blue-600/40 border-blue-400 text-white font-bold'
+                    ? 'bg-blue-600 border-blue-600 text-white font-bold'
                     : day.completed
-                    ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
-                    : 'bg-white/5 border-white/10 text-slate-300'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/50 text-emerald-800 dark:text-emerald-200'
+                    : 'bg-[#f0f3fa] dark:bg-white/5 border-[#dfe5ee] dark:border-white/10 text-[#53637a] dark:text-slate-300'
                 }`}
               >
                 <div className="text-[10px] sm:text-xs font-semibold uppercase">{day.label}</div>

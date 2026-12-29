@@ -9,6 +9,7 @@ import {
   matchesExamSearch
 } from '../data/globalCountries';
 import { PageHead } from '../components/PageHead';
+import { getPathForRoute } from '../utils/seo';
 
 interface ExamsListPageProps {
   onStartTest: (examId: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
@@ -179,16 +180,16 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('exam-detail', exam.id)}
-                    className="px-4 py-2.5 rounded-[11px] bg-[#3155cb] hover:bg-[#2747ad] text-white font-bold text-sm transition-colors"
+                  <a
+                    href={getPathForRoute('exam-detail', exam.id)}
+                    onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); onNavigate('exam-detail', exam.id); } }}
+                    className="px-4 py-2.5 min-h-[40px] inline-flex items-center rounded-[11px] bg-[#3155cb] hover:bg-[#2747ad] text-white font-bold text-sm transition-colors"
                   >
                     View test
-                  </button>
+                  </a>
                   <button
                     type="button"
-                    onClick={() => onStartTest(exam.id, 'english', exam.durationMinutes * 60)}
+                    onClick={() => onStartTest(exam.id, exam.qualifyingEnglishWpm ? 'english' : 'hindi', exam.durationMinutes * 60)}
                     className="px-4 py-2.5 rounded-[11px] border border-[#dfe5ee] dark:border-slate-700 hover:bg-[#f0f3fa] dark:hover:bg-slate-800 text-[#14233b] dark:text-slate-200 font-bold text-sm transition-colors"
                   >
                     Practice

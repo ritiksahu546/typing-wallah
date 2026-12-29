@@ -17,17 +17,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = [
-    'All',
-    'CPCT',
-    'SSC',
-    'Railway',
-    'Hindi Typing',
-    'English Typing',
-    'Typing Tips',
-    'Exam Updates',
-    'Keyboard Layouts'
-  ];
+  const categories = ['All', ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
 
   const filteredPosts = BLOG_POSTS.filter((post) => {
     const matchesCat = selectedCategory === 'All' || post.category === selectedCategory;
@@ -57,6 +47,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
+              aria-pressed={selectedCategory === cat}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
                 selectedCategory === cat
                   ? 'bg-blue-600 text-white shadow-xs'
@@ -73,6 +64,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
           <input
             type="text"
             placeholder="Search guides & exam tips..."
+            aria-label="Search guides"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-600 dark:placeholder-slate-400 focus:outline-hidden focus:border-blue-600"
@@ -80,6 +72,12 @@ export const BlogPage: React.FC<BlogPageProps> = ({
         </div>
       </div>
 
+      {filteredPosts.length === 0 && (
+        <div className="text-center py-12 space-y-3">
+          <p className="text-sm text-slate-600 dark:text-slate-300">No guides match your search.</p>
+          <button type="button" onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }} className="px-4 py-2 min-h-[40px] rounded-xl bg-blue-600 text-white text-xs font-bold">Clear filters</button>
+        </div>
+      )}
       {/* Blog Cards Grid — semantic crawlable <article> + <a href> */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredPosts.map((post) => (

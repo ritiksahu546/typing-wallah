@@ -176,7 +176,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   return (
     <div id="leaderboard-root" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Hero Header */}
-      <PageHead title="Typing leaderboard" desc="Compare verified results by challenge, country and language. Personal scores are shown separately." onNavigate={onNavigate} />
+      <PageHead title="Typing leaderboard" desc="Compare verified results by challenge and language. Personal scores are shown separately." onNavigate={onNavigate} />
       <div className="tw-section-band space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-400/20 text-amber-800 dark:text-amber-200 border border-amber-300/30 text-xs font-bold uppercase tracking-wider">
@@ -200,7 +200,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         <div className="bg-[#f0f3fa] dark:bg-slate-800 border border-[#dfe5ee] dark:border-slate-700 rounded-2xl p-3.5 text-xs text-[#53637a] dark:text-slate-300 flex items-start space-x-2.5 max-w-2xl">
           <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
           <p>
-            <strong>Verification Policy:</strong> Global rankings display <strong>only server-verified scores</strong> validated through Typing Wallah&apos;s backend telemetry endpoint. Unverified local device attempts are never mixed into global rankings and appear separately below for your personal tracking.
+            <strong>Verification Policy:</strong> Global rankings display <strong>only server-verified scores</strong> validated through TypingWallah&apos;s backend telemetry endpoint. Unverified local device attempts are never mixed into global rankings and appear separately below for your personal tracking.
           </p>
         </div>
       </div>
@@ -215,7 +215,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           <button type="button" onClick={() => onNavigate('daily-challenge')} className="px-5 py-2.5 rounded-xl bg-white text-orange-700 font-black text-sm cursor-pointer">Play Today's Challenge →</button>
         </div>
         {dailyEntries.length === 0 ? (
-          <p className="text-sm bg-white/15 rounded-xl p-3">No server-verified entry yet today — you could be the first verified score on the board.</p>
+          <p className="text-sm bg-white/15 rounded-xl p-3">{isLoadingFirestore ? 'Loading verified scores…' : 'No server-verified entry yet today — you could be the first verified score on the board.'}</p>
         ) : (
           <ol className="space-y-1.5 text-sm">
             {dailyEntries.map((i, idx) => (
@@ -333,7 +333,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             </div>
             <div className="space-y-1 max-w-md mx-auto">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                No Server-Verified Global Entries Yet
+                {isLoadingFirestore ? 'Loading verified scores…' : 'No Server-Verified Global Entries Yet'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Unverified and local practice attempts are intentionally excluded from global rankings. Sign in and complete an official-duration test when server verification is active to compete globally.

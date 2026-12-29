@@ -13,7 +13,7 @@
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.5;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
   }
 }
@@ -156,7 +156,7 @@ html:not(.dark) main [class*="bg-[#142546]"] .text-slate-300,html:not(.dark) mai
 .tw-section-band{padding:28px;border:1px solid #dfe5ee;background:#fff;border-radius:18px}
 .dark .tw-section-band{border-color:#334157;background:#172233}
 .tw-pill{display:inline-flex;align-items:center;gap:5px;background:#f0f3fa;color:#53637a;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:650}
-.tw-pill.green{background:#e4f7f1;color:#0b866c}
+.tw-pill.green{background:#e4f7f1;color:#0a705c}
 .tw-pill.blue{background:#edf1ff;color:#3155cb}
 .dark .tw-pill{background:#202d40;color:#a9b9d0}
 .dark .tw-pill.green{background:#173e39;color:#67d9b9}
@@ -207,3 +207,16 @@ html:not(.dark) #typing-focus-root .bg-rose-600,html:not(.dark) #typing-focus-ro
 .dark #typing-focus-root .text-slate-300,.dark #typing-focus-root .text-slate-400{color:#a9b9d0}
 .dark #typing-focus-root .text-slate-200{color:#ecf1fa}
 .dark #root [class*="dark:bg-[#121316]"],.dark #root [class*="dark:bg-slate-950"]{background-color:#101725}
+
+/* Deep UI/UX audit fix (29 Dec): focus dikhe, touch target, dead animation, iOS zoom */
+:focus-visible{outline:3px solid #3155cb;outline-offset:2px}
+.dark :focus-visible{outline-color:#9aafff}
+#typing-focus-root button{min-height:40px}
+#typing-focus-root button:has(>svg:only-child){min-width:40px}
+html{scroll-padding-top:84px}
+html:not(.dark) main .text-slate-100{color:#14233b}
+@keyframes tw-fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tw-shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.animate-in{animation:tw-fade-in .2s ease-out}
+.animate-shake{animation:tw-shake .3s ease-in-out}
+@media (max-width:640px){input,select,textarea{font-size:16px}}

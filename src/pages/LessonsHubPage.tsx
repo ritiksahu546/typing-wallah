@@ -90,35 +90,35 @@ export const LessonsHubPage: React.FC<LessonsHubPageProps> = ({ onNavigate }) =>
           </a>
           <a
             {...makeInternalLink('cpct-portal')}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#f0f3fa] dark:bg-white/10 hover:bg-[#e2e9f7] dark:hover:bg-white/20 text-[#14233b] dark:text-white font-semibold text-xs sm:text-sm border border-[#dfe5ee] dark:border-white/20 transition-colors"
           >
             MP CPCT Typing Test (Jan 2027)
           </a>
           <a
             {...makeInternalLink('hindi-typing')}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#f0f3fa] dark:bg-white/10 hover:bg-[#e2e9f7] dark:hover:bg-white/20 text-[#14233b] dark:text-white font-semibold text-xs sm:text-sm border border-[#dfe5ee] dark:border-white/20 transition-colors"
           >
             Hindi Mangal Typing Guide
           </a>
         </div>
 
         {/* Summary Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15">
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-[11px] uppercase tracking-wider text-blue-200 font-semibold block">Total Lessons</span>
-            <strong className="text-2xl font-black text-white tabular-nums">{totalLessons}</strong>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#dfe5ee] dark:border-white/15">
+          <div className="bg-[#f0f3fa] dark:bg-white/5 rounded-xl p-3 border border-[#dfe5ee] dark:border-white/10">
+            <span className="text-[11px] uppercase tracking-wider text-[#53637a] dark:text-blue-200 font-semibold block">Total Lessons</span>
+            <strong className="text-2xl font-black text-[#14233b] dark:text-white tabular-nums">{totalLessons}</strong>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-[11px] uppercase tracking-wider text-blue-200 font-semibold block">Levels</span>
-            <strong className="text-2xl font-black text-white tabular-nums">{COURSE_LEVELS.length}</strong>
+          <div className="bg-[#f0f3fa] dark:bg-white/5 rounded-xl p-3 border border-[#dfe5ee] dark:border-white/10">
+            <span className="text-[11px] uppercase tracking-wider text-[#53637a] dark:text-blue-200 font-semibold block">Levels</span>
+            <strong className="text-2xl font-black text-[#14233b] dark:text-white tabular-nums">{COURSE_LEVELS.length}</strong>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold block">Free Starter Lessons</span>
-            <strong className="text-2xl font-black text-emerald-300 tabular-nums">{freeLessonsCount}</strong>
+          <div className="bg-[#f0f3fa] dark:bg-white/5 rounded-xl p-3 border border-[#dfe5ee] dark:border-white/10">
+            <span className="text-[11px] uppercase tracking-wider text-emerald-800 dark:text-emerald-200 font-semibold block">Free Starter Lessons</span>
+            <strong className="text-2xl font-black text-emerald-700 dark:text-emerald-300 tabular-nums">{freeLessonsCount}</strong>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-[11px] uppercase tracking-wider text-amber-200 font-semibold block">Advanced (Free Now)</span>
-            <strong className="text-2xl font-black text-amber-300 tabular-nums">{proLessonsCount}</strong>
+          <div className="bg-[#f0f3fa] dark:bg-white/5 rounded-xl p-3 border border-[#dfe5ee] dark:border-white/10">
+            <span className="text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-200 font-semibold block">Advanced (Free Now)</span>
+            <strong className="text-2xl font-black text-amber-700 dark:text-amber-300 tabular-nums">{proLessonsCount}</strong>
           </div>
         </div>
       </div>

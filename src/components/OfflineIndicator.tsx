@@ -28,7 +28,7 @@ export const OfflineIndicator: React.FC = () => {
       id="offline-practice-banner"
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 left-1/2 -translate-x-1/2 lg:bottom-4 z-50 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shadow-lg flex items-center gap-2 border border-amber-600"
+      className="fixed bottom-[calc(68px+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 min-[851px]:bottom-4 z-[45] px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shadow-lg flex items-center gap-2 border border-amber-600"
     >
       <WifiOff className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>Offline Mode — Local typing practice &amp; custom passages remain available</span>

@@ -52,7 +52,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       label: 'Progress',
       page: 'dashboard',
       icon: '▥',
-      matchPages: ['dashboard', 'referrals', 'pricing', 'leaderboard']
+      matchPages: ['dashboard']
     }
   ];
 
