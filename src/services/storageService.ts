@@ -1319,13 +1319,23 @@ export const StorageService = {
     }
   },
 
-  clearResumeDraftIfMatches(passageId: string): void {
+  clearResumeDraftIfMatches(passageId: string, sessionId?: string): void {
     if (typeof localStorage === 'undefined' || !passageId) return;
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.RESUME_DRAFT);
       if (!raw) return;
       const parsed = JSON.parse(raw) as Partial<ResumePracticeDraft> | null;
-      if (parsed?.passageId === passageId) {
+      if (!parsed) return;
+      // Session id di ho aur draft usi session ka ho to passage jo bhi
+      // ho, completed/reset session ka draft khatm. Dusri session ka
+      // draft (id alag) kabhi nahi udega.
+      if (sessionId && parsed.sessionId) {
+        if (parsed.sessionId === sessionId) {
+          localStorage.removeItem(STORAGE_KEYS.RESUME_DRAFT);
+        }
+        return;
+      }
+      if (parsed.passageId === passageId) {
         localStorage.removeItem(STORAGE_KEYS.RESUME_DRAFT);
       }
     } catch {

@@ -447,6 +447,8 @@ export interface ResumePracticeDraft {
   scoringMode: 'exam' | 'practice';
   wordLimit?: '100' | '200' | '300' | '420' | '450' | '650' | 'all';
   dailyChallengeContext?: DailyChallengeContext;
+  // Jis practice session me draft bana, usi ki id (session alag rakho).
+  sessionId?: string;
   backspaceCount?: number;
   keystrokesCount?: number;
   savedAt: number;

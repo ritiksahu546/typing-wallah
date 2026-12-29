@@ -7,7 +7,7 @@ import { getPathForRoute, parseRouteFromPath, updatePageSeo } from './utils/seo'
 import { trackEvent, trackPageView } from './services/analytics';
 import { isUserPastedPassageId } from './utils/customPassage';
 import { DAILY_COMPETITION_SESSION_KEY, getTodayDateString, parseDailyCompetition, serializeDailyCompetition } from './utils/dailyChallenge';
-import { PRACTICE_SESSION_KEY, parsePracticeSession, serializePracticeSession } from './utils/practiceSession';
+import { PRACTICE_SESSION_KEY, createPracticeSessionId, parsePracticeSession, serializePracticeSession } from './utils/practiceSession';
 import { EXAMS_DATA } from './data/exams';
 
 // Layout Components
@@ -312,14 +312,21 @@ function AppContent() {
     if (layout) setHindiLayout(layout);
     setSelectedPassageId(passageId);
     // Refresh par wahi exam/passage wapas aaye, default CPCT nahi.
+    // Har fresh launch = nayi session id, taaki purana (completed)
+    // session/draft nayi practice ko override na kare. Sirf Dashboard
+    // resume usi draft ki session id apnata hai jise resume karna hai.
     try {
+      const isResume = window.sessionStorage.getItem('tw_resume_draft') === '1';
+      const resumeSessionId = isResume ? StorageService.getResumeDraft()?.sessionId : undefined;
       window.sessionStorage.setItem(PRACTICE_SESSION_KEY, serializePracticeSession({
         examId: examId || selectedExamId,
         language: lang || testLanguage,
         durationSeconds: duration || testDuration,
         layout: layout || hindiLayout,
         passageId,
-        mode: isCustomPasted ? 'practice' : examId ? 'exam' : 'practice'
+        mode: isCustomPasted ? 'practice' : examId ? 'exam' : 'practice',
+        sessionId: resumeSessionId || createPracticeSessionId(),
+        completed: false
       }));
     } catch { /* non-fatal */ }
     setActivePage('typing-test');

@@ -45,7 +45,7 @@ import { EarlySubmitModal } from './EarlySubmitModal';
 import { PastePassageModal, StartPastedPassagePayload } from './PastePassageModal';
 import { buildUserPastedPassage, isUserPastedPassageId } from '../utils/customPassage';
 import { DAILY_COMPETITION_SESSION_KEY, serializeDailyCompetition } from '../utils/dailyChallenge';
-import { PRACTICE_SESSION_KEY, serializePracticeSession } from '../utils/practiceSession';
+import { PRACTICE_SESSION_KEY, createPracticeSessionId, draftBelongsToSession, parsePracticeSession, serializePracticeSession } from '../utils/practiceSession';
 import {
   ArrowLeft,
   RotateCcw,
@@ -205,6 +205,39 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // depends on selectedPassageId, and without this guard an old saved
   // draft kept overriding a freshly started session.
   const draftRestoreAttemptedRef = useRef<string | null>(null);
+  // Har practice attempt ki alag session id. Shuruaat stored practice
+  // session se (fresh launch par App nayi id likhta hai, refresh par
+  // wahi id wapas aati hai). Completed session ki id dobara istemal
+  // nahi hogi — nayi id banegi, purana draft override nahi karega.
+  // Legacy stored session (bina id) khali id rakhta hai taaki uska
+  // bina-id draft ek baar restore ho sake.
+  const [practiceSessionId, setPracticeSessionId] = useState<string>(() => {
+    try {
+      const raw = window.sessionStorage.getItem(PRACTICE_SESSION_KEY);
+      if (!raw) return createPracticeSessionId();
+      const stored = parsePracticeSession(raw, new Set(Object.keys(EXAMS_DATA)));
+      if (!stored) return createPracticeSessionId();
+      if (stored.completed) return createPracticeSessionId();
+      return stored.sessionId || '';
+    } catch {
+      return createPracticeSessionId();
+    }
+  });
+  const practiceSessionIdRef = useRef<string>(practiceSessionId);
+  practiceSessionIdRef.current = practiceSessionId;
+  // Finish hote hi true: pagehide/interval autosave completed draft
+  // dobara save karke refresh par zinda na kar de.
+  const sessionCompletedRef = useRef<boolean>(false);
+  const rotatePracticeSession = useCallback(() => {
+    const nextId = createPracticeSessionId();
+    practiceSessionIdRef.current = nextId;
+    setPracticeSessionId(nextId);
+    sessionCompletedRef.current = false;
+    try {
+      window.sessionStorage.removeItem('tw_active_draft_passage');
+    } catch { /* non-fatal */ }
+    return nextId;
+  }, []);
   const keystrokeIntervalsRef = useRef<number[]>([]);
   const lastKeystrokeAtRef = useRef<number | null>(null);
   const pasteEventsRef = useRef<number>(0);
@@ -226,12 +259,31 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     backspaceCount: number;
     keystrokesCount: number;
     canSave: boolean;
+    sessionId: string;
     dailyChallengeContext?: DailyChallengeContext;
   } | null>(null);
   const lastDraftSavedAtRef = useRef<number>(0);
 
   // Sync props when navigating with new initial language/exam/layout/passage
   useEffect(() => {
+    // Component mounted rehte hue fresh launch aaye to App ki likhi nayi
+    // session id apnao; purani session ka draft nayi practice me na ghuse.
+    try {
+      const freshLaunch =
+        window.sessionStorage.getItem('tw_explicit_launch') === '1' ||
+        window.sessionStorage.getItem('tw_resume_draft') === '1';
+      if (freshLaunch) {
+        const stored = parsePracticeSession(
+          window.sessionStorage.getItem(PRACTICE_SESSION_KEY),
+          new Set(Object.keys(EXAMS_DATA))
+        );
+        if (stored?.sessionId && stored.sessionId !== practiceSessionIdRef.current) {
+          practiceSessionIdRef.current = stored.sessionId;
+          setPracticeSessionId(stored.sessionId);
+          sessionCompletedRef.current = false;
+        }
+      }
+    } catch { /* non-fatal */ }
     setSelectedExamId(initialExamId);
     setLanguage(initialLanguage);
     setDurationSeconds(initialDuration);
@@ -287,10 +339,12 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         durationSeconds,
         layout: keyboardLayout,
         passageId: selectedPassageId,
-        mode: scoringMode
+        mode: scoringMode,
+        sessionId: practiceSessionId || undefined,
+        completed: sessionCompletedRef.current || undefined
       }));
     } catch { /* non-fatal */ }
-  }, [selectedExamId, language, durationSeconds, keyboardLayout, selectedPassageId, scoringMode, dailyChallengeContext]);
+  }, [selectedExamId, language, durationSeconds, keyboardLayout, selectedPassageId, scoringMode, dailyChallengeContext, practiceSessionId]);
 
   // Restore saved practice draft: from Dashboard/Coach, OR automatically
   // after a page refresh of a running test (same-tab marker / reload
@@ -344,6 +398,20 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       }
       if (draftDaily && !dailyDraftMatches) return;
       if (dailyChallengeContext && !draftDaily) return;
+      // Session alag rakho: draft sirf apni session me restore hoga.
+      // Nayi practice (nayi id) par purana/completed session ka draft
+      // override nahi karega. Dashboard resume jaan-bujh kar usi draft
+      // ko kholta hai, isliye wahan draft ki session apna lete hain.
+      if (!dailyDraftMatches && !fromDashboard &&
+          !draftBelongsToSession(draft.sessionId, practiceSessionIdRef.current, sessionCompletedRef.current)) {
+        draftRestoreAttemptedRef.current = restoreKey;
+        return;
+      }
+      if (fromDashboard && draft.sessionId && draft.sessionId !== practiceSessionIdRef.current) {
+        practiceSessionIdRef.current = draft.sessionId;
+        setPracticeSessionId(draft.sessionId);
+        sessionCompletedRef.current = false;
+      }
       const sameTabActive =
         window.sessionStorage.getItem('tw_active_draft_passage') === draft.passageId;
       const navEntry = performance.getEntriesByType('navigation')[0] as
@@ -618,6 +686,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const finishTest = useCallback(() => {
     if (hasSubmittedRef.current) return;
     hasSubmittedRef.current = true;
+    // Completed session yahin band: iske baad koi autosave (interval /
+    // pagehide / beforeunload) is session ka draft dobara nahi likhega.
+    sessionCompletedRef.current = true;
 
     if (timerRef.current) clearInterval(timerRef.current);
     setIsActive(false);
@@ -690,9 +761,29 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       wpm: metrics.netWpm,
       accuracy: metrics.accuracy
     });
-    // Finish par matching draft clear: completed competition refresh par
-    // dobara restore nahi hona chahiye. Dusre passage ka draft safe hai.
-    StorageService.clearResumeDraftIfMatches(activePassage.id);
+    // Finish par is session ka draft clear: completed session refresh
+    // par dobara restore nahi hona chahiye, aur nayi practice ko
+    // override bhi nahi karega. Dusri session ka draft safe hai.
+    StorageService.clearResumeDraftIfMatches(activePassage.id, practiceSessionIdRef.current || undefined);
+    try {
+      if (window.sessionStorage.getItem('tw_active_draft_passage') === activePassage.id) {
+        window.sessionStorage.removeItem('tw_active_draft_passage');
+      }
+      // Refresh par selection wapas aaye par session completed rahe,
+      // taaki typed text/result dobara zinda na ho.
+      if (!dailyChallengeContext) {
+        window.sessionStorage.setItem(PRACTICE_SESSION_KEY, serializePracticeSession({
+          examId: selectedExamId,
+          language,
+          durationSeconds,
+          layout: keyboardLayout,
+          passageId: activePassage.id,
+          mode: scoringMode,
+          sessionId: practiceSessionIdRef.current || undefined,
+          completed: true
+        }));
+      }
+    } catch { /* non-fatal */ }
 
     // Legitimate Daily Challenge integration:
     // Require locked matching passage/language, zero paste events, meaningful input, AND
@@ -860,6 +951,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   const flushDraftSnapshot = useCallback((overrideElapsed?: number) => {
     const snap = draftSnapshotRef.current;
     if (!snap || !snap.canSave) return;
+    // Completed ya badli hui session ka snapshot kabhi save nahi hoga.
+    if (sessionCompletedRef.current) return;
+    if (snap.sessionId !== practiceSessionIdRef.current) return;
     try {
       // Same-tab marker: survives a page refresh so the running test can
       // auto-restore its progress instead of starting from zero.
@@ -877,6 +971,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       scoringMode: snap.scoringMode,
       wordLimit: snap.dailyChallengeContext ? 'all' : snap.wordLimit,
       dailyChallengeContext: snap.dailyChallengeContext,
+      sessionId: snap.sessionId || undefined,
       backspaceCount: snap.backspaceCount,
       keystrokesCount: snap.keystrokesCount,
       savedAt: Date.now()
@@ -909,6 +1004,10 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
   // Reset Session (only clear a matching non-challenge draft on explicit user Reset)
   const handleReset = useCallback((clearMatchingDraft: boolean = false) => {
+    // Reset / Try Again / Next / exam-passage badlav = nayi practice,
+    // nayi session id. Purani session ka draft isme restore nahi hoga.
+    const previousSessionId = practiceSessionIdRef.current;
+    rotatePracticeSession();
     if (timerRef.current) clearInterval(timerRef.current);
     startTimeRef.current = null;
     accumulatedElapsedRef.current = 0;
@@ -934,7 +1033,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     setPendingLayoutChange(null);
     setLayoutLockNotice(false);
     if (clearMatchingDraft === true) {
-      StorageService.clearResumeDraftIfMatches(activePassage.id);
+      StorageService.clearResumeDraftIfMatches(activePassage.id, previousSessionId || undefined);
     }
     if (inputRef.current) {
       inputRef.current.value = '';
@@ -958,7 +1057,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
         inputEl.focus({ preventScroll: true });
       });
     }
-  }, [dailyChallengeContext, activePassage.id]);
+  }, [dailyChallengeContext, activePassage.id, rotatePracticeSession]);
 
   // Settings modal focus trap: Tab/Shift+Tab cycle inside the modal,
   // Escape closes, and focus returns to the button that opened it.
@@ -1098,6 +1197,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     const canSave =
       !isFinished &&
       !activeResult &&
+      !sessionCompletedRef.current &&
       typedText.trim().length >= 1;
     draftSnapshotRef.current = {
       examId: selectedExamId,
@@ -1113,6 +1213,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
       backspaceCount,
       keystrokesCount,
       canSave,
+      sessionId: practiceSessionIdRef.current,
       dailyChallengeContext: dailyChallengeContext || undefined
     };
     // Daily Competition: 3-second interval ka intezaar mat karo. Hindi

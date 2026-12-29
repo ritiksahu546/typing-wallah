@@ -35,7 +35,7 @@ import {
   buildMistakePracticeText
 } from '../typingDiagnostics';
 import { PASSAGES_DATA } from '../../data/passages';
-import { parsePracticeSession, serializePracticeSession } from '../../utils/practiceSession';
+import { createPracticeSessionId, draftBelongsToSession, parsePracticeSession, serializePracticeSession } from '../../utils/practiceSession';
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
 import {
@@ -3292,8 +3292,8 @@ async function runTypingEngineTests() {
     const typingPageSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/TypingTestPage.tsx'), 'utf-8');
     const appSrc = fs.readFileSync(path.join(process.cwd(), 'src/App.tsx'), 'utf-8');
 
-    assert.ok(engineSrc.includes('StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'finishTest matching draft clear kare taaki completed competition refresh par restore na ho');
-    assert.ok(engineSrc.includes('if (clearMatchingDraft === true) {\n      StorageService.clearResumeDraftIfMatches(activePassage.id);'), 'explicit reset matching daily draft bhi clear kare');
+    assert.ok(engineSrc.includes('StorageService.clearResumeDraftIfMatches(activePassage.id, practiceSessionIdRef.current || undefined);'), 'finishTest apni session ka draft clear kare taaki completed competition refresh par restore na ho');
+    assert.ok(engineSrc.includes('StorageService.clearResumeDraftIfMatches(activePassage.id, previousSessionId || undefined);'), 'explicit reset purani session ka matching draft bhi clear kare');
     assert.ok(engineSrc.includes('onRestart={() => handleReset(false)}'), 'ResultModal restart must preserve dailyChallengeContext and drafts');
     assert.ok(engineSrc.includes('onClearDailyChallengeContext?.();'), 'Next/custom passage actions must clear dailyChallengeContext');
     assert.ok(typingPageSrc.includes('onClearDailyChallengeContext={onClearDailyChallengeContext}'), 'TypingTestPage must forward onClearDailyChallengeContext');
@@ -5553,7 +5553,36 @@ async function runTypingEngineTests() {
     assert.ok(fs.existsSync(path.resolve(process.cwd(), 'public/llms.txt')), 'public/llms.txt maujood ho');
     console.log('Test 103 passed: Practice refresh session, homepage daily context, llms.txt SW denylist');
   }
-  console.log('\nAll 103 automated test suites passed successfully!');
+  {
+    // 104. Practice refresh: purana completed session nayi practice
+    // override na kare, har session alag.
+    const valid104 = new Set(Object.keys(EXAMS_DATA));
+    const sess104 = parsePracticeSession(serializePracticeSession({
+      examId: 'cpct' as ExamId, language: 'english', durationSeconds: 300,
+      layout: 'remington_gail', passageId: 'eng-free-01', mode: 'practice',
+      sessionId: 'ps-old', completed: true
+    }), valid104);
+    assert.equal(sess104?.sessionId, 'ps-old', 'Session id save/restore ho');
+    assert.equal(sess104?.completed, true, 'Completed flag save/restore ho');
+    assert.equal(draftBelongsToSession('ps-old', 'ps-old', false), true, 'Apni session ka draft restore ho');
+    assert.equal(draftBelongsToSession('ps-old', 'ps-new', false), false, 'Purani session ka draft nayi practice override na kare');
+    assert.equal(draftBelongsToSession('ps-old', 'ps-old', true), false, 'Completed session ka draft kabhi restore na ho');
+    assert.equal(draftBelongsToSession(undefined, 'ps-new', false), false, 'Legacy bina-id draft nayi session override na kare');
+    assert.equal(draftBelongsToSession(undefined, undefined, false), true, 'Legacy draft legacy session me restore ho');
+    assert.notEqual(createPracticeSessionId(), createPracticeSessionId(), 'Har session id alag ho');
+    const app104 = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf-8');
+    assert.ok(app104.includes('createPracticeSessionId()'), 'Fresh launch nayi session id de');
+    assert.ok(app104.includes("getResumeDraft()?.sessionId"), 'Dashboard resume draft ki session apnaye');
+    const sim104 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(sim104.includes('draftBelongsToSession(draft.sessionId'), 'Draft restore session gate se guzre');
+    assert.ok(sim104.includes('sessionCompletedRef.current = true'), 'Finish session completed band kare');
+    assert.ok(sim104.includes('completed: true'), 'Finish completed session save kare');
+    assert.ok(sim104.includes('rotatePracticeSession();'), 'Reset/Try Again nayi session banaye');
+    assert.ok(sim104.includes('if (sessionCompletedRef.current) return;'), 'Completed draft autosave/pagehide se dobara na bane');
+    assert.ok(sim104.includes('snap.sessionId !== practiceSessionIdRef.current'), 'Badli session ka snapshot save na ho');
+    console.log('Test 104 passed: Practice session alag, completed session nayi practice override nahi karta');
+  }
+  console.log('\nAll 104 automated test suites passed successfully!');
 
 
 }
