@@ -237,13 +237,33 @@ export const EXAM_NATIVE_LABELS: Partial<Record<ExamId, ExamNativeLabels>> = {
 };
 
 export function getExamNativeLabels(exam: ExamInfo): ExamNativeLabels {
-  return (
-    EXAM_NATIVE_LABELS[exam.id] ?? {
-      primaryLanguage: 'English',
+  const base =
+    EXAM_NATIVE_LABELS[exam.id] ??
+    (exam.qualifyingHindiWpm
+      ? {
+          primaryLanguage: 'English',
+          devanagariLanguage: 'Hindi',
+          keyboard: 'English QWERTY / Hindi Mangal Unicode'
+        }
+      : ENGLISH_QWERTY);
+  // Language consistency (29 Dec audit): detail page par "English and Hindi"
+  // aur simulator me "English Only" ek saath nahi chalega. Devanagari label
+  // sirf tab, jab exam record me uska benchmark hai (SSC CGL DEST English
+  // only hai; CAPF/CBSE/CGSSB ka Hindi benchmark label me gayab tha).
+  if (exam.qualifyingHindiWpm && !base.devanagariLanguage) {
+    return {
+      ...base,
       devanagariLanguage: 'Hindi',
-      keyboard: 'English QWERTY / Hindi Mangal Unicode'
-    }
-  );
+      keyboard: base.keyboard.includes('Hindi')
+        ? base.keyboard
+        : `${base.keyboard} / Hindi Mangal Unicode`
+    };
+  }
+  if (!exam.qualifyingHindiWpm && base.devanagariLanguage) {
+    const { devanagariLanguage: _dropped, ...rest } = base;
+    return rest;
+  }
+  return base;
 }
 
 export function getExamLanguageLabel(exam: ExamInfo, language: Language): string {

@@ -121,7 +121,10 @@ html:not(.dark) main .border-slate-700,html:not(.dark) main .border-slate-800{bo
 html:not(.dark) main [class*="border-[#2c2e35]"],html:not(.dark) main [class*="border-[#374151]"],
 html:not(.dark) main [class*="border-[#333742]"]{border-color:#dfe5ee}
 /* Dark-surface par likha safed/halka text -> prototype text/muted */
-html:not(.dark) main .text-white:not([class*="bg-blue-"]):not([class*="bg-[#3155cb]"]):not([class*="bg-[#142546]"]):not([class*="bg-slate-9"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-amber-"]):not(.tw-primary){color:#14233b}
+html:not(.dark) main .text-white:not([class*="bg-blue-"]):not([class*="bg-[#3155cb]"]):not([class*="bg-[#142546]"]):not([class*="bg-[#1d4ed8]"]):not([class*="bg-[#2645b3]"]):not([class*="bg-[#0b1f3a]"]):not([class*="bg-slate-9"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-amber-"]):not(.tw-primary){color:#14233b}
+/* Submit button (bg #1d4ed8) par text safed hi rahega — upar wali rule use
+   dark kar rahi thi kyunki arbitrary blue exclusion list me nahi tha. */
+html:not(.dark) main button[class*="bg-[#1d4ed8]"],html:not(.dark) main button[class*="bg-[#2645b3]"]{color:#fff}
 html:not(.dark) main .text-slate-200{color:#33465e}
 html:not(.dark) main .text-slate-300,html:not(.dark) main .text-slate-400{color:#53637a}
 html:not(.dark) main .text-blue-400{color:#3155cb}

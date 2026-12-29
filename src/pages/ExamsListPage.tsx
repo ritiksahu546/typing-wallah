@@ -60,6 +60,9 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [country, setCountry] = useState('All countries');
   const [language, setLanguage] = useState('All languages');
+  // Pagination: 142 cards ek saath render karne se page ~14,364px lamba tha.
+  const EXAMS_PER_PAGE = 24;
+  const [examPage, setExamPage] = useState(1);
 
   const exams = useMemo(
     () =>
@@ -73,6 +76,17 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
       }),
     [searchTerm, country, language]
   );
+
+  const totalExamPages = Math.max(1, Math.ceil(exams.length / EXAMS_PER_PAGE));
+  const safeExamPage = Math.min(examPage, totalExamPages);
+  const pagedExams = exams.slice(
+    (safeExamPage - 1) * EXAMS_PER_PAGE,
+    safeExamPage * EXAMS_PER_PAGE
+  );
+  const goToExamPage = (page: number) => {
+    setExamPage(Math.min(Math.max(1, page), totalExamPages));
+    document.getElementById('exams-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const controlClass =
     'w-full min-h-[46px] rounded-[11px] border border-[#dfe5ee] dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-[#14233b] dark:text-white placeholder-[#53637a] dark:placeholder-slate-400 focus:outline-hidden focus:border-[#3155cb]';
@@ -91,7 +105,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
             type="search"
             placeholder="Search Federal Clerk, CPCT, Lok Sewa…"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => { setSearchTerm(e.target.value); setExamPage(1); }}
             className={`${controlClass} text-slate-900 dark:text-white`}
           />
         </div>
@@ -100,7 +114,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
           <select
             id="examcountry"
             value={country}
-            onChange={(e) => setCountry(e.target.value)}
+            onChange={(e) => { setCountry(e.target.value); setExamPage(1); }}
             className={controlClass}
           >
             <option>All countries</option>
@@ -114,7 +128,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
           <select
             id="examlang"
             value={language}
-            onChange={(e) => setLanguage(e.target.value)}
+            onChange={(e) => { setLanguage(e.target.value); setExamPage(1); }}
             className={controlClass}
           >
             <option>All languages</option>
@@ -125,8 +139,11 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
         </div>
       </div>
 
-      <p className="text-[13px] text-[#53637a] dark:text-slate-400 my-3" aria-live="polite">
+      <p id="exams-grid" className="text-[13px] text-[#53637a] dark:text-slate-400 my-3" aria-live="polite">
         {exams.length} matching profiles · {ALL_EXAMS.length} available on live platform
+        {exams.length > 0 && (
+          <> · Showing {(safeExamPage - 1) * EXAMS_PER_PAGE + 1}–{Math.min(safeExamPage * EXAMS_PER_PAGE, exams.length)}</>
+        )}
       </p>
 
       {exams.length === 0 ? (
@@ -134,7 +151,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
           <p>No matching exam profiles.</p>
           <button
             type="button"
-            onClick={() => { setSearchTerm(''); setCountry('All countries'); setLanguage('All languages'); }}
+            onClick={() => { setSearchTerm(''); setCountry('All countries'); setLanguage('All languages'); setExamPage(1); }}
             className="px-4 py-2 rounded-[11px] border border-[#dfe5ee] dark:border-slate-700 font-bold text-[#3155cb] dark:text-blue-400"
           >
             Clear filters
@@ -142,7 +159,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[17px]">
-          {exams.map((exam) => {
+          {pagedExams.map((exam) => {
             const examCountry = ALL_COUNTRIES.find((c) => c.name === countryNameForExam(exam));
             const benchmark = exam.qualifyingEnglishWpm
               ? `${exam.qualifyingEnglishWpm} WPM`
@@ -199,6 +216,30 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({
             );
           })}
         </div>
+      )}
+
+      {totalExamPages > 1 && (
+        <nav id="exams-pagination" aria-label="Exam pages" className="flex items-center justify-center gap-3 text-sm font-bold mt-6">
+          <button
+            type="button"
+            disabled={safeExamPage <= 1}
+            onClick={() => goToExamPage(safeExamPage - 1)}
+            className="px-4 py-2 min-h-[44px] rounded-[11px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-700 text-[#14233b] dark:text-slate-200 disabled:opacity-40 cursor-pointer"
+          >
+            ← Previous
+          </button>
+          <span className="tabular-nums text-[#53637a] dark:text-slate-300">
+            Page {safeExamPage} of {totalExamPages}
+          </span>
+          <button
+            type="button"
+            disabled={safeExamPage >= totalExamPages}
+            onClick={() => goToExamPage(safeExamPage + 1)}
+            className="px-4 py-2 min-h-[44px] rounded-[11px] bg-white dark:bg-slate-900 border border-[#dfe5ee] dark:border-slate-700 text-[#14233b] dark:text-slate-200 disabled:opacity-40 cursor-pointer"
+          >
+            Next →
+          </button>
+        </nav>
       )}
     </div>
   );

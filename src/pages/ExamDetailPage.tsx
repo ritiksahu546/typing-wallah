@@ -206,9 +206,9 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-xs">
           <span className="text-xs font-bold text-slate-400 block uppercase">{nativeLabels.devanagariLanguage ?? (isInternationalExam ? 'Native Script' : 'Hindi')} Benchmark</span>
           <span className="text-2xl font-black text-amber-700">
-            {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : isInternationalExam ? 'See pattern' : 'Optional'}
+            {exam.qualifyingHindiWpm ? `${exam.qualifyingHindiWpm} WPM` : isInternationalExam ? 'See pattern' : 'N/A'}
           </span>
-          <span className="text-[11px] text-slate-400 block mt-0.5">{exam.id === 'nepal-lok-sewa' ? 'Devanagari Unicode' : isInternationalExam ? nativeLabels.keyboard : 'Mangal Font'}</span>
+          <span className="text-[11px] text-slate-400 block mt-0.5">{exam.qualifyingHindiWpm ? (exam.id === 'nepal-lok-sewa' ? 'Devanagari Unicode' : 'Mangal Font') : isInternationalExam ? nativeLabels.keyboard : 'English only'}</span>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-xs">
@@ -357,13 +357,15 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                 >
                   {nativeLabels.primaryLanguage}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedLang('hindi')}
-                  className={`px-3 py-1 rounded-md ${selectedLang === 'hindi' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
-                >
-                  {nativeLabels.devanagariLanguage ?? 'Hindi'}
-                </button>
+                {exam.qualifyingHindiWpm && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLang('hindi')}
+                    className={`px-3 py-1 rounded-md ${selectedLang === 'hindi' ? 'bg-white shadow-xs text-blue-700' : 'text-slate-600'}`}
+                  >
+                    {nativeLabels.devanagariLanguage ?? 'Hindi'}
+                  </button>
+                )}
               </div>
 
               <div className="flex rounded-lg bg-slate-100 p-1 text-xs font-bold">
@@ -674,7 +676,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
                     </button>
                   ) : (
                     <div className="py-2 px-2.5 text-center text-xs text-slate-400 font-medium">
-                      {isInternationalExam ? `${nativeLabels.primaryLanguage} only here` : 'Hindi N/A'}
+                      {isInternationalExam ? `${nativeLabels.primaryLanguage} only here` : 'English only'}
                     </div>
                   )}
                 </div>

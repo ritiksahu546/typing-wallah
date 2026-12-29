@@ -6056,7 +6056,36 @@ async function runTypingEngineTests() {
     assert.ok(prerender130.includes('getCountrySeoContent(country, exams)'), 'Prerender country FAQ/local content');
     console.log('Test 130 passed: country local SEO, blog guides, internal links');
   }
-  console.log('\nAll 130 automated test suites passed successfully!');
+  {
+    // 131. SSC CGL language consistency, Submit white text, exams pagination
+    const cgl131 = EXAMS_DATA['ssc-cgl-dest'];
+    assert.ok(cgl131.qualifyingEnglishWpm && !cgl131.qualifyingHindiWpm, 'SSC CGL DEST English-only benchmark');
+    assert.equal(getExamNativeLabels(cgl131).devanagariLanguage, undefined, 'CGL detail par Hindi label nahi');
+    const cglLangRow = buildExamPatternRows(cgl131).find((r) => r.label === 'Language');
+    assert.equal(cglLangRow?.value, 'English only', 'CGL pattern table English only, simulator se match');
+    for (const ans of buildExamDirectAnswers(cgl131)) {
+      assert.ok(!/English and Hindi|English or Hindi/.test(ans.answer), `CGL direct answer Hindi nahi bolta: ${ans.question}`);
+    }
+    // Poora consistency audit: label ka Devanagari hissa benchmark se match kare
+    for (const exam of Object.values(EXAMS_DATA)) {
+      const labels = getExamNativeLabels(exam);
+      assert.equal(Boolean(labels.devanagariLanguage), Boolean(exam.qualifyingHindiWpm), `${exam.id} language label benchmark se match`);
+    }
+    const detail131 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ExamDetailPage.tsx'), 'utf-8');
+    assert.ok(detail131.includes("'English only'") && !detail131.includes("'Optional'"), 'Detail card English only, Optional gaya');
+    assert.ok(detail131.includes('{exam.qualifyingHindiWpm && (\n                  <button\n                    type="button"\n                    onClick={() => setSelectedLang'), 'Practice Hindi toggle sirf Hindi exam par');
+    const css131 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css131.includes(':not([class*="bg-[#1d4ed8]"])'), 'Light override Submit blue ko dark nahi karega');
+    assert.ok(css131.includes('button[class*="bg-[#1d4ed8]"]') && css131.includes('{color:#fff}'), 'Submit button text safed pakka');
+    const examsPage131 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ExamsListPage.tsx'), 'utf-8');
+    assert.ok(examsPage131.includes('const EXAMS_PER_PAGE = 24'), 'Exams 24 per page');
+    assert.ok(examsPage131.includes('pagedExams.map'), 'Grid paged exams render karta hai, saare 142 nahi');
+    assert.ok(examsPage131.includes('id="exams-pagination"') && examsPage131.includes('Page {safeExamPage} of {totalExamPages}'), 'Exams pagination nav hai');
+    assert.ok((examsPage131.match(/setExamPage\(1\)/g) || []).length >= 4, 'Filter badalte hi page 1 reset');
+    assert.equal(Math.ceil(Object.keys(EXAMS_DATA).length / 24), 6, '142 exams = 6 pages');
+    console.log('Test 131 passed: CGL English only, Submit white, exams pagination');
+  }
+  console.log('\nAll 131 automated test suites passed successfully!');
 
 
 }

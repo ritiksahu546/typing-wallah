@@ -86,7 +86,9 @@ export function buildExamPatternRows(exam: ExamInfo): ExamPatternRow[] {
       label: 'Language',
       value: labels.devanagariLanguage
         ? `${labels.primaryLanguage} and ${labels.devanagariLanguage}`
-        : labels.primaryLanguage
+        : exam.category === 'international'
+          ? labels.primaryLanguage
+          : `${labels.primaryLanguage} only`
     },
     { label: 'Typing speed benchmark', value: getExamBenchmarkLabel(exam) },
     { label: 'Test duration', value: `${exam.durationMinutes} minutes` },
