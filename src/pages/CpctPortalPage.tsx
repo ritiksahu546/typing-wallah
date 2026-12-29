@@ -8,6 +8,7 @@ import { VirtualKeyboardMap } from '../components/VirtualKeyboardMap';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
 import { getPathForRoute } from '../utils/seo';
+import { mergeExamFaqs } from '../data/examAeo';
 import { getCpctScaledScorePercent, CPCT_QUALIFYING_NWPM } from '../engine/examScoring';
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { getDailyFreePassage, getTodayDateString } from '../utils/dailyChallenge';
@@ -1030,13 +1031,13 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
         </section>
       )}
 
-      {cpctInfo.faqs.length > 0 && (
+      {mergeExamFaqs(cpctInfo).length > 0 && (
         <section className="space-y-3">
           <h2 className="text-lg sm:text-xl font-black text-slate-900">
             MP CPCT Typing Test Frequently Asked Questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {cpctInfo.faqs.map((faq, idx) => (
+            {mergeExamFaqs(cpctInfo).map((faq, idx) => (
               <article
                 key={idx}
                 className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-xs"

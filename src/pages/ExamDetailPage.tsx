@@ -5,6 +5,7 @@ import { EXAM_DETAILED_GUIDES } from '../data/examSeoGuides';
 import { EXAM_SCORING_RULES } from '../data/examScoringRules';
 import { PASSAGES_DATA } from '../data/passages';
 import { getExamBenchmarkLabel, getExamLanguageLabel, getExamNativeLabels } from '../data/examNativeLabels';
+import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../data/examAeo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ExamScoringRulesCard } from '../components/ExamScoringRulesCard';
 import {
@@ -58,6 +59,9 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
   const nativeLabels = getExamNativeLabels(exam);
   const isInternationalExam = exam.category === 'international';
   const isCpctDetail = exam.id === 'cpct';
+  const directAnswers = buildExamDirectAnswers(exam);
+  const patternRows = buildExamPatternRows(exam);
+  const mergedFaqs = mergeExamFaqs(exam);
   const detailedGuide = EXAM_DETAILED_GUIDES[exam.id];
   const examRule = EXAM_SCORING_RULES[exam.id];
   const examPassages = PASSAGES_DATA.filter(
@@ -211,6 +215,41 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
           <span className="text-[11px] text-slate-400 block mt-0.5">{exam.accuracyRequirement.slice(0, 20)}...</span>
         </div>
       </div>
+
+      {/* Quick Answers (AEO direct answers) + Exam Pattern Table */}
+      <section id="exam-quick-answers" className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <h2 className="text-xl font-bold text-slate-900">{exam.name} Typing Test — Quick Answers</h2>
+        <dl className="space-y-4">
+          {directAnswers.map((item) => (
+            <div key={item.question}>
+              <dt className="text-sm font-bold text-slate-900">{item.question}</dt>
+              <dd className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="overflow-x-auto">
+          <table id="exam-pattern-table" className="w-full text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden">
+            <caption className="text-left font-bold text-slate-900 py-2">{exam.name} Exam Pattern</caption>
+            <tbody>
+              {patternRows.map((row) => (
+                <tr key={row.label} className="border-t border-slate-100">
+                  <th scope="row" className="text-left font-semibold text-slate-700 bg-slate-50 px-3 py-2 align-top whitespace-nowrap">{row.label}</th>
+                  <td className="text-slate-600 px-3 py-2">
+                    {row.label === 'Official source' ? (
+                      <a href={row.value} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline underline-offset-2 break-all">{row.value}</a>
+                    ) : (
+                      row.value
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-slate-400">
+          Benchmarks are taken from official notices or published advertisements where available and were last verified on {exam.lastVerified}. TypingWallah is an independent practice platform, not affiliated with {exam.conductedBy}. Always confirm the exact rules in your official advertisement.
+        </p>
+      </section>
 
       {/* Per-Exam Scoring Fidelity Panel */}
       {examRule && <ExamScoringRulesCard examName={exam.name} rule={examRule} />}
@@ -458,7 +497,7 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
       {/* Tab: FAQs */}
       {activeTab === 'faqs' && (
         <div className="space-y-3 max-w-4xl mx-auto">
-          {exam.faqs.map((faq, idx) => {
+          {mergedFaqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div

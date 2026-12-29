@@ -35,6 +35,7 @@ import {
   buildMistakePracticeText
 } from '../typingDiagnostics';
 import { PASSAGES_DATA } from '../../data/passages';
+import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
 import {
   StorageService,
@@ -1855,7 +1856,7 @@ async function runTypingEngineTests() {
       const mainEntity = faqNode.mainEntity as Array<Record<string, unknown>>;
       assert.equal(
         mainEntity.length,
-        EXAMS_DATA[examId].faqs.length,
+        mergeExamFaqs(EXAMS_DATA[examId]).length,
         `Exam /exam/${examId} FAQPage schema must reuse all visible FAQs`
       );
     }
@@ -3403,7 +3404,7 @@ async function runTypingEngineTests() {
     const cpctFaqNode = cpctLd['@graph'].find((n) => n['@type'] === 'FAQPage') as {
       mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
     };
-    assert.equal(cpctFaqNode.mainEntity.length, 8, 'MP CPCT FAQPage schema must have exactly 8 FAQs');
+    assert.equal(cpctFaqNode.mainEntity.length, mergeExamFaqs(EXAMS_DATA.cpct).length, 'MP CPCT FAQPage schema must match visible merged FAQs');
     for (const q of cpctFaqNode.mainEntity) {
       assert.ok(cpctHtml.includes(escapeRegExpCheck(q.name)) || cpctHtml.includes(q.name.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `MP CPCT HTML missing FAQ question: ${q.name}`);
       assert.ok(cpctHtml.includes(q.acceptedAnswer.text.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `MP CPCT HTML missing FAQ answer for: ${q.name}`);
@@ -5460,7 +5461,47 @@ async function runTypingEngineTests() {
     assert.deepEqual(usa100.map((c) => c.name), ['USA'], 'USA search sirf USA de, Malaysia nahi');
     console.log('Test 100 passed: Daily English/Hindi pure, country search, native-language filters');
   }
-  console.log('\nAll 100 automated test suites passed successfully!');
+
+  {
+    // 101. AEO/GEO: har exam direct answers + pattern table, AI crawler
+    // robots allow, llms.txt, structured data (FAQ/LearningResource/speakable).
+    for (const exam101 of Object.values(EXAMS_DATA)) {
+      const answers101 = buildExamDirectAnswers(exam101);
+      assert.equal(answers101.length, 6, `${exam101.id} ke 6 direct answer hon`);
+      for (const a101 of answers101) {
+        assert.ok(a101.question.includes(exam101.name), `${exam101.id} sawal me exam naam ho`);
+        assert.ok(a101.answer.length > 40, `${exam101.id} jawab pura ho`);
+      }
+      assert.ok(answers101[0].answer.includes(exam101.officialSource), `${exam101.id} speed jawab me official source ho`);
+      assert.ok(answers101[0].answer.includes(exam101.lastVerified), `${exam101.id} speed jawab me last verified ho`);
+      const rows101 = buildExamPatternRows(exam101);
+      assert.ok(rows101.some((r) => r.label === 'Typing speed benchmark'), `${exam101.id} pattern table me benchmark ho`);
+      assert.ok(rows101.some((r) => r.label === 'Official source'), `${exam101.id} pattern table me source ho`);
+      const payload101 = buildSeoJsonLdPayload({
+        page: 'exam-detail', examId: exam101.id,
+        canonicalUrl: `${SITE_BASE_URL}/exam/${exam101.id}`, origin: SITE_BASE_URL,
+        description: exam101.overview, breadcrumbs: getBreadcrumbsForRoute('exam-detail', exam101.id)
+      });
+      const types101 = (payload101['@graph'] as Array<Record<string, unknown>>).map((n) => n['@type']);
+      for (const t101 of ['FAQPage', 'LearningResource', 'WebPage']) {
+        assert.ok(types101.includes(t101), `${exam101.id} schema me ${t101} ho`);
+      }
+    }
+    const detail101 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ExamDetailPage.tsx'), 'utf-8');
+    assert.ok(detail101.includes('exam-quick-answers') && detail101.includes('exam-pattern-table'), 'Exam page par Quick Answers + pattern table dikhe');
+    const pre101 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    for (const bot101 of ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+      assert.ok(pre101.includes(bot101), `robots me ${bot101} allow ho`);
+    }
+    assert.ok(pre101.includes('llms.txt'), 'llms.txt generate ho');
+    assert.ok(pre101.includes('renderExamAeoHtml'), 'Prerender me AEO section ho');
+    const robots101 = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf-8');
+    assert.ok(robots101.includes('OAI-SearchBot'), 'public robots me AI crawler allow ho');
+    const llms101 = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+    assert.ok(llms101.includes('# TypingWallah') && llms101.includes('/exam/cpct'), 'llms.txt me site + exam link hon');
+    console.log('Test 101 passed: AEO/GEO direct answers, pattern table, AI crawler robots, llms.txt, structured data');
+  }
+  console.log('\nAll 101 automated test suites passed successfully!');
 
 
 }

@@ -19,6 +19,7 @@ import {
 import { buildSeoJsonLdPayload } from '../src/utils/seoSchema';
 import { EXAMS_DATA } from '../src/data/exams';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../src/data/examNativeLabels';
+import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../src/data/examAeo';
 import { EXAM_DETAILED_GUIDES, ExamGuideSection, LEADERBOARD_SCORING_GUIDE } from '../src/data/examSeoGuides';
 import { BLOG_POSTS } from '../src/data/blogs';
 import { PASSAGES_DATA } from '../src/data/passages';
@@ -81,6 +82,17 @@ function renderFaqSectionHtml(heading: string, faqs: SeoFaqItem[]): string {
     )
     .join('');
   return `<section><h2>${escapeHtml(heading)}</h2>${items}</section>`;
+}
+
+
+function renderExamAeoHtml(exam: (typeof EXAMS_DATA)[keyof typeof EXAMS_DATA]): string {
+  const answers = buildExamDirectAnswers(exam)
+    .map((item) => `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`)
+    .join('');
+  const rows = buildExamPatternRows(exam)
+    .map((row) => `<tr><th scope="row">${escapeHtml(row.label)}</th><td>${row.label === 'Official source' ? `<a href="${escapeHtml(row.value)}" rel="noopener noreferrer">${escapeHtml(row.value)}</a>` : escapeHtml(row.value)}</td></tr>`)
+    .join('');
+  return `<section id="exam-quick-answers"><h2>${escapeHtml(exam.name)} Typing Test — Quick Answers</h2>${answers}<table id="exam-pattern-table"><caption>${escapeHtml(exam.name)} Exam Pattern</caption><tbody>${rows}</tbody></table><p>Benchmarks are taken from official notices or published advertisements where available and were last verified on ${escapeHtml(exam.lastVerified)}. TypingWallah is an independent practice platform, not affiliated with ${escapeHtml(exam.conductedBy)}. Always confirm the exact rules in your official advertisement.</p></section>`;
 }
 
 function renderBenchmarkTableHtml(
@@ -721,9 +733,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     const exam = EXAMS_DATA[route.examId];
     const highlights = exam.patternSummary.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
     const instructionsList = exam.instructions.map((ins) => `<li>${escapeHtml(ins)}</li>`).join('');
-    const faqHtml = exam.faqs.length
-      ? renderFaqSectionHtml(`${exam.name} Frequently Asked Questions`, exam.faqs)
-      : '';
+    const faqHtml = renderFaqSectionHtml(`${exam.name} Frequently Asked Questions`, mergeExamFaqs(exam));
     const relatedExams = examsList
       .filter((e) => e.id !== exam.id)
       .slice(0, 6)
@@ -785,6 +795,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           <li>Supported Keyboards: ${escapeHtml(exam.category === 'international' ? getExamNativeLabels(exam).keyboard : exam.supportedKeyboards.map((k) => k === 'standard' ? 'Standard English QWERTY' : k.replace(/_/g, ' ')).join(', '))}</li>
         </ul>
       </section>
+      ${renderExamAeoHtml(exam)}
       <section>
         <h2>Exam Pattern Summary &amp; Instructions</h2>
         <ul>${highlights}</ul>
@@ -975,7 +986,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         </ul>
       </section>
       ${cpctGuideHtml}
-      ${renderFaqSectionHtml('MP CPCT Typing Test Frequently Asked Questions', cpct.faqs)}`;
+      ${renderFaqSectionHtml('MP CPCT Typing Test Frequently Asked Questions', mergeExamFaqs(cpct))}`;
   }
 
   if (route.page === 'leaderboard') {
@@ -1427,13 +1438,72 @@ function generateSitemapXml(routes: PublicSeoRoute[], baseUrl: string): string {
  * so search engines can crawl them and honor their `noindex, nofollow` meta & X-Robots-Tag directives.
  * Only internal JSON API endpoints (/api/) are disallowed.
  */
+const AI_CRAWLERS = [
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'GPTBot',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot',
+  'meta-externalagent'
+];
+
 function generateRobotsTxt(baseUrl: string): string {
+  // GEO: AI search/answer crawlers are explicitly welcome on public pages
+  // so ChatGPT Search, Perplexity, Claude and Google AI can cite exam pages.
+  const aiBlocks = AI_CRAWLERS.flatMap((bot) => [
+    `User-agent: ${bot}`,
+    'Allow: /',
+    'Disallow: /api/',
+    ''
+  ]);
   return [
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/',
     '',
+    ...aiBlocks,
     `Sitemap: ${baseUrl}/sitemap.xml`,
+    ''
+  ].join('\n');
+}
+
+function generateLlmsTxt(baseUrl: string): string {
+  const exams = Object.values(EXAMS_DATA);
+  const countryLines = ALL_COUNTRIES.map((country) => {
+    const count = examsForCountryAll(country, exams).length;
+    return `- [${country.name} typing tests](${baseUrl}${countryPath(country)}): ${count} government typing exam profiles`;
+  });
+  const examLines = exams.map(
+    (exam) =>
+      `- [${exam.name} typing test](${baseUrl}/exam/${exam.id}): ${getExamBenchmarkLabel(exam)}, ${exam.durationMinutes} minutes, ${getExamNativeLabels(exam).primaryLanguage}. Official source: ${exam.officialSource} (last verified ${exam.lastVerified})`
+  );
+  return [
+    '# TypingWallah',
+    '',
+    `> Free typing test practice for government exams worldwide: ${exams.length} exam simulators across India + ${ALL_COUNTRIES.length - 1} countries, with exam-specific timers, qualifying speeds, keyboard layouts and scoring rules. Guest practice needs no login. TypingWallah is an independent practice platform, not affiliated with any government body; benchmarks come from official notices or published advertisements where available, and each exam page links its official source with a last-verified date.`,
+    '',
+    '## Key pages',
+    '',
+    `- [All typing exams](${baseUrl}/exams): directory of every exam simulator`,
+    `- [Typing tests by country](${baseUrl}/countries): country-wise exam index`,
+    `- [Free typing test](${baseUrl}/typing-test): general timed practice`,
+    `- [Hindi typing test](${baseUrl}/hindi-typing-test): Mangal Unicode practice`,
+    `- [Daily typing challenge](${baseUrl}/daily-challenge): one shared passage every day`,
+    `- [WPM calculator](${baseUrl}/wpm-calculator): speed, accuracy and KDPH calculator`,
+    `- [Sitemap](${baseUrl}/sitemap.xml)`,
+    '',
+    '## Countries',
+    '',
+    ...countryLines,
+    '',
+    '## Exams',
+    '',
+    ...examLines,
     ''
   ].join('\n');
 }
@@ -1479,6 +1549,9 @@ async function main() {
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf-8');
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
+  const llmsTxt = generateLlmsTxt(baseUrl);
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf-8');
+  fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf-8');
 
   // 3. Pre-render static HTML pages for all public SEO routes + dedicated noindex shells + 404.html
   const rawTemplatePath = path.join(DIST_DIR, 'index.html');

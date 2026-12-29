@@ -18,6 +18,8 @@ import {
 } from '../data/seoContent';
 import { BreadcrumbNode } from './seoRoutes';
 import { COURSE_LEVEL_SUMMARY_LABELS, TOTAL_BUILTIN_LESSONS } from '../data/homeSummary';
+import { mergeExamFaqs } from '../data/examAeo';
+import { getExamNativeLabels } from '../data/examNativeLabels';
 
 export interface CourseLessonSchemaInput {
   level: number;
@@ -426,13 +428,50 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
 
   if (page === 'exam-detail' && input.examId) {
     const exam = EXAMS_DATA[input.examId];
-    if (exam?.faqs?.length) {
-      graph.push(buildFaqSchema(exam.faqs));
+    if (exam) {
+      // AEO/GEO: FAQPage mirrors the visible Quick Answers + FAQ tab,
+      // LearningResource carries source + last-verified for AI engines.
+      graph.push(
+        buildFaqSchema(mergeExamFaqs(exam)),
+        {
+          '@type': 'LearningResource',
+          name: `${exam.name} Typing Test — Free Practice Simulator`,
+          description,
+          url: canonicalUrl,
+          learningResourceType: 'Typing test simulator',
+          educationalLevel: 'Government exam preparation',
+          isAccessibleForFree: true,
+          inLanguage: getExamNativeLabels(exam).primaryLanguage,
+          dateModified: exam.lastVerified,
+          citation: exam.officialSource,
+          about: {
+            '@type': 'Thing',
+            name: `${exam.fullName} (${exam.conductedBy})`
+          },
+          provider: {
+            '@type': 'Organization',
+            name: SITE_NAME,
+            url: siteRoot
+          }
+        },
+        {
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: `${exam.name} Typing Test`,
+          description,
+          dateModified: exam.lastVerified,
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['#exam-quick-answers', '#exam-pattern-table']
+          }
+        }
+      );
     }
   }
 
-  if ((page === 'cpct' || page === 'cpct-portal') && EXAMS_DATA.cpct?.faqs?.length) {
-    graph.push(buildFaqSchema(EXAMS_DATA.cpct.faqs));
+  if ((page === 'cpct' || page === 'cpct-portal') && EXAMS_DATA.cpct) {
+    graph.push(buildFaqSchema(mergeExamFaqs(EXAMS_DATA.cpct)));
   }
 
   if (page === 'blog-post' && blogPost) {

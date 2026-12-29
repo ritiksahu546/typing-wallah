@@ -147,6 +147,11 @@ export default defineConfig(() => {
             if (id.includes('/src/data/touchTypingCourseCurriculum') || id.includes('/src/data/touchTypingData')) {
               return 'data-curriculum';
             }
+            if (id.includes('/src/utils/passageLanguage') || id.includes('/src/utils/passageLength')) {
+              // Shared with eager daily-challenge code: keep out of the
+              // heavy data-passages chunk so homepage does not preload it.
+              return 'utils-passage-meta';
+            }
             if (id.includes('/src/data/expandedPassages')) {
               return 'data-passages-expanded';
             }

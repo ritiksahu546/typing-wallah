@@ -1,0 +1,203 @@
+# TypingWallah
+
+> Free typing test practice for government exams worldwide: 142 exam simulators across India + 41 countries, with exam-specific timers, qualifying speeds, keyboard layouts and scoring rules. Guest practice needs no login. TypingWallah is an independent practice platform, not affiliated with any government body; benchmarks come from official notices or published advertisements where available, and each exam page links its official source with a last-verified date.
+
+## Key pages
+
+- [All typing exams](https://www.typingwallah.co.in/exams): directory of every exam simulator
+- [Typing tests by country](https://www.typingwallah.co.in/countries): country-wise exam index
+- [Free typing test](https://www.typingwallah.co.in/typing-test): general timed practice
+- [Hindi typing test](https://www.typingwallah.co.in/hindi-typing-test): Mangal Unicode practice
+- [Daily typing challenge](https://www.typingwallah.co.in/daily-challenge): one shared passage every day
+- [WPM calculator](https://www.typingwallah.co.in/wpm-calculator): speed, accuracy and KDPH calculator
+- [Sitemap](https://www.typingwallah.co.in/sitemap.xml)
+
+## Countries
+
+- [India typing tests](https://www.typingwallah.co.in/country/india): 33 government typing exam profiles
+- [Nepal typing tests](https://www.typingwallah.co.in/country/nepal): 3 government typing exam profiles
+- [Pakistan typing tests](https://www.typingwallah.co.in/country/pakistan): 4 government typing exam profiles
+- [Bangladesh typing tests](https://www.typingwallah.co.in/country/bangladesh): 3 government typing exam profiles
+- [USA typing tests](https://www.typingwallah.co.in/country/usa): 3 government typing exam profiles
+- [Sri Lanka typing tests](https://www.typingwallah.co.in/country/sri-lanka): 3 government typing exam profiles
+- [Canada typing tests](https://www.typingwallah.co.in/country/canada): 3 government typing exam profiles
+- [UK typing tests](https://www.typingwallah.co.in/country/uk): 3 government typing exam profiles
+- [Australia typing tests](https://www.typingwallah.co.in/country/australia): 3 government typing exam profiles
+- [Philippines typing tests](https://www.typingwallah.co.in/country/philippines): 3 government typing exam profiles
+- [UAE typing tests](https://www.typingwallah.co.in/country/uae): 3 government typing exam profiles
+- [Malaysia typing tests](https://www.typingwallah.co.in/country/malaysia): 2 government typing exam profiles
+- [South Africa typing tests](https://www.typingwallah.co.in/country/south-africa): 4 government typing exam profiles
+- [Singapore typing tests](https://www.typingwallah.co.in/country/singapore): 3 government typing exam profiles
+- [Ireland typing tests](https://www.typingwallah.co.in/country/ireland): 4 government typing exam profiles
+- [New Zealand typing tests](https://www.typingwallah.co.in/country/new-zealand): 4 government typing exam profiles
+- [Saudi Arabia typing tests](https://www.typingwallah.co.in/country/saudi-arabia): 2 government typing exam profiles
+- [Germany typing tests](https://www.typingwallah.co.in/country/germany): 4 government typing exam profiles
+- [France typing tests](https://www.typingwallah.co.in/country/france): 4 government typing exam profiles
+- [Japan typing tests](https://www.typingwallah.co.in/country/japan): 3 government typing exam profiles
+- [Korea typing tests](https://www.typingwallah.co.in/country/korea): 3 government typing exam profiles
+- [Indonesia typing tests](https://www.typingwallah.co.in/country/indonesia): 4 government typing exam profiles
+- [Italy typing tests](https://www.typingwallah.co.in/country/italy): 3 government typing exam profiles
+- [Spain typing tests](https://www.typingwallah.co.in/country/spain): 3 government typing exam profiles
+- [Brazil typing tests](https://www.typingwallah.co.in/country/brazil): 3 government typing exam profiles
+- [Thailand typing tests](https://www.typingwallah.co.in/country/thailand): 2 government typing exam profiles
+- [Vietnam typing tests](https://www.typingwallah.co.in/country/vietnam): 4 government typing exam profiles
+- [Kenya typing tests](https://www.typingwallah.co.in/country/kenya): 4 government typing exam profiles
+- [Nigeria typing tests](https://www.typingwallah.co.in/country/nigeria): 4 government typing exam profiles
+- [Ghana typing tests](https://www.typingwallah.co.in/country/ghana): 4 government typing exam profiles
+- [Egypt typing tests](https://www.typingwallah.co.in/country/egypt): 3 government typing exam profiles
+- [Türkiye typing tests](https://www.typingwallah.co.in/country/turkiye): 1 government typing exam profiles
+- [Hong Kong typing tests](https://www.typingwallah.co.in/country/hong-kong): 1 government typing exam profiles
+- [Mauritius typing tests](https://www.typingwallah.co.in/country/mauritius): 1 government typing exam profiles
+- [Trinidad and Tobago typing tests](https://www.typingwallah.co.in/country/trinidad-and-tobago): 1 government typing exam profiles
+- [Jamaica typing tests](https://www.typingwallah.co.in/country/jamaica): 1 government typing exam profiles
+- [Fiji typing tests](https://www.typingwallah.co.in/country/fiji): 1 government typing exam profiles
+- [Zambia typing tests](https://www.typingwallah.co.in/country/zambia): 1 government typing exam profiles
+- [Uganda typing tests](https://www.typingwallah.co.in/country/uganda): 1 government typing exam profiles
+- [Tanzania typing tests](https://www.typingwallah.co.in/country/tanzania): 1 government typing exam profiles
+- [Guyana typing tests](https://www.typingwallah.co.in/country/guyana): 1 government typing exam profiles
+- [Seychelles typing tests](https://www.typingwallah.co.in/country/seychelles): 1 government typing exam profiles
+
+## Exams
+
+- [MP CPCT typing test](https://www.typingwallah.co.in/exam/cpct): 30 WPM English • 20 WPM Hindi, 15 minutes, English. Official source: https://cpct.mp.gov.in (last verified 2025-01-10)
+- [SSC CHSL typing test](https://www.typingwallah.co.in/exam/ssc-chsl): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://ssc.gov.in (last verified 2025-01-12)
+- [SSC CGL DEST typing test](https://www.typingwallah.co.in/exam/ssc-cgl-dest): 27 WPM English, 15 minutes, English. Official source: https://ssc.gov.in (last verified 2025-01-14)
+- [SSC Selection Post typing test](https://www.typingwallah.co.in/exam/ssc-selection-post): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://ssc.gov.in (last verified 2025-01-08)
+- [SSC Stenographer typing test](https://www.typingwallah.co.in/exam/ssc-steno): 30 WPM English • 25 WPM Hindi, 50 minutes, English. Official source: https://ssc.gov.in (last verified 2025-01-11)
+- [RRB NTPC typing test](https://www.typingwallah.co.in/exam/rrb-ntpc): 30 WPM English • 25 WPM Hindi, 10 minutes, English. Official source: https://rrbcdg.gov.in (last verified 2025-01-10)
+- [Delhi Police HCM typing test](https://www.typingwallah.co.in/exam/delhi-police-hcm): 30 WPM English • 25 WPM Hindi, 10 minutes, English. Official source: https://delhipolice.gov.in (last verified 2025-01-05)
+- [High Court & District Courts typing test](https://www.typingwallah.co.in/exam/high-court): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://mphc.gov.in / https://allahabadhighcourt.in (last verified 2025-01-13)
+- [Patna High Court typing test](https://www.typingwallah.co.in/exam/patna-hc): 40 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://patnahighcourt.gov.in (last verified 2025-02-15)
+- [Supreme Court JCA typing test](https://www.typingwallah.co.in/exam/supreme-court-jca): 35 WPM English, 10 minutes, English. Official source: https://main.sci.gov.in (last verified 2024-12-20)
+- [UPSSSC Junior Assistant typing test](https://www.typingwallah.co.in/exam/upsssc): 30 WPM English • 25 WPM Hindi, 5 minutes, English. Official source: https://upsssc.gov.in (last verified 2025-01-11)
+- [Bihar BSSC Clerk typing test](https://www.typingwallah.co.in/exam/bssc-bihar): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://bssc.bihar.gov.in (last verified 2025-01-07)
+- [DSSSB Junior Assistant / LDC typing test](https://www.typingwallah.co.in/exam/dsssb): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://dsssb.delhi.gov.in (last verified 2025-01-12)
+- [State Secretariat & Ministerial typing test](https://www.typingwallah.co.in/exam/state-gov): 30 WPM English • 25 WPM Hindi, 10 minutes, English. Official source: State Government Gazette Notifications (last verified 2025-01-10)
+- [AIIMS & Autonomous Institutes JAA typing test](https://www.typingwallah.co.in/exam/autonomous-inst): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://creaiims.aiimsexams.ac.in / https://nta.ac.in (last verified 2025-01-10)
+- [Nepal Lok Sewa typing test](https://www.typingwallah.co.in/exam/nepal-lok-sewa): 30 WPM English • 25 WPM Nepali (Devanagari), 5 minutes, English. Official source: https://psc.gov.np (last verified 2026-12-28)
+- [Pakistan FPSC typing test](https://www.typingwallah.co.in/exam/pakistan-fpsc): 30 WPM English, 10 minutes, English. Official source: https://fpsc.gov.pk (last verified 2026-12-28)
+- [Pakistan PPSC typing test](https://www.typingwallah.co.in/exam/pakistan-ppsc): 25 WPM English, 10 minutes, English. Official source: https://ppsc.gop.pk (last verified 2026-12-28)
+- [Bangladesh BPSC typing test](https://www.typingwallah.co.in/exam/bangladesh-bpsc): 30 WPM English, 10 minutes, English. Official source: https://bpsc.gov.bd (last verified 2026-12-28)
+- [USA Federal Clerk typing test](https://www.typingwallah.co.in/exam/usa-federal-clerk): 40 WPM English, 5 minutes, English. Official source: https://www.opm.gov (last verified 2026-12-28)
+- [California Civil Service typing test](https://www.typingwallah.co.in/exam/usa-california): 40 WPM English, 5 minutes, English. Official source: https://calcareers.ca.gov/CalHRPublic/GeneralInfo/TypingCertification.aspx (last verified 2026-12-28)
+- [Sri Lanka Stenographer typing test](https://www.typingwallah.co.in/exam/sri-lanka-stenographer): 30 WPM English, 20 minutes, English. Official source: https://www.moj.gov.lk (last verified 2026-12-28)
+- [Canada Federal Secretary typing test](https://www.typingwallah.co.in/exam/canada-federal-secretary): 40 WPM English, 5 minutes, English. Official source: https://ont-sat-ths.tpsgc-pwgsc.gc.ca (last verified 2026-12-28)
+- [UK NHS Medical Secretary typing test](https://www.typingwallah.co.in/exam/uk-nhs-medical-secretary): 50 WPM English, 5 minutes, English. Official source: https://www.jobs.nhs.uk (last verified 2026-12-28)
+- [UK Police Call Handler typing test](https://www.typingwallah.co.in/exam/uk-police-call-handler): 35 WPM English, 5 minutes, English. Official source: https://www.police.uk (last verified 2026-12-28)
+- [Australia APS Admin typing test](https://www.typingwallah.co.in/exam/australia-aps-admin): 40 WPM English, 5 minutes, English. Official source: https://www.apsjobs.gov.au (last verified 2026-12-28)
+- [Australia Court Transcription typing test](https://www.typingwallah.co.in/exam/australia-court-transcription): 70 WPM English, 5 minutes, English. Official source: https://www.iworkfor.sa.gov.au (last verified 2026-12-28)
+- [Philippines Govt Clerk typing test](https://www.typingwallah.co.in/exam/philippines-govt-clerk): 35 WPM English, 5 minutes, English. Official source: https://csc.gov.ph (last verified 2026-12-28)
+- [Philippines BPO typing test](https://www.typingwallah.co.in/exam/philippines-bpo): 40 WPM English, 5 minutes, English. Official source: https://www.ibpap.org (last verified 2026-12-28)
+- [UAE Admin / Document Controller typing test](https://www.typingwallah.co.in/exam/uae-admin-document-controller): 40 WPM English, 5 minutes, English. Official source: https://u.ae/en (last verified 2026-12-28)
+- [Malaysia SPA Pembantu Tadbir typing test](https://www.typingwallah.co.in/exam/malaysia-spa-pembantu-tadbir): 30 WPM Bahasa Melayu / English, 5 minutes, Bahasa Melayu / English. Official source: https://www.spa.gov.my (last verified 2026-12-28)
+- [South Africa DPSA Admin Clerk / Data Capturer typing test](https://www.typingwallah.co.in/exam/south-africa-dpsa-admin): 40 WPM English, 5 minutes, English. Official source: https://www.dpsa.gov.za (last verified 2026-12-28)
+- [South Africa OCJ Court Typist typing test](https://www.typingwallah.co.in/exam/south-africa-ocj-court-typist): 35 WPM English, 5 minutes, English. Official source: https://www.dpsa.gov.za (last verified 2026-12-28)
+- [Singapore Public Service Admin Support typing test](https://www.typingwallah.co.in/exam/singapore-public-service-admin): 40 WPM English, 5 minutes, English. Official source: https://www.careers.gov.sg (last verified 2026-12-28)
+- [Singapore Banking / Customer Operations typing test](https://www.typingwallah.co.in/exam/singapore-banking-customer-ops): 50 WPM English, 5 minutes, English. Official source: https://www.careers.gov.sg (last verified 2026-12-28)
+- [Ireland Public Service Clerical Officer typing test](https://www.typingwallah.co.in/exam/ireland-public-service-clerical): 40 WPM English, 5 minutes, English. Official source: https://www.publicjobs.ie (last verified 2026-12-28)
+- [Ireland HSE Medical / Legal Secretary typing test](https://www.typingwallah.co.in/exam/ireland-hse-medical-legal-secretary): 50 WPM English, 5 minutes, English. Official source: https://www.publicjobs.ie (last verified 2026-12-28)
+- [New Zealand Public Service Admin typing test](https://www.typingwallah.co.in/exam/new-zealand-public-service-admin): 40 WPM English, 5 minutes, English. Official source: https://www.jobs.govt.nz (last verified 2026-12-28)
+- [New Zealand Health Medical Secretary typing test](https://www.typingwallah.co.in/exam/new-zealand-health-medical-secretary): 50 WPM English, 5 minutes, English. Official source: https://www.jobs.govt.nz (last verified 2026-12-28)
+- [Saudi Arabia Admin / Data Entry typing test](https://www.typingwallah.co.in/exam/saudi-admin-data-entry): 40 WPM English, 5 minutes, English. Official source: https://jadarat.sa (last verified 2026-12-28)
+- [Saudi Bilingual Secretary / Document Controller typing test](https://www.typingwallah.co.in/exam/saudi-bilingual-secretary-document-controller): 45 WPM English, 5 minutes, English. Official source: https://jadarat.sa (last verified 2026-12-28)
+- [Germany IHK Tastschreiben / Büromanagement typing test](https://www.typingwallah.co.in/exam/germany-ihk-tastschreiben): 200 Anschläge/min (40 WPM equivalent), 5 minutes, German (Deutsch). Official source: https://www.ihk.de (last verified 2026-12-28)
+- [Germany Justiz / Schreibkraft typing test](https://www.typingwallah.co.in/exam/germany-justiz-schreibkraft): 250 Anschläge/min (50 WPM equivalent), 5 minutes, German (Deutsch). Official source: https://www.arbeitsagentur.de (last verified 2026-12-28)
+- [France Adjoint Administratif (Bureautique) typing test](https://www.typingwallah.co.in/exam/france-adjoint-administratif): 40 WPM French practice benchmark, 5 minutes, French (Français). Official source: https://www.concours-territorial.fr (last verified 2026-12-28)
+- [France Greffier / Secrétariat Judiciaire & Médical typing test](https://www.typingwallah.co.in/exam/france-greffier-secretariat): 50 WPM French practice benchmark, 5 minutes, French (Français). Official source: https://www.justice.gouv.fr (last verified 2026-12-28)
+- [Japan Nihongo Wapro Kentei (日本語ワープロ検定) typing test](https://www.typingwallah.co.in/exam/japan-nihongo-wapro-kentei): 500 Japanese characters in 10 minutes, 10 minutes, Japanese (日本語). Official source: https://www.goukaku.ne.jp (last verified 2026-12-28)
+- [Japan Bunsho Nyuryoku Speed (文章入力スピード認定) typing test](https://www.typingwallah.co.in/exam/japan-bunsho-nyuryoku-speed): 600 net Japanese characters in 10 minutes, 10 minutes, Japanese (日本語). Official source: https://www.goukaku.ne.jp (last verified 2026-12-28)
+- [Korea Word Processor (워드프로세서) typing test](https://www.typingwallah.co.in/exam/korea-word-processor): 350 keystrokes/min (타수; 35 WPM equivalent), 5 minutes, Korean (한국어). Official source: https://license.korcham.net (last verified 2026-12-28)
+- [Korea ITQ Hangul (ITQ 한글) typing test](https://www.typingwallah.co.in/exam/korea-itq-hangul): 400 keystrokes/min (타수; 40 WPM equivalent), 5 minutes, Korean (한국어). Official source: https://license.kpc.or.kr (last verified 2026-12-28)
+- [Indonesia CPNS Agency Admin typing test](https://www.typingwallah.co.in/exam/indonesia-cpns-admin): 35 WPM Bahasa Indonesia practice benchmark, 5 minutes, Bahasa Indonesia. Official source: https://www.bkn.go.id (last verified 2026-12-28)
+- [Indonesia Court Transcriber typing test](https://www.typingwallah.co.in/exam/indonesia-court-transcriber): 350 characters/min (about 70 WPM), 5 minutes, Bahasa Indonesia. Official source: https://www.mkri.id (last verified 2026-12-28)
+- [Italy Concorso Amministrativo typing test](https://www.typingwallah.co.in/exam/italy-concorso-amministrativo): 200 battute/min (40 WPM equivalent), 5 minutes, Italian (Italiano). Official source: https://www.inpa.gov.it (last verified 2026-12-28)
+- [Italy Assemblea Segreteria typing test](https://www.typingwallah.co.in/exam/italy-assemblea-segreteria): 275 battute/min (55 WPM equivalent), 5 minutes, Italian (Italiano). Official source: https://www.inpa.gov.it (last verified 2026-12-28)
+- [Spain Cortes Generales typing test](https://www.typingwallah.co.in/exam/spain-cortes-generales): 250 pulsaciones netas/min (50 WPM equivalent), 10 minutes, Spanish (Español). Official source: https://www.boe.es (last verified 2026-12-28)
+- [Spain Auxiliar Administrativo typing test](https://www.typingwallah.co.in/exam/spain-auxiliar-administrativo): 225 pulsaciones/min (45 WPM equivalent), 5 minutes, Spanish (Español). Official source: https://www.boe.es (last verified 2026-12-28)
+- [Brazil Concurso Administrativo typing test](https://www.typingwallah.co.in/exam/brazil-concurso-administrativo): 120 toques líquidos/min (24 WPM equivalent), 10 minutes, Portuguese (Português). Official source: https://www.gov.br (last verified 2026-12-28)
+- [Brazil Escrivão Polícia Civil typing test](https://www.typingwallah.co.in/exam/brazil-escrivao-policia-civil): 140 toques líquidos/min (28 WPM equivalent), 5 minutes, Portuguese (Português). Official source: https://www.gov.br (last verified 2026-12-28)
+- [Thailand Clerical Officer typing test](https://www.typingwallah.co.in/exam/thailand-clerical-officer): Thai 25 net words/min published example, 5 minutes, Thai (ไทย). Official source: https://www.ocsc.go.th (last verified 2026-12-28)
+- [Thailand Meeting Report Officer typing test](https://www.typingwallah.co.in/exam/thailand-meeting-report-officer): Thai 35 net words/min published example, 5 minutes, Thai (ไทย). Official source: https://www.ocsc.go.th (last verified 2026-12-28)
+- [Vietnam Văn Thư / Hành Chính typing test](https://www.typingwallah.co.in/exam/vietnam-van-thu-hanh-chinh): 40 WPM Vietnamese practice benchmark, 5 minutes, Vietnamese (Tiếng Việt). Official source: https://www.moha.gov.vn (last verified 2026-12-28)
+- [Vietnam Thư Ký / Thư Ký Y Khoa typing test](https://www.typingwallah.co.in/exam/vietnam-thu-ky-y-khoa): 50 WPM Vietnamese practice benchmark, 5 minutes, Vietnamese (Tiếng Việt). Official source: https://www.moha.gov.vn (last verified 2026-12-28)
+- [Kenya PSC Office Administrator typing test](https://www.typingwallah.co.in/exam/kenya-psc-office-administrator): 50 WPM English, 5 minutes, English. Official source: https://www.publicservice.go.ke (last verified 2026-12-28)
+- [Kenya Secretary / Copy Typist typing test](https://www.typingwallah.co.in/exam/kenya-secretary-copy-typist): 40 WPM English, 5 minutes, English. Official source: https://www.publicservice.go.ke (last verified 2026-12-28)
+- [Nigeria Confidential Secretary typing test](https://www.typingwallah.co.in/exam/nigeria-confidential-secretary): 50 WPM English, 5 minutes, English. Official source: https://www.ohcsf.gov.ng (last verified 2026-12-28)
+- [Nigeria Typist / Secretariat Assistant typing test](https://www.typingwallah.co.in/exam/nigeria-typist-secretariat-assistant): 40 WPM English, 5 minutes, English. Official source: https://www.ohcsf.gov.ng (last verified 2026-12-28)
+- [Ghana Civil Service Secretary typing test](https://www.typingwallah.co.in/exam/ghana-civil-service-secretary): 50 WPM English, 5 minutes, English. Official source: https://ohcs.gov.gh (last verified 2026-12-28)
+- [Ghana Typist / Records Assistant typing test](https://www.typingwallah.co.in/exam/ghana-typist-records-assistant): 40 WPM English, 5 minutes, English. Official source: https://ohcs.gov.gh (last verified 2026-12-28)
+- [Egypt Admin / Data Entry typing test](https://www.typingwallah.co.in/exam/egypt-admin-data-entry): 40 WPM English, 5 minutes, English. Official source: https://cao.gov.eg (last verified 2026-12-28)
+- [Egypt Bilingual Secretary / Executive Assistant typing test](https://www.typingwallah.co.in/exam/egypt-bilingual-secretary-executive-assistant): 45 WPM English, 5 minutes, English. Official source: https://cao.gov.eg (last verified 2026-12-28)
+- [USA 911 Dispatcher typing test](https://www.typingwallah.co.in/exam/usa-911-dispatcher): 40 WPM English, 5 minutes, English. Official source: https://www.chp.ca.gov (last verified 2026-12-29)
+- [UK Legal Secretary typing test](https://www.typingwallah.co.in/exam/uk-legal-secretary): 60 WPM English, 5 minutes, English. Official source: https://www.lawsociety.org.uk (last verified 2026-12-29)
+- [Canada 911 Call Taker typing test](https://www.typingwallah.co.in/exam/canada-911-call-taker): 40 WPM English, 5 minutes, English. Official source: https://rcmp.ca (last verified 2026-12-29)
+- [Canada Medical Transcriptionist typing test](https://www.typingwallah.co.in/exam/canada-medical-transcriptionist): 60 WPM English, 5 minutes, English. Official source: https://www.vch.ca (last verified 2026-12-29)
+- [Australia Triple Zero Call Taker typing test](https://www.typingwallah.co.in/exam/australia-triple-zero-call-taker): 40 WPM English, 5 minutes, English. Official source: https://www.triplezero.vic.gov.au (last verified 2026-12-29)
+- [Pakistan Court Stenographer typing test](https://www.typingwallah.co.in/exam/pakistan-court-stenographer): 40 WPM English, 5 minutes, English. Official source: https://www.sindhhighcourt.gov.pk (last verified 2026-12-29)
+- [Pakistan Data Entry Operator typing test](https://www.typingwallah.co.in/exam/pakistan-data-entry-operator): 40 WPM English, 5 minutes, English. Official source: https://www.ecp.gov.pk (last verified 2026-12-29)
+- [Bangladesh Data Entry Operator typing test](https://www.typingwallah.co.in/exam/bangladesh-data-entry-operator): 20 WPM English, 5 minutes, English. Official source: https://bpsc.gov.bd (last verified 2026-12-29)
+- [Bangladesh Stenographer typing test](https://www.typingwallah.co.in/exam/bangladesh-stenographer-computer-operator): 30 WPM English, 5 minutes, English. Official source: https://bpsc.gov.bd (last verified 2026-12-29)
+- [Nepal Computer Operator typing test](https://www.typingwallah.co.in/exam/nepal-computer-operator): 40 WPM English • 35 WPM Nepali (Devanagari), 5 minutes, English. Official source: https://psc.gov.np (last verified 2026-12-29)
+- [Nepal Rastra Bank Typist typing test](https://www.typingwallah.co.in/exam/nepal-rastra-bank-typist): 40 WPM English • 35 WPM Nepali (Devanagari), 5 minutes, English. Official source: https://www.nrb.org.np (last verified 2026-12-29)
+- [Philippines Court Stenographer typing test](https://www.typingwallah.co.in/exam/philippines-court-stenographer): 40 WPM English, 5 minutes, English. Official source: https://sc.judiciary.gov.ph (last verified 2026-12-29)
+- [Sri Lanka Court Stenographer typing test](https://www.typingwallah.co.in/exam/sri-lanka-court-stenographer): 25 WPM English, 5 minutes, English. Official source: https://nearjobs.lk (last verified 2026-12-29)
+- [Sri Lanka Management Assistant typing test](https://www.typingwallah.co.in/exam/sri-lanka-management-assistant): 30 WPM English, 5 minutes, English. Official source: https://www.ceylongazette.lk (last verified 2026-12-29)
+- [Malaysia Data Entry Clerk typing test](https://www.typingwallah.co.in/exam/malaysia-data-entry-clerk): 50 WPM English, 5 minutes, English. Official source: https://my.jooble.org (last verified 2026-12-29)
+- [UAE Arabic Legal Typist typing test](https://www.typingwallah.co.in/exam/uae-arabic-legal-typist): 60 WPM English, 5 minutes, English. Official source: https://uaejobstoday.staffkhoje.com (last verified 2026-12-29)
+- [UAE Medical Transcriptionist typing test](https://www.typingwallah.co.in/exam/uae-medical-transcriptionist): 60 WPM English, 5 minutes, English. Official source: https://www.bridgewayfirmsolutions.com (last verified 2026-12-29)
+- [Singapore Transcript Editor typing test](https://www.typingwallah.co.in/exam/singapore-transcript-editor): 50 WPM English, 5 minutes, English. Official source: https://www.mycareersfuture.gov.sg (last verified 2026-12-29)
+- [Ireland Garda Control Room Operative typing test](https://www.typingwallah.co.in/exam/ireland-garda-control-room): 40 WPM English, 5 minutes, English. Official source: https://www.publicjobs.ie (last verified 2026-12-29)
+- [Ireland Dictaphone Typist typing test](https://www.typingwallah.co.in/exam/ireland-dictaphone-typist): 50 WPM English, 5 minutes, English. Official source: https://www.jobs.ie (last verified 2026-12-29)
+- [New Zealand Court Reporter typing test](https://www.typingwallah.co.in/exam/new-zealand-court-reporter): 70 WPM English, 5 minutes, English. Official source: https://www.justice.govt.nz (last verified 2026-12-29)
+- [New Zealand FENZ Dispatcher typing test](https://www.typingwallah.co.in/exam/new-zealand-fenz-dispatcher): 45 WPM English, 5 minutes, English. Official source: https://www.fireandemergency.nz (last verified 2026-12-29)
+- [South Africa Data Capturer typing test](https://www.typingwallah.co.in/exam/south-africa-data-capturer): 45 WPM English, 5 minutes, English. Official source: https://www.dpsa.gov.za (last verified 2026-12-29)
+- [South Africa Litigation Secretary typing test](https://www.typingwallah.co.in/exam/south-africa-litigation-secretary): 60 WPM English, 5 minutes, English. Official source: https://www.jobmail.co.za (last verified 2026-12-29)
+- [Egypt BPO Customer Support typing test](https://www.typingwallah.co.in/exam/egypt-bpo-customer-support): 35 WPM English, 5 minutes, English. Official source: https://www.linkedin.com (last verified 2026-12-29)
+- [Germany Kriminalpolizei Schreibdienst typing test](https://www.typingwallah.co.in/exam/germany-kriminalpolizei-schreibdienst): 200 Anschläge/min (40 WPM equivalent), 5 minutes, German (Deutsch). Official source: https://www.arbeitsagentur.de (last verified 2026-12-29)
+- [Germany Medizinischer Schreibdienst typing test](https://www.typingwallah.co.in/exam/germany-medizinischer-schreibdienst): 150 Anschläge/min entry target (30 WPM equivalent), 5 minutes, German (Deutsch). Official source: https://www.arbeitsagentur.de (last verified 2026-12-29)
+- [France Secrétaire Médical typing test](https://www.typingwallah.co.in/exam/france-secretaire-medical): 40 mots/min French practice benchmark, 5 minutes, French (Français). Official source: https://candidat.francetravail.fr (last verified 2026-12-29)
+- [France Sténotypiste Transcription typing test](https://www.typingwallah.co.in/exam/france-stenotypiste-transcription): 42 mots/min keyboard transcription, 5 minutes, French (Français). Official source: https://www.francecompetences.fr (last verified 2026-12-29)
+- [Italy Stenodattilografo typing test](https://www.typingwallah.co.in/exam/italy-stenodattilografo): 250 battute/min (50 WPM equivalent), historical official reference, 5 minutes, Italian (Italiano). Official source: https://www.gazzettaufficiale.it (last verified 2026-12-29)
+- [Spain Administrativo Servicios Generales typing test](https://www.typingwallah.co.in/exam/spain-administrativo-servicios-generales): 270 pulsaciones/min (54 WPM equivalent), 5 minutes, Spanish (Español). Official source: https://boc.cantabria.es (last verified 2026-12-29)
+- [Brazil Oficial de Promotoria MP-SP typing test](https://www.typingwallah.co.in/exam/brazil-oficial-promotoria-mpsp): about 164 caracteres/min completion pace (33 WPM equivalent), 5 minutes, Portuguese (Português). Official source: https://www.mpsp.mp.br (last verified 2026-12-29)
+- [Japan Chat Operator (チャットオペレーター) typing test](https://www.typingwallah.co.in/exam/japan-chat-operator): about 100 Japanese characters/min (20 WPM equivalent), 5 minutes, Japanese (日本語). Official source: https://next.rikunabi.com (last verified 2026-12-29)
+- [Korea Data Entry Clerk (전산자료입력원) typing test](https://www.typingwallah.co.in/exam/korea-data-entry-clerk): 200 keystrokes/min preferred (타수; 20 WPM equivalent), 5 minutes, Korean (한국어). Official source: https://jobadmin.eseoul.go.kr (last verified 2026-12-29)
+- [Indonesia Data Entry Specialist typing test](https://www.typingwallah.co.in/exam/indonesia-data-entry-specialist): 50 WPM Bahasa Indonesia, 90 percent accuracy advert target, 5 minutes, Bahasa Indonesia. Official source: https://id.joblum.com (last verified 2026-12-29)
+- [Indonesia Billing Customer Service typing test](https://www.typingwallah.co.in/exam/indonesia-billing-customer-service): 40 WPM Bahasa Indonesia practice benchmark, 5 minutes, Bahasa Indonesia. Official source: https://glints.com (last verified 2026-12-29)
+- [Vietnam Data Entry Operator typing test](https://www.typingwallah.co.in/exam/vietnam-data-entry-operator): 28 WPM English, 5 minutes, English. Official source: https://www.topcv.vn (last verified 2026-12-29)
+- [Vietnam Health Records Data Entry typing test](https://www.typingwallah.co.in/exam/vietnam-health-records-data-entry): 50 WPM Vietnamese practice benchmark, 5 minutes, Vietnamese (Tiếng Việt). Official source: https://www.topcv.vn (last verified 2026-12-29)
+- [Kenya Hansard Reporter typing test](https://www.typingwallah.co.in/exam/kenya-hansard-reporter): 30 WPM English, 5 minutes, English. Official source: https://kisumuassembly.go.ke (last verified 2026-12-29)
+- [Kenya Judiciary QA Transcriber typing test](https://www.typingwallah.co.in/exam/kenya-judiciary-qa-transcriber): 30 WPM English, 5 minutes, English. Official source: https://www.ajiradigital.go.ke (last verified 2026-12-29)
+- [Nigeria Data Entry Officer typing test](https://www.typingwallah.co.in/exam/nigeria-data-entry-officer): 40 WPM English, 5 minutes, English. Official source: https://www.jobzilla.ng (last verified 2026-12-29)
+- [Nigeria WAEC Typewriting typing test](https://www.typingwallah.co.in/exam/nigeria-waec-typewriting): 40 WPM English, 5 minutes, English. Official source: https://www.waec.org.ng (last verified 2026-12-29)
+- [Ghana Court Recorder typing test](https://www.typingwallah.co.in/exam/ghana-court-recorder): 50 WPM English, 5 minutes, English. Official source: https://judicial.gov.gh (last verified 2026-12-29)
+- [Ghana U.S. Embassy Admin Assistant typing test](https://www.typingwallah.co.in/exam/ghana-us-embassy-admin-assistant): 40 WPM English, 5 minutes, English. Official source: https://erajobs.state.gov (last verified 2026-12-29)
+- [EPFO SSA typing test](https://www.typingwallah.co.in/exam/epfo-ssa): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://www.epfindia.gov.in (last verified 2026-12-29)
+- [ESIC UDC typing test](https://www.typingwallah.co.in/exam/esic-udc): 35 WPM English • 30 WPM Hindi, 15 minutes, English. Official source: https://www.esic.gov.in (last verified 2026-12-29)
+- [FCI Typist / Steno Grade II typing test](https://www.typingwallah.co.in/exam/fci-typist): 40 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://fci.gov.in (last verified 2026-12-29)
+- [KVS Junior Secretariat Assistant typing test](https://www.typingwallah.co.in/exam/kvs-jsa): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://kvsangathan.nic.in (last verified 2026-12-29)
+- [NVS Junior Assistant typing test](https://www.typingwallah.co.in/exam/nvs-junior-assistant): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://navodaya.gov.in (last verified 2026-12-29)
+- [DRDO CEPTAM Admin Assistant typing test](https://www.typingwallah.co.in/exam/drdo-ceptam-admin): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://www.drdo.gov.in (last verified 2026-12-29)
+- [Rajasthan RSSB LDC / Junior Assistant typing test](https://www.typingwallah.co.in/exam/rssb-ldc): 18 WPM English • 15 WPM Hindi, 10 minutes, English. Official source: https://rssb.rajasthan.gov.in (last verified 2026-12-29)
+- [UP Police Computer Operator Grade A typing test](https://www.typingwallah.co.in/exam/up-police-computer-operator): 30 WPM English • 25 WPM Hindi, 15 minutes, English. Official source: https://uppbpb.gov.in (last verified 2026-12-29)
+- [MP ESB Group 4 Assistant Grade-3 / Steno typing test](https://www.typingwallah.co.in/exam/mp-esb-group4): 30 WPM English • 20 WPM Hindi, 10 minutes, English. Official source: https://esb.mp.gov.in (last verified 2026-12-29)
+- [Haryana SETC Clerk Typing typing test](https://www.typingwallah.co.in/exam/haryana-setc-clerk): 30 WPM English • 25 WPM Hindi, 5 minutes, English. Official source: https://hartron.org.in (last verified 2026-12-29)
+- [UKSSSC Junior Assistant typing test](https://www.typingwallah.co.in/exam/uksssc-junior-assistant): 14 WPM Hindi, 10 minutes, English. Official source: https://sssc.uk.gov.in (last verified 2026-12-29)
+- [WBPSC Clerkship typing test](https://www.typingwallah.co.in/exam/wbpsc-clerkship): 20 WPM English, 10 minutes, English. Official source: https://psc.wb.gov.in (last verified 2026-12-29)
+- [Türkiye Zabıt Kâtibi (Court Clerk) typing test](https://www.typingwallah.co.in/exam/turkey-zabit-katibi): 90 correct words in 3 minutes, 3 minutes, Turkish (Türkçe). Official source: https://www.adalet.gov.tr (last verified 2026-12-29)
+- [Hong Kong Assistant Clerical Officer typing test](https://www.typingwallah.co.in/exam/hong-kong-clerical-officer): 30 WPM English, 5 minutes, English. Official source: https://www.csb.gov.hk (last verified 2026-12-29)
+- [Mauritius Word Processing Operator typing test](https://www.typingwallah.co.in/exam/mauritius-word-processing-operator): 25 WPM English, 5 minutes, English. Official source: https://psc.govmu.org (last verified 2026-12-29)
+- [Trinidad and Tobago Clerk Typist typing test](https://www.typingwallah.co.in/exam/trinidad-clerk-typist): 45 WPM English, 5 minutes, English. Official source: https://ttconnect.gov.tt (last verified 2026-12-29)
+- [Jamaica Secretary (OPS/SS 2) typing test](https://www.typingwallah.co.in/exam/jamaica-secretary): 40 WPM English, 5 minutes, English. Official source: https://osc.gov.jm (last verified 2026-12-29)
+- [Fiji Steno Typist / Typist typing test](https://www.typingwallah.co.in/exam/fiji-steno-typist): 40 WPM English, 5 minutes, English. Official source: https://judiciary.gov.fj (last verified 2026-12-29)
+- [Zambia Typist (NPA / Judiciary) typing test](https://www.typingwallah.co.in/exam/zambia-typist): 45 WPM English, 5 minutes, English. Official source: https://www.npa.gov.zm (last verified 2026-12-29)
+- [Uganda Stenographer Secretary typing test](https://www.typingwallah.co.in/exam/uganda-stenographer-secretary): 40 WPM English, 5 minutes, English. Official source: https://www.publicservice.go.ug (last verified 2026-12-29)
+- [Tanzania Personal Secretary typing test](https://www.typingwallah.co.in/exam/tanzania-personal-secretary): 60 WPM English, 5 minutes, English. Official source: https://www.ajira.go.tz (last verified 2026-12-29)
+- [Guyana Typist Clerk I typing test](https://www.typingwallah.co.in/exam/guyana-typist-clerk): 35 WPM English, 5 minutes, English. Official source: https://supremecourt.gy (last verified 2026-12-29)
+- [Seychelles Reporter (Curatelle Office) typing test](https://www.typingwallah.co.in/exam/seychelles-reporter): 45 WPM English, 5 minutes, English. Official source: https://www.curatelleoffice.sc (last verified 2026-12-29)
+- [CAPF HC Ministerial / ASI Steno typing test](https://www.typingwallah.co.in/exam/capf-hc-ministerial): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://rectt.bsf.gov.in (last verified 2026-12-29)
+- [CBSE Junior Assistant / Superintendent typing test](https://www.typingwallah.co.in/exam/cbse-junior-assistant): 35 WPM English • 30 WPM Hindi, 10 minutes, English. Official source: https://www.cbse.gov.in (last verified 2026-12-29)
+- [Army Agniveer Clerk / SKT typing test](https://www.typingwallah.co.in/exam/army-agniveer-clerk): 30 WPM English, 10 minutes, English. Official source: https://joinindianarmy.nic.in (last verified 2026-12-29)
+- [Punjab PSSSB Clerk typing test](https://www.typingwallah.co.in/exam/punjab-psssb-clerk): 30 WPM English, 10 minutes, English. Official source: https://sssb.punjab.gov.in (last verified 2026-12-29)
+- [JKSSB Junior Assistant typing test](https://www.typingwallah.co.in/exam/jkssb-junior-assistant): 35 WPM English, 10 minutes, English. Official source: https://jkssb.nic.in (last verified 2026-12-29)
+- [CGSSB Assistant Grade-3 typing test](https://www.typingwallah.co.in/exam/cgssb-assistant-grade-3): 17 WPM English • 17 WPM Hindi, 15 minutes, English. Official source: https://cgssb.cgstate.gov.in (last verified 2026-12-29)
