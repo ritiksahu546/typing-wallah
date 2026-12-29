@@ -21,6 +21,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 427,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -38,6 +39,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Economic Policy",
     "wordCount": 425,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -54,6 +56,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Urban Governance",
     "wordCount": 282,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -70,6 +73,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Environmental Science",
     "wordCount": 250,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -85,6 +89,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Agricultural History",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -100,6 +105,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Technology & Labor",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -115,6 +121,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Agrarian Climate Policy",
     "wordCount": 59,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -130,6 +137,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Legal",
     "domain": "Wildlife Protection",
     "wordCount": 63,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -145,6 +153,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Water Resources",
     "wordCount": 56,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -160,6 +169,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "River Basin Ecology",
     "wordCount": 55,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -174,6 +184,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Frontier Computing",
     "wordCount": 56,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -189,6 +200,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Legal",
     "domain": "Decentralized Governance",
     "wordCount": 57,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -204,6 +216,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Legal",
     "domain": "Social Justice",
     "wordCount": 57,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -219,6 +232,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Industrial History",
     "wordCount": 55,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -234,6 +248,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Sports & Youth Affairs",
     "wordCount": 52,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -249,6 +264,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Manufacturing Policy",
     "wordCount": 56,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -264,6 +280,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Educational Policy",
     "wordCount": 55,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -278,6 +295,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Ecology & Biodiversity",
     "wordCount": 56,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -293,6 +311,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Legal",
     "domain": "Tribal Rights",
     "wordCount": 56,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -308,6 +327,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Artificial Intelligence",
     "wordCount": 62,
+    "contentLanguage": "English",
     "isPro": true
   },
   {
@@ -327,6 +347,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "प्रारंभिक अभ्यास",
     "domain": "Typing Fundamentals",
     "wordCount": 342,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -341,6 +362,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "MP प्रशासन",
     "domain": "MP Governance",
     "wordCount": 299,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -356,6 +378,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "राष्ट्रीय अर्थव्यवस्था",
     "domain": "Economic Policy",
     "wordCount": 278,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -370,6 +393,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "UP प्रशासन",
     "domain": "State Administration",
     "wordCount": 267,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -384,6 +408,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "रेलवे परिचालन",
     "domain": "Railway Logistics",
     "wordCount": 324,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -397,6 +422,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "विधिक शब्दावली",
     "domain": "Legal Case Study",
     "wordCount": 108,
+    "contentLanguage": "Hindi",
     "isPro": true
   },
   {
@@ -410,6 +436,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "विधिक शब्दावली",
     "domain": "Legal Case Study",
     "wordCount": 98,
+    "contentLanguage": "Hindi",
     "isPro": true
   },
   {
@@ -424,6 +451,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "MP प्रशासन",
     "domain": "MP Governance",
     "wordCount": 112,
+    "contentLanguage": "Hindi",
     "isPro": true
   },
   {
@@ -439,6 +467,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "पर्यावरण नीति",
     "domain": "Environmental Governance",
     "wordCount": 101,
+    "contentLanguage": "Hindi",
     "isPro": true
   },
   {
@@ -456,6 +485,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Computer Proficiency",
     "wordCount": 259,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -473,6 +503,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Productivity",
     "wordCount": 242,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -489,6 +520,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Networking & Security",
     "wordCount": 237,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -506,6 +538,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Indian Polity",
     "wordCount": 241,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -523,6 +556,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Indian Economy",
     "wordCount": 232,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -539,6 +573,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Fiscal Policy & Taxation",
     "wordCount": 232,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -555,6 +590,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "General Science",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -572,6 +608,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Modern History",
     "wordCount": 232,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -588,6 +625,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judicial System & Law",
     "wordCount": 234,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -605,6 +643,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 207,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -621,6 +660,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कंप्यूटर ज्ञान",
     "wordCount": 226,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -637,6 +677,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "नेटवर्किंग एवं साइबर सुरक्षा",
     "wordCount": 218,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -654,6 +695,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "भारतीय राजव्यवस्था",
     "wordCount": 224,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -670,6 +712,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "सामान्य विज्ञान एवं प्रौद्योगिकी",
     "wordCount": 213,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -686,6 +729,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Digital Governance",
     "wordCount": 115,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -701,6 +745,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judicial Administration",
     "wordCount": 98,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -717,6 +762,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Computer Proficiency",
     "wordCount": 91,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -733,6 +779,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Welfare Administration",
     "wordCount": 92,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -748,6 +795,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Railway Transport",
     "wordCount": 84,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -763,6 +811,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Cybersecurity",
     "wordCount": 84,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -779,6 +828,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Rural Development",
     "wordCount": 85,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -794,6 +844,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Banking & Finance",
     "wordCount": 77,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -810,6 +861,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Disaster Management",
     "wordCount": 76,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -826,6 +878,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Accountability",
     "wordCount": 73,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -841,6 +894,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Renewable Energy",
     "wordCount": 81,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -857,6 +911,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Education & Libraries",
     "wordCount": 71,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -873,6 +928,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Postal Services",
     "wordCount": 73,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -889,6 +945,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Public Health",
     "wordCount": 71,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -905,6 +962,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Urban Sanitation",
     "wordCount": 74,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -921,6 +979,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "डिजिटल शासन",
     "wordCount": 99,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -937,6 +996,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "न्यायिक प्रशासन",
     "wordCount": 96,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -953,6 +1013,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "कृषि एवं सिंचाई",
     "wordCount": 101,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -968,6 +1029,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "रेलवे परिचालन",
     "wordCount": 92,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -983,6 +1045,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "कला एवं संस्कृति",
     "wordCount": 85,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -999,6 +1062,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "नागरिक सुरक्षा",
     "wordCount": 85,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1015,6 +1079,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "प्रशासनिक लेखन",
     "wordCount": 80,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1031,6 +1096,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "पर्यावरण एवं ऊर्जा",
     "wordCount": 88,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1047,6 +1113,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "शिक्षा एवं अध्ययन",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1062,6 +1129,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "साइबर सुरक्षा",
     "wordCount": 86,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1078,6 +1146,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "बैंकिंग एवं वित्त",
     "wordCount": 77,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1094,6 +1163,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "आपदा प्रबंधन",
     "wordCount": 78,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1110,6 +1180,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "लोक स्वास्थ्य",
     "wordCount": 78,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1126,6 +1197,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "लोक प्रशासन",
     "wordCount": 88,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1142,6 +1214,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "नगर प्रशासन",
     "wordCount": 87,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1159,6 +1232,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "Governance & Technology",
     "wordCount": 394,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1175,6 +1249,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "Judicial Administration",
     "wordCount": 354,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1191,6 +1266,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "Transport & Infrastructure",
     "wordCount": 322,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1207,6 +1283,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "Public Finance",
     "wordCount": 313,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1224,6 +1301,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "Environment & Sustainability",
     "wordCount": 348,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1241,6 +1319,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Education & Human Capital",
     "wordCount": 318,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1258,6 +1337,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "शासन एवं प्रौद्योगिकी",
     "wordCount": 254,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1275,6 +1355,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "न्यायिक प्रशासन",
     "wordCount": 219,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1292,6 +1373,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Prep",
     "domain": "परिवहन एवं आधारभूत संरचना",
     "wordCount": 212,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1309,6 +1391,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "कृषि एवं ग्रामीण विकास",
     "wordCount": 184,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1326,6 +1409,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "शिक्षा एवं कौशल",
     "wordCount": 182,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1343,6 +1427,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "पर्यावरण एवं स्वास्थ्य",
     "wordCount": 192,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1358,6 +1443,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Computer Fundamentals",
     "wordCount": 158,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1373,6 +1459,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 145,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1388,6 +1475,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Internet & Safety",
     "wordCount": 130,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1403,6 +1491,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Work",
     "wordCount": 128,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1418,6 +1507,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 134,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1432,6 +1522,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Madhya Pradesh GK",
     "wordCount": 141,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1447,6 +1538,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Polity",
     "wordCount": 130,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1462,6 +1554,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Environment",
     "wordCount": 133,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1477,6 +1570,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "Health",
     "wordCount": 128,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1492,6 +1586,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Agriculture",
     "wordCount": 130,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1507,6 +1602,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कंप्यूटर मूल बातें",
     "wordCount": 132,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1521,6 +1617,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "मध्य प्रदेश सामान्य ज्ञान",
     "wordCount": 126,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1536,6 +1633,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ई-गवर्नेंस",
     "wordCount": 136,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1551,6 +1649,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कार्यालय कार्य",
     "wordCount": 136,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1566,6 +1665,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "टंकण मूल बातें",
     "wordCount": 130,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1581,6 +1681,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "राजव्यवस्था",
     "wordCount": 131,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1596,6 +1697,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "पर्यावरण",
     "wordCount": 126,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1611,6 +1713,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Current Affairs",
     "domain": "स्वास्थ्य",
     "wordCount": 131,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1626,6 +1729,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कृषि",
     "wordCount": 127,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1641,6 +1745,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "इंटरनेट और सुरक्षा",
     "wordCount": 135,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1656,6 +1761,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 695,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1671,6 +1777,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 662,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1686,6 +1793,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 677,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1701,6 +1809,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 680,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1716,6 +1825,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 463,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1731,6 +1841,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 467,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1746,6 +1857,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 453,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1761,6 +1873,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CPCT Long Mock",
     "wordCount": 458,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -1776,6 +1889,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "सार्वजनिक प्रशासन",
     "wordCount": 148,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1791,6 +1905,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कम्प्युटर सीप",
     "wordCount": 148,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1806,6 +1921,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कृषि",
     "wordCount": 143,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1821,6 +1937,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "वातावरण",
     "wordCount": 145,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1837,6 +1954,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Work",
     "wordCount": 183,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1853,6 +1971,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 172,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1868,6 +1987,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "तथ्याङ्क व्यवस्थापन",
     "wordCount": 154,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1883,6 +2003,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "स्थानीय शासन",
     "wordCount": 138,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1898,6 +2019,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "शिक्षा",
     "wordCount": 131,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1913,6 +2035,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "केन्द्रीय बैंक",
     "wordCount": 142,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1928,6 +2051,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कार्यालय कार्यविधि",
     "wordCount": 138,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1943,6 +2067,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "स्वास्थ्य",
     "wordCount": 133,
+    "contentLanguage": "Nepali",
     "isPro": false
   },
   {
@@ -1957,6 +2082,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Work",
     "wordCount": 192,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1970,6 +2096,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenography",
     "wordCount": 194,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1984,6 +2111,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 193,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -1998,6 +2126,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "District Administration",
     "wordCount": 195,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2012,6 +2141,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 190,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2026,6 +2156,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 203,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2039,6 +2170,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Work",
     "wordCount": 193,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2052,6 +2184,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 195,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2065,6 +2198,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 194,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2078,6 +2212,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "District Administration",
     "wordCount": 189,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2091,6 +2226,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenography",
     "wordCount": 190,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2104,6 +2240,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 200,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2118,6 +2255,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Federal Office Work",
     "wordCount": 214,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2132,6 +2270,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2146,6 +2285,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 211,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2160,6 +2300,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "State Office Work",
     "wordCount": 205,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2174,6 +2315,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 213,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2188,6 +2330,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Service",
     "wordCount": 221,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2202,6 +2345,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 655,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2216,6 +2360,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 661,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2230,6 +2375,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 668,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2244,6 +2390,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2258,6 +2405,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 212,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2272,6 +2420,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2285,6 +2434,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Healthcare Administration",
     "wordCount": 276,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2298,6 +2448,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Healthcare Administration",
     "wordCount": 270,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2311,6 +2462,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 258,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2324,6 +2476,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Safety",
     "wordCount": 226,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2337,6 +2490,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Safety",
     "wordCount": 225,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2350,6 +2504,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2363,6 +2518,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 267,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2376,6 +2532,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 270,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2389,6 +2546,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 260,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2402,6 +2560,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Reporting",
     "wordCount": 377,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2415,6 +2574,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Reporting",
     "wordCount": 370,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2428,6 +2588,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Preparation",
     "wordCount": 354,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2441,6 +2602,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 241,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2454,6 +2616,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 243,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2467,6 +2630,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 263,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2480,6 +2644,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Customer Support",
     "wordCount": 236,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2493,6 +2658,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Customer Support",
     "wordCount": 238,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2506,6 +2672,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 285,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2519,6 +2686,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Document Control",
     "wordCount": 242,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2532,6 +2700,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Government Transactions",
     "wordCount": 232,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2545,6 +2714,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Document Control",
     "wordCount": 234,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2558,6 +2728,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 235,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2571,6 +2742,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry",
     "wordCount": 225,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2584,6 +2756,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 267,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2597,6 +2770,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Pentadbiran Kerajaan",
     "wordCount": 191,
+    "contentLanguage": "Bahasa Melayu",
     "isPro": false
   },
   {
@@ -2610,6 +2784,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Kesetiausahaan",
     "wordCount": 193,
+    "contentLanguage": "Bahasa Melayu",
     "isPro": false
   },
   {
@@ -2623,6 +2798,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Perkhidmatan Awam",
     "wordCount": 189,
+    "contentLanguage": "Bahasa Melayu",
     "isPro": false
   },
   {
@@ -2636,6 +2812,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 210,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2649,6 +2826,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 206,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2662,6 +2840,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 222,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2675,6 +2854,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 239,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2688,6 +2868,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Capturing",
     "wordCount": 231,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2701,6 +2882,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 234,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2714,6 +2896,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 202,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2727,6 +2910,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 208,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2740,6 +2924,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 215,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2753,6 +2938,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 243,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2766,6 +2952,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Records Management",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2779,6 +2966,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 246,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2792,6 +2980,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Banking Operations",
     "wordCount": 267,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2805,6 +2994,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Customer Service",
     "wordCount": 257,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2818,6 +3008,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 266,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2831,6 +3022,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 234,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2844,6 +3036,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Records Management",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2857,6 +3050,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 231,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2870,6 +3064,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Administration",
     "wordCount": 255,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2883,6 +3078,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Legal Administration",
     "wordCount": 261,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2896,6 +3092,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 279,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2909,6 +3106,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 240,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2922,6 +3120,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Records Management",
     "wordCount": 244,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2935,6 +3134,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 238,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2948,6 +3148,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Administration",
     "wordCount": 304,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2961,6 +3162,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Administration",
     "wordCount": 270,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2974,6 +3176,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 300,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -2987,6 +3190,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Administration",
     "wordCount": 242,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3000,6 +3204,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Records Management",
     "wordCount": 241,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3013,6 +3218,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 235,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3026,6 +3232,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Administration",
     "wordCount": 277,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3039,6 +3246,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Document Control",
     "wordCount": 267,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3052,6 +3260,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 314,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3065,6 +3274,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 224,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -3078,6 +3288,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Pattern",
     "wordCount": 226,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -3091,6 +3302,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 218,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -3104,6 +3316,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 266,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -3117,6 +3330,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Legal Office",
     "wordCount": 271,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -3130,6 +3344,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 270,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -3143,6 +3358,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 231,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -3156,6 +3372,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Pattern",
     "wordCount": 238,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -3169,6 +3386,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 225,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -3182,6 +3400,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 276,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -3195,6 +3414,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Legal & Medical Office",
     "wordCount": 271,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -3208,6 +3428,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 266,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -3221,6 +3442,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 176,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -3234,6 +3456,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Business Documents",
     "wordCount": 157,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -3247,6 +3470,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 158,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -3260,6 +3484,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry",
     "wordCount": 194,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -3273,6 +3498,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry",
     "wordCount": 167,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -3286,6 +3512,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 176,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -3299,6 +3526,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 245,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -3312,6 +3540,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Business Documents",
     "wordCount": 230,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -3325,6 +3554,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 251,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -3338,6 +3568,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 242,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -3351,6 +3582,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry",
     "wordCount": 248,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -3364,6 +3596,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 245,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -3377,6 +3610,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 188,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -3390,6 +3624,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Pattern",
     "wordCount": 178,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -3403,6 +3638,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 190,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -3416,6 +3652,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 372,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -3429,6 +3666,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 368,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -3442,6 +3680,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 364,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -3455,6 +3694,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 231,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -3468,6 +3708,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Exam Pattern",
     "wordCount": 234,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -3481,6 +3722,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 220,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -3494,6 +3736,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Parliamentary Administration",
     "wordCount": 306,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -3507,6 +3750,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 311,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -3520,6 +3764,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 287,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -3533,6 +3778,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Parliamentary Administration",
     "wordCount": 544,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -3546,6 +3792,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Parliamentary Administration",
     "wordCount": 517,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -3559,6 +3806,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 525,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -3572,6 +3820,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 237,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -3585,6 +3834,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 230,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -3598,6 +3848,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 229,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -3611,6 +3862,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 381,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -3624,6 +3876,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 330,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -3637,6 +3890,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 363,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -3650,6 +3904,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Police Administration",
     "wordCount": 235,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -3663,6 +3918,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Police Administration",
     "wordCount": 231,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -3676,6 +3932,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 219,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -3689,6 +3946,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 193,
+    "contentLanguage": "Thai",
     "isPro": false
   },
   {
@@ -3702,6 +3960,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 200,
+    "contentLanguage": "Thai",
     "isPro": false
   },
   {
@@ -3715,6 +3974,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 233,
+    "contentLanguage": "Thai",
     "isPro": false
   },
   {
@@ -3728,6 +3988,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Meeting Records",
     "wordCount": 207,
+    "contentLanguage": "Thai",
     "isPro": false
   },
   {
@@ -3741,6 +4002,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Meeting Records",
     "wordCount": 205,
+    "contentLanguage": "Thai",
     "isPro": false
   },
   {
@@ -3754,6 +4016,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Exam Preparation",
     "wordCount": 229,
+    "contentLanguage": "Thai",
     "isPro": false
   },
   {
@@ -3767,6 +4030,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 276,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -3780,6 +4044,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 279,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -3793,6 +4058,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Office Administration",
     "wordCount": 296,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -3806,6 +4072,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 318,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -3819,6 +4086,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Healthcare Administration",
     "wordCount": 314,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -3832,6 +4100,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Office Administration",
     "wordCount": 319,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -3845,6 +4114,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 284,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3858,6 +4128,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 283,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3871,6 +4142,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Office Administration",
     "wordCount": 276,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3884,6 +4156,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 241,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3897,6 +4170,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 254,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3910,6 +4184,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Office Administration",
     "wordCount": 245,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3923,6 +4198,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 263,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3936,6 +4212,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 263,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3949,6 +4226,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Secretarial Studies",
     "wordCount": 281,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3962,6 +4240,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 244,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3975,6 +4254,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 257,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -3988,6 +4268,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Secretarial Studies",
     "wordCount": 247,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4001,6 +4282,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 281,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4014,6 +4296,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 279,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4027,6 +4310,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Secretarial Studies",
     "wordCount": 279,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4040,6 +4324,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 240,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4053,6 +4338,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4066,6 +4352,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Secretarial Studies",
     "wordCount": 249,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4079,6 +4366,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 265,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4092,6 +4380,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Administration",
     "wordCount": 260,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4105,6 +4394,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Office Administration",
     "wordCount": 267,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4118,6 +4408,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 265,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4131,6 +4422,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secretarial Studies",
     "wordCount": 258,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4144,6 +4436,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Exam Preparation",
     "domain": "Secretarial Studies",
     "wordCount": 262,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4159,6 +4452,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Computer Fundamentals",
     "wordCount": 166,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4173,6 +4467,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Madhya Pradesh",
     "wordCount": 171,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4188,6 +4483,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 164,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4203,6 +4499,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Software",
     "wordCount": 160,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4217,6 +4514,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "मध्य प्रदेश",
     "wordCount": 131,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4232,6 +4530,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कार्यालय कार्य",
     "wordCount": 139,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4247,6 +4546,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "स्वास्थ्य",
     "wordCount": 123,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4262,6 +4562,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "इंटरनेट सुरक्षा",
     "wordCount": 122,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4277,6 +4578,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Polity",
     "wordCount": 172,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4292,6 +4594,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Environment",
     "wordCount": 168,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4307,6 +4610,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Economy",
     "wordCount": 166,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4322,6 +4626,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "General Prose",
     "wordCount": 168,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4337,6 +4642,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "राजव्यवस्था",
     "wordCount": 128,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4352,6 +4658,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "पर्यावरण",
     "wordCount": 120,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4367,6 +4674,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "प्रौद्योगिकी",
     "wordCount": 122,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4382,6 +4690,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "सामान्य गद्य",
     "wordCount": 130,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4397,6 +4706,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Typing Fundamentals",
     "wordCount": 164,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4412,6 +4722,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Office Work",
     "wordCount": 164,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4427,6 +4738,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Economy",
     "wordCount": 168,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4442,6 +4754,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 162,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4457,6 +4770,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Railways",
     "wordCount": 169,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4471,6 +4785,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Railways",
     "wordCount": 171,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4486,6 +4801,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "General Science",
     "wordCount": 171,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4500,6 +4816,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Economy",
     "wordCount": 164,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4515,6 +4832,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "General Prose",
     "wordCount": 163,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4530,6 +4848,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "रेलवे",
     "wordCount": 137,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4544,6 +4863,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "रेलवे",
     "wordCount": 152,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4559,6 +4879,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "सामान्य विज्ञान",
     "wordCount": 135,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4573,6 +4894,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "अर्थव्यवस्था",
     "wordCount": 131,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4588,6 +4910,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "सामान्य गद्य",
     "wordCount": 146,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4603,6 +4926,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Uttar Pradesh",
     "wordCount": 169,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4618,6 +4942,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Rural Development",
     "wordCount": 164,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4633,6 +4958,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Health",
     "wordCount": 160,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4648,6 +4974,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Infrastructure",
     "wordCount": 164,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4663,6 +4990,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 161,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4678,6 +5006,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "उत्तर प्रदेश",
     "wordCount": 157,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4693,6 +5022,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ग्रामीण विकास",
     "wordCount": 153,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4708,6 +5038,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "जन स्वास्थ्य",
     "wordCount": 162,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4723,6 +5054,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "शिक्षा",
     "wordCount": 149,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4738,6 +5070,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "टंकण मूलभूत",
     "wordCount": 159,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4753,6 +5086,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Police Administration",
     "wordCount": 168,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4768,6 +5102,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Cyber Safety",
     "wordCount": 169,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4783,6 +5118,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Police Administration",
     "wordCount": 163,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4798,6 +5134,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Police Administration",
     "wordCount": 161,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4813,6 +5150,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Traffic",
     "wordCount": 172,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4828,6 +5166,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "पुलिस प्रशासन",
     "wordCount": 157,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4843,6 +5182,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "साइबर सुरक्षा",
     "wordCount": 168,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4858,6 +5198,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "पुलिस प्रशासन",
     "wordCount": 158,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4873,6 +5214,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "पुलिस प्रशासन",
     "wordCount": 160,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4888,6 +5230,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "यातायात",
     "wordCount": 173,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4903,6 +5246,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 161,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4918,6 +5262,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Law",
     "wordCount": 162,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4933,6 +5278,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Law",
     "wordCount": 173,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4948,6 +5294,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Law",
     "wordCount": 169,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4963,6 +5310,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 180,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -4978,6 +5326,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "न्यायपालिका",
     "wordCount": 165,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -4993,6 +5342,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "विधि",
     "wordCount": 164,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5008,6 +5358,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "विधि",
     "wordCount": 172,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5023,6 +5374,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "विधि",
     "wordCount": 165,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5038,6 +5390,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "न्यायपालिका",
     "wordCount": 175,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5053,6 +5406,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Bihar",
     "wordCount": 192,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5068,6 +5422,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Agriculture",
     "wordCount": 190,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5083,6 +5438,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Education",
     "wordCount": 178,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5098,6 +5454,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Health",
     "wordCount": 181,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5113,6 +5470,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Disaster Management",
     "wordCount": 187,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5128,6 +5486,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Rural Development",
     "wordCount": 175,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5143,6 +5502,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 175,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5158,6 +5518,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Women Empowerment",
     "wordCount": 176,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5173,6 +5534,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 182,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5188,6 +5550,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "बिहार",
     "wordCount": 141,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5203,6 +5566,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "कृषि",
     "wordCount": 138,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5218,6 +5582,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "शिक्षा",
     "wordCount": 134,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5233,6 +5598,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "जन स्वास्थ्य",
     "wordCount": 145,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5248,6 +5614,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "आपदा प्रबंधन",
     "wordCount": 157,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5263,6 +5630,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ग्रामीण विकास",
     "wordCount": 148,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5278,6 +5646,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ई-शासन",
     "wordCount": 147,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5293,6 +5662,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "महिला सशक्तिकरण",
     "wordCount": 151,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5308,6 +5678,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "टंकण मूलभूत",
     "wordCount": 155,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5323,6 +5694,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Delhi",
     "wordCount": 178,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5338,6 +5710,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Transport",
     "wordCount": 177,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5353,6 +5726,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Environment",
     "wordCount": 175,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5368,6 +5742,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Municipal Services",
     "wordCount": 170,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5383,6 +5758,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Education",
     "wordCount": 171,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5398,6 +5774,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Public Health",
     "wordCount": 170,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5413,6 +5790,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Water",
     "wordCount": 177,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5428,6 +5806,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Governance",
     "wordCount": 171,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5443,6 +5822,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 179,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5458,6 +5838,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "दिल्ली",
     "wordCount": 147,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5473,6 +5854,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "परिवहन",
     "wordCount": 137,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5488,6 +5870,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "पर्यावरण",
     "wordCount": 140,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5503,6 +5886,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "नगर सेवाएँ",
     "wordCount": 143,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5518,6 +5902,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "शिक्षा",
     "wordCount": 138,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5533,6 +5918,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "जन स्वास्थ्य",
     "wordCount": 140,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5548,6 +5934,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "जल",
     "wordCount": 135,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5563,6 +5950,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ई-शासन",
     "wordCount": 146,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5578,6 +5966,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "टंकण मूलभूत",
     "wordCount": 148,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -5593,6 +5982,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 180,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5608,6 +5998,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Constitution",
     "wordCount": 178,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5623,6 +6014,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Constitution",
     "wordCount": 170,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5638,6 +6030,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 175,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5653,6 +6046,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 168,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5668,6 +6062,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 171,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5683,6 +6078,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "E-Courts",
     "wordCount": 166,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5698,6 +6094,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Legal Aid",
     "wordCount": 173,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5713,6 +6110,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 170,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5728,6 +6126,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Constitution",
     "wordCount": 172,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5743,6 +6142,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Constitution",
     "wordCount": 166,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5758,6 +6158,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Constitution",
     "wordCount": 169,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5773,6 +6174,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Court Administration",
     "wordCount": 178,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5788,6 +6190,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Administration",
     "wordCount": 173,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5803,6 +6206,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Daily",
     "domain": "Typing Fundamentals",
     "wordCount": 175,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5818,6 +6222,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 167,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5833,6 +6238,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary",
     "wordCount": 176,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5846,6 +6252,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "911",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5859,6 +6266,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "911",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5872,6 +6280,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "911",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5885,6 +6294,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Legal Secretary",
     "wordCount": 221,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5898,6 +6308,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Legal Secretary",
     "wordCount": 234,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5911,6 +6322,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Legal Secretary",
     "wordCount": 224,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5924,6 +6336,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "911 Call Taker",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5937,6 +6350,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "911 Call Taker",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5950,6 +6364,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "911 Call Taker",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5963,6 +6378,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Transcriptionist",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5976,6 +6392,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Transcriptionist",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -5989,6 +6406,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Transcriptionist",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6002,6 +6420,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Triple Zero",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6015,6 +6434,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Triple Zero",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6028,6 +6448,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Triple Zero",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6041,6 +6462,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6054,6 +6476,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6067,6 +6490,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6080,6 +6504,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6093,6 +6518,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6106,6 +6532,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 233,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6119,6 +6546,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6132,6 +6560,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 231,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6145,6 +6574,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 221,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6158,6 +6588,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenographer",
     "wordCount": 231,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6171,6 +6602,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenographer",
     "wordCount": 221,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6184,6 +6616,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenographer",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6197,6 +6630,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Computer Operator",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6210,6 +6644,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Computer Operator",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6223,6 +6658,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Computer Operator",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6236,6 +6672,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "NRB Typist",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6249,6 +6686,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "NRB Typist",
     "wordCount": 221,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6262,6 +6700,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "NRB Typist",
     "wordCount": 231,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6275,6 +6714,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6288,6 +6728,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6301,6 +6742,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6314,6 +6756,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 226,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6327,6 +6770,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6340,6 +6784,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Stenographer",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6353,6 +6798,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Management Assistant",
     "wordCount": 221,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6366,6 +6812,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Management Assistant",
     "wordCount": 214,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6379,6 +6826,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Management Assistant",
     "wordCount": 225,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6392,6 +6840,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Clerk",
     "wordCount": 226,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6405,6 +6854,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Clerk",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6418,6 +6868,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Clerk",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6431,6 +6882,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Arabic Legal Typist",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6444,6 +6896,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Arabic Legal Typist",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6457,6 +6910,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Arabic Legal Typist",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6470,6 +6924,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Transcriptionist",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6483,6 +6938,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Transcriptionist",
     "wordCount": 219,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6496,6 +6952,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medical Transcriptionist",
     "wordCount": 230,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6509,6 +6966,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Transcript Editor",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6522,6 +6980,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Transcript Editor",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6535,6 +6994,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Transcript Editor",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6548,6 +7008,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Garda Control Room",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6561,6 +7022,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Garda Control Room",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6574,6 +7036,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Garda Control Room",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6587,6 +7050,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Dictaphone Typist",
     "wordCount": 226,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6600,6 +7064,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Dictaphone Typist",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6613,6 +7078,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Dictaphone Typist",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6626,6 +7092,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Reporter",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6639,6 +7106,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Reporter",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6652,6 +7120,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Reporter",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6665,6 +7134,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "FENZ Dispatcher",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6678,6 +7148,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "FENZ Dispatcher",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6691,6 +7162,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "FENZ Dispatcher",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6704,6 +7176,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Capturer",
     "wordCount": 226,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6717,6 +7190,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Capturer",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6730,6 +7204,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Capturer",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6743,6 +7218,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Litigation Secretary",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6756,6 +7232,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Litigation Secretary",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6769,6 +7246,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Litigation Secretary",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6782,6 +7260,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "BPO Customer Support",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6795,6 +7274,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "BPO Customer Support",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6808,6 +7288,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "BPO Customer Support",
     "wordCount": 229,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -6821,6 +7302,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Kriminalpolizei Schreibdienst",
     "wordCount": 198,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -6834,6 +7316,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Kriminalpolizei Schreibdienst",
     "wordCount": 180,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -6847,6 +7330,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Kriminalpolizei Schreibdienst",
     "wordCount": 171,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -6860,6 +7344,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medizinischer Schreibdienst",
     "wordCount": 197,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -6873,6 +7358,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medizinischer Schreibdienst",
     "wordCount": 179,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -6886,6 +7372,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Medizinischer Schreibdienst",
     "wordCount": 170,
+    "contentLanguage": "German",
     "isPro": false
   },
   {
@@ -6899,6 +7386,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secrétaire Médical",
     "wordCount": 214,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -6912,6 +7400,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secrétaire Médical",
     "wordCount": 208,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -6925,6 +7414,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Secrétaire Médical",
     "wordCount": 203,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -6938,6 +7428,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Sténotypiste",
     "wordCount": 211,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -6951,6 +7442,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Sténotypiste",
     "wordCount": 208,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -6964,6 +7456,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Sténotypiste",
     "wordCount": 203,
+    "contentLanguage": "French",
     "isPro": false
   },
   {
@@ -6977,6 +7470,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenodattilografo",
     "wordCount": 207,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -6990,6 +7484,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenodattilografo",
     "wordCount": 191,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -7003,6 +7498,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Stenodattilografo",
     "wordCount": 187,
+    "contentLanguage": "Italian",
     "isPro": false
   },
   {
@@ -7016,6 +7512,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Administrativo C1",
     "wordCount": 209,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -7029,6 +7526,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Administrativo C1",
     "wordCount": 193,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -7042,6 +7540,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Administrativo C1",
     "wordCount": 196,
+    "contentLanguage": "Spanish",
     "isPro": false
   },
   {
@@ -7055,6 +7554,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Oficial de Promotoria",
     "wordCount": 210,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -7068,6 +7568,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Oficial de Promotoria",
     "wordCount": 181,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -7081,6 +7582,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Oficial de Promotoria",
     "wordCount": 195,
+    "contentLanguage": "Portuguese",
     "isPro": false
   },
   {
@@ -7094,6 +7596,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Chat Operator",
     "wordCount": 166,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -7107,6 +7610,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Chat Operator",
     "wordCount": 178,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -7120,6 +7624,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Chat Operator",
     "wordCount": 177,
+    "contentLanguage": "Japanese",
     "isPro": false
   },
   {
@@ -7133,6 +7638,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Clerk",
     "wordCount": 122,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -7146,6 +7652,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Clerk",
     "wordCount": 117,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -7159,6 +7666,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Clerk",
     "wordCount": 118,
+    "contentLanguage": "Korean",
     "isPro": false
   },
   {
@@ -7172,6 +7680,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Specialist",
     "wordCount": 184,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -7185,6 +7694,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Specialist",
     "wordCount": 173,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -7198,6 +7708,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Specialist",
     "wordCount": 159,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -7211,6 +7722,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Billing CS",
     "wordCount": 181,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -7224,6 +7736,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Billing CS",
     "wordCount": 171,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -7237,6 +7750,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Billing CS",
     "wordCount": 157,
+    "contentLanguage": "Bahasa Indonesia",
     "isPro": false
   },
   {
@@ -7250,6 +7764,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 226,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7263,6 +7778,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7276,6 +7792,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Operator",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7289,6 +7806,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Health Records Entry",
     "wordCount": 261,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -7302,6 +7820,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Health Records Entry",
     "wordCount": 242,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -7315,6 +7834,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Health Records Entry",
     "wordCount": 237,
+    "contentLanguage": "Vietnamese",
     "isPro": false
   },
   {
@@ -7328,6 +7848,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Hansard Reporter",
     "wordCount": 224,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7341,6 +7862,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Hansard Reporter",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7354,6 +7876,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Hansard Reporter",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7367,6 +7890,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary Transcriber",
     "wordCount": 225,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7380,6 +7904,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary Transcriber",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7393,6 +7918,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Judiciary Transcriber",
     "wordCount": 227,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7406,6 +7932,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Officer",
     "wordCount": 225,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7419,6 +7946,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Officer",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7432,6 +7960,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Data Entry Officer",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7445,6 +7974,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "WAEC Typewriting",
     "wordCount": 221,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7458,6 +7988,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "WAEC Typewriting",
     "wordCount": 214,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7471,6 +8002,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "WAEC Typewriting",
     "wordCount": 225,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7484,6 +8016,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Recorder",
     "wordCount": 226,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7497,6 +8030,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Recorder",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7510,6 +8044,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Court Recorder",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7523,6 +8058,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Embassy Admin Assistant",
     "wordCount": 225,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7536,6 +8072,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Embassy Admin Assistant",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7549,6 +8086,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Embassy Admin Assistant",
     "wordCount": 228,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7562,6 +8100,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "EPFO SSA",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7575,6 +8114,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "EPFO SSA",
     "wordCount": 210,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7588,6 +8128,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "EPFO SSA",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7601,6 +8142,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ESIC UDC",
     "wordCount": 219,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7614,6 +8156,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ESIC UDC",
     "wordCount": 209,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7627,6 +8170,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "ESIC UDC",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7640,6 +8184,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "FCI Typist",
     "wordCount": 220,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7653,6 +8198,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "FCI Typist",
     "wordCount": 210,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7666,6 +8212,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "FCI Typist",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7679,6 +8226,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "KVS JSA",
     "wordCount": 219,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7692,6 +8240,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "KVS JSA",
     "wordCount": 209,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7705,6 +8254,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "KVS JSA",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7718,6 +8268,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "NVS Junior Assistant",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7731,6 +8282,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "NVS Junior Assistant",
     "wordCount": 208,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7744,6 +8296,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "NVS Junior Assistant",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7757,6 +8310,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "DRDO CEPTAM",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7770,6 +8324,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "DRDO CEPTAM",
     "wordCount": 208,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7783,6 +8338,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "DRDO CEPTAM",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7796,6 +8352,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "RSSB LDC",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7809,6 +8366,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "RSSB LDC",
     "wordCount": 208,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7822,6 +8380,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "RSSB LDC",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7835,6 +8394,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "UP Police Computer Operator",
     "wordCount": 219,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7848,6 +8408,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "UP Police Computer Operator",
     "wordCount": 209,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7861,6 +8422,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "UP Police Computer Operator",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7874,6 +8436,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "MP ESB Group 4",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7887,6 +8450,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "MP ESB Group 4",
     "wordCount": 208,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7900,6 +8464,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "MP ESB Group 4",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7913,6 +8478,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Haryana SETC",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7926,6 +8492,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Haryana SETC",
     "wordCount": 206,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -7939,6 +8506,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Haryana SETC",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7952,6 +8520,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "UKSSSC Junior Assistant",
     "wordCount": 111,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7965,6 +8534,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "UKSSSC Junior Assistant",
     "wordCount": 93,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7978,6 +8548,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "UKSSSC Junior Assistant",
     "wordCount": 81,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -7991,6 +8562,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "WBPSC Clerkship",
     "wordCount": 218,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8004,6 +8576,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "WBPSC Clerkship",
     "wordCount": 208,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8017,6 +8590,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "WBPSC Clerkship",
     "wordCount": 224,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8030,6 +8604,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Zabıt Kâtibi",
     "wordCount": 116,
+    "contentLanguage": "Turkish",
     "isPro": false
   },
   {
@@ -8043,6 +8618,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Zabıt Kâtibi",
     "wordCount": 108,
+    "contentLanguage": "Turkish",
     "isPro": false
   },
   {
@@ -8056,6 +8632,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Zabıt Kâtibi",
     "wordCount": 103,
+    "contentLanguage": "Turkish",
     "isPro": false
   },
   {
@@ -8069,6 +8646,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "HK Clerical Officer",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8082,6 +8660,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "HK Clerical Officer",
     "wordCount": 207,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8095,6 +8674,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "HK Clerical Officer",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8108,6 +8688,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Word Processing Operator",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8121,6 +8702,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Word Processing Operator",
     "wordCount": 207,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8134,6 +8716,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Word Processing Operator",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8147,6 +8730,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Clerk Typist",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8160,6 +8744,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Clerk Typist",
     "wordCount": 207,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8173,6 +8758,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Clerk Typist",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8186,6 +8772,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Jamaica Secretary",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8199,6 +8786,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Jamaica Secretary",
     "wordCount": 206,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8212,6 +8800,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Jamaica Secretary",
     "wordCount": 222,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8225,6 +8814,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Fiji Steno Typist",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8238,6 +8828,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Fiji Steno Typist",
     "wordCount": 206,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8251,6 +8842,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Fiji Steno Typist",
     "wordCount": 222,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8264,6 +8856,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Zambia Typist",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8277,6 +8870,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Zambia Typist",
     "wordCount": 206,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8290,6 +8884,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Zambia Typist",
     "wordCount": 222,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8303,6 +8898,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Uganda Stenographer Secretary",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8316,6 +8912,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Uganda Stenographer Secretary",
     "wordCount": 207,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8329,6 +8926,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Uganda Stenographer Secretary",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8342,6 +8940,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Tanzania Personal Secretary",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8355,6 +8954,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Tanzania Personal Secretary",
     "wordCount": 207,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8368,6 +8968,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Tanzania Personal Secretary",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8381,6 +8982,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Guyana Typist Clerk",
     "wordCount": 217,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8394,6 +8996,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Guyana Typist Clerk",
     "wordCount": 207,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8407,6 +9010,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Guyana Typist Clerk",
     "wordCount": 223,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8420,6 +9024,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Seychelles Reporter",
     "wordCount": 216,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8433,6 +9038,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Seychelles Reporter",
     "wordCount": 206,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8446,6 +9052,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Seychelles Reporter",
     "wordCount": 222,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8459,6 +9066,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CAPF HC Ministerial",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8472,6 +9080,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CAPF HC Ministerial",
     "wordCount": 106,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8485,6 +9094,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CAPF HC Ministerial",
     "wordCount": 75,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -8498,6 +9108,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CBSE Junior Assistant",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8511,6 +9122,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CBSE Junior Assistant",
     "wordCount": 106,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8524,6 +9136,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CBSE Junior Assistant",
     "wordCount": 75,
+    "contentLanguage": "Hindi",
     "isPro": false
   },
   {
@@ -8537,6 +9150,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Army Clerk",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8550,6 +9164,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Army Clerk",
     "wordCount": 106,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8563,6 +9178,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "Army Clerk",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8576,6 +9192,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "PSSSB Clerk",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8589,6 +9206,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "PSSSB Clerk",
     "wordCount": 106,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8602,6 +9220,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "PSSSB Clerk",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8615,6 +9234,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "JKSSB Junior Assistant",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8628,6 +9248,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "JKSSB Junior Assistant",
     "wordCount": 106,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8641,6 +9262,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "JKSSB Junior Assistant",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8654,6 +9276,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CGSSB Assistant Grade-3",
     "wordCount": 122,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8667,6 +9290,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CGSSB Assistant Grade-3",
     "wordCount": 106,
+    "contentLanguage": "English",
     "isPro": false
   },
   {
@@ -8680,6 +9304,7 @@ export const DAILY_PASSAGE_INDEX: DailyFreePassageCandidate[] = [
     "category": "Syllabus",
     "domain": "CGSSB Assistant Grade-3",
     "wordCount": 75,
+    "contentLanguage": "Hindi",
     "isPro": false
   }
 ];

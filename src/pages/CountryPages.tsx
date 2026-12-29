@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId } from '../types';
 import { EXAMS_DATA } from '../data/exams';
 import {
@@ -7,12 +7,13 @@ import {
   countryBySlug,
   countryPath,
   countrySlug,
-  examsForCountryAll
+  examsForCountryAll,
+  matchesCountrySearch
 } from '../data/globalCountries';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { getPathForRoute } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ArrowRight, Clock, Globe, Play, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Clock, Globe, Play, Search, ShieldCheck } from 'lucide-react';
 
 interface CountryPagesProps {
   onStartTest: (examId: ExamId, lang?: 'english' | 'hindi', duration?: number) => void;
@@ -37,6 +38,15 @@ function useAnchorNav(onNavigate: CountryPagesProps['onNavigate']) {
 export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
   const handleAnchorNav = useAnchorNav(onNavigate);
   const allExams = Object.values(EXAMS_DATA);
+  const [countryQuery, setCountryQuery] = useState('');
+  const visibleCountries = useMemo(
+    () =>
+      ALL_COUNTRIES.filter((country) =>
+        matchesCountrySearch(country, examsForCountryAll(country, allExams), countryQuery)
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [countryQuery]
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -60,8 +70,41 @@ export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
         </p>
       </div>
 
+      <div className="space-y-2">
+        <div className="relative max-w-xl">
+          <Search
+            className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            id="country-search-input"
+            type="search"
+            value={countryQuery}
+            onChange={(e) => setCountryQuery(e.target.value)}
+            placeholder="Search your country or exam — e.g. Nepal, USA, South Korea, FPSC..."
+            aria-label="Search countries"
+            className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-indigo-500"
+          />
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums" aria-live="polite">
+          Showing {visibleCountries.length} of {ALL_COUNTRIES.length} countries
+        </p>
+      </div>
+
+      {visibleCountries.length === 0 ? (
+        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center text-sm text-slate-500 space-y-3">
+          <p>No country matches &ldquo;{countryQuery}&rdquo;. Try the country name or an exam name.</p>
+          <button
+            type="button"
+            onClick={() => setCountryQuery('')}
+            className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs cursor-pointer"
+          >
+            Clear Search
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {ALL_COUNTRIES.map((country) => {
+        {visibleCountries.map((country) => {
           const exams = examsForCountryAll(country, allExams);
           return (
             <a
@@ -84,6 +127,7 @@ export const CountriesPage: React.FC<CountryPagesProps> = ({ onNavigate }) => {
           );
         })}
       </div>
+      )}
 
       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed inline-flex items-start gap-1.5">
         <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />

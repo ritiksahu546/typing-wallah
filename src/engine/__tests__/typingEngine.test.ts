@@ -2452,7 +2452,7 @@ async function runTypingEngineTests() {
 
     // B. Passage Library filtering and components
     const passagesPageContent = fs.readFileSync(path.join(process.cwd(), 'src/pages/PassagesPage.tsx'), 'utf-8');
-    assert.ok(passagesPageContent.includes('filter-lang-'), 'PassagesPage must have language filter tabs');
+    assert.ok(passagesPageContent.includes('passage-language-filter'), 'PassagesPage must have native-language filter');
     assert.ok(passagesPageContent.includes('passage-exam-filter'), 'PassagesPage must have exam filter');
     assert.ok(passagesPageContent.includes('library-tab-saved'), 'PassagesPage must support saved custom passages tab');
     assert.ok(passagesPageContent.includes('remington_cbi'), 'PassagesPage must support Remington CBI for Hindi launcher');
@@ -5431,7 +5431,36 @@ async function runTypingEngineTests() {
     }
     console.log('Test 99 passed: Global audit — worldwide text, Candidate terminology');
   }
-  console.log('\nAll 99 automated test suites passed successfully!');
+
+  {
+    // 100. English Daily sirf English, Hindi Daily sirf Hindi (Malay/Nepali
+    // bucket bug), country directory search, native-language filters.
+    const byId100 = new Map(PASSAGES_DATA.map((p) => [p.id, p]));
+    for (const id100 of DAILY_PINNED_PASSAGES.english) {
+      assert.equal(byId100.get(id100)?.contentLanguage, 'English', `English daily pinned ${id100} English ho`);
+    }
+    for (const id100 of DAILY_PINNED_PASSAGES.hindi) {
+      assert.equal(byId100.get(id100)?.contentLanguage, 'Hindi', `Hindi daily pinned ${id100} Hindi ho`);
+    }
+    const today100 = getDailyChallenge(DAILY_SCHEDULE_START, PASSAGES_DATA);
+    assert.equal(byId100.get(today100.english.passageId)?.contentLanguage, 'English', 'Aaj ka English daily English ho, Malay nahi');
+    assert.equal(byId100.get(today100.hindi.passageId)?.contentLanguage, 'Hindi', 'Aaj ka Hindi daily Hindi ho, Nepali nahi');
+    const langs100 = new Set(PASSAGES_DATA.map((p) => p.contentLanguage));
+    for (const l100 of ['English','Hindi','Nepali','Bahasa Melayu','German','French','Japanese','Korean','Bahasa Indonesia','Italian','Spanish','Portuguese','Thai','Vietnamese','Turkish']) {
+      assert.ok(langs100.has(l100), `Library me ${l100} filter ke liye passages hon`);
+    }
+    const passagesPage100 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/PassagesPage.tsx'), 'utf-8');
+    assert.ok(passagesPage100.includes('passage-language-filter'), 'Passage library me language filter ho');
+    assert.ok(passagesPage100.includes('contentLanguage'), 'Filter asli content language par ho');
+    const countryPage100 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CountryPages.tsx'), 'utf-8');
+    assert.ok(countryPage100.includes('country-search-input'), 'Country directory me search ho');
+    assert.ok(countryPage100.includes('matchesCountrySearch'), 'Country search word-start matching use kare');
+    const allExams100 = Object.values(EXAMS_DATA);
+    const usa100 = ALL_COUNTRIES.filter((c) => matchesCountrySearch(c, examsForCountryAll(c, allExams100), 'USA'));
+    assert.deepEqual(usa100.map((c) => c.name), ['USA'], 'USA search sirf USA de, Malaysia nahi');
+    console.log('Test 100 passed: Daily English/Hindi pure, country search, native-language filters');
+  }
+  console.log('\nAll 100 automated test suites passed successfully!');
 
 
 }

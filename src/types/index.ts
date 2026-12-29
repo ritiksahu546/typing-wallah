@@ -202,6 +202,8 @@ export interface Passage {
   passageNumber?: number;
   title: string;
   language: Language;
+  /** Asli content language (German, Nepali, Bahasa Melayu...); engine bucket se alag. */
+  contentLanguage?: string;
   difficulty: Difficulty;
   content: string;
   examId?: ExamId;

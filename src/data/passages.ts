@@ -1,5 +1,6 @@
 import { Passage } from '../types';
 import { splitPassageWords } from '../utils/passageLength';
+import { getPassageContentLanguage } from '../utils/passageLanguage';
 import { EXPANDED_PASSAGES_BATCH_1 } from './expandedPassages';
 import { LONG_EXAM_PASSAGES_BATCH } from './longExamPassages';
 import { CPCT_PASSAGES_BATCH, CPCT_LONG_PASSAGES } from './cpctPassages';
@@ -821,6 +822,7 @@ export const PASSAGES_DATA: Passage[] = [
   ...MAJOR_EXAMS_PASSAGES
 ].map((passage) => ({
   ...passage,
+  contentLanguage: getPassageContentLanguage(passage),
   wordCount: splitPassageWords(passage.content).length,
   charCount: passage.content.trim().length
 }));

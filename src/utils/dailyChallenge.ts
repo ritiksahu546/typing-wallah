@@ -1,5 +1,6 @@
 import { DailyChallengeContext, ExamId, HindiKeyboardLayout, Language } from '../types';
 import { DAILY_PINNED_PASSAGES, DAILY_SCHEDULE_START } from '../data/dailyPassageSchedule';
+import { matchesDailyLanguage } from './passageLanguage';
 
 export interface DailyChallengeScheduleItem {
   id: string;
@@ -220,6 +221,7 @@ export interface DailyFreePassageCandidate {
   domain?: string;
   wordCount: number;
   isPro?: boolean;
+  contentLanguage?: string;
 }
 
 /** Whole days since epoch for a YYYY-MM-DD date (UTC, timezone-safe). */
@@ -259,11 +261,11 @@ export function getDailyFreePassage<T extends DailyFreePassageCandidate>(
     const offset = getDayNumber(dateStr) - getDayNumber(DAILY_SCHEDULE_START);
     const pinnedId = DAILY_PINNED_PASSAGES[pinnedSeries][offset];
     if (pinnedId) {
-      const pinned = passages.find((p) => p.id === pinnedId && p.language === language && !p.isPro);
+      const pinned = passages.find((p) => p.id === pinnedId && p.language === language && !p.isPro && matchesDailyLanguage(p, language));
       if (pinned) return pinned;
     }
   }
-  let freePool = passages.filter((p) => p.language === language && !p.isPro);
+  let freePool = passages.filter((p) => p.language === language && !p.isPro && matchesDailyLanguage(p, language));
   if (maxWords || minWords) {
     // Sized pool (e.g. CPCT 15-min exact: English 600-750, Hindi 400-500).
     // Prefer exam-tagged passages inside the size band; fall back to any

@@ -15,6 +15,7 @@ const rows = PASSAGES_DATA.map((p) => ({
   category: p.category,
   domain: p.domain,
   wordCount: p.wordCount,
+  contentLanguage: p.contentLanguage,
   isPro: Boolean(p.isPro)
 }));
 

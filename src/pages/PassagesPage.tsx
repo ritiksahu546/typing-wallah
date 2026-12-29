@@ -38,7 +38,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'curated' | 'my_library'>('curated');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedLanguage, setSelectedLanguage] = useState<'all' | Language>('all');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('all');
   const [selectedExam, setSelectedExam] = useState<'all' | ExamId>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -62,6 +62,17 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
     return ['all', ...Array.from(set)];
   }, [allPassages]);
 
+  const languageOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    allPassages.forEach((p) => {
+      const lang = p.contentLanguage || (p.language === 'hindi' ? 'Hindi' : 'English');
+      counts.set(lang, (counts.get(lang) || 0) + 1);
+    });
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([lang, count]) => ({ lang, count }));
+  }, [allPassages]);
+
   const filteredPassages = useMemo(() => {
     if (activeTab === 'my_library') {
       let list = savedCustomPassages;
@@ -78,7 +89,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
 
     let list = allPassages;
     if (selectedLanguage !== 'all') {
-      list = list.filter((p) => p.language === selectedLanguage);
+      list = list.filter((p) => (p.contentLanguage || (p.language === 'hindi' ? 'Hindi' : 'English')) === selectedLanguage);
     }
     if (selectedExam !== 'all') {
       list = list.filter(
@@ -103,6 +114,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
       list = list.filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||
+          (p.contentLanguage || '').toLowerCase().includes(q) ||
           p.content.toLowerCase().includes(q) ||
           (p.syllabusTopic && p.syllabusTopic.toLowerCase().includes(q)) ||
           String(p.passageNumber || '').includes(q)
@@ -181,10 +193,10 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
               <span>Comprehensive Practice Bank</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black text-[#0b1f3a] dark:text-white tracking-tight">
-              Passage Library — Hindi &amp; English Typing Passages
+              Passage Library — Typing Passages in {languageOptions.length} Languages
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Explore over {allPassages.length}+ curated government exam passages covering MP CPCT, SSC CHSL, CGL DEST, RRB NTPC, High Court, and state clerical skill tests.
+              Explore {allPassages.length} curated government exam passages from India and countries worldwide — English, Hindi, Nepali, German, French, Japanese and more. Filter by language or exam below.
             </p>
           </div>
 
@@ -310,23 +322,22 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
               />
             </div>
 
-            {/* Language filter */}
-            <div className="md:col-span-3 flex items-center gap-1 overflow-x-auto pb-1 md:pb-0">
-              {(['all', 'english', 'hindi'] as const).map((lang) => (
-                <button
-                  key={lang}
-                  id={`filter-lang-${lang}`}
-                  type="button"
-                  onClick={() => setSelectedLanguage(lang)}
-                  className={`px-3 py-2 rounded-xl text-xs font-bold capitalize whitespace-nowrap transition-colors cursor-pointer ${
-                    selectedLanguage === lang
-                      ? 'bg-blue-700 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
-                  }`}
-                >
-                  {lang === 'all' ? 'All Languages' : lang === 'hindi' ? 'Hindi Mangal' : 'English'}
-                </button>
-              ))}
+            {/* Language filter: asli content language, engine bucket nahi */}
+            <div className="md:col-span-3">
+              <select
+                id="passage-language-filter"
+                value={selectedLanguage}
+                onChange={(e) => setSelectedLanguage(e.target.value)}
+                aria-label="Filter passages by language"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white cursor-pointer"
+              >
+                <option value="all">All Languages ({allPassages.length})</option>
+                {languageOptions.map(({ lang, count }) => (
+                  <option key={lang} value={lang}>
+                    {lang === 'Hindi' ? 'Hindi Mangal' : lang} ({count})
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Exam selector */}
@@ -424,7 +435,7 @@ export const PassagesPage: React.FC<PassagesPageProps> = ({
                               : 'bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                           }`}
                         >
-                          {isHindi ? 'Hindi Mangal' : 'English'}
+                          {passage.contentLanguage === 'Hindi' ? 'Hindi Mangal' : passage.contentLanguage || (isHindi ? 'Hindi Mangal' : 'English')}
                         </span>
                         <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-[10px]">
                           {formatDifficultyLabel(passage.difficulty)}
