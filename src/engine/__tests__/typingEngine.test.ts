@@ -5919,7 +5919,14 @@ async function runTypingEngineTests() {
     assert.ok(!home121.includes('All tools') && !home121.includes('DevLys: Pending'), 'Home galat link + internal status gaya');
     console.log('Test 121 passed: deep UI/UX audit fix');
   }
-  console.log('\nAll 121 automated test suites passed successfully!');
+  {
+    // 122. Practice head lab ke edge se align, centered container me kata nahi
+    const page122 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/TypingTestPage.tsx'), 'utf-8');
+    assert.ok(page122.includes('w-full px-3 sm:px-4') && page122.includes('title="Typing practice"'), 'Practice head full-width edge align');
+    assert.ok(!page122.includes('max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><PageHead'), 'Practice head centered container gaya');
+    console.log('Test 122 passed: practice head edge align');
+  }
+  console.log('\nAll 122 automated test suites passed successfully!');
 
 
 }

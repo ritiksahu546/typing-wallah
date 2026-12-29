@@ -53,7 +53,9 @@ export const TypingTestPage: React.FC<TypingTestPageProps> = ({
 
   return (
     <div className="w-full h-full min-h-screen bg-[#f7f8fc] dark:bg-[#121316]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><PageHead title="Typing practice" crumb="Practice" desc="A focused practice workspace with clear live metrics and locally saved results." onNavigate={onNavigate} /></div>
+      {/* Head lab ke edge se align: lab full-width hai, isliye head bhi
+          centered container me nahi — warna title side se kata ajeeb lagta hai */}
+      <div className="w-full px-3 sm:px-4 [&_.tw-page-head]:!pt-5 [&_.tw-page-head]:!pb-4"><PageHead title="Typing practice" crumb="Practice" desc="A focused practice workspace with clear live metrics and locally saved results." onNavigate={onNavigate} /></div>
       <AuthenticExamTyping
         user={user}
         initialExamId={initialExamId}
