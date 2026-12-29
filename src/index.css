@@ -183,3 +183,27 @@ main .max-w-7xl{max-width:1216px}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Practice lab HTML file jaisa (Ritik screenshot 29 Dec: lab kala dikh raha tha).
+   Prototype .lab: panel card, radius 20, shadow; light me white panel,
+   dark me prototype dark panel #172233 (kala #121316 nahi). */
+#typing-focus-root{background:#f7f8fc;color:#14233b}
+.dark #typing-focus-root{background:#101725;color:#ecf1fa}
+html:not(.dark) #typing-focus-root [class*="bg-[#242730]"],html:not(.dark) #typing-focus-root [class*="bg-[#2f3340]"]{background-color:#f0f3fa}
+html:not(.dark) #typing-focus-root [class*="border-[#262830]"]{border-color:#dfe5ee}
+html:not(.dark) #typing-focus-root .bg-amber-500{background-color:#edf1ff;color:#3155cb}
+html:not(.dark) #typing-focus-root .bg-rose-600,html:not(.dark) #typing-focus-root .bg-rose-500{background-color:#fff0f0;color:#b93d48}
+.dark body,.dark #root{background:#101725}
+.dark #typing-focus-root header{background:#172233;border-bottom:1px solid #334157}
+.dark #typing-focus-root [class*="bg-[#121316]"],.dark #typing-focus-root [class*="bg-[#18191d]"],
+.dark #typing-focus-root [class*="bg-[#141519]"],.dark #typing-focus-root [class*="bg-[#1a1b20]"],
+.dark #typing-focus-root [class*="bg-[#1b1c20]"]{background-color:#172233}
+.dark #typing-focus-root [class*="bg-[#242730]"],.dark #typing-focus-root [class*="bg-[#2f3340]"]{background-color:#202d40}
+.dark #typing-focus-root [class*="border-[#2c2e35]"],.dark #typing-focus-root [class*="border-[#374151]"],
+.dark #typing-focus-root [class*="border-[#262830]"],.dark #typing-focus-root [class*="border-[#333742]"]{border-color:#334157}
+.dark #typing-focus-root select,.dark #typing-focus-root input,.dark #typing-focus-root textarea{background-color:#202d40;color:#ecf1fa;border-color:#334157}
+.dark #typing-focus-root .bg-amber-500{background-color:#253658;color:#9aafff}
+.dark #typing-focus-root .bg-rose-600,.dark #typing-focus-root .bg-rose-500{background-color:#412b34;color:#ff9b9b}
+.dark #typing-focus-root .text-slate-300,.dark #typing-focus-root .text-slate-400{color:#a9b9d0}
+.dark #typing-focus-root .text-slate-200{color:#ecf1fa}
+.dark #root [class*="dark:bg-[#121316]"],.dark #root [class*="dark:bg-slate-950"]{background-color:#101725}

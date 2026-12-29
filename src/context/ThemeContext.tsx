@@ -9,10 +9,10 @@ interface ThemeContextType {
 }
 
 // Prototype (TypingWallah-Global-Frontend.html) light-first hai. Purani
-// 'tw_theme' key me sabke paas default 'dark' save ho gaya tha, isliye Chrome
-// me light design ki jagah dark dikh raha tha. Nayi key = ek baar light par
+// Purani keys me saved 'dark' ki wajah se Chrome me prototype light design
+// ki jagah dark dikh raha tha (Ritik screenshot 29 Dec). Nayi key = ek baar light par
 // reset; uske baad user ka toggle hi chalega.
-const THEME_KEY = 'tw_theme_v2';
+const THEME_KEY = 'tw_theme_v3';
 
 const ThemeContext = createContext<ThemeContextType>({
   theme: 'light',

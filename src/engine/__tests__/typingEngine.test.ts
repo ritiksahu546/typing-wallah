@@ -5810,11 +5810,11 @@ async function runTypingEngineTests() {
   {
     // 115. Light mode default: white navbar, bg #f7f8fc, white typing box
     const theme115 = fs.readFileSync(path.resolve(process.cwd(), 'src/context/ThemeContext.tsx'), 'utf-8');
-    assert.ok(theme115.includes("tw_theme_v2"), 'Nayi theme key — purana saved dark reset');
+    assert.ok(theme115.includes("tw_theme_v3"), 'Nayi theme key — purana saved dark reset');
     assert.ok(theme115.includes("return 'light'"), 'Default light, system dark ignore');
     assert.ok(!theme115.includes('prefers-color-scheme'), 'System dark se default dark nahi');
     const html115 = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
-    assert.ok(html115.includes('tw_theme_v2') && html115.includes('class="light"'), 'Paint se pehle light');
+    assert.ok(html115.includes('tw_theme_v3') && html115.includes('class="light"'), 'Paint se pehle light');
     const css115 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
     assert.ok(css115.includes('html:not(.dark) .tw-nav{background:#fff}'), 'White navbar light me');
     assert.ok(css115.includes('html:not(.dark) body,html:not(.dark) #root{background:#f7f8fc'), 'Page bg #f7f8fc sab page');
@@ -5889,7 +5889,18 @@ async function runTypingEngineTests() {
     assert.ok(contact119.includes('mailto:typingwallahh@gmail.com') && !contact119.includes('Message Received'), 'Contact form honest mailto, fake success nahi');
     console.log('Test 119 passed: full audit security/SEO/UI fix');
   }
-  console.log('\nAll 119 automated test suites passed successfully!');
+  {
+    // 120. Practice lab HTML file jaisa light; dark me bhi prototype panel, kala nahi
+    const theme120 = fs.readFileSync(path.resolve(process.cwd(), 'src/context/ThemeContext.tsx'), 'utf-8');
+    assert.ok(theme120.includes('tw_theme_v3'), 'Saved dark ek baar reset, default light lab');
+    const css120 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    assert.ok(css120.includes('#typing-focus-root{background:#f7f8fc;color:#14233b}'), 'Practice lab light bg prototype');
+    assert.ok(css120.includes('.dark #typing-focus-root{background:#101725'), 'Dark lab prototype bg, kala nahi');
+    assert.ok(css120.includes('background-color:#172233'), 'Dark lab prototype panel');
+    assert.ok(css120.includes('html:not(.dark) #typing-focus-root .bg-amber-500{background-color:#edf1ff'), 'Paste button prototype tint, orange nahi');
+    console.log('Test 120 passed: practice lab prototype light/dark panel');
+  }
+  console.log('\nAll 120 automated test suites passed successfully!');
 
 
 }
