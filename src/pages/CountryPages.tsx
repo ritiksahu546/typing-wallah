@@ -235,6 +235,7 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
       <section lang={seo.lang} className="rounded-[18px] bg-white dark:bg-slate-900 border border-[#e2e7f3] dark:border-slate-800 p-6 space-y-3">
         <h2 className="font-black text-lg text-[#0b1f3a] dark:text-white tracking-tight">{seo.heading}</h2>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{seo.intro}</p>
+        <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">{seo.quickAnswer}</p>
         <div className="space-y-3 pt-2">
           {seo.faqs.map((faq) => (
             <div key={faq.q}>
@@ -243,6 +244,14 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
             </div>
           ))}
         </div>
+        {country.name === 'Nepal' && (
+          <p className="text-sm pt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <a href="/exam/nepal-lok-sewa" className="font-bold text-indigo-700 dark:text-indigo-300">Nepal Lok Sewa typing test</a>
+            <a href="/exam/nepal-computer-operator" className="font-bold text-indigo-700 dark:text-indigo-300">Nepal Computer Operator typing test</a>
+            <a href="/exam/nepal-rastra-bank-typist" className="font-bold text-indigo-700 dark:text-indigo-300">Nepal Rastra Bank typist test</a>
+            <a href="https://psc.gov.np" rel="noopener" className="font-bold text-indigo-700 dark:text-indigo-300">Verify at Lok Sewa Aayog (psc.gov.np)</a>
+          </p>
+        )}
         <p className="text-sm pt-2 flex flex-wrap gap-x-4 gap-y-1">
           <a href="/typing-speed-test" className="font-bold text-indigo-700 dark:text-indigo-300">Free typing speed test</a>
           <a href="/daily-challenge" className="font-bold text-indigo-700 dark:text-indigo-300">Daily typing challenge</a>

@@ -20,6 +20,8 @@ import { BreadcrumbNode } from './seoRoutes';
 import { COURSE_LEVEL_SUMMARY_LABELS, TOTAL_BUILTIN_LESSONS } from '../data/homeSummary';
 import { mergeExamFaqs } from '../data/examAeo';
 import { getExamNativeLabels } from '../data/examNativeLabels';
+import { countryBySlug, examsForCountryAll } from '../data/globalCountries';
+import { getCountrySeoContent } from '../data/countrySeo';
 
 export interface CourseLessonSchemaInput {
   level: number;
@@ -44,6 +46,7 @@ export interface StructuredDataInput {
   description: string;
   breadcrumbs: BreadcrumbNode[];
   examId?: ExamId;
+  countrySlug?: string;
   blogPost?: BlogPost | null;
   courseLessons?: CourseLessonSchemaInput[];
   courseLevels?: CourseLevelSchemaInput[];
@@ -76,7 +79,7 @@ function buildFaqSchema(faqs: SeoFaqItem[]): Record<string, unknown> {
  * Every entity strictly reflects visible on-page content — no fabricated ratings or reviews.
  */
 export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string, unknown> {
-  const { page, canonicalUrl, origin, description, breadcrumbs, blogPost, courseLessons, courseLevels } = input;
+  const { page, canonicalUrl, origin, description, breadcrumbs, blogPost, courseLessons, courseLevels, countrySlug } = input;
   const siteRoot = `${origin}/`;
 
   const graph: Record<string, unknown>[] = [
@@ -404,6 +407,18 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
       },
       buildFaqSchema(BLOG_HUB_FAQS)
     );
+  }
+
+  if (page === 'country' && countrySlug) {
+    const country = countryBySlug(countrySlug);
+    if (country) {
+      // Same getCountrySeoContent source as the visible FAQ on the country
+      // page (React + prerender), so schema Q&A matches visible Q&A exactly.
+      const seo = getCountrySeoContent(country, examsForCountryAll(country, Object.values(EXAMS_DATA)));
+      graph.push(
+        buildFaqSchema(seo.faqs.map((f) => ({ question: f.q, answer: f.a })))
+      );
+    }
   }
 
   if (page === 'exams' || page === 'seo-page') {

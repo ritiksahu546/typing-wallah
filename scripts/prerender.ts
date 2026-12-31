@@ -152,6 +152,7 @@ function buildJsonLd(route: PublicSeoRoute, baseUrl: string): string {
     description: route.description,
     breadcrumbs: route.breadcrumbs,
     examId: route.examId,
+    countrySlug: route.countrySlug,
     blogPost,
     ...(route.page === 'lessons'
       ? { courseLessons: BUILTIN_COURSE_LESSONS, courseLevels: COURSE_LEVELS }
@@ -941,7 +942,11 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         .join('');
       const seo = getCountrySeoContent(country, exams);
       const faqHtml = seo.faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('');
-      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Verify the exact rules in your official advertisement or notice. TypingWallah is not affiliated with any government body.</p></section><section lang="${escapeHtml(seo.lang)}"><h2>${escapeHtml(seo.heading)}</h2><p>${escapeHtml(seo.intro)}</p>${faqHtml}<p><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-speed-test'))}">Free typing speed test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">Daily typing challenge</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/global-typing-exams-guide'))}">Global typing exams guide</a></p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
+      const nepalLinks =
+        country.name === 'Nepal'
+          ? `<p><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/nepal-lok-sewa'))}">Nepal Lok Sewa typing test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/nepal-computer-operator'))}">Nepal Computer Operator typing test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/nepal-rastra-bank-typist'))}">Nepal Rastra Bank typist test</a> · <a href="https://psc.gov.np" rel="noopener">Verify at Lok Sewa Aayog (psc.gov.np)</a></p>`
+          : '';
+      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Verify the exact rules in your official advertisement or notice. TypingWallah is not affiliated with any government body.</p></section><section lang="${escapeHtml(seo.lang)}"><h2>${escapeHtml(seo.heading)}</h2><p>${escapeHtml(seo.intro)}</p><p>${escapeHtml(seo.quickAnswer)}</p>${faqHtml}${nepalLinks}<p><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-speed-test'))}">Free typing speed test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">Daily typing challenge</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/global-typing-exams-guide'))}">Global typing exams guide</a></p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
     }
   }
 

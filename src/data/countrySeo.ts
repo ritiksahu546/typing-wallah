@@ -42,36 +42,78 @@ export interface CountrySeoContent {
   lang: string;
   heading: string;
   intro: string;
+  /** Direct-answer (AEO) opening, visible on page. Facts only from exam records. */
+  quickAnswer: string;
   faqs: { q: string; a: string }[];
 }
 
 export function getCountrySeoContent(country: GlobalCountry, exams: ExamInfo[]): CountrySeoContent {
   const local = LOCAL_COPY[country.name];
   const names = exams.map((e) => e.name).join(', ');
-  const first = exams[0];
-  const benchmark = first ? getExamBenchmarkLabel(first) : '';
-  const language = first ? getExamNativeLabels(first).primaryLanguage : 'English';
+  // Benchmark label already carries its language (e.g. "30 WPM English •
+  // 25 WPM Nepali (Devanagari)") — never append "in <language>" after it.
+  const benchmarkList = exams
+    .map((e) => `${e.name}: ${getExamBenchmarkLabel(e)} (${e.durationMinutes} min)`)
+    .join('; ');
+  const keyboards = [...new Set(exams.map((e) => getExamNativeLabels(e).keyboard))].join(', ');
+  const languages = [
+    ...new Set(
+      exams.flatMap((e) => {
+        const labels = getExamNativeLabels(e);
+        return labels.devanagariLanguage
+          ? [labels.primaryLanguage, labels.devanagariLanguage]
+          : [labels.primaryLanguage];
+      })
+    )
+  ].join(' and ');
+  const isNepal = country.name === 'Nepal';
+  const faqs = [
+    {
+      q: `Which typing exams can I practice for ${country.name}?`,
+      a: `TypingWallah has ${exams.length} free ${country.name} typing exam profile${exams.length === 1 ? '' : 's'}: ${names}. Each opens with its exam-pattern timer and benchmark.`
+    },
+    {
+      q: `What typing speed is needed in ${country.name}?`,
+      a: exams.length
+        ? `Practice benchmarks by exam — ${benchmarkList}. Where there is no single national standard, the benchmark comes from published adverts and notices, so always verify the exact speed in your official advertisement.`
+        : 'Verify the exact speed in your official advertisement or notice.'
+    },
+    {
+      q: `Which keyboard and language should I practise for ${country.name} typing tests?`,
+      a: `The ${country.name} profiles here use ${keyboards} for ${languages} typing. Check your vacancy notice for the exact layout used at your exam centre before the test.`
+    },
+    ...(isNepal
+      ? [
+          {
+            q: 'What is the Lok Sewa Kharidar and Nayab Subba typing pattern?',
+            a: 'In the computer skill test, Kharidar and Nayab Subba type a 150-word Devanagari text in 5 minutes and a 200-word English text in 5 minutes. Marks follow correct words per minute — (total words typed minus wrong words) divided by 5 — with full marks at 25 correct WPM in Devanagari and 30 correct WPM in English. Computer Operator uses longer texts: 200 words Devanagari and 225 words English, full marks at 35 and 40 correct WPM. Verify the pattern in your own vacancy notice and syllabus at psc.gov.np.'
+          },
+          {
+            q: 'Preeti or Unicode — which Nepali layout should I practise?',
+            a: 'The Lok Sewa syllabus says Devanagari typing without naming one layout, and centres vary: many use Preeti, others Unicode. TypingWallah practises Devanagari Unicode with Remington GAIL and InScript layouts. Check your notice, and also practise Preeti if your centre uses it.'
+          },
+          {
+            q: 'How do I practise Nepal Lok Sewa typing free?',
+            a: 'Open the Nepal Lok Sewa or Nepal Computer Operator profile above and run 5-minute sprints in both Nepali (Devanagari) and English — both sections carry marks. Accuracy first: a wrong word is deducted, so clean typing scores more than fast careless typing. The daily challenge and free typing speed test work as warm-ups.'
+          }
+        ]
+      : []),
+    {
+      q: `Is ${country.name} typing practice free on TypingWallah?`,
+      a: `Yes. Core practice for ${names} is free for guests with no sign-up. You get live WPM, accuracy, mistake analysis and a daily challenge.`
+    }
+  ];
   return {
     lang: local?.lang || 'en',
     heading: local?.heading || `${country.name} government typing exams`,
     intro:
       local?.intro ||
       `Free typing practice for ${country.name} government and workplace exams — ${names}. Exam-pattern timers, speed benchmarks and mistake scoring, no sign-up needed.`,
-    faqs: [
-      {
-        q: `Which typing exams can I practice for ${country.name}?`,
-        a: `TypingWallah has ${exams.length} free ${country.name} typing exam profile${exams.length === 1 ? '' : 's'}: ${names}. Each opens with its exam-pattern timer and benchmark.`
-      },
-      {
-        q: `What typing speed is needed in ${country.name}?`,
-        a: first
-          ? `For ${first.name} the practice benchmark is ${benchmark} in ${language}. Where there is no single national standard, the benchmark comes from published adverts and notices — always verify your official advertisement.`
-          : 'Verify the exact speed in your official advertisement or notice.'
-      },
-      {
-        q: `Is ${country.name} typing practice free on TypingWallah?`,
-        a: 'Yes. Core practice is free for guests with no sign-up. You get live WPM, accuracy, mistake analysis and a daily challenge.'
-      }
-    ]
+    quickAnswer: isNepal
+      ? 'Quick answer: Lok Sewa Kharidar/Nayab Subba typing is 150 words Devanagari and 200 words English, 5 minutes each, scored by correct words per minute (full marks at 25 Devanagari and 30 English correct WPM). Computer Operator is 200/225 words with full marks at 35/40. Practise Devanagari Unicode here, check whether your centre uses Preeti, and verify your vacancy notice at psc.gov.np.'
+      : exams.length
+        ? `Quick answer: ${country.name} typing practice benchmarks — ${benchmarkList}. Keyboard: ${keyboards}. Practice is free without sign-up; verify the exact rules in your official advertisement.`
+        : `Quick answer: free ${country.name} typing practice without sign-up; verify the exact rules in your official advertisement.`,
+    faqs
   };
 }

@@ -67,6 +67,7 @@ import {
   SITE_BASE_URL
 } from '../../utils/seo';
 import { buildSeoJsonLdPayload } from '../../utils/seoSchema';
+import { getCountrySeoContent } from '../../data/countrySeo';
 import {
   isKnownSpaPath,
   getAllPublicSeoRoutes,
@@ -6332,9 +6333,66 @@ async function runTypingEngineTests() {
     assert.equal((nav136.match(/id="mobile-nav-countries"/g) || []).length, 1, 'Mobile Countries duplicate nahi');
     console.log('Test 136 passed: Week 1 internal linking prerender header/footer/homepage + React footer PDFs, no duplicate nav');
   }
-  console.log('\nAll 136 automated test suites passed successfully!');
+
+  test137Week2CountryFaqNepal();
+  console.log('\nAll 137 automated test suites passed successfully!');
 
 
+}
+
+function test137Week2CountryFaqNepal(): void {
+// Test 137: Week 2 country FAQ schema + Nepal deepening
+{
+  const allExams137 = Object.values(EXAMS_DATA);
+  let faqCountries137 = 0;
+  for (const country137 of ALL_COUNTRIES) {
+    const slug137 = countrySlug(country137);
+    const payload137 = buildSeoJsonLdPayload({
+      page: 'country',
+      canonicalUrl: `https://www.typingwallah.co.in/country/${slug137}`,
+      origin: 'https://www.typingwallah.co.in',
+      description: 'test',
+      breadcrumbs: [{ label: 'Home', path: '/' }],
+      countrySlug: slug137
+    }) as { '@graph': Record<string, unknown>[] };
+    const faqNodes137 = payload137['@graph'].filter((n) => n['@type'] === 'FAQPage');
+    assert.equal(faqNodes137.length, 1, `${country137.name}: exactly one FAQPage schema block`);
+    faqCountries137 += 1;
+    // Schema must match visible FAQ exactly (same getCountrySeoContent source)
+    const visible137 = getCountrySeoContent(country137, examsForCountryAll(country137, allExams137));
+    const entities137 = faqNodes137[0].mainEntity as { name: string; acceptedAnswer: { text: string } }[];
+    assert.equal(entities137.length, visible137.faqs.length, `${country137.name}: schema FAQ count = visible`);
+    entities137.forEach((entity137, i137) => {
+      assert.equal(entity137.name, visible137.faqs[i137].q, `${country137.name}: schema question ${i137} = visible`);
+      assert.equal(entity137.acceptedAnswer.text, visible137.faqs[i137].a, `${country137.name}: schema answer ${i137} = visible`);
+    });
+    // Grammar artefact regression: benchmark label already carries language
+    for (const faq137 of visible137.faqs) {
+      assert.ok(!/WPM [A-Za-z() ]+ in (English|Hindi)\./.test(faq137.a), `${country137.name}: no "... in English" grammar artefact`);
+      assert.ok(!faq137.a.includes('practice benchmark is'), `${country137.name}: old templated benchmark sentence gone`);
+    }
+    assert.ok(visible137.quickAnswer.startsWith('Quick answer:'), `${country137.name}: direct-answer block`);
+  }
+  assert.equal(faqCountries137, ALL_COUNTRIES.length, 'FAQ schema coverage = all country pages');
+  // Nepal deepening markers (existing disclosed facts only, verify disclaimer)
+  const nepal137 = countryBySlug('nepal');
+  assert.ok(nepal137, 'Nepal country exists');
+  const nepalSeo137 = getCountrySeoContent(nepal137!, examsForCountryAll(nepal137!, allExams137));
+  const nepalText137 = nepalSeo137.quickAnswer + ' ' + nepalSeo137.faqs.map((f) => f.q + ' ' + f.a).join(' ');
+  for (const marker137 of ['150 words', '200 words', '25', '30', 'Preeti', 'Unicode', 'psc.gov.np', 'Kharidar', 'Computer Operator']) {
+    assert.ok(nepalText137.includes(marker137), `Nepal content marker: ${marker137}`);
+  }
+  assert.ok(nepalSeo137.faqs.length >= 7, 'Nepal has deepened FAQ set');
+  // Prerender + React render quick answer and Nepal links; schema slug passed
+  const pre137 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+  assert.ok(pre137.includes('countrySlug: route.countrySlug'), 'Prerender passes countrySlug to schema');
+  assert.ok(pre137.includes('seo.quickAnswer') && pre137.includes('/exam/nepal-lok-sewa'), 'Prerender Nepal quick answer + links');
+  const countryPage137 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CountryPages.tsx'), 'utf-8');
+  assert.ok(countryPage137.includes('seo.quickAnswer') && countryPage137.includes('https://psc.gov.np'), 'React country page quick answer + Nepal official link');
+  const seo137 = fs.readFileSync(path.resolve(process.cwd(), 'src/utils/seo.ts'), 'utf-8');
+  assert.ok(seo137.includes('countrySlug,\n    blogPost'), 'Runtime SEO passes countrySlug to schema');
+  console.log('Test 137 passed: Week 2 country FAQ schema all countries, visible match, grammar fix, Nepal deepening');
+}
 }
 
 function escapeRegExpCheck(s: string): string {

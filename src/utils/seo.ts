@@ -563,6 +563,7 @@ export function updatePageSeo(
     description,
     breadcrumbs,
     examId,
+    countrySlug,
     blogPost
   });
 
