@@ -478,14 +478,19 @@ export function calculateExamScore(
   // denominator — pehle live floor 10s aur final 15s tha, isliye 30
   // correct chars/7s live 36 WPM aur final 24 WPM dikhta tha.
   // Official CPCT final scoring (correct words / time taken with this
-  // same floor) is unchanged. Attempts shorter than the floor are
+  // same floor) is unchanged. Provisional labelling is practice-only:
+  // an official attempt is never labelled provisional, its scoring and
+  // labelling stay exactly as before. Short practice attempts are
   // labelled provisional (isProvisional) with the rule stated.
   const minimumScoringSeconds = Math.min(15, Math.max(totalDurationSeconds, 1));
   const canScoreSpeed =
     normTyped.length > 0 &&
     (isFinalSubmission ? elapsedSeconds >= 5 : elapsedSeconds >= 3);
   const speedDenominatorSeconds = Math.max(elapsedSeconds, minimumScoringSeconds);
-  const isProvisional = normTyped.length > 0 && elapsedSeconds < minimumScoringSeconds;
+  const isProvisional =
+    scoringMode === 'practice' &&
+    normTyped.length > 0 &&
+    elapsedSeconds < minimumScoringSeconds;
   const safeElapsedMinutes = speedDenominatorSeconds / 60;
   const remainingSeconds = Math.max(0, Math.ceil(totalDurationSeconds - elapsedSeconds));
 

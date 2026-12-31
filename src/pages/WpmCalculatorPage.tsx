@@ -318,6 +318,13 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
               </div>
             </div>
 
+            {/* Single benchmark statement: yahi ek target display hai aur
+                comparator bhi yahi benchmarkConditions check karta hai —
+                alag-alag cards par alag benchmark labels nahi. */}
+            <p id="calc-benchmark-statement" className="text-center text-sm font-bold text-slate-800 dark:text-slate-100">
+              Benchmark: {calculations.benchmarkConditions.join(', ')}
+            </p>
+
             {/* Big Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center">
@@ -331,7 +338,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   {calculations.netWpm}
                 </span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">
-                  Benchmark: {calculations.benchmarkLabel}
+                  After errors
                 </span>
               </div>
 
@@ -361,9 +368,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   {calculations.kdph.toLocaleString()}
                 </span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">
-                  {presetConfig.id === 'ssc-cgl-dest'
-                    ? `Benchmark: ${presetConfig.targetKdph.toLocaleString()} KDPH`
-                    : 'Key Depressions/hr'}
+                  Key Depressions/hr
                 </span>
               </div>
 
@@ -387,7 +392,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   {presetConfig.id === 'rrb-ntpc'
                     ? '5% rebate, then 10-word penalty'
                     : presetConfig.allowedErrorPercent !== undefined
-                      ? `Benchmark: ≤${presetConfig.allowedErrorPercent}%`
+                      ? 'Mistake rate'
                       : 'No separate error limit (NWPM only)'}
                 </span>
               </div>

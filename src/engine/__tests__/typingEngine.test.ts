@@ -6183,7 +6183,7 @@ async function runTypingEngineTests() {
     const cpctOfficial134 = calculateExamScore(typed134 + ' ', target134, 7, 900, 0, 'cpct', 'english', 'exam', { evaluationBasis: 'total_duration' });
     assert.equal(cpctOfficial134.correctWords, 5, 'Official CPCT correct words unchanged');
     assert.equal(cpctOfficial134.netWpm, 20, 'Official CPCT NWPM unchanged (5 words/15s floor)');
-    assert.equal(cpctOfficial134.isProvisional, true, 'Official short attempt bhi provisional label');
+    assert.equal(cpctOfficial134.isProvisional, false, 'Official attempt par provisional label kabhi nahi');
 
     // WPM calculator: single benchmark label = comparator target
     const general134 = EXAM_PRESETS.find((p) => p.id === 'general')!;
@@ -6203,7 +6203,7 @@ async function runTypingEngineTests() {
     assert.ok(destCalc134.benchmarkConditions.some((c) => c.includes('8,000 KDPH')), 'DEST KDPH shart dikhe');
     assert.equal(destCalc134.qualifyingStatus, 'disqualified', 'DEST KDPH kam to fail');
     const calcPage134 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/WpmCalculatorPage.tsx'), 'utf-8');
-    assert.ok(calcPage134.includes('benchmarkLabel') && calcPage134.includes('benchmarkConditions'), 'Calculator page wahi benchmark dikhaye jo comparator use kare');
+    assert.ok(calcPage134.includes('benchmarkConditions'), 'Calculator page wahi benchmark conditions dikhaye jo comparator use kare');
     assert.ok(!calcPage134.includes('QUALIFIED / SPEED TARGET MET'), 'Universal QUALIFIED claim gaya');
     assert.ok(calcPage134.includes('not a qualification for any exam'), 'General target disclaimer ho');
 
@@ -6241,7 +6241,59 @@ async function runTypingEngineTests() {
     assert.ok(ratio134('#451a03', '#fffbeb') >= 4.5, 'Provisional banner amber-950/50 AA pass');
     console.log('Test 134 passed: Speed Lab 85.71, CPCT provisional 15s, calculator benchmark, SR passage, box fit, final word, contrast');
   }
-  console.log('\nAll 134 automated test suites passed successfully!');
+  {
+    // 135. Browser-verification follow-up: calculator ek hi benchmark
+    // statement, CPCT configured warm-up practice mode, Practice
+    // Passage sahi passage+practice, provisional sirf practice me
+    const calcPage135 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/WpmCalculatorPage.tsx'), 'utf-8');
+    assert.ok(calcPage135.includes('id="calc-benchmark-statement"'), 'Ek benchmark statement element ho');
+    assert.ok(
+      calcPage135.includes("Benchmark: {calculations.benchmarkConditions.join(', ')}"),
+      'Benchmark statement wahi conditions dikhaye jo comparator check kare'
+    );
+    assert.ok(!calcPage135.includes('Benchmark: {calculations.benchmarkLabel}'), 'Net card par alag Benchmark label nahi');
+    assert.ok(!calcPage135.includes('Benchmark: ≤'), 'Error card par alag Benchmark label nahi');
+    assert.ok(!calcPage135.includes('Benchmark: ${presetConfig.targetKdph'), 'KDPH card par alag Benchmark label nahi');
+    assert.equal((calcPage135.match(/Benchmark:/g) || []).length, 1, 'Page par sirf ek Benchmark: statement');
+    const general135 = EXAM_PRESETS.find((p) => p.id === 'general')!;
+    const calc135 = calculateWpmBenchmark(general135, { durationMinutes: 10, wordsTyped: 400, keyDepressions: 2000, fullMistakes: 10, halfMistakes: 0 });
+    assert.deepEqual(calc135.benchmarkConditions, ['35 Net WPM or more', 'errors 5% or less'], 'General benchmark ek statement: 35 Net WPM, errors ≤5%');
+    assert.equal(calc135.qualifyingStatus, 'qualified', 'Statement wali dono shartein pass to qualified');
+    const calcErr135 = calculateWpmBenchmark(general135, { durationMinutes: 10, wordsTyped: 400, keyDepressions: 2000, fullMistakes: 40, halfMistakes: 0 });
+    assert.equal(calcErr135.qualifyingStatus, 'disqualified', 'Error shart fail to benchmark fail (display=comparator)');
+
+    // CPCT mode: configured <900 practice, 900 official; practice
+    // passage apna passage id + practice mode bheje
+    const cpctPage135 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CpctPortalPage.tsx'), 'utf-8');
+    assert.ok(cpctPage135.includes("selectedDuration === 900 ? 'exam' : 'practice'"), 'Warm-up/sprint practice, 15min official');
+    assert.ok(cpctPage135.includes('id="cpct-configured-mode-note"'), 'Start se pehle mode note dikhe');
+    assert.ok(cpctPage135.includes('result provisional hoga'), 'Practice 15s provisional rule start se pehle saaf ho');
+    assert.ok(
+      cpctPage135.includes("onStartTest('cpct', pass.language, 900, hindiLayout, pass.id, undefined, 'practice')"),
+      'Practice Passage wahi passage practice mode me khole'
+    );
+
+    // Provisional sirf practice me; official scoring/label unchanged
+    const target135 = 'alpha bravo charlie delta echo foxtrot golf hotel india juliet';
+    const typed135 = 'alpha bravo charlie delta echo ';
+    const official135 = calculateExamScore(typed135, target135, 7, 900, 0, 'cpct', 'english', 'exam', { evaluationBasis: 'total_duration' });
+    assert.equal(official135.isProvisional, false, 'Official short attempt provisional nahi');
+    assert.equal(official135.provisionalReason, undefined, 'Official par provisional reason nahi');
+    assert.equal(official135.correctWords, 5, 'Official correct words unchanged');
+    assert.equal(official135.netWpm, 20, 'Official NWPM unchanged');
+    const practice135 = calculateExamScore(typed135, target135, 7, 180, 0, 'cpct', 'english', 'practice', { evaluationBasis: 'total_duration' });
+    assert.equal(practice135.isProvisional, true, 'Practice short attempt provisional');
+    assert.ok(practice135.provisionalReason?.includes('minimum of 15 seconds'), 'Practice me 15s rule saaf likha ho');
+
+    // Mobile/tablet viewport browser me verify nahi hua — 44px + dvh
+    // box-fit unit locks dobara confirm (viewport claim nahi)
+    const lab135 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
+    assert.ok((lab135.match(/min-h-\[44px\]/g) || []).length >= 5, '44px touch controls lock');
+    const arena135 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena135.includes('min-h-[96px] max-h-[26dvh]'), 'dvh box fit lock');
+    console.log('Test 135 passed: single benchmark statement, CPCT warm-up practice mode, practice passage id, provisional practice-only, 44px/dvh locks');
+  }
+  console.log('\nAll 135 automated test suites passed successfully!');
 
 
 }

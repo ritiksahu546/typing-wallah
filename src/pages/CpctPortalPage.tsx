@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 
 interface CpctPortalPageProps {
-  onStartTest: (examId: ExamId, lang: 'english' | 'hindi', duration: number, layout?: HindiKeyboardLayout, passageId?: string) => void;
+  onStartTest: (examId: ExamId, lang: 'english' | 'hindi', duration: number, layout?: HindiKeyboardLayout, passageId?: string, challengeContext?: undefined, mode?: 'exam' | 'practice') => void;
   onNavigate: (page: ActivePage, examId?: ExamId) => void;
 }
 
@@ -577,12 +577,30 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
               <div className="pt-2">
                 <button
                   type="button"
-                  onClick={() => onStartTest('cpct', 'hindi', selectedDuration, hindiLayout)}
+                  onClick={() =>
+                    onStartTest(
+                      'cpct',
+                      'hindi',
+                      selectedDuration,
+                      hindiLayout,
+                      undefined,
+                      undefined,
+                      // 15 min = Official CPCT; shorter configured
+                      // durations are practice (warm up/sprint), pehle
+                      // ye bhi Official mode me khul jate the.
+                      selectedDuration === 900 ? 'exam' : 'practice'
+                    )
+                  }
                   className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-sm flex items-center justify-center space-x-2"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Start Configured Test</span>
                 </button>
+                <p id="cpct-configured-mode-note" className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                  {selectedDuration === 900
+                    ? 'Official mode: pause disabled, early submit band — poora passage ya time khatam hone par hi final.'
+                    : 'Practice mode: pause allowed. 15 seconds se kam type karne par result provisional hoga — speed minimum 15 seconds par score hoti hai taaki chhota attempt WPM inflate na kare.'}
+                </p>
               </div>
             </div>
           </div>
@@ -718,7 +736,7 @@ export const CpctPortalPage: React.FC<CpctPortalPageProps> = ({
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
                   <button
                     type="button"
-                    onClick={() => onStartTest('cpct', pass.language, 900, hindiLayout)}
+                    onClick={() => onStartTest('cpct', pass.language, 900, hindiLayout, pass.id, undefined, 'practice')}
                     className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center space-x-1"
                   >
                     <Play className="w-3 h-3 fill-current" />
