@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, Zap, Target } from 'lucide-react';
+import { trackEvent } from '../services/analytics';
 import {
   WEAK_KEYS_STORAGE_KEY, SPEED_LAB_BEST_KEY, SPEED_LAB_SECONDS_KEY,
   parseSpeedLabSeconds, parseWeakKeys, recordWeakKey,
@@ -107,7 +108,7 @@ export const SpeedLab: React.FC = () => {
         </div>
         <div className="flex flex-wrap gap-2 text-xs font-bold">
           {(['clean', 'weak'] as Mode[]).map((m) => (
-            <button key={m} type="button" onClick={() => setMode(m)}
+            <button key={m} type="button" onClick={() => { if (m === 'weak' && mode !== 'weak') trackEvent('weak_key_drill_start', { exam_type: 'speed-lab', test_duration: seconds }); setMode(m); }}
               className={`min-h-[44px] px-4 py-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff] ${mode === m ? 'bg-[#b9cf78] text-[#142546]' : 'bg-white/10 text-slate-200'}`}>
               {m === 'clean' ? 'Clean Speed' : 'Weak-Key Drill'}
             </button>
@@ -139,7 +140,7 @@ export const SpeedLab: React.FC = () => {
           <p className="text-sm text-slate-300">{accuracyLabel} accuracy • {seconds} seconds{weakList.length ? ` • drill your weak keys: ${weakList.join(' ').toUpperCase()}` : ''}</p>
           <div className="flex justify-center gap-2">
             <button type="button" onClick={() => reset('clean')} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#b9cf78] text-[#142546] font-black text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Test Again</button>
-            <button type="button" onClick={() => { setMode('weak'); }} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white/10 text-slate-100 font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Weak-Key Drill</button>
+            <button type="button" onClick={() => { trackEvent('weak_key_drill_start', { exam_type: 'speed-lab', test_duration: seconds }); setMode('weak'); }} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white/10 text-slate-100 font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Weak-Key Drill</button>
           </div>
         </div>
       ) : (

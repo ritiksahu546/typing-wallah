@@ -6393,6 +6393,74 @@ function test137Week2CountryFaqNepal(): void {
   assert.ok(seo137.includes('countrySlug,\n    blogPost'), 'Runtime SEO passes countrySlug to schema');
   console.log('Test 137 passed: Week 2 country FAQ schema all countries, visible match, grammar fix, Nepal deepening');
 }
+
+// Test 138: Week 3 Philippines/USA/UK/Canada deepening + India-leakage fix + analytics events
+{
+  const allExams138 = Object.values(EXAMS_DATA);
+  const markers138: Record<string, string[]> = {
+    philippines: ['no single national typing exam', 'Civil Service', 'BPO', 'csc.gov.ph', 'could not verify a single CSC typing-speed standard'],
+    usa: ['40 words per minute', '5-minute sample with three or fewer errors', 'OPM', 'USAJobs'],
+    uk: ['no single national typing exam', 'NHS Jobs', '40-50 words per minute', 'audio typing'],
+    canada: ['CritiCall', '40 words per minute with less than 5% error', 'GC Jobs', 'RCMP']
+  };
+  for (const [slug138, marks138] of Object.entries(markers138)) {
+    const country138 = countryBySlug(slug138);
+    assert.ok(country138, `${slug138} country exists`);
+    const seo138 = getCountrySeoContent(country138!, examsForCountryAll(country138!, allExams138));
+    const text138 = seo138.quickAnswer + ' ' + seo138.faqs.map((f) => f.q + ' ' + f.a).join(' ');
+    for (const mark138 of marks138) {
+      assert.ok(text138.includes(mark138), `${slug138} deepening marker: ${mark138}`);
+    }
+    assert.ok(seo138.faqs.length >= 7, `${slug138} deepened FAQ set`);
+    assert.ok((seo138.officialLinks || []).length >= 1, `${slug138} official link present`);
+    // No INR offer / no CPCT-Hindi leakage in schema for non-India country
+    const payload138 = buildSeoJsonLdPayload({
+      page: 'country',
+      canonicalUrl: `https://www.typingwallah.co.in/country/${slug138}`,
+      origin: 'https://www.typingwallah.co.in',
+      description: 'test',
+      breadcrumbs: [{ label: 'Home', path: '/' }],
+      countrySlug: slug138
+    });
+    const json138 = JSON.stringify(payload138);
+    assert.ok(!json138.includes('INR'), `${slug138} schema has no INR`);
+    assert.ok(json138.includes('isAccessibleForFree'), `${slug138} schema states free access without currency`);
+    assert.ok(json138.includes('FAQPage'), `${slug138} FAQ schema intact`);
+  }
+  // India page keeps its INR offer and content
+  const india138 = buildSeoJsonLdPayload({
+    page: 'country',
+    canonicalUrl: 'https://www.typingwallah.co.in/country/india',
+    origin: 'https://www.typingwallah.co.in',
+    description: 'test',
+    breadcrumbs: [{ label: 'Home', path: '/' }],
+    countrySlug: 'india'
+  });
+  assert.ok(JSON.stringify(india138).includes('INR'), 'India country schema keeps INR offer');
+  // Prerender leakage guards: international related pool + header/footer filter
+  const pre138 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+  assert.ok(pre138.includes('internationalLinks') && pre138.includes('isInternationalRoute'), 'Prerender international related-links pool');
+  assert.ok(pre138.includes('isNonIndiaCountryRoute') && pre138.includes('indiaOnlyHrefs'), 'Prerender header/footer India-link filter');
+  assert.ok(pre138.includes('seo.officialLinks') && pre138.includes('/wpm-calculator'), 'Prerender official links + WPM calculator link');
+  const countryPage138 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/CountryPages.tsx'), 'utf-8');
+  assert.ok(countryPage138.includes('seo.officialLinks') && countryPage138.includes('/wpm-calculator'), 'React country official links + WPM calculator');
+  // Analytics: new events wired once each, params sanitized, no PII keys
+  const analytics138 = fs.readFileSync(path.resolve(process.cwd(), 'src/services/analytics.ts'), 'utf-8');
+  for (const evt138 of ['leaderboard_view', 'lesson_start', 'weak_key_drill_start', 'scorecard_share']) {
+    assert.ok(analytics138.includes(`'${evt138}'`), `Analytics event type: ${evt138}`);
+  }
+  const clean138 = sanitizeAnalyticsParams({ country: 'USA', share_channel: 'whatsapp', scope: 'leaderboard', email: 'a@b.com', typed_text: 'secret' });
+  assert.equal(clean138.country, 'USA', 'country param allowed');
+  assert.equal(clean138.share_channel, 'whatsapp', 'share_channel param allowed');
+  assert.ok(!('email' in clean138) && !('typed_text' in clean138), 'PII params stripped');
+  const lb138 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/LeaderboardPage.tsx'), 'utf-8');
+  assert.equal((lb138.match(/leaderboard_view/g) || []).length, 1, 'leaderboard_view wired once');
+  const lesson138 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/learning/CourseLessonPlayer.tsx'), 'utf-8');
+  assert.equal((lesson138.match(/lesson_start/g) || []).length, 1, 'lesson_start wired once');
+  const result138 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+  assert.equal((result138.match(/scorecard_share/g) || []).length, 3, 'scorecard_share copy/whatsapp/image');
+  console.log('Test 138 passed: Week 3 PH/USA/UK/Canada deepening, INR/CPCT leakage fix, analytics events');
+}
 }
 
 function escapeRegExpCheck(s: string): string {

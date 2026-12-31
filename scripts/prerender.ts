@@ -219,8 +219,26 @@ function buildRelatedLinksHtml(route: PublicSeoRoute, baseUrl: string): string {
     { href: '/exams', anchor: `All ${Object.keys(EXAMS_DATA).length} Government Exam Typing Simulators` }
   ];
 
+  const internationalLinks: RelatedLinkItem[] = [
+    { href: '/typing-speed-test', anchor: 'Free Typing Speed Test (15/30/60 sec)' },
+    { href: '/wpm-calculator', anchor: 'Typing Speed WPM Calculator' },
+    { href: '/countries', anchor: 'Typing Tests by Country' },
+    { href: '/daily-challenge', anchor: 'Daily Typing Challenge' },
+    { href: '/lessons', anchor: 'All 92 Touch Typing Lessons by Level' },
+    { href: '/custom-typing-test', anchor: 'Custom Typing Test — Paste Your Passage' },
+    { href: '/exams', anchor: `All ${Object.keys(EXAMS_DATA).length} Government Exam Typing Simulators` },
+    { href: '/blog/global-typing-exams-guide', anchor: 'Global Typing Exams Guide' }
+  ];
+
+  const routeExam = route.examId ? EXAMS_DATA[route.examId] : undefined;
+  const isInternationalRoute =
+    (route.page === 'country' && !!route.countrySlug && route.countrySlug !== 'india') ||
+    (route.page === 'exam-detail' && !!routeExam && countryNameForExam(routeExam) !== 'India');
+
   let pool: RelatedLinkItem[] = generalLinks;
-  if (route.page === 'cpct' || route.examId === 'cpct') {
+  if (isInternationalRoute) {
+    pool = internationalLinks;
+  } else if (route.page === 'cpct' || route.examId === 'cpct') {
     pool = cpctLinks;
   } else if (
     route.page === 'hindi-typing' ||
@@ -243,7 +261,7 @@ function buildRelatedLinksHtml(route: PublicSeoRoute, baseUrl: string): string {
   const currentPath = route.canonicalPath || route.path;
   const filtered = pool.filter((item) => item.href !== currentPath);
   if (filtered.length < 5) {
-    for (const fallback of generalLinks) {
+    for (const fallback of isInternationalRoute ? internationalLinks : generalLinks) {
       if (fallback.href !== currentPath && !filtered.some((f) => f.href === fallback.href)) {
         filtered.push(fallback);
       }
@@ -942,11 +960,19 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         .join('');
       const seo = getCountrySeoContent(country, exams);
       const faqHtml = seo.faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('');
+      const officialLinks = seo.officialLinks
+        ? `<p>${seo.officialLinks
+            .map(
+              (l) =>
+                `<a href="${escapeHtml(l.href)}" rel="noopener">${escapeHtml(l.label)}</a>`
+            )
+            .join(' · ')}</p>`
+        : '';
       const nepalLinks =
         country.name === 'Nepal'
           ? `<p><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/nepal-lok-sewa'))}">Nepal Lok Sewa typing test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/nepal-computer-operator'))}">Nepal Computer Operator typing test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/nepal-rastra-bank-typist'))}">Nepal Rastra Bank typist test</a> · <a href="https://psc.gov.np" rel="noopener">Verify at Lok Sewa Aayog (psc.gov.np)</a></p>`
           : '';
-      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Verify the exact rules in your official advertisement or notice. TypingWallah is not affiliated with any government body.</p></section><section lang="${escapeHtml(seo.lang)}"><h2>${escapeHtml(seo.heading)}</h2><p>${escapeHtml(seo.intro)}</p><p>${escapeHtml(seo.quickAnswer)}</p>${faqHtml}${nepalLinks}<p><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-speed-test'))}">Free typing speed test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">Daily typing challenge</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/global-typing-exams-guide'))}">Global typing exams guide</a></p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
+      return `<section><h2>${escapeHtml(country.name)} Government Typing Exams (${exams.length})</h2><ul>${examCards}</ul><p>Verify the exact rules in your official advertisement or notice. TypingWallah is not affiliated with any government body.</p></section><section lang="${escapeHtml(seo.lang)}"><h2>${escapeHtml(seo.heading)}</h2><p>${escapeHtml(seo.intro)}</p><p>${escapeHtml(seo.quickAnswer)}</p>${faqHtml}${nepalLinks}${officialLinks}<p><a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-speed-test'))}">Free typing speed test</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/wpm-calculator'))}">WPM calculator</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">Daily typing challenge</a> · <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/blog/global-typing-exams-guide'))}">Global typing exams guide</a></p></section><section><h2>Other Countries</h2><ul>${otherLinks}</ul></section>`;
     }
   }
 
@@ -1256,6 +1282,23 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
   );
 
   // Inject rich crawlable semantic HTML inside #root matching React page content (replaced seamlessly on React mount)
+  // Week 3 leakage fix: non-India country pages get no CPCT/Hindi/SSC/RRB
+  // header/footer links in prerendered HTML. India/general pages unchanged.
+  const isNonIndiaCountryRoute =
+    route.page === 'country' && !!route.countrySlug && route.countrySlug !== 'india';
+  const indiaOnlyHrefs = new Set([
+    '/mp-cpct-typing-test',
+    '/hindi-typing-test',
+    '/remington-gail-hindi-typing',
+    '/remington-cbi-hindi-typing',
+    '/inscript-hindi-typing',
+    '/hindi-font-converter',
+    '/exam/ssc-chsl',
+    '/exam/ssc-cgl-dest',
+    '/exam/rrb-ntpc',
+    '/exam/patna-hc'
+  ]);
+  const keepLink = (href: string) => !isNonIndiaCountryRoute || !indiaOnlyHrefs.has(href);
   const headerLinks = [
     { href: '/', label: 'Home' },
     { href: '/typing-test', label: 'Typing Test' },
@@ -1271,6 +1314,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
     { href: '/countries', label: 'Countries' },
     { href: '/blog', label: 'Blog' }
   ]
+    .filter((link) => keepLink(link.href))
     .map((link) => `<a href="${escapeHtml(toCanonicalUrl(baseUrl, link.href))}">${escapeHtml(link.label)}</a>`)
     .join(' | ');
 
@@ -1338,6 +1382,8 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
   ];
 
   const footerNavHtml = footerGroups
+    .map((group) => ({ ...group, links: group.links.filter((link) => keepLink(link.href)) }))
+    .filter((group) => group.links.length > 0)
     .map(
       (group) =>
         `<div><h3>${escapeHtml(group.heading)}</h3><ul>${group.links

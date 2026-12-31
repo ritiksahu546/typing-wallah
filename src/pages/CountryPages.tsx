@@ -244,6 +244,13 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
             </div>
           ))}
         </div>
+        {seo.officialLinks && (
+          <p className="text-sm pt-2 flex flex-wrap gap-x-4 gap-y-1">
+            {seo.officialLinks.map((link) => (
+              <a key={link.href} href={link.href} rel="noopener" className="font-bold text-indigo-700 dark:text-indigo-300">{link.label}</a>
+            ))}
+          </p>
+        )}
         {country.name === 'Nepal' && (
           <p className="text-sm pt-2 flex flex-wrap gap-x-4 gap-y-1">
             <a href="/exam/nepal-lok-sewa" className="font-bold text-indigo-700 dark:text-indigo-300">Nepal Lok Sewa typing test</a>
@@ -254,6 +261,7 @@ export const CountryPage: React.FC<CountryPagesProps & { slug: string }> = ({
         )}
         <p className="text-sm pt-2 flex flex-wrap gap-x-4 gap-y-1">
           <a href="/typing-speed-test" className="font-bold text-indigo-700 dark:text-indigo-300">Free typing speed test</a>
+          <a href="/wpm-calculator" className="font-bold text-indigo-700 dark:text-indigo-300">WPM calculator</a>
           <a href="/daily-challenge" className="font-bold text-indigo-700 dark:text-indigo-300">Daily typing challenge</a>
           <a href="/blog/global-typing-exams-guide" className="font-bold text-indigo-700 dark:text-indigo-300">Global typing exams guide</a>
           <a href="/countries" className="font-bold text-indigo-700 dark:text-indigo-300">All countries</a>

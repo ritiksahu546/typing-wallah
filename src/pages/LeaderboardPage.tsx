@@ -5,6 +5,7 @@ import { supabaseFetchLeaderboard } from '../services/supabase';
 import { LEADERBOARD_SCORING_GUIDE } from '../data/examSeoGuides';
 import { EXAM_SPEED_BENCHMARKS } from '../data/seoContent';
 import { PageHead } from '../components/PageHead';
+import { trackEvent } from '../services/analytics';
 import {
   Trophy,
   Info,
@@ -75,6 +76,10 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   useEffect(() => {
     fetchOnlineScores();
   }, [user.id]);
+
+  useEffect(() => {
+    trackEvent('leaderboard_view', { scope: 'leaderboard' });
+  }, []);
 
   // Validated local user test records
   const userHistory = useMemo(() => StorageService.getTestHistory(), [user.id]);

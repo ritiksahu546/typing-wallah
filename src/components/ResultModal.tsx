@@ -31,6 +31,7 @@ import {
   Crosshair,
   Activity
 } from 'lucide-react';
+import { trackEvent } from '../services/analytics';
 
 interface ResultModalProps {
   result: TestResultRecord;
@@ -143,6 +144,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   };
 
   const handleShare = () => {
+    trackEvent('scorecard_share', { exam_type: examId, share_channel: 'copy' });
     if (navigator.clipboard) {
       navigator.clipboard.writeText(buildShareText());
       setCopied(true);
@@ -150,7 +152,8 @@ export const ResultModal: React.FC<ResultModalProps> = ({
     }
   };
 
-  const handleWhatsAppShare = () => {
+  const handleWhatsAppShare = (track = true) => {
+    if (track) trackEvent('scorecard_share', { exam_type: examId, share_channel: 'whatsapp' });
     const url = `https://wa.me/?text=${encodeURIComponent(buildShareText())}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -158,6 +161,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   // Native share sheet (mobile): scorecard PNG file + text, WhatsApp included.
   // Falls back to WhatsApp text share where file sharing is unavailable.
   const handleShareCard = async () => {
+    trackEvent('scorecard_share', { exam_type: examId, share_channel: 'image' });
     const canvas = buildScorecardCanvas();
     const text = buildShareText();
     if (canvas && typeof navigator !== 'undefined' && 'share' in navigator) {
@@ -180,7 +184,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
         return;
       }
     }
-    handleWhatsAppShare();
+    handleWhatsAppShare(false);
   };
 
   const buildScorecardCanvas = (): HTMLCanvasElement | null => {
@@ -1122,7 +1126,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <button
             id="result-whatsapp-share-btn"
             type="button"
-            onClick={handleWhatsAppShare}
+            onClick={() => handleWhatsAppShare()}
             className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" aria-hidden="true" />

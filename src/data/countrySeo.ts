@@ -45,7 +45,111 @@ export interface CountrySeoContent {
   /** Direct-answer (AEO) opening, visible on page. Facts only from exam records. */
   quickAnswer: string;
   faqs: { q: string; a: string }[];
+  /** Official-source links shown on the page (Week 3 priority countries). */
+  officialLinks?: { href: string; label: string }[];
 }
+
+interface CountryDeepening {
+  quickAnswer: string;
+  extraFaqs: { q: string; a: string }[];
+  officialLinks: { href: string; label: string }[];
+}
+
+/**
+ * Week 3 deepening (Philippines, USA, UK, Canada). Facts checked against
+ * official sources on 31 Dec 2026: OPM secretary vacancy template (40 WPM,
+ * 5-minute sample, three or fewer errors), RCMP CritiCall page (40 WPM,
+ * under 5% errors), NHS Jobs person specifications (trust-set speeds).
+ * Philippines: no single CSC typing-speed standard could be verified on
+ * csc.gov.ph, so no CSC speed claim is made — agency/BPO screens control.
+ */
+const COUNTRY_DEEPENING: Record<string, CountryDeepening> = {
+  Philippines: {
+    quickAnswer:
+      'Quick answer: the Philippines has no single national typing exam. Government clerk and encoder hiring is agency-by-agency (Civil Service eligibility is separate from any typing screen), and BPO employers set their own typing test by account — often a short 1-3 minute screen. Practise English QWERTY here at the disclosed practice benchmarks, build accuracy first, and always ask the agency or recruiter for the exact speed and test length for your post.',
+    extraFaqs: [
+      {
+        q: 'Does the Civil Service Commission (CSC) set a typing speed for clerks?',
+        a: 'TypingWallah could not verify a single CSC typing-speed standard on csc.gov.ph. The CSC runs Career Service eligibility examinations; whether a clerk or encoder post also has a typing screen, and at what speed, is set by the hiring agency or local government unit in its vacancy announcement. Treat any fixed "CSC typing speed" claim with caution and verify in your own announcement.'
+      },
+      {
+        q: 'What typing speed do Philippines BPO companies ask for?',
+        a: 'There is no industry-wide standard: each company and account sets its own passing score, and screens are often short (one to three minutes). Chat and email support usually needs faster, cleaner typing than voice accounts because you type while handling customers. Ask your recruiter for the exact speed, accuracy and test length, then practise 5-minute tests here to build stamina above a short screen.'
+      },
+      {
+        q: 'How should I practise for a Philippines clerk or BPO typing test?',
+        a: 'Use the Philippines Govt Clerk and Philippines BPO profiles above for 5-minute English QWERTY practice, plus the 15/30/60-second speed test to simulate short employer screens. Accuracy matters as much as speed in chat, email and data-entry work, so fix weak keys with the Weak-Key Drill before chasing higher WPM.'
+      }
+    ],
+    officialLinks: [
+      { href: 'https://csc.gov.ph', label: 'Verify eligibility at Civil Service Commission (csc.gov.ph)' }
+    ]
+  },
+  USA: {
+    quickAnswer:
+      'Quick answer: for US federal secretary and clerical roles, the Office of Personnel Management (OPM) standard vacancy template asks for at least 40 words per minute based on a 5-minute sample with three or fewer errors, and applicants may self-certify that speed. 911 dispatcher typing bars are set agency by agency. Practise 5-minute English QWERTY tests here and verify the exact requirement in your USAJobs announcement.',
+    extraFaqs: [
+      {
+        q: 'What typing speed does a US federal clerk or secretary need?',
+        a: 'The OPM standard governmentwide vacancy announcement template for Secretary (GS-0318-05) states: type at least 40 words per minute, based on a 5-minute sample with three or fewer errors, with self-certification allowed. Individual USAJobs announcements control, so read yours for the exact proof the hiring agency accepts.'
+      },
+      {
+        q: 'Is there one official USA typing test or certificate?',
+        a: 'No. Federal agencies hire through USAJobs announcements, and 911/public-safety dispatch centres set their own keyboarding bars, often inside a wider assessment battery. TypingWallah is independent free practice, not an OPM test or certificate.'
+      },
+      {
+        q: 'How should I practise for a USA clerical or dispatcher typing test?',
+        a: 'Run the USA Federal Clerk profile as 5-minute tests and aim to finish with three or fewer errors, not just 40 WPM. For dispatch roles, add short speed-test sprints for data-entry pace. Use the WPM calculator to check net speed after errors.'
+      }
+    ],
+    officialLinks: [
+      { href: 'https://www.opm.gov', label: 'Verify at US Office of Personnel Management (opm.gov)' },
+      { href: 'https://www.usajobs.gov', label: 'Check your announcement on USAJobs' }
+    ]
+  },
+  UK: {
+    quickAnswer:
+      'Quick answer: the UK has no single national typing exam. NHS trusts state the required speed in each person specification on NHS Jobs — published examples include 40-50 words per minute at 90% accuracy as essential (over 50 WPM at 95% desirable) and 50-60 WPM as desirable for medical secretary posts. Audio typing is a separate skill from copy typing. Practise English QWERTY here and verify your exact advert.',
+    extraFaqs: [
+      {
+        q: 'What typing speed does an NHS medical secretary need?',
+        a: 'It depends on the trust and post. One published NHS Jobs person specification lists 40-50 words per minute with 90% accuracy as essential and over 50 WPM with at least 95% accuracy as desirable; another lists an average of at least 50-60 WPM as desirable. Your own advert on NHS Jobs is the authority.'
+      },
+      {
+        q: 'Is audio typing the same as copy typing?',
+        a: 'No. NHS medical secretary and legal secretary roles often test audio typing from dictation, which adds listening and medical or legal vocabulary to keyboard speed. TypingWallah practises copy typing, which builds the underlying speed and accuracy; treat dictation as a separate skill to train.'
+      },
+      {
+        q: 'How should I practise for a UK secretary or call-handler typing test?',
+        a: 'Use the UK NHS Medical Secretary, UK Legal Secretary and UK Police Call Handler profiles above at their disclosed practice benchmarks, in 5-minute English tests. Police forces set their own figures, so train accuracy under time pressure and verify your force vacancy notice.'
+      }
+    ],
+    officialLinks: [
+      { href: 'https://www.jobs.nhs.uk', label: 'Verify your person specification on NHS Jobs' }
+    ]
+  },
+  Canada: {
+    quickAnswer:
+      'Quick answer: Canada has no single national typing exam — each department and centre sets its bar in the job poster. The RCMP 9-1-1 Police Dispatcher process uses the CritiCall exam and requires typing 40 words per minute with less than 5% error rate. Federal secretary and bilingual posts state their own requirements on GC Jobs, and bilingual roles may also test French. Practise English QWERTY here and verify your exact poster.',
+    extraFaqs: [
+      {
+        q: 'What typing speed does an RCMP 9-1-1 dispatcher need?',
+        a: 'The RCMP application process page states the CritiCall skill test requires typing 40 words per minute with less than 5% error rate, as one of 8 modules taking about 60-90 minutes in total. The RCMP also warns that over half of applicants do not pass CritiCall because of the typing requirement, so train accuracy at 40 WPM, not speed alone.'
+      },
+      {
+        q: 'Is there one official Canada typing exam?',
+        a: 'No. Federal departments hire through GC Jobs posters, RCMP and municipal 911 centres run their own assessment process, and health authorities set medical transcription requirements locally. Each poster or process page states the exact speed and format.'
+      },
+      {
+        q: 'How should I practise for a Canada dispatcher or secretary typing test?',
+        a: 'Use the Canada 911 Call Taker and Canada Federal Secretary profiles above in 5-minute English tests, aiming for 40 WPM with under 5% errors. If your poster is bilingual, also prepare for French typing, and verify the language requirement before you apply.'
+      }
+    ],
+    officialLinks: [
+      { href: 'https://rcmp.ca/en/bc/careers/9-1-1-police-dispatchers/application-process', label: 'Verify at RCMP 9-1-1 dispatcher process (rcmp.ca)' }
+    ]
+  }
+};
 
 export function getCountrySeoContent(country: GlobalCountry, exams: ExamInfo[]): CountrySeoContent {
   const local = LOCAL_COPY[country.name];
@@ -67,6 +171,7 @@ export function getCountrySeoContent(country: GlobalCountry, exams: ExamInfo[]):
     )
   ].join(' and ');
   const isNepal = country.name === 'Nepal';
+  const deepening = COUNTRY_DEEPENING[country.name];
   const faqs = [
     {
       q: `Which typing exams can I practice for ${country.name}?`,
@@ -98,6 +203,7 @@ export function getCountrySeoContent(country: GlobalCountry, exams: ExamInfo[]):
           }
         ]
       : []),
+    ...(deepening ? deepening.extraFaqs : []),
     {
       q: `Is ${country.name} typing practice free on TypingWallah?`,
       a: `Yes. Core practice for ${names} is free for guests with no sign-up. You get live WPM, accuracy, mistake analysis and a daily challenge.`
@@ -109,11 +215,14 @@ export function getCountrySeoContent(country: GlobalCountry, exams: ExamInfo[]):
     intro:
       local?.intro ||
       `Free typing practice for ${country.name} government and workplace exams — ${names}. Exam-pattern timers, speed benchmarks and mistake scoring, no sign-up needed.`,
-    quickAnswer: isNepal
+    quickAnswer: deepening
+      ? deepening.quickAnswer
+      : isNepal
       ? 'Quick answer: Lok Sewa Kharidar/Nayab Subba typing is 150 words Devanagari and 200 words English, 5 minutes each, scored by correct words per minute (full marks at 25 Devanagari and 30 English correct WPM). Computer Operator is 200/225 words with full marks at 35/40. Practise Devanagari Unicode here, check whether your centre uses Preeti, and verify your vacancy notice at psc.gov.np.'
       : exams.length
         ? `Quick answer: ${country.name} typing practice benchmarks — ${benchmarkList}. Keyboard: ${keyboards}. Practice is free without sign-up; verify the exact rules in your official advertisement.`
         : `Quick answer: free ${country.name} typing practice without sign-up; verify the exact rules in your official advertisement.`,
-    faqs
+    faqs,
+    ...(deepening ? { officialLinks: deepening.officialLinks } : {})
   };
 }

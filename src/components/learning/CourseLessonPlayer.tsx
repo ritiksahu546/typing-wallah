@@ -149,6 +149,13 @@ export const CourseLessonPlayer: React.FC<CourseLessonPlayerProps> = ({
     setPasteBlockedWarning(false);
     setShowResultModal(false);
     setActiveTab(lesson.mode === 'test' ? 'test' : 'practice');
+    trackEvent('lesson_start', {
+      exam_type: 'touch-typing',
+      typing_language: 'english',
+      keyboard_layout: 'standard',
+      lesson_number: lesson.lessonNumber
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id]);
 
   // Keep input focused without scrolling the page

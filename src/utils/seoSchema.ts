@@ -20,7 +20,7 @@ import { BreadcrumbNode } from './seoRoutes';
 import { COURSE_LEVEL_SUMMARY_LABELS, TOTAL_BUILTIN_LESSONS } from '../data/homeSummary';
 import { mergeExamFaqs } from '../data/examAeo';
 import { getExamNativeLabels } from '../data/examNativeLabels';
-import { countryBySlug, examsForCountryAll } from '../data/globalCountries';
+import { countryBySlug, countryNameForExam, examsForCountryAll } from '../data/globalCountries';
 import { getCountrySeoContent } from '../data/countrySeo';
 
 export interface CourseLessonSchemaInput {
@@ -82,6 +82,18 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
   const { page, canonicalUrl, origin, description, breadcrumbs, blogPost, courseLessons, courseLevels, countrySlug } = input;
   const siteRoot = `${origin}/`;
 
+  // India-leakage fix (Week 3): non-India country/exam pages must not carry
+  // a ₹0 INR offer. Free access is stated without a currency there; India
+  // and general pages keep the existing INR offer unchanged.
+  const isNonIndiaCountryPage =
+    page === 'country' && !!countrySlug && countrySlug !== 'india';
+  const isNonIndiaExamPage =
+    page === 'exam-detail' &&
+    !!input.examId &&
+    !!EXAMS_DATA[input.examId] &&
+    countryNameForExam(EXAMS_DATA[input.examId]) !== 'India';
+  const omitInrOffer = isNonIndiaCountryPage || isNonIndiaExamPage;
+
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'WebApplication',
@@ -91,11 +103,15 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
       operatingSystem: 'All',
       url: canonicalUrl,
       description,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'INR'
-      }
+      ...(omitInrOffer
+        ? { isAccessibleForFree: true }
+        : {
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR'
+            }
+          })
     },
     {
       '@type': 'BreadcrumbList',

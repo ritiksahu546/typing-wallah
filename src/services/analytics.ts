@@ -29,7 +29,11 @@ export type AnalyticsEventName =
   | 'exam_selected'
   | 'daily_challenge_start'
   | 'daily_challenge_complete'
-  | 'passage_selected';
+  | 'passage_selected'
+  | 'leaderboard_view'
+  | 'lesson_start'
+  | 'weak_key_drill_start'
+  | 'scorecard_share';
 
 export interface AnalyticsEventParams {
   exam_type?: string;
@@ -46,6 +50,9 @@ export interface AnalyticsEventParams {
   streak_count?: number;
   passage_id?: string;
   passage_category?: string;
+  country?: string;
+  share_channel?: 'copy' | 'whatsapp' | 'image';
+  scope?: string;
   [key: string]: unknown;
 }
 
@@ -99,6 +106,9 @@ const ALLOWED_EVENT_PARAM_KEYS = new Set<string>([
   'streak_count',
   'passage_id',
   'passage_category',
+  'country',
+  'share_channel',
+  'scope',
   'page_path',
   'page_title'
 ]);
