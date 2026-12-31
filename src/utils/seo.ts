@@ -329,7 +329,7 @@ export function getPageSeoMetadata(
     case 'daily-challenge':
       title = `Daily Typing Challenge — Free Passage & Streak Practice | ${TITLE_BRAND}`;
       description =
-        'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.';
+        'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English daily typing challenge — same passage for everyone. Build your streak free; signed-in scores are server-verified for the Daily Competition leaderboard.';
       break;
     case 'passages':
       title = `Exam Typing Passage Library — Free Practice Passages | ${TITLE_BRAND}`;

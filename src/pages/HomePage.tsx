@@ -34,7 +34,7 @@ import { getDailyChallenge, getTodayDateString } from '../utils/dailyChallenge';
 import { getExamBenchmarkLabel, getExamNativeLabels } from '../data/examNativeLabels';
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
 import { StorageService } from '../services/storageService';
-import { SPEED_LAB_SECONDS_KEY } from '../utils/speedLab';
+import { SPEED_LAB_SECONDS_KEY, SPEED_LAB_BEST_KEY, WEAK_KEYS_STORAGE_KEY, parseWeakKeys, topWeakKeys } from '../utils/speedLab';
 import {
   ALL_COUNTRIES,
   countryDisplayName,
@@ -185,6 +185,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
     );
   };
   const dailyStreak = useMemo(() => StorageService.getDailyChallengeState().currentStreak, []);
+  const speedLabBest = useMemo(
+    () => (typeof window === 'undefined' ? 0 : Number(window.localStorage.getItem(SPEED_LAB_BEST_KEY)) || 0),
+    []
+  );
+  const homeWeakKeys = useMemo(
+    () =>
+      typeof window === 'undefined'
+        ? []
+        : topWeakKeys(parseWeakKeys(window.localStorage.getItem(WEAK_KEYS_STORAGE_KEY)), 5),
+    []
+  );
 
   const allExams = useMemo(() => Object.values(EXAMS_DATA), []);
 
@@ -700,6 +711,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onStartTest, onNavigate }) =
               >
                 {lessonProgress.currentLesson > 1 ? 'Continue lesson →' : 'Start lesson 1 →'}
               </a>
+              {(speedLabBest > 0 || homeWeakKeys.length > 0) && (
+                <p id="home-returning-user-stats" className="text-sm text-[#53637a] dark:text-slate-400 mt-3">
+                  {speedLabBest > 0 && (
+                    <>
+                      Speed Lab best: <strong className="text-[#14233b] dark:text-white">{speedLabBest} WPM</strong>
+                    </>
+                  )}
+                  {speedLabBest > 0 && homeWeakKeys.length > 0 ? ' · ' : ''}
+                  {homeWeakKeys.length > 0 && (
+                    <>
+                      Weak keys:{' '}
+                      <strong className="text-[#14233b] dark:text-white">{homeWeakKeys.join(' ').toUpperCase()}</strong>
+                    </>
+                  )}{' '}
+                  <a
+                    href={getPathForRoute('typing-speed-test')}
+                    onClick={(e) => handleAnchorNav(e, 'typing-speed-test')}
+                    className="font-bold text-[#3155cb] dark:text-blue-300 hover:underline"
+                  >
+                    Beat your best →
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </section>

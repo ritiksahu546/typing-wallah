@@ -275,7 +275,7 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
         {
           question: 'Are daily challenge scores and streaks stored on the server?',
           answer:
-            'No. Your daily challenge streak, best streak, and completion history are stored strictly in your browser local storage with zero server upload.'
+            'Your streak and completion history stay in your browser and guest play is free. If you sign in, your score is recomputed on our server against the official passage and only then published to the Daily Competition leaderboard; guest scores are never ranked.'
         },
         {
           question: 'Which Hindi keyboard layouts are supported for the Daily Challenge?',

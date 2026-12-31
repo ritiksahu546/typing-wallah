@@ -9,6 +9,7 @@ import {
   getYesterdayDateString
 } from '../utils/dailyChallenge';
 import { DAILY_PASSAGE_INDEX } from '../data/dailyPassageIndex';
+import { parseFriendChallenge } from '../utils/friendChallenge';
 import {
   Calendar,
   Flame,
@@ -43,6 +44,10 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
   const [selectedHindiLayout, setSelectedHindiLayout] =
     useState<HindiKeyboardLayout>('remington_gail');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const friendChallenge = useMemo(
+    () => (typeof window === 'undefined' ? null : parseFriendChallenge(window.location.search)),
+    []
+  );
 
   const [todayStr, setTodayStr] = useState<string>(() => getTodayDateString());
   const todayChallenge = useMemo(() => getDailyChallenge(todayStr, DAILY_PASSAGE_INDEX), [todayStr]);
@@ -159,6 +164,17 @@ export const DailyChallengePage: React.FC<DailyChallengePageProps> = ({
 
       {/* Hero Header Banner */}
       <PageHead title="Daily typing challenge" desc="Practise a shared passage, build a habit and review your progress. Choose your language." onNavigate={onNavigate} />
+      {friendChallenge && (
+        <section id="friend-challenge-banner" className="rounded-[18px] bg-[#edf1ff] dark:bg-blue-950/60 border border-[#c7d2f5] dark:border-blue-800 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <p className="text-base font-extrabold text-[#14233b] dark:text-white">
+            Friend challenge: beat {friendChallenge.netWpm} Net WPM
+            {friendChallenge.accuracy != null ? ` at ${friendChallenge.accuracy}% accuracy` : ''}
+          </p>
+          <p className="text-sm text-[#53637a] dark:text-slate-300">
+            Same daily passage for everyone — start below, free, no sign-up. Practice target, not a verified ranking.
+          </p>
+        </section>
+      )}
       <section id="daily-challenge-hero" className="tw-section-band space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">

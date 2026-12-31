@@ -31,6 +31,7 @@ export type AnalyticsEventName =
   | 'daily_challenge_complete'
   | 'passage_selected'
   | 'leaderboard_view'
+  | 'leaderboard_publish'
   | 'lesson_start'
   | 'weak_key_drill_start'
   | 'scorecard_share';

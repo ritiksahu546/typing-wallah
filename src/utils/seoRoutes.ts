@@ -119,7 +119,7 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
     page: 'daily-challenge',
     title: `Daily Typing Challenge — Free Passage & Streak Practice | ${TITLE_BRAND}`,
     description:
-      'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English typing challenge. Build your daily streak, track speed & accuracy, with zero server sync.',
+      'Take today\'s 5-minute Hindi (Mangal Remington GAIL, CBI & InScript) or English daily typing challenge — same passage for everyone. Build your streak free; signed-in scores are server-verified for the Daily Competition leaderboard.',
     h1: 'Daily Typing Challenge — 5-Minute Daily Speed Drill',
     summary:
       'Daily 5-minute curated typing challenges for Hindi and English government exam aspirants. Build consistent typing habits, increase Net WPM, and track your daily streak privately in your browser.',
@@ -354,11 +354,11 @@ export const STATIC_PUBLIC_ROUTES: PublicSeoRoute[] = [
   {
     path: '/leaderboard',
     page: 'leaderboard',
-    title: `Aspirant Typing Leaderboard | ${TITLE_BRAND}`,
+    title: `Daily Typing Competition Leaderboard — Verified Scores | ${TITLE_BRAND}`,
     description:
-      'Track your completed Net WPM and accuracy scores across English and Hindi government exam typing tests on Typing Wallah.',
-    h1: 'Aspirants Leaderboard',
-    summary: 'Track your typing speeds and accuracy percentages across English and Hindi government exam mock tests.',
+      'Server-verified Daily Competition and exam typing leaderboard on Typing Wallah. Guest scores are never ranked and no fake entries are shown.',
+    h1: 'Daily Competition Leaderboard',
+    summary: 'Server-verified typing scores from the Daily Competition and exam practice. Only signed-in, server-recomputed results are ranked; guest scores stay on your device.',
     changefreq: 'daily',
     priority: '0.75',
     breadcrumbs: [

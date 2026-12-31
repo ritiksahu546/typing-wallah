@@ -39,6 +39,7 @@ import { createPracticeSessionId, draftBelongsToSession, parsePracticeSession, s
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
 import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats, scoreTypedWord, speedLabTotals, parseSpeedLabSeconds } from '../../utils/speedLab';
+import { buildFriendChallengeQuery, parseFriendChallenge } from '../../utils/friendChallenge';
 import { EXAM_PRESETS, calculateWpmBenchmark } from '../../utils/wpmCalculator';
 import {
   StorageService,
@@ -6461,6 +6462,41 @@ function test137Week2CountryFaqNepal(): void {
   assert.equal((result138.match(/scorecard_share/g) || []).length, 3, 'scorecard_share copy/whatsapp/image');
   console.log('Test 138 passed: Week 3 PH/USA/UK/Canada deepening, INR/CPCT leakage fix, analytics events');
 }
+// Test 139: Week 4 retention (friend challenge, returning-user surface,
+// stale prerender copy, leaderboard_publish event)
+{
+  assert.equal(buildFriendChallengeQuery(42.4, 96.6), '?beat=42&acc=97', 'friend challenge query rounds');
+  assert.equal(buildFriendChallengeQuery(999, 150), '?beat=300&acc=100', 'friend challenge query clamps');
+  assert.deepEqual(parseFriendChallenge('?beat=42&acc=97'), { netWpm: 42, accuracy: 97 }, 'friend challenge parse');
+  assert.deepEqual(parseFriendChallenge('beat=35'), { netWpm: 35, accuracy: null }, 'friend challenge without accuracy');
+  assert.equal(parseFriendChallenge('?beat=0'), null, 'zero WPM rejected');
+  assert.equal(parseFriendChallenge('?beat=9999'), null, 'absurd WPM rejected');
+  assert.equal(parseFriendChallenge('?beat=abc'), null, 'non-numeric rejected');
+  assert.equal(parseFriendChallenge(''), null, 'empty search rejected');
+  assert.deepEqual(parseFriendChallenge('?beat=40&acc=250'), { netWpm: 40, accuracy: null }, 'bad accuracy dropped, challenge kept');
+  const result139 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+  assert.ok(result139.includes('buildFriendChallengeQuery') && result139.includes('/daily-challenge'), 'share link is friend challenge to daily');
+  const daily139 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/DailyChallengePage.tsx'), 'utf-8');
+  assert.ok(daily139.includes('friend-challenge-banner') && daily139.includes('parseFriendChallenge'), 'daily page friend banner');
+  assert.ok(daily139.includes('not a verified ranking'), 'friend score labelled practice target');
+  const home139 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf-8');
+  assert.ok(home139.includes('home-returning-user-stats') && home139.includes('SPEED_LAB_BEST_KEY') && home139.includes('homeWeakKeys'), 'homepage returning-user PB + weak keys');
+  const analytics139 = fs.readFileSync(path.resolve(process.cwd(), 'src/services/analytics.ts'), 'utf-8');
+  assert.ok(analytics139.includes("'leaderboard_publish'"), 'leaderboard_publish event type');
+  const storage139 = fs.readFileSync(path.resolve(process.cwd(), 'src/services/storageService.ts'), 'utf-8');
+  assert.equal((storage139.match(/leaderboard_publish/g) || []).length, 1, 'leaderboard_publish wired once');
+  assert.ok(storage139.includes('leaderboardPublished === true'), 'publish event only on server-verified success');
+  const pre139 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+  assert.ok(!pre139.includes('zero server telemetry'), 'stale daily telemetry copy gone');
+  assert.ok(pre139.includes('Daily Challenge, Streak and Leaderboard'), 'homepage prerender retention hooks');
+  assert.ok(pre139.includes('Daily Competition') && pre139.includes('no fake or seeded entries'), 'leaderboard prerender daily competition + honesty');
+  const routes139 = fs.readFileSync(path.resolve(process.cwd(), 'src/utils/seoRoutes.ts'), 'utf-8');
+  assert.ok(!routes139.includes('Aspirant Typing Leaderboard'), 'stale leaderboard title gone');
+  assert.ok(routes139.includes('Daily Competition Leaderboard'), 'leaderboard title/H1 updated');
+  assert.ok(!routes139.includes('zero server sync'), 'stale daily description gone');
+  console.log('Test 139 passed: Week 4 retention, friend challenge, leaderboard_publish, stale copy fix');
+}
+
 }
 
 function escapeRegExpCheck(s: string): string {

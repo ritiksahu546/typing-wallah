@@ -5,9 +5,9 @@ import { getExamScoringRule } from '../data/examScoringRules';
 import { getExamBenchmarkLabel, getExamLanguageLabel } from '../data/examNativeLabels';
 import { StorageService } from '../services/storageService';
 import { SITE_BASE_URL } from '../config/siteConfig';
-import { getPathForRoute } from '../utils/seo';
 import { formatDifficultyLabel, getUpNextPassage } from '../utils/passageRecommendations';
 import { isUserPastedPassageId } from '../utils/customPassage';
+import { buildFriendChallengeQuery } from '../utils/friendChallenge';
 import {
   Trophy,
   CheckCircle2,
@@ -134,8 +134,8 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   const handleMore = onPracticeMore || onNextTest || (() => {});
 
   const buildShareText = () => {
-    const sharePath = exam ? getPathForRoute('exam-detail', exam.id) : '/typing-test';
-    const shareUrl = `${SITE_BASE_URL}${sharePath}`;
+    // Friend challenge: same daily passage for everyone, score as URL params.
+    const shareUrl = `${SITE_BASE_URL}/daily-challenge${buildFriendChallengeQuery(metrics.netWpm, metrics.accuracy)}`;
     const trimmedName = includeDisplayName ? shareDisplayName.trim() : '';
     const prefix = trimmedName ? `${trimmedName} achieved` : 'I achieved';
     const scaled = metrics.scaledScorePercent != null ? ` (${metrics.scaledScorePercent}% scaled score)` : '';

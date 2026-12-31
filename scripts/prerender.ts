@@ -315,6 +315,10 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       .join('');
     return `
       <section>
+        <h2>Daily Challenge, Streak and Leaderboard</h2>
+        <p>Build a typing habit with the free <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">daily typing challenge</a> — the same passage for everyone, a streak that grows every day you finish, and a <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/leaderboard'))}">server-verified leaderboard</a> where only signed-in, recomputed scores are ranked. Continue your <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/lessons'))}">touch typing lessons</a> where you left off, or check your personal best in the <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-speed-test'))}">typing speed test</a> and weak-key drill.</p>
+      </section>
+      <section>
         <h2>Popular Countries</h2>
         <ul>${popularCountryLinks}</ul>
       </section>
@@ -429,7 +433,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           <li><strong>Daily 5-Minute Benchmark:</strong> 5 minutes provides the optimal balance of stamina testing and speed development without finger fatigue.</li>
           <li><strong>Both Languages Supported:</strong> Practice English (QWERTY) or Hindi Mangal Unicode (Remington GAIL, Remington CBI, or InScript) on the same day.</li>
           <li><strong>Streak Tracking:</strong> Complete at least one challenge per day to increment your active streak (🔥) and aim for the 30-day milestone.</li>
-          <li><strong>100% Browser Privacy:</strong> Streaks, completions, and performance history are stored strictly in your browser local storage with zero server telemetry or public leaderboard leak.</li>
+          <li><strong>Guest-free, verified ranking:</strong> Streaks stay in your browser and guest play is free with no registration. If you sign in, your score is recomputed on our server against the official passage and only then published to the Daily Competition leaderboard — guest or unverified scores are never ranked, and no fake entries are shown.</li>
         </ul>
       </section>
       <section>
@@ -455,7 +459,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         {
           question: 'Are daily challenge scores and streaks stored on the server?',
           answer:
-            'No. Your daily challenge streak, best streak, and completion history are stored strictly in your browser local storage with zero server upload.'
+            'Your streak and completion history stay in your browser and guest play is free. If you sign in, your score is recomputed on our server against the official passage and only then published to the Daily Competition leaderboard; guest scores are never ranked.'
         },
         {
           question: 'Which Hindi keyboard layouts are supported for the Daily Challenge?',
@@ -1086,7 +1090,9 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     return `
       <section>
         <h2>Typing Speed Rankings</h2>
-        <p>Typing Wallah ranks completed English and Hindi typing tests by Net WPM and accuracy percentage. Guest test scores are saved locally on your device, and signed-in users sync results to their personal Candidate Dashboard.</p>
+        <p>Typing Wallah ranks only server-verified scores: a signed-in result is recomputed on our server against the official passage before it is published. Guest scores stay on your device and are never ranked, and no fake or seeded entries are shown.</p>
+        <h3>Daily Competition</h3>
+        <p>Every day everyone types the same <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">daily challenge passage</a>. Finish it signed in to publish a verified score, build your streak, and challenge a friend with your result link.</p>
         <ul>
           <li>Filter rankings across English QWERTY and Hindi Mangal (Remington GAIL &amp; InScript) mock tests.</li>
           <li>Compare your Net WPM against qualifying benchmarks for <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/ssc-chsl'))}">SSC CHSL (35 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/mp-cpct-typing-test'))}">MP CPCT (30/20 WPM)</a>, <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/rrb-ntpc'))}">RRB NTPC (30/25 WPM)</a>, and <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/exam/patna-hc'))}">Patna High Court (40/30 WPM)</a>.</li>

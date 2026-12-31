@@ -20,6 +20,7 @@ import {
   KeystrokeTelemetry
 } from './resultValidationCore';
 import { isUserPastedPassageId } from '../utils/customPassage';
+import { trackEvent } from './analytics';
 import {
   computeNextStreak,
   getTodayDateString,
@@ -379,10 +380,17 @@ export const StorageService = {
     });
     if (!resp.ok) return false;
     const body = await resp.json().catch(() => null);
-    return (
+    const published =
       resolveServerVerifiedLeaderboardEligibility(body, session.user.id) &&
-      body?.leaderboardPublished === true
-    );
+      body?.leaderboardPublished === true;
+    if (published) {
+      // Server-verified publish success only; consent opt-in via trackEvent, no PII.
+      trackEvent('leaderboard_publish', {
+        exam_type: result.examId,
+        scope: verificationContext?.challengeDate ? 'daily' : 'exam',
+      });
+    }
+    return published;
   },
 
   enqueueOfflineResult(result: TestResultRecord): void {
