@@ -6293,7 +6293,46 @@ async function runTypingEngineTests() {
     assert.ok(arena135.includes('min-h-[96px] max-h-[26dvh]'), 'dvh box fit lock');
     console.log('Test 135 passed: single benchmark statement, CPCT warm-up practice mode, practice passage id, provisional practice-only, 44px/dvh locks');
   }
-  console.log('\nAll 135 automated test suites passed successfully!');
+  {
+    // 136. Week 1 internal linking: prerender header/footer/homepage
+    // se /countries, priority country pages, /typing-speed-test aur
+    // /free-typing-pdfs crawlable <a href> me milein; React footer me
+    // PDFs link; nav entries duplicate na hon
+    const pre136 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
+    const priorityCountries136 = ['india', 'nepal', 'philippines', 'bangladesh', 'usa', 'uk', 'canada', 'australia'];
+    // Header nav: speed test + countries exactly ek-ek baar headerLinks me
+    const headerBlock136 = pre136.slice(pre136.indexOf('const headerLinks'), pre136.indexOf('const footerGroups'));
+    assert.equal((headerBlock136.match(/href: '\/typing-speed-test'/g) || []).length, 1, 'Prerender header me Speed Test link ek baar');
+    assert.equal((headerBlock136.match(/href: '\/countries'/g) || []).length, 1, 'Prerender header me Countries link ek baar');
+    // Footer: Popular Countries group + tools me speed/PDFs
+    assert.ok(pre136.includes("heading: 'Popular Countries'"), 'Prerender footer me Popular Countries group ho');
+    assert.ok(pre136.includes("{ href: '/countries', label: 'Typing tests by country' }"), 'Footer me /countries hub link ho');
+    assert.ok(pre136.includes("{ href: '/typing-speed-test', label: 'Typing Speed Test (15/30/60 sec)' }"), 'Footer tools me speed test link ho');
+    assert.ok(pre136.includes("{ href: '/free-typing-pdfs', label: 'Free Typing Practice PDFs' }"), 'Footer tools me free PDFs link ho (orphan fix)');
+    for (const slug136 of priorityCountries136) {
+      assert.ok(
+        (pre136.match(new RegExp(`href: '/country/${slug136}'`, 'g')) || []).length >= 2,
+        `Priority country /country/${slug136} homepage block + footer dono me ho`
+      );
+    }
+    // Homepage rich content: Popular Countries section
+    assert.ok(pre136.includes('<h2>Popular Countries</h2>'), 'Homepage prerender me Popular Countries section ho');
+    assert.ok(pre136.includes('const popularCountryLinks'), 'Homepage popular country links prerendered hon');
+    // React footer: PDFs link ek baar, countries/speed pehle se ek-ek
+    const footer136 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');
+    assert.equal((footer136.match(/footer-nav-free-pdfs/g) || []).length, 1, 'React footer me free PDFs link ek baar');
+    assert.ok(footer136.includes("label: 'Free typing PDFs', page: 'pdf-library'"), 'React footer PDFs sahi route par jaye');
+    assert.equal((footer136.match(/footer-all-countries/g) || []).length, 1, 'React footer Countries duplicate nahi');
+    assert.equal((footer136.match(/footer-nav-typing-speed-test/g) || []).length, 1, 'React footer Speed Test duplicate nahi');
+    // React nav (desktop+mobile) pehle se countries/speed/PDFs rakhta hai
+    const nav136 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.tsx'), 'utf-8');
+    assert.ok(nav136.includes('id="mobile-nav-countries"'), 'Mobile menu me Countries link ho');
+    assert.ok(nav136.includes('id="mobile-nav-speed-test"'), 'Mobile menu me Speed Test link ho');
+    assert.ok(nav136.includes('id="mobile-nav-free-pdfs"'), 'Mobile menu me Free PDFs link ho');
+    assert.equal((nav136.match(/id="mobile-nav-countries"/g) || []).length, 1, 'Mobile Countries duplicate nahi');
+    console.log('Test 136 passed: Week 1 internal linking prerender header/footer/homepage + React footer PDFs, no duplicate nav');
+  }
+  console.log('\nAll 136 automated test suites passed successfully!');
 
 
 }

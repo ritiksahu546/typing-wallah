@@ -278,7 +278,27 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       (post) =>
         `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, `/blog/${post.slug}`))}">${escapeHtml(post.title)}</a> — ${escapeHtml(post.summary)}</li>`
     ).join('');
+    const popularCountryLinks = [
+      { href: '/countries', label: 'Typing tests by country' },
+      { href: '/country/india', label: 'India typing test' },
+      { href: '/country/nepal', label: 'Nepal typing test' },
+      { href: '/country/philippines', label: 'Philippines typing test' },
+      { href: '/country/bangladesh', label: 'Bangladesh typing test' },
+      { href: '/country/usa', label: 'USA typing test' },
+      { href: '/country/uk', label: 'UK typing test' },
+      { href: '/country/canada', label: 'Canada typing test' },
+      { href: '/country/australia', label: 'Australia typing test' }
+    ]
+      .map(
+        (link) =>
+          `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, link.href))}">${escapeHtml(link.label)}</a></li>`
+      )
+      .join('');
     return `
+      <section>
+        <h2>Popular Countries</h2>
+        <ul>${popularCountryLinks}</ul>
+      </section>
       <section>
         <h2>Government Typing Exams Worldwide (${examsList.length} Simulators)</h2>
         <ul>${examLinks}</ul>
@@ -1234,6 +1254,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
   const headerLinks = [
     { href: '/', label: 'Home' },
     { href: '/typing-test', label: 'Typing Test' },
+    { href: '/typing-speed-test', label: 'Speed Test' },
     { href: '/mp-cpct-typing-test', label: 'MP CPCT' },
     { href: '/english-typing-test', label: 'English Typing' },
     { href: '/hindi-typing-test', label: 'Hindi Typing' },
@@ -1242,6 +1263,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
     { href: '/daily-challenge', label: 'Daily Challenge' },
     { href: '/passages', label: 'Passage Library' },
     { href: '/exams', label: 'Govt Exams' },
+    { href: '/countries', label: 'Countries' },
     { href: '/blog', label: 'Blog' }
   ]
     .map((link) => `<a href="${escapeHtml(toCanonicalUrl(baseUrl, link.href))}">${escapeHtml(link.label)}</a>`)
@@ -1260,8 +1282,23 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
       ]
     },
     {
+      heading: 'Popular Countries',
+      links: [
+        { href: '/countries', label: 'Typing tests by country' },
+        { href: '/country/india', label: 'India typing test' },
+        { href: '/country/nepal', label: 'Nepal typing test' },
+        { href: '/country/philippines', label: 'Philippines typing test' },
+        { href: '/country/bangladesh', label: 'Bangladesh typing test' },
+        { href: '/country/usa', label: 'USA typing test' },
+        { href: '/country/uk', label: 'UK typing test' },
+        { href: '/country/canada', label: 'Canada typing test' },
+        { href: '/country/australia', label: 'Australia typing test' }
+      ]
+    },
+    {
       heading: 'Typing Practice & Tools',
       links: [
+        { href: '/typing-speed-test', label: 'Typing Speed Test (15/30/60 sec)' },
         { href: '/typing-test', label: 'Online Typing Test Simulator' },
         { href: '/english-typing-test', label: 'English Typing Test' },
         { href: '/hindi-typing-test', label: 'Hindi Typing Test (Mangal)' },
@@ -1275,7 +1312,8 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
         { href: '/wpm-calculator', label: 'WPM & KDPH Calculator' },
         { href: '/custom-typing-test', label: 'Custom Typing Test' },
         { href: '/daily-challenge', label: 'Daily Typing Challenge' },
-        { href: '/passages', label: 'Exam Passage Library' }
+        { href: '/passages', label: 'Exam Passage Library' },
+        { href: '/free-typing-pdfs', label: 'Free Typing Practice PDFs' }
       ]
     },
     {

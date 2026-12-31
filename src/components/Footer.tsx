@@ -48,6 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         { id: 'footer-all-exams', label: 'Exam simulators', page: 'exams' },
         { id: 'footer-nav-passages', label: 'Passage library', page: 'passages' },
         { id: 'footer-nav-daily-challenge', label: 'Daily challenge', page: 'daily-challenge' },
+        { id: 'footer-nav-free-pdfs', label: 'Free typing PDFs', page: 'pdf-library' },
         { id: 'footer-nav-custom-typing', label: 'Custom passages', page: 'custom-typing-test' }
       ]
     },
