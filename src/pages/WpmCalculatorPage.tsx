@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout, Language } from '../types';
 import { PageHead } from '../components/PageHead';
-import { getCpctScaledScorePercent } from '../engine/examScoring';
+import { EXAM_PRESETS, ExamCalculatorPreset, calculateWpmBenchmark } from '../utils/wpmCalculator';
 import {
   Calculator,
   CheckCircle2,
@@ -22,112 +22,6 @@ interface WpmCalculatorPageProps {
     passageId?: string
   ) => void;
 }
-
-export type ExamCalculatorPreset =
-  | 'general'
-  | 'ssc-chsl'
-  | 'ssc-cgl-dest'
-  | 'cpct'
-  | 'rrb-ntpc'
-  | 'high-court';
-
-interface ExamRuleConfig {
-  id: ExamCalculatorPreset;
-  examId?: ExamId;
-  name: string;
-  defaultDurationMin: number;
-  targetWpm: number;
-  targetKdph: number;
-  allowedErrorPercent?: number;
-  language: Language;
-  hasHalfMistakes: boolean;
-  description: string;
-  officialFormulaNote: string;
-}
-
-const EXAM_PRESETS: ExamRuleConfig[] = [
-  {
-    id: 'general',
-    name: 'General / Standard WPM',
-    defaultDurationMin: 5,
-    targetWpm: 35,
-    targetKdph: 10500,
-    allowedErrorPercent: 5,
-    language: 'english',
-    hasHalfMistakes: false,
-    description: 'Standard internationally recognized typing speed formula: 5 keystrokes = 1 word.',
-    officialFormulaNote: 'Gross WPM = Total Words / Time. Net WPM = Gross WPM - (Errors / Time).'
-  },
-  {
-    id: 'ssc-chsl',
-    examId: 'ssc-chsl',
-    name: 'SSC CHSL (LDC / JSA)',
-    defaultDurationMin: 10,
-    targetWpm: 35,
-    targetKdph: 10500,
-    allowedErrorPercent: 7, // 7% UR, 10% Reserved
-    language: 'english',
-    hasHalfMistakes: true,
-    description: '10-minute test. 35 WPM (English) or 30 WPM (Hindi). Evaluated on Full & Half mistakes.',
-    officialFormulaNote:
-      'Total Mistakes = Full Mistakes + (Half Mistakes × 0.5). Error % = (Total Mistakes / Total Words) × 100.'
-  },
-  {
-    id: 'ssc-cgl-dest',
-    examId: 'ssc-cgl-dest',
-    name: 'SSC CGL DEST',
-    defaultDurationMin: 15,
-    targetWpm: 27,
-    targetKdph: 8000,
-    allowedErrorPercent: 5, // 5% UR, 7% Reserved
-    language: 'english',
-    hasHalfMistakes: true,
-    description: '15-minute DEST. Target: 2000 key depressions (approx 8000 KDPH). Max 5% errors (UR).',
-    officialFormulaNote:
-      'KDPH = (Keystrokes / Minutes) × 60. Evaluated against 2000 key depression benchmark.'
-  },
-  {
-    id: 'cpct',
-    examId: 'cpct',
-    name: 'MP CPCT (MAP_IT)',
-    defaultDurationMin: 15,
-    targetWpm: 20, // Hindi qualifying NWPM (English: 30 NWPM)
-    targetKdph: 6000,
-    language: 'hindi',
-    hasHalfMistakes: false,
-    description: '15-minute Hindi (Mangal — Remington GAIL/InScript) qualifying speed 20 NWPM = 50% scaled score. English qualifying speed is 30 NWPM. No separate accuracy/error % cutoff.',
-    officialFormulaNote:
-      'Official MAP_IT formula: NWPM = Correct Words / Time Taken (min); GWPM = (Correct + Incorrect Words) / Time Taken; Accuracy = NWPM x 100 / GWPM (reference only). Hindi scaled: 20-25 NWPM = 50%, 26-30 = 60%, 31-35 = 70%, 36-40 = 80%, 41-50 = 90%, 51+ = 100%. English scaled: 30-40 = 50% up to 81+ = 100%. Backspace is allowed.'
-  },
-  {
-    id: 'rrb-ntpc',
-    examId: 'rrb-ntpc',
-    name: 'RRB NTPC (Typing Skill Test)',
-    defaultDurationMin: 10,
-    targetWpm: 30, // 30 English / 25 Hindi
-    targetKdph: 9000,
-    allowedErrorPercent: 5, // 5% mistake rebate
-    language: 'english',
-    hasHalfMistakes: false,
-    description: '10-minute test. 5% mistake rebate allowed. Penalized 10 words for every extra mistake!',
-    officialFormulaNote:
-      'Rebate: 5% of total words typed. Extra Mistakes = Total Mistakes - Rebate. Net WPM = (Total Words Typed - (Extra Mistakes × 10)) / 10.'
-  },
-  {
-    id: 'high-court',
-    examId: 'high-court',
-    name: 'High Court RO / ARO / Steno',
-    defaultDurationMin: 10,
-    targetWpm: 30,
-    targetKdph: 9000,
-    allowedErrorPercent: 5,
-    language: 'hindi',
-    hasHalfMistakes: true,
-    description: 'Strict evaluation with 0.5 mark deduction per mistake or speed penalty.',
-    officialFormulaNote:
-      'Full Mistakes + (0.5 × Half Mistakes). Deductions applied directly from gross speed or total marks.'
-  }
-];
 
 export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
   onNavigate,
@@ -176,108 +70,12 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
     setManualKeyDepressions(true);
   };
 
-  // Calculations
-  const calculations = useMemo(() => {
-    const mins = Math.max(0.1, durationMinutes);
-    const totalWords = Math.max(0, wordsTyped);
-    const totalChars = Math.max(0, keyDepressions);
-
-    // Total Mistakes (defensive clamp: mistakes cannot exceed words typed)
-    const equivalentMistakes = Math.min(
-      totalWords,
-      presetConfig.hasHalfMistakes
-        ? fullMistakes + halfMistakes * 0.5
-        : fullMistakes
-    );
-
-    // Gross WPM
-    const grossWpm = Math.round((totalWords / mins) * 10) / 10;
-
-    // KDPH (Key Depressions Per Hour)
-    const kdph = Math.round((totalChars / mins) * 60);
-
-    // Error percentage
-    const errorPercent =
-      totalWords > 0
-        ? Math.min(100, Math.round((equivalentMistakes / totalWords) * 1000) / 10)
-        : 0;
-
-    const accuracy = Math.max(0, Math.round((100 - errorPercent) * 10) / 10);
-
-    // Exam-specific Net WPM
-    let netWpm = 0;
-    let qualifyingStatus: 'qualified' | 'disqualified' = 'qualified';
-    let disqualificationReason = '';
-
-    if (presetConfig.id === 'rrb-ntpc') {
-      // RRB NTPC 5% mistake rebate formula
-      const allowedRebate = Math.round(totalWords * 0.05);
-      const penaltyMistakes = Math.max(0, equivalentMistakes - allowedRebate);
-      const penaltyWords = penaltyMistakes * 10;
-      const netWords = Math.max(0, totalWords - penaltyWords);
-      netWpm = Math.round((netWords / mins) * 10) / 10;
-
-      if (netWpm < presetConfig.targetWpm) {
-        qualifyingStatus = 'disqualified';
-        disqualificationReason = `Net WPM (${netWpm}) is below the qualifying cutoff of ${presetConfig.targetWpm} WPM.`;
-      }
-    } else if (presetConfig.id === 'cpct') {
-      // MP CPCT formula: Net WPM = Correct Words / Time
-      const correctWords = Math.max(0, totalWords - equivalentMistakes);
-      netWpm = Math.round((correctWords / mins) * 10) / 10;
-
-      if (netWpm < presetConfig.targetWpm) {
-        qualifyingStatus = 'disqualified';
-        disqualificationReason = `Net WPM (${netWpm}) is below the CPCT qualification cutoff of ${presetConfig.targetWpm} WPM.`;
-      }
-    } else if (presetConfig.id === 'ssc-cgl-dest') {
-      // SSC CGL DEST: primarily key depressions & error %
-      netWpm = Math.max(0, Math.round((grossWpm - equivalentMistakes / mins) * 10) / 10);
-      if (netWpm < presetConfig.targetWpm) {
-        qualifyingStatus = 'disqualified';
-        disqualificationReason = `Net WPM (${netWpm}) is below the qualifying cutoff of ${presetConfig.targetWpm} WPM.`;
-      } else if (kdph < presetConfig.targetKdph) {
-        qualifyingStatus = 'disqualified';
-        disqualificationReason = `KDPH (${kdph}) is below target 8000 KDPH.`;
-      } else if (
-        presetConfig.allowedErrorPercent !== undefined &&
-        errorPercent > presetConfig.allowedErrorPercent
-      ) {
-        qualifyingStatus = 'disqualified';
-        disqualificationReason = `Error rate (${errorPercent}%) exceeds maximum permissible ${presetConfig.allowedErrorPercent}%.`;
-      }
-    } else {
-      // SSC CHSL & General formula
-      netWpm = Math.max(0, Math.round((grossWpm - equivalentMistakes / mins) * 10) / 10);
-      if (
-        presetConfig.allowedErrorPercent !== undefined &&
-        errorPercent > presetConfig.allowedErrorPercent
-      ) {
-        qualifyingStatus = 'disqualified';
-        disqualificationReason = `Error rate (${errorPercent}%) exceeds permissible limit (${presetConfig.allowedErrorPercent}%).`;
-      } else if (netWpm < presetConfig.targetWpm) {
-        qualifyingStatus = 'disqualified';
-        disqualificationReason = `Net WPM (${netWpm}) is below qualifying cutoff (${presetConfig.targetWpm} WPM).`;
-      }
-    }
-
-    const cpctScaledScore =
-      presetConfig.id === 'cpct'
-        ? getCpctScaledScorePercent(netWpm, presetConfig.language)
-        : undefined;
-
-    return {
-      grossWpm,
-      netWpm,
-      kdph,
-      errorPercent,
-      accuracy,
-      equivalentMistakes,
-      qualifyingStatus,
-      disqualificationReason,
-      cpctScaledScore
-    };
-  }, [durationMinutes, wordsTyped, keyDepressions, fullMistakes, halfMistakes, presetConfig]);
+  const calculations = useMemo(
+    () => calculateWpmBenchmark(presetConfig, {
+      durationMinutes, wordsTyped, keyDepressions, fullMistakes, halfMistakes,
+    }),
+    [durationMinutes, wordsTyped, keyDepressions, fullMistakes, halfMistakes, presetConfig]
+  );
 
   const handleLaunchExamSimulator = () => {
     if (presetConfig.examId) {
@@ -498,16 +296,23 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                 )}
                 <div>
                   <h3 className="font-black text-base sm:text-lg">
-                    {calculations.qualifyingStatus === 'qualified'
-                      ? 'QUALIFIED / SPEED TARGET MET'
-                      : 'NOT QUALIFIED / BELOW BENCHMARK'}
+                    {presetConfig.id === 'general'
+                      ? calculations.qualifyingStatus === 'qualified'
+                        ? 'GENERAL TARGET MET'
+                        : 'BELOW GENERAL TARGET'
+                      : calculations.qualifyingStatus === 'qualified'
+                        ? 'BENCHMARK MET'
+                        : 'BELOW BENCHMARK'}
                   </h3>
                   <p className="text-xs mt-0.5">
                     {calculations.qualifyingStatus === 'qualified'
                       ? presetConfig.id === 'cpct'
-                        ? `Meets ${presetConfig.name} qualifying speed (${calculations.netWpm} NWPM ≥ ${presetConfig.targetWpm} NWPM = ${calculations.cpctScaledScore}% scaled score; no separate error % limit)`
-                        : `Meets ${presetConfig.name} standards (Net WPM ≥ ${presetConfig.targetWpm}, Errors ≤ ${presetConfig.allowedErrorPercent}%)`
+                        ? `Meets ${presetConfig.name} benchmark: ${calculations.benchmarkConditions.join(', ')} (${calculations.netWpm} NWPM = ${calculations.cpctScaledScore}% scaled score; no separate error % limit)`
+                        : `Meets ${presetConfig.name} benchmark: ${calculations.benchmarkConditions.join(', ')}`
                       : calculations.disqualificationReason}
+                    {presetConfig.id === 'general' && (
+                      <> This is a general practice target only — every exam has its own cutoff, so this is not a qualification for any exam.</>
+                    )}
                   </p>
                 </div>
               </div>
@@ -526,7 +331,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   {calculations.netWpm}
                 </span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">
-                  Target: {presetConfig.targetWpm}
+                  Benchmark: {calculations.benchmarkLabel}
                 </span>
               </div>
 
@@ -556,7 +361,9 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   {calculations.kdph.toLocaleString()}
                 </span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">
-                  Key Depressions/hr
+                  {presetConfig.id === 'ssc-cgl-dest'
+                    ? `Benchmark: ${presetConfig.targetKdph.toLocaleString()} KDPH`
+                    : 'Key Depressions/hr'}
                 </span>
               </div>
 
@@ -567,6 +374,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                 <span
                   id="calc-error-percent"
                   className={`block text-2xl sm:text-3xl font-black font-mono mt-1 ${
+                    presetConfig.id === 'rrb-ntpc' ||
                     presetConfig.allowedErrorPercent === undefined ||
                     calculations.errorPercent <= presetConfig.allowedErrorPercent
                       ? 'text-emerald-600'
@@ -576,9 +384,11 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
                   {calculations.errorPercent}%
                 </span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">
-                  {presetConfig.allowedErrorPercent !== undefined
-                    ? `Allowed: ≤${presetConfig.allowedErrorPercent}%`
-                    : 'No separate error limit (NWPM only)'}
+                  {presetConfig.id === 'rrb-ntpc'
+                    ? '5% rebate, then 10-word penalty'
+                    : presetConfig.allowedErrorPercent !== undefined
+                      ? `Benchmark: ≤${presetConfig.allowedErrorPercent}%`
+                      : 'No separate error limit (NWPM only)'}
                 </span>
               </div>
             </div>
@@ -645,7 +455,7 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
           <div className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
             <h3 className="font-bold text-slate-900 dark:text-white">Gross WPM vs Net WPM me kya antar hai?</h3>
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Gross WPM aapki total typing speed hoti hai bina galtiyon ko minus kiye (Total Words / Minutes). Net WPM me aapki galtiyon ki penalty minus ki jaati hai. Sarkari merit aur cut-offs sirf Net WPM par bante hain.
+              Gross WPM aapki total typing speed hoti hai bina galtiyon ko minus kiye (Total Words / Minutes). Net WPM me aapki galtiyon ki penalty minus ki jaati hai. Har exam ka apna rule hota hai — kuch Net WPM par, kuch KDPH ya error % par bhi cut-off rakhte hain, isliye upar apna exam preset chunein.
             </p>
           </div>
 

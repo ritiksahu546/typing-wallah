@@ -204,6 +204,16 @@ export interface ExamScoreResult extends TypingMetrics {
   scoringFormulaName: string;
   scoringMode: 'exam' | 'practice';
   grade: string;
+  /** True when the attempt was shorter than the minimum scoring time:
+   *  speed was divided by minimumScoringSeconds, not the raw elapsed
+   *  time, so the result must be labelled provisional. */
+  isProvisional: boolean;
+  provisionalReason?: string;
+  /** Elapsed seconds actually used as the speed denominator. */
+  scoringElapsedSeconds: number;
+  /** Anti-inflation minimum scoring time (15s, or the full test
+   *  duration when that is shorter). */
+  minimumScoringSeconds: number;
 }
 
 /**
@@ -461,17 +471,21 @@ export function calculateExamScore(
   // same denominator. Early submit is not punished with the full timer.
   const isCpctExamMode = examId === 'cpct' && scoringMode === 'exam';
 
-  // Enforce elapsed-time stabilization floors so WPM is never computed by dividing by near-zero time:
-  // - Live mode ('elapsed'): 0 WPM until >=3s elapsed, stabilized with a 10s floor for the first 10s.
-  // - Final submission ('total_duration' basis name kept for callers): requires
-  //   >=5s elapsed and divides by elapsed time taken (15s floor so a tiny
-  //   early sample cannot inflate WPM), matching the live denominator.
+  // Anti-inflation minimum scoring time: speed is never divided by a
+  // near-zero elapsed time. The SAME 15s floor (or the full duration
+  // when shorter) applies live and on final submission, so live WPM,
+  // final WPM, gross, net and KDPH all use one consistent elapsed
+  // denominator — pehle live floor 10s aur final 15s tha, isliye 30
+  // correct chars/7s live 36 WPM aur final 24 WPM dikhta tha.
+  // Official CPCT final scoring (correct words / time taken with this
+  // same floor) is unchanged. Attempts shorter than the floor are
+  // labelled provisional (isProvisional) with the rule stated.
+  const minimumScoringSeconds = Math.min(15, Math.max(totalDurationSeconds, 1));
   const canScoreSpeed =
     normTyped.length > 0 &&
     (isFinalSubmission ? elapsedSeconds >= 5 : elapsedSeconds >= 3);
-  const speedDenominatorSeconds = isFinalSubmission
-    ? Math.max(elapsedSeconds, Math.min(15, Math.max(totalDurationSeconds, 1)))
-    : Math.max(elapsedSeconds, 10);
+  const speedDenominatorSeconds = Math.max(elapsedSeconds, minimumScoringSeconds);
+  const isProvisional = normTyped.length > 0 && elapsedSeconds < minimumScoringSeconds;
   const safeElapsedMinutes = speedDenominatorSeconds / 60;
   const remainingSeconds = Math.max(0, Math.ceil(totalDurationSeconds - elapsedSeconds));
 
@@ -1879,6 +1893,10 @@ export function calculateExamScore(
     }
   }
 
+  const provisionalReason = isProvisional
+    ? `Provisional result: you typed for ${Math.round(elapsedSeconds)}s, but speed is scored over a minimum of ${minimumScoringSeconds} seconds so a very short attempt cannot inflate WPM (raw pace before this rule: about ${elapsedSeconds > 0 ? (Math.round(((totalChars / 5) / (elapsedSeconds / 60)) * 10) / 10) : 0} gross WPM). Type for at least ${minimumScoringSeconds} seconds for a full result.`
+    : undefined;
+
   return {
     grossWpm,
     netWpm,
@@ -1918,6 +1936,10 @@ export function calculateExamScore(
     qualificationReason,
     scoringFormulaName,
     scoringMode: effectiveScoringMode,
-    grade
+    grade,
+    isProvisional,
+    provisionalReason,
+    scoringElapsedSeconds: speedDenominatorSeconds,
+    minimumScoringSeconds
   };
 }

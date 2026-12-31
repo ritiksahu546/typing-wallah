@@ -2251,6 +2251,13 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             </div>
           )}
 
+          {typedText.length > 0 && liveMetrics.isProvisional && (
+            <div id="provisional-scoring-notice" role="note" className="p-2 bg-amber-950/80 border border-amber-700 text-amber-100 text-xs rounded-lg">
+              <strong>Provisional speed:</strong> scored over a minimum of {liveMetrics.minimumScoringSeconds} seconds
+              so a very short attempt cannot inflate WPM. Keep typing past {liveMetrics.minimumScoringSeconds}s for a full result.
+            </div>
+          )}
+
           {/* Backspace Warning Notice */}
           {backspaceWarning && (
             <div className="p-2 bg-rose-950/80 border border-rose-700 text-rose-200 text-xs rounded-lg flex items-center gap-2 animate-bounce">
@@ -2275,7 +2282,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           <div
             ref={passageBoxRef}
             className={`flex-1 scroll-mt-24 bg-[#1b1c20] border border-[#2c2e35] rounded-xl p-4 sm:p-5 overflow-y-auto shadow-inner relative flex flex-col ${
-              isFocusMode ? 'min-h-0' : 'min-h-[160px] max-h-[26dvh] sm:min-h-[220px] sm:max-h-[340px]'
+              isFocusMode ? 'min-h-0' : 'min-h-[96px] max-h-[26dvh] sm:min-h-[180px] sm:max-h-[min(340px,42dvh)]'
             }`}
           >
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">
@@ -2329,7 +2336,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
           {/* Lower Box: Real Typing Textarea where candidate types */}
           <div
             className={`flex-1 bg-[#1b1c20] border border-[#2c2e35] focus-within:border-blue-500 rounded-xl p-4 sm:p-5 shadow-inner relative flex flex-col transition-colors ${
-              isFocusMode ? 'min-h-0' : 'min-h-[160px] max-h-[26dvh] sm:min-h-[220px] sm:max-h-[340px]'
+              isFocusMode ? 'min-h-0' : 'min-h-[96px] max-h-[26dvh] sm:min-h-[180px] sm:max-h-[min(340px,42dvh)]'
             }`}
           >
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">

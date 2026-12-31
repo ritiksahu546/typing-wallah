@@ -63,16 +63,22 @@ export function speedStats(correctChars: number, totalTyped: number, elapsedSeco
   const safeCorrect = Math.min(Math.max(0, correctChars), safeTotal);
   return {
     wpm: Math.round(safeCorrect / 5 / minutes),
-    accuracy: safeTotal ? Math.round((safeCorrect / safeTotal) * 100) : 100,
+    // 2 decimal tak: ek substitution 6/7 = 85.71% dikhe, 86 ya 71 nahi.
+    accuracy: safeTotal ? Math.round((safeCorrect / safeTotal) * 10000) / 100 : 100,
   };
 }
 
 /**
- * Keystroke accuracy for one submitted word (space included).
- * Correct = matching letter positions, plus the space only when the
- * whole word is exact. Total = typed letters + the space keystroke.
- * Missing letters make the space incorrect and are reported as weak
- * keys; extra letters count in the total with no correct credit.
+ * Keystroke accuracy for one submitted word (separator space included
+ * in BOTH numerator and denominator: pressing space to move to the
+ * next word is a valid separator keystroke, so it always earns its
+ * 1 correct character — freeze typed as frezze is one substitution,
+ * 5 correct letters + 1 separator = 6/7 = 85.71%, never 5/7 = 71%).
+ * Total = typed letters + the separator + any omitted expected
+ * letters, so skipping letters with an early space cannot inflate
+ * accuracy. Extra (inserted) letters count in the total with no
+ * correct credit. Omitted/substituted expected letters are reported
+ * as weak keys for the Weak-Key Drill.
  */
 export function scoreTypedWord(word: string, typed: string) {
   let correct = 0;
@@ -81,10 +87,33 @@ export function scoreTypedWord(word: string, typed: string) {
     if (word[i] === c) correct++;
     else if (word[i]) weakExpected.push(word[i]);
   });
-  if (typed.length < word.length) weakExpected.push(...word.slice(typed.length));
+  const omitted = Math.max(0, word.length - typed.length);
+  if (omitted) weakExpected.push(...word.slice(typed.length));
   return {
-    correct: correct + (typed === word ? 1 : 0),
-    total: typed.length + 1,
+    correct: correct + 1, // valid separator space
+    total: typed.length + 1 + omitted,
     weakExpected,
   };
+}
+
+/**
+ * Live totals for the whole Speed Lab round: submitted words (scored
+ * by scoreTypedWord, separator included) plus the in-progress word
+ * (positional matches over typed letters; its separator is counted
+ * only once space is actually pressed, and omitted letters are only
+ * charged on submission). The same totals feed the live display and
+ * the final result at timer expiry, so live and final accuracy/WPM
+ * can never disagree. Backspace simply shortens `typed`, so a
+ * corrected letter is scored on what remains typed.
+ */
+export function speedLabTotals(
+  done: { correct: number; total: number }[],
+  currentWord: string,
+  typed: string,
+) {
+  let correct = done.reduce((s, d) => s + d.correct, 0);
+  let total = done.reduce((s, d) => s + d.total, 0);
+  [...typed].forEach((c, i) => { if (currentWord[i] === c) correct++; });
+  total += typed.length;
+  return { correct, total };
 }

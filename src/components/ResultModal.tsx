@@ -321,11 +321,11 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               <span className="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-white/20 text-white">
                 {examName} Evaluation
               </span>
-              <span className="text-xs text-white/80 capitalize">
+              <span className="text-xs text-white capitalize">
                 {displayLanguage} • Time taken: {result.elapsedSeconds != null ? `${result.elapsedSeconds} sec` : formattedDuration} • Test duration: {formattedDuration}
               </span>
               {metrics.scoringFormulaName && (
-                <span className="bg-black/20 text-white/90 text-[10px] px-2 py-0.5 rounded-md font-mono">
+                <span className="bg-black/20 text-white text-[10px] px-2 py-0.5 rounded-md font-mono">
                   {metrics.scoringFormulaName}
                 </span>
               )}
@@ -333,7 +333,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-1">
               Candidate Score: <span className="text-amber-300">{metrics.netWpm} {isCpctResult ? 'NWPM' : 'Net WPM'}</span>
             </h2>
-            <p className="text-xs sm:text-sm text-white/90">
+            <p className="text-xs sm:text-sm text-white">
               Passage: <span className="font-semibold">{passageTitle}</span>
             </p>
           </div>
@@ -348,7 +348,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                 <div className="text-sm font-black uppercase tracking-wider text-emerald-200">
                   {qualifiedBadgeLabel}
                 </div>
-                <div className="text-[11px] text-white/80">{isPracticeResult ? 'Practice target reached — not official qualification' : 'Meets Exam Cutoff'}</div>
+                <div className="text-[11px] text-white">{isPracticeResult ? 'Practice target reached — not official qualification' : 'Meets Exam Cutoff'}</div>
               </div>
             ) : (
               <div>
@@ -358,12 +358,19 @@ export const ResultModal: React.FC<ResultModalProps> = ({
                 <div className="text-sm font-black uppercase tracking-wider text-amber-200">
                   Needs Practice
                 </div>
-                <div className="text-[11px] text-white/80">Below Target Benchmark</div>
+                <div className="text-[11px] text-white">Below Target Benchmark</div>
               </div>
             )}
           </div>
         </div>
       </div>
+
+      {metrics.isProvisional && (
+        <div id="result-provisional-banner" role="note" className="rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/50 dark:border-amber-700 text-amber-950 dark:text-amber-100 px-4 py-3 text-xs sm:text-sm">
+          <strong>Provisional result.</strong>{' '}
+          {metrics.provisionalReason || `Speed is scored over a minimum of ${metrics.minimumScoringSeconds ?? 15} seconds so a very short attempt cannot inflate WPM.`}
+        </div>
+      )}
 
       {dailyChallengeOutcome && (
         <div

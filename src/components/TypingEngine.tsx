@@ -690,7 +690,7 @@ export const TypingEngine: React.FC<TypingEngineProps> = ({
             {/* Master Text Passage Box (Character-by-character render with auto-scroll) */}
             <div
               ref={passageContainerRef}
-              className={`h-72 sm:h-80 overflow-y-auto p-6 select-none custom-scrollbar ${textFontClass} ${
+              className={`h-[min(288px,38dvh)] min-h-[140px] sm:h-[min(320px,45dvh)] overflow-y-auto p-6 select-none custom-scrollbar ${textFontClass} ${
                 isHindi ? 'font-hindi' : 'font-sans'
               }`}
               style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}

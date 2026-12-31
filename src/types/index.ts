@@ -257,6 +257,11 @@ export interface TypingMetrics {
   grade?: string;
   qualificationReason?: string;
   scoringFormulaName?: string;
+  /** Short attempt scored over the minimum scoring time — label provisional. */
+  isProvisional?: boolean;
+  provisionalReason?: string;
+  scoringElapsedSeconds?: number;
+  minimumScoringSeconds?: number;
 }
 
 export interface SpeedSnapshot {

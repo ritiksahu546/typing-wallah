@@ -3,7 +3,7 @@ import { RotateCcw, Zap, Target } from 'lucide-react';
 import {
   WEAK_KEYS_STORAGE_KEY, SPEED_LAB_BEST_KEY, SPEED_LAB_SECONDS_KEY,
   parseSpeedLabSeconds, parseWeakKeys, recordWeakKey,
-  topWeakKeys, buildWordStream, speedStats, scoreTypedWord, WeakKeyCounts,
+  topWeakKeys, buildWordStream, speedStats, scoreTypedWord, speedLabTotals, WeakKeyCounts,
 } from '../utils/speedLab';
 
 type Mode = 'clean' | 'weak';
@@ -55,10 +55,10 @@ export const SpeedLab: React.FC = () => {
     return () => clearInterval(t);
   }, [startedAt, finished]);
 
-  const correctChars = done.reduce((s, d) => s + d.correct, 0) +
-    [...typed].filter((c, i) => words[wordIdx]?.[i] === c).length;
-  const totalTyped = done.reduce((s, d) => s + d.total, 0) + typed.length;
-  const stats = speedStats(correctChars, totalTyped, Math.max(elapsed, 1));
+  // Live aur final (timer expiry) dono yahi totals use karte hain.
+  const totals = speedLabTotals(done, words[wordIdx] || '', typed);
+  const stats = speedStats(totals.correct, totals.total, Math.max(elapsed, 1));
+  const accuracyLabel = `${stats.accuracy.toFixed(2).replace(/\.?0+$/, '')}%`;
 
   useEffect(() => {
     if (startedAt && !finished && elapsed >= seconds) {
@@ -124,7 +124,7 @@ export const SpeedLab: React.FC = () => {
       <div className="flex flex-wrap gap-6 text-sm tabular-nums" aria-live="polite">
         <span><strong className="text-2xl font-black text-[#b9cf78]">{remaining}</strong> sec</span>
         <span><strong className="text-2xl font-black">{startedAt ? stats.wpm : 0}</strong> WPM</span>
-        <span><strong className="text-2xl font-black">{stats.accuracy}%</strong> accuracy</span>
+        <span><strong className="text-2xl font-black">{accuracyLabel}</strong> accuracy</span>
         {best > 0 && <span className="text-slate-300 self-end">Best {best} WPM</span>}
         {weakList.length > 0 && (
           <span className="self-end inline-flex items-center gap-1 text-slate-300"><Target className="w-4 h-4 text-rose-400" />
@@ -136,7 +136,7 @@ export const SpeedLab: React.FC = () => {
       {finished ? (
         <div className="text-center py-8 space-y-3">
           <p className="text-5xl font-black text-[#b9cf78] tabular-nums">{stats.wpm} WPM</p>
-          <p className="text-sm text-slate-300">{stats.accuracy}% accuracy • {seconds} seconds{weakList.length ? ` • drill your weak keys: ${weakList.join(' ').toUpperCase()}` : ''}</p>
+          <p className="text-sm text-slate-300">{accuracyLabel} accuracy • {seconds} seconds{weakList.length ? ` • drill your weak keys: ${weakList.join(' ').toUpperCase()}` : ''}</p>
           <div className="flex justify-center gap-2">
             <button type="button" onClick={() => reset('clean')} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#b9cf78] text-[#142546] font-black text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Test Again</button>
             <button type="button" onClick={() => { setMode('weak'); }} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white/10 text-slate-100 font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8aa1ff]">Weak-Key Drill</button>
@@ -144,6 +144,13 @@ export const SpeedLab: React.FC = () => {
         </div>
       ) : (
         <div onClick={() => inputRef.current?.focus()} className="tw-typing-box cursor-text rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-7 focus-within:ring-2 focus-within:ring-[#3155cb]">
+          {/* Screen-reader ke liye asli reference passage (visual wala
+              aria-hidden hai kyunki wo letter-by-letter rang badalta hai). */}
+          <p id="speed-lab-reference-passage" className="sr-only">
+            Reference passage: {visible.join(' ')}. Current word: {words[wordIdx] || ''}.
+            Accuracy counts correct characters including the space between words,
+            divided by all typed characters.
+          </p>
           <p className="text-xl sm:text-2xl leading-relaxed font-medium text-slate-400 select-none" aria-hidden="true">
             {visible.map((w, vi) => {
               const wi = Math.max(0, wordIdx - 2) + vi;
@@ -160,7 +167,7 @@ export const SpeedLab: React.FC = () => {
             })}
           </p>
           <input ref={inputRef} value="" onChange={() => {}} onKeyDown={onKey} autoFocus
-            aria-label="Type the words shown in Speed Lab" autoComplete="off" autoCapitalize="off" spellCheck={false}
+            aria-label="Type the words shown in Speed Lab" aria-describedby="speed-lab-reference-passage" autoComplete="off" autoCapitalize="off" spellCheck={false}
             className="sr-only" />
           <p className="text-[11px] text-slate-300 mt-3">{startedAt ? 'Keep typing — space for next word. Tab moves focus; Restart starts a fresh round.' : 'Click here and start typing. Timer starts on your first key.'}</p>
         </div>

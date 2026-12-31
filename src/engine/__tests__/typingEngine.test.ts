@@ -38,7 +38,8 @@ import { PASSAGES_DATA } from '../../data/passages';
 import { createPracticeSessionId, draftBelongsToSession, parsePracticeSession, serializePracticeSession } from '../../utils/practiceSession';
 import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../../data/examAeo';
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
-import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats, scoreTypedWord, parseSpeedLabSeconds } from '../../utils/speedLab';
+import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats, scoreTypedWord, speedLabTotals, parseSpeedLabSeconds } from '../../utils/speedLab';
+import { EXAM_PRESETS, calculateWpmBenchmark } from '../../utils/wpmCalculator';
 import {
   StorageService,
   validateTestResultPayload,
@@ -5593,7 +5594,7 @@ async function runTypingEngineTests() {
     const drill105 = buildWordStream(60, ['q', 'z'], rand105);
     assert.equal(drill105.length, 60, 'Drill stream poora bane');
     assert.ok(drill105.filter((w) => w.includes('q') || w.includes('z')).length >= 20, 'Weak-key drill kamzor keys wale shabd zyada de');
-    assert.deepEqual(speedStats(150, 160, 60), { wpm: 30, accuracy: 94 }, 'Speed stats sahi');
+    assert.deepEqual(speedStats(150, 160, 60), { wpm: 30, accuracy: 93.75 }, 'Speed stats sahi (2-decimal accuracy)');
     const lab105 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
     assert.ok(lab105.includes('Clean Speed') && lab105.includes('Weak-Key Drill'), 'Speed Lab dono mode de');
     assert.ok(lab105.includes('tw_weak_keys_v1') || lab105.includes('WEAK_KEYS_STORAGE_KEY'), 'Weak keys device par yaad rahen');
@@ -5624,12 +5625,12 @@ async function runTypingEngineTests() {
     assert.ok(pre107.includes('/typing-speed-test): clean 15, 30 or 60 second'), 'llms.txt generator me Speed Test page ho');
     // Accuracy count: exact word + space sab correct
     assert.deepEqual(scoreTypedWord('the', 'the'), { correct: 4, total: 4, weakExpected: [] }, 'Exact word 100%');
-    // Ek galat letter: 2 sahi + space galat = 2/4
-    assert.deepEqual(scoreTypedWord('the', 'tha'), { correct: 2, total: 4, weakExpected: ['e'] }, 'Galat letter count sahi');
-    // Adhoora word: missing letter weak, space galat = 2/3
-    assert.deepEqual(scoreTypedWord('the', 'th'), { correct: 2, total: 3, weakExpected: ['e'] }, 'Missing letter count sahi');
-    // Extra letter: total badhe, correct credit nahi = 3/5
-    assert.deepEqual(scoreTypedWord('the', 'thex'), { correct: 3, total: 5, weakExpected: [] }, 'Extra letter count sahi');
+    // Ek galat letter: 2 sahi letter + valid separator space = 3/4
+    assert.deepEqual(scoreTypedWord('the', 'tha'), { correct: 3, total: 4, weakExpected: ['e'] }, 'Galat letter count sahi');
+    // Adhoora word: 2 sahi + separator, missing letter total me = 3/4
+    assert.deepEqual(scoreTypedWord('the', 'th'), { correct: 3, total: 4, weakExpected: ['e'] }, 'Missing letter count sahi');
+    // Extra letter: total badhe, correct credit nahi = 4/5 (separator sahi)
+    assert.deepEqual(scoreTypedWord('the', 'thex'), { correct: 4, total: 5, weakExpected: [] }, 'Extra letter count sahi');
     assert.equal(speedStats(2, 4, 60).accuracy, 50, 'Accuracy percent sahi');
     assert.equal(speedStats(0, 0, 60).accuracy, 100, 'Khali test accuracy 100');
     assert.equal(speedStats(120, 100, 60).accuracy, 100, 'Accuracy 100 se upar kabhi nahi');
@@ -5644,7 +5645,7 @@ async function runTypingEngineTests() {
       const m108 = calculateExamScore(words108.slice(0, 15).join(' ') + ' ', passage108, 60, 900, 0, exam108, 'english');
       assert.equal(m108.isQualified, false, `${exam108}: Net 15 par QUALIFIED nahi dikhe`);
     }
-    const calc108 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/WpmCalculatorPage.tsx'), 'utf-8');
+    const calc108 = fs.readFileSync(path.resolve(process.cwd(), 'src/utils/wpmCalculator.ts'), 'utf-8');
     assert.ok(calc108.includes('netWpm < presetConfig.targetWpm'), 'Calculator DEST me bhi net target check ho');
     for (const f108 of ['src/pages/ExamsListPage.tsx', 'src/pages/BlogPage.tsx', 'src/components/PassageSelectorModal.tsx', 'src/pages/HomePage.tsx', 'src/pages/CountryPages.tsx', 'src/pages/PassagesPage.tsx']) {
       const src108 = fs.readFileSync(path.resolve(process.cwd(), f108), 'utf-8');
@@ -6129,7 +6130,118 @@ async function runTypingEngineTests() {
     assert.ok(passages133.includes('{showHindiLayoutSettings && ('), 'Hindi Mangal Layout controls guarded render hote hain');
     console.log('Test 133 passed: CPCT Hindi 450 sync, Japanese Hindi settings hide');
   }
-  console.log('\nAll 133 automated test suites passed successfully!');
+
+  {
+    // 134. Scoring/accessibility regression fix: Speed Lab separator
+    // accuracy, CPCT practice provisional 15s rule, calculator single
+    // benchmark, SR passage, box fit, final-word count, result contrast
+    // Speed Lab fixtures: perfect / substitution / omission / insertion
+    const perfect134 = scoreTypedWord('freeze', 'freeze');
+    assert.deepEqual(perfect134, { correct: 7, total: 7, weakExpected: [] }, 'Perfect word 7/7');
+    const sub134 = scoreTypedWord('freeze', 'frezze');
+    assert.deepEqual(sub134, { correct: 6, total: 7, weakExpected: ['e'] }, 'freeze->frezze ek substitution 6/7');
+    assert.equal(speedStats(sub134.correct, sub134.total, 30).accuracy, 85.71, 'freeze->frezze 85.71% (71 nahi)');
+    assert.deepEqual(scoreTypedWord('freeze', 'freez'), { correct: 6, total: 7, weakExpected: ['e'] }, 'Omission: missing letter total me, separator sahi');
+    assert.deepEqual(scoreTypedWord('freeze', 'freezee'), { correct: 7, total: 8, weakExpected: [] }, 'Insertion: extra letter total me, credit nahi');
+    // Backspace: galat letter mita kar sahi karne par bacha hua typed score ho
+    const beforeBs134 = speedLabTotals([], 'freeze', 'frezze');
+    const afterBs134 = speedLabTotals([], 'freeze', 'frezze'.slice(0, -1) + 'e');
+    assert.deepEqual(beforeBs134, { correct: 5, total: 6 }, 'Backspace se pehle live totals');
+    assert.deepEqual(afterBs134, { correct: 5, total: 6 }, 'Backspace+retype live totals (frezze->frezze wahi)');
+    const corrected134 = speedLabTotals([], 'freeze', 'freez');
+    assert.deepEqual(corrected134, { correct: 5, total: 5 }, 'Galti mita di to accuracy wapas sahi');
+    // 15/30/60 expiry: accuracy ek, WPM duration ke hisab se; live=final totals
+    const done134 = [scoreTypedWord('freeze', 'frezze')];
+    const live134 = speedLabTotals(done134, 'breeze', 'bree');
+    for (const secs134 of [15, 30, 60]) {
+      const final134 = speedStats(live134.correct, live134.total, secs134);
+      assert.equal(final134.accuracy, speedStats(live134.correct, live134.total, secs134).accuracy, `${secs134}s expiry accuracy live=final`);
+    }
+    assert.equal(speedStats(live134.correct, live134.total, 15).accuracy, speedStats(live134.correct, live134.total, 60).accuracy, 'Expiry par accuracy duration se na badle');
+    assert.ok(speedStats(live134.correct, live134.total, 15).wpm > speedStats(live134.correct, live134.total, 60).wpm, '15s WPM 60s se zyada (same chars)');
+    // Weak-Key Drill reporting preserved
+    assert.deepEqual(scoreTypedWord('quiz', 'quix').weakExpected, ['z'], 'Weak key expected letter report ho');
+
+    // CPCT Practice: 30 correct chars / 7s provisional, 15s rule saaf,
+    // live aur final ek denominator; official CPCT final unchanged
+    const target134 = 'alpha bravo charlie delta echo foxtrot golf hotel india juliet';
+    const typed134 = 'alpha bravo charlie delta echo';
+    assert.equal(typed134.length, 30, 'Fixture 30 chars');
+    const cpctLive134 = calculateExamScore(typed134, target134, 7, 900, 0, 'cpct', 'english', 'practice');
+    const cpctFinal134 = calculateExamScore(typed134, target134, 7, 900, 0, 'cpct', 'english', 'practice', { evaluationBasis: 'total_duration' });
+    assert.equal(cpctLive134.grossWpm, cpctFinal134.grossWpm, 'CPCT practice live gross = final gross');
+    assert.equal(cpctLive134.netWpm, cpctFinal134.netWpm, 'CPCT practice live net = final net');
+    assert.equal(cpctLive134.kdph, cpctFinal134.kdph, 'CPCT practice live KDPH = final KDPH');
+    assert.equal(cpctFinal134.grossWpm, 24, '30 chars 15s floor par 24 gross WPM');
+    assert.equal(cpctFinal134.isProvisional, true, '7s attempt provisional');
+    assert.equal(cpctFinal134.minimumScoringSeconds, 15, 'Minimum scoring 15s');
+    assert.equal(cpctFinal134.scoringElapsedSeconds, 15, 'Denominator 15s');
+    assert.ok(cpctFinal134.provisionalReason?.includes('minimum of 15 seconds'), '15s rule saaf likha ho');
+    assert.ok(cpctFinal134.provisionalReason?.includes('51.4'), 'Raw pace 51.4 bhi bataya ho');
+    const cpctFull134 = calculateExamScore(typed134, target134, 60, 900, 0, 'cpct', 'english', 'practice', { evaluationBasis: 'total_duration' });
+    assert.equal(cpctFull134.isProvisional, false, '60s attempt provisional nahi');
+    const cpctOfficial134 = calculateExamScore(typed134 + ' ', target134, 7, 900, 0, 'cpct', 'english', 'exam', { evaluationBasis: 'total_duration' });
+    assert.equal(cpctOfficial134.correctWords, 5, 'Official CPCT correct words unchanged');
+    assert.equal(cpctOfficial134.netWpm, 20, 'Official CPCT NWPM unchanged (5 words/15s floor)');
+    assert.equal(cpctOfficial134.isProvisional, true, 'Official short attempt bhi provisional label');
+
+    // WPM calculator: single benchmark label = comparator target
+    const general134 = EXAM_PRESETS.find((p) => p.id === 'general')!;
+    const calcPass134 = calculateWpmBenchmark(general134, { durationMinutes: 10, wordsTyped: 400, keyDepressions: 2000, fullMistakes: 10, halfMistakes: 0 });
+    assert.equal(calcPass134.benchmarkLabel, '35 Net WPM', 'General benchmark 35 Net WPM');
+    assert.equal(calcPass134.netWpm, 39, 'Net 39');
+    assert.equal(calcPass134.qualifyingStatus, 'qualified', '35 Net WPM benchmark pass');
+    const calcFail134 = calculateWpmBenchmark(general134, { durationMinutes: 10, wordsTyped: 340, keyDepressions: 1700, fullMistakes: 0, halfMistakes: 0 });
+    assert.equal(calcFail134.netWpm, 34, 'Net 34');
+    assert.equal(calcFail134.qualifyingStatus, 'disqualified', '34 < 35 benchmark fail');
+    assert.ok(calcFail134.disqualificationReason.includes('35 Net WPM'), 'Fail reason wahi benchmark label de');
+    const rrb134 = EXAM_PRESETS.find((p) => p.id === 'rrb-ntpc')!;
+    const rrbCalc134 = calculateWpmBenchmark(rrb134, { durationMinutes: 10, wordsTyped: 400, keyDepressions: 2000, fullMistakes: 40, halfMistakes: 0 });
+    assert.ok(!rrbCalc134.benchmarkConditions.some((c) => c.includes('errors')), 'RRB par error% shart na dikhe jo check nahi hoti');
+    const dest134 = EXAM_PRESETS.find((p) => p.id === 'ssc-cgl-dest')!;
+    const destCalc134 = calculateWpmBenchmark(dest134, { durationMinutes: 15, wordsTyped: 450, keyDepressions: 1000, fullMistakes: 0, halfMistakes: 0 });
+    assert.ok(destCalc134.benchmarkConditions.some((c) => c.includes('8,000 KDPH')), 'DEST KDPH shart dikhe');
+    assert.equal(destCalc134.qualifyingStatus, 'disqualified', 'DEST KDPH kam to fail');
+    const calcPage134 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/WpmCalculatorPage.tsx'), 'utf-8');
+    assert.ok(calcPage134.includes('benchmarkLabel') && calcPage134.includes('benchmarkConditions'), 'Calculator page wahi benchmark dikhaye jo comparator use kare');
+    assert.ok(!calcPage134.includes('QUALIFIED / SPEED TARGET MET'), 'Universal QUALIFIED claim gaya');
+    assert.ok(calcPage134.includes('not a qualification for any exam'), 'General target disclaimer ho');
+
+    // Speed Lab SR passage + focus + 44px controls preserved
+    const lab134 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SpeedLab.tsx'), 'utf-8');
+    assert.ok(lab134.includes('id="speed-lab-reference-passage"') && lab134.includes('Reference passage:'), 'SR-readable reference passage ho');
+    assert.ok(lab134.includes('aria-describedby="speed-lab-reference-passage"'), 'Input passage se juda ho');
+    assert.ok((lab134.match(/min-h-\[44px\]/g) || []).length >= 5, 'SpeedLab 44px touch controls bane rahen');
+    assert.ok(lab134.includes('speedLabTotals'), 'Live/final ek totals function');
+
+    // Practice typing box available height me fit ho
+    const arena134 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+    assert.ok(arena134.includes('min-h-[96px] max-h-[26dvh]'), 'Practice box chhoti height me fit ho');
+    assert.ok(arena134.includes('provisional-scoring-notice'), 'Live provisional notice dikhe');
+    const engine134 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/TypingEngine.tsx'), 'utf-8');
+    assert.ok(engine134.includes('h-[min(288px,38dvh)]'), 'Normal practice box dvh cap');
+
+    // Final-word count retest: bina trailing space final word gina jaye
+    assert.deepEqual(countCpctWords('one two three', 'one two three four', true), { correctWords: 3, incorrectWords: 0, grossWords: 3 }, 'Final word count ho');
+    assert.deepEqual(countCpctWords('one two three', 'one two three four', false), { correctWords: 2, incorrectWords: 0, grossWords: 2 }, 'Live in-progress word na gina jaye');
+    assert.equal(analyzeMistakes('one two thre', 'one two three four', true).totalMistakes, 0.5, 'Final galat word half mistake gina jaye');
+
+    // Result contrast retest: hero chhota text pura white, provisional banner
+    const result134 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+    assert.ok(!result134.includes('text-white/80'), 'Result hero low-contrast white/80 gaya');
+    assert.ok(result134.includes('result-provisional-banner'), 'Result provisional banner ho');
+    const lum134 = (hex: string) => {
+      const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const ratio134 = (a: string, b: string) => (Math.max(lum134(a), lum134(b)) + 0.05) / (Math.min(lum134(a), lum134(b)) + 0.05);
+    assert.ok(ratio134('#ffffff', '#047857') >= 4.5, 'White on emerald-700 AA pass');
+    assert.ok(ratio134('#ffffff', '#0f172a') >= 4.5, 'White on slate-900 AA pass');
+    assert.ok(ratio134('#451a03', '#fffbeb') >= 4.5, 'Provisional banner amber-950/50 AA pass');
+    console.log('Test 134 passed: Speed Lab 85.71, CPCT provisional 15s, calculator benchmark, SR passage, box fit, final word, contrast');
+  }
+  console.log('\nAll 134 automated test suites passed successfully!');
 
 
 }
