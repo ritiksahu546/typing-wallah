@@ -335,7 +335,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               )}
             </div>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-1">
-              Candidate Score: <span className="text-amber-300">{metrics.netWpm} {isCpctResult ? 'NWPM' : 'Net WPM'}</span>
+              Candidate Score: <span className="text-white underline decoration-amber-300 decoration-2 underline-offset-4">{metrics.netWpm} {isCpctResult ? 'NWPM' : 'Net WPM'}</span>
             </h2>
             <p className="text-xs sm:text-sm text-white">
               Passage: <span className="font-semibold">{passageTitle}</span>
@@ -346,10 +346,10 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-center w-full sm:w-auto min-w-[150px] shrink-0">
             {isQualified ? (
               <div>
-                <div className="flex items-center justify-center text-emerald-300 mb-1">
+                <div className="flex items-center justify-center text-white mb-1">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <div className="text-sm font-black uppercase tracking-wider text-emerald-200">
+                <div className="text-sm font-black uppercase tracking-wider text-white">
                   {qualifiedBadgeLabel}
                 </div>
                 <div className="text-[11px] text-white">{isPracticeResult ? 'Practice target reached — not official qualification' : 'Meets Exam Cutoff'}</div>
@@ -444,7 +444,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
             Net Speed (WPM)
           </div>
-          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">{result.mode === 'exam' ? 'Official Formula Applied' : 'Practice Formula'}</div>
+          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">{metrics.isProvisional ? `Provisional — scored over ${metrics.minimumScoringSeconds ?? 15}s minimum` : result.mode === 'exam' ? 'Official Formula Applied' : 'Practice Formula'}</div>
         </div>
 
         {/* Gross WPM */}
@@ -458,7 +458,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
             Gross Speed (WPM)
           </div>
-          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">Raw Keystrokes / 5</div>
+          <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">{metrics.isProvisional ? `Provisional gross — ${metrics.minimumScoringSeconds ?? 15}s minimum, not raw pace` : 'Raw Keystrokes / 5'}</div>
         </div>
 
         {/* Accuracy */}
@@ -486,10 +486,10 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             {metrics.kdph ? metrics.kdph : metrics.keyDepressions}
           </div>
           <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
-            {metrics.kdph ? 'KDPH (Depressions/Hr)' : 'Key Depressions'}
+            {metrics.kdph ? (metrics.isProvisional ? 'KDPH (Provisional)' : 'KDPH (Depressions/Hr)') : 'Key Depressions'}
           </div>
           <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">
-            {metrics.kdph ? `${metrics.keyDepressions} total strokes` : 'Standard key depressions'}
+            {metrics.kdph ? (metrics.isProvisional ? `Provisional pace — ${metrics.minimumScoringSeconds ?? 15}s minimum scoring, not raw pace` : `${metrics.keyDepressions} total strokes`) : 'Standard key depressions'}
           </div>
         </div>
       </div>

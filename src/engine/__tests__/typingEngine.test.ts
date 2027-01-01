@@ -40,6 +40,7 @@ import { buildExamDirectAnswers, buildExamPatternRows, mergeExamFaqs } from '../
 import { BUILTIN_COURSE_LESSONS } from '../../data/touchTypingCourseCurriculum';
 import { parseWeakKeys, recordWeakKey, topWeakKeys, buildWordStream, speedStats, scoreTypedWord, speedLabTotals, parseSpeedLabSeconds } from '../../utils/speedLab';
 import { buildFriendChallengeQuery, parseFriendChallenge } from '../../utils/friendChallenge';
+import { countCompletedWords, isPassageComplete } from '../passageProgress';
 import { EXAM_PRESETS, calculateWpmBenchmark } from '../../utils/wpmCalculator';
 import {
   StorageService,
@@ -6495,6 +6496,46 @@ function test137Week2CountryFaqNepal(): void {
   assert.ok(routes139.includes('Daily Competition Leaderboard'), 'leaderboard title/H1 updated');
   assert.ok(!routes139.includes('zero server sync'), 'stale daily description gone');
   console.log('Test 139 passed: Week 4 retention, friend challenge, leaderboard_publish, stale copy fix');
+}
+
+// Test 140: P2 audit fixes 1 Jan 2027 — final exact word counts on
+// completion (progress 20/20, same rule as auto-submit) + result header
+// AA contrast + provisional raw-vs-scored labels.
+{
+  const words140 = Array.from({ length: 20 }, (_, i) => `word${i + 1}`);
+  const full140 = words140.join(' ');
+  // Exact final word, NO trailing space: complete + 20/20 (was 19/20)
+  assert.equal(isPassageComplete(full140, words140), true, 'exact final word completes passage');
+  assert.equal(countCompletedWords(full140, words140), 20, 'exact final word counts 20/20 without trailing space');
+  // Trailing-space flow unchanged
+  assert.equal(isPassageComplete(full140 + ' ', words140), true, 'trailing space still completes');
+  assert.equal(countCompletedWords(full140 + ' ', words140), 20, 'trailing space counts 20/20');
+  // Incomplete final word must NOT falsely count or complete
+  const incomplete140 = words140.slice(0, 19).join(' ') + ' word2';
+  assert.equal(isPassageComplete(incomplete140, words140), false, 'incomplete final word not complete');
+  assert.equal(countCompletedWords(incomplete140, words140), 19, 'incomplete final word stays 19/20');
+  // Wrong final word (full length, not exact) does not complete
+  const wrong140 = words140.slice(0, 19).join(' ') + ' wrongword';
+  assert.equal(isPassageComplete(wrong140, words140), false, 'wrong final word not complete');
+  assert.equal(countCompletedWords(wrong140, words140), 19, 'wrong final word not counted');
+  // Mid-passage in-progress word unchanged; empty = 0
+  assert.equal(countCompletedWords('word1 word2 wor', words140), 2, 'mid in-progress word not counted');
+  assert.equal(countCompletedWords('word1 word2 ', words140), 2, 'mid trailing space counts typed words');
+  assert.equal(countCompletedWords('', words140), 0, 'empty counts 0');
+  // Single shared rule wired in component (no inline copies left)
+  const auth140 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+  assert.ok(auth140.includes('countCompletedWords(typedText, targetWords)'), 'progress uses shared counter');
+  assert.ok((auth140.match(/checkPassageComplete\(typedText, targetWords\)/g) || []).length >= 3, 'auto-submit/daily/CPCT gate share completion rule');
+  assert.ok(!auth140.includes('typedWords[totalWordsCount - 1] === targetWords'), 'no inline completion copies');
+  // Result header AA contrast: white score on emerald-700 (5.48:1),
+  // amber-300 score (3.8:1) gone; provisional labels clear raw vs scored
+  const result140 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+  assert.ok(!result140.includes('text-amber-300">{metrics.netWpm}'), 'amber score on green removed');
+  assert.ok(result140.includes('text-white underline decoration-amber-300'), 'white AA score text');
+  assert.ok(result140.includes('KDPH (Provisional)'), 'provisional KDPH labelled');
+  assert.ok(result140.includes('not raw pace'), 'raw vs provisional pace labelled');
+  assert.ok(result140.includes('Provisional — scored over'), 'net WPM provisional label');
+  console.log('Test 140 passed: final-word progress 20/20, result AA contrast, provisional labels');
 }
 
 }

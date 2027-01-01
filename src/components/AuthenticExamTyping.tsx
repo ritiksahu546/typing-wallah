@@ -33,6 +33,7 @@ import {
   transliterateNewInputToHindi
 } from '../engine/hindiKeyboards';
 import { buildMistakePracticeText, buildSessionDiagnostics } from '../engine/typingDiagnostics';
+import { countCompletedWords, isPassageComplete as checkPassageComplete, parseTypedWords } from '../engine/passageProgress';
 import { formatDifficultyLabel } from '../utils/passageRecommendations';
 import { StorageService } from '../services/storageService';
 import { trackEvent } from '../services/analytics';
@@ -606,10 +607,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
 
 
   // Typed words parsing
-  const typedWords = useMemo(() => {
-    if (!typedText || typedText.trim().length === 0) return [];
-    return typedText.trim().split(/\s+/);
-  }, [typedText]);
+  const typedWords = useMemo(() => parseTypedWords(typedText), [typedText]);
 
   // Current word index being typed
   const currentWordIndex = useMemo(() => {
@@ -623,10 +621,9 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // Keystrokes & Words calculation
   const effectiveKeystrokes = Math.max(typedText.length, keystrokesCount);
   const totalWordsCount = targetWords.length;
-  const isLastCharWhitespace = /\s$/.test(typedText);
-  const completedWordsCount = isLastCharWhitespace
-    ? typedWords.length
-    : Math.max(0, typedWords.length - 1);
+  // Shared counter (engine/passageProgress): exact final word counts on
+  // completion even without a trailing space, same rule as auto-submit.
+  const completedWordsCount = countCompletedWords(typedText, targetWords);
   const pendingWordsCount = Math.max(0, totalWordsCount - completedWordsCount);
 
   // Use the single consistent elapsedSeconds clock so live WPM never jitters or disagrees across displays
@@ -659,10 +656,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
   // Official CPCT: final submission only on full passage completion or timeout.
   // Practice mode keeps early submit.
   const isOfficialCpct = selectedExamId === 'cpct' && scoringMode === 'exam';
-  const isPassageComplete =
-    totalWordsCount > 0 &&
-    typedWords.length >= totalWordsCount &&
-    (typedText.endsWith(' ') || typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1]);
+  const isPassageComplete = checkPassageComplete(typedText, targetWords);
   const isEarlySubmitBlocked = isOfficialCpct && !isPassageComplete && remainingSeconds > 0;
 
   // Official CPCT Hindi sirf Mangal Unicode par hota hai: Kruti Dev 010
@@ -796,10 +790,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     if (dailyChallengeContext) {
       const completedFullTimer = finalElapsed >= Math.max(15, safeDurationSeconds - 1);
       const completedFullPassage =
-        finalElapsed >= 15 &&
-        totalWordsCount > 0 &&
-        typedWords.length >= totalWordsCount &&
-        (typedText.endsWith(' ') || typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1]);
+        finalElapsed >= 15 && checkPassageComplete(typedText, targetWords);
       const validDailyAttempt =
         activePassage.id === dailyChallengeContext.passageId &&
         language === dailyChallengeContext.language &&
@@ -941,12 +932,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
     if (isActive && !isFinished) {
       if (elapsedSeconds >= durationSeconds && durationSeconds > 0) {
         finishTest();
-      } else if (
-        elapsedSeconds >= 5 &&
-        totalWordsCount > 0 &&
-        typedWords.length >= totalWordsCount &&
-        (typedText.endsWith(' ') || typedWords[totalWordsCount - 1] === targetWords[totalWordsCount - 1])
-      ) {
+      } else if (elapsedSeconds >= 5 && checkPassageComplete(typedText, targetWords)) {
         finishTest();
       }
     }
