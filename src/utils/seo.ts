@@ -433,9 +433,9 @@ export function getPageSeoMetadata(
       description = 'Personal typing performance analytics and exam readiness dashboard.';
       break;
     case 'leaderboard':
-      title = `Aspirant Typing Leaderboard | ${TITLE_BRAND}`;
+      title = `Daily Typing Competition Leaderboard — Verified Scores | ${TITLE_BRAND}`;
       description =
-        'Track your completed Net WPM and accuracy scores across English and Hindi government exam typing tests on Typing Wallah.';
+        'Server-verified Daily Competition and exam typing leaderboard on Typing Wallah. Guest scores are never ranked and no fake entries are shown.';
       break;
     case 'pricing':
       title = `Practice Plans & Free Access | ${TITLE_BRAND}`;

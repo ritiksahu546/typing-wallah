@@ -58,6 +58,16 @@
       "source": "/speed-test",
       "destination": "/typing-speed-test",
       "permanent": true
+    },
+    {
+      "source": "/exam",
+      "destination": "/exams",
+      "permanent": true
+    },
+    {
+      "source": "/typing-test/1-minute",
+      "destination": "/typing-speed-test",
+      "permanent": true
     }
   ],
   "headers": [
