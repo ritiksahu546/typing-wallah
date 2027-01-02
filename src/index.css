@@ -133,6 +133,19 @@ html:not(.dark) main .text-rose-400{color:#b93d48}
 /* Navy/hero/banner ke andar safed text wapas */
 html:not(.dark) main .tw-hero .text-white,html:not(.dark) main .tw-banner .text-white,
 html:not(.dark) main [class*="bg-slate-9"] .text-white,html:not(.dark) main [class*="bg-[#142546]"] .text-white{color:#fff}
+/* Rangdar (emerald/rose/navy/gradient) header ke ANDAR ke safed text
+   safed hi rahenge. Upar wali .text-white -> navy rule ki specificity
+   (:not ki lambi list) itni zyada hai ki aam restoration rule haar jata
+   tha — result modal me score/badge/passage gehre navy rang me hare
+   background par padhna mushkil tha (2 Jan audit). Isiliye !important. */
+html:not(.dark) main [class*="bg-emerald-"] .text-white,
+html:not(.dark) main [class*="bg-rose-"] .text-white,
+html:not(.dark) main [class*="from-emerald-"] .text-white,
+html:not(.dark) main [class*="from-rose-"] .text-white,
+html:not(.dark) main [class*="bg-slate-9"] .text-white,
+html:not(.dark) main [class*="bg-[#142546]"] .text-white,
+html:not(.dark) main .tw-hero .text-white,
+html:not(.dark) main .tw-banner .text-white{color:#fff !important}
 html:not(.dark) main .tw-hero .text-slate-300,html:not(.dark) main .tw-banner .text-slate-300{color:#c3d0e8}
 html:not(.dark) main .tw-hero .text-slate-200,html:not(.dark) main .tw-banner .text-slate-200{color:#e6ecf8}
 /* Practice lab: prototype jaisa panel card + soft reference + saaf typing box */

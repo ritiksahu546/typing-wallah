@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActivePage, ExamId, HindiKeyboardLayout, Language } from '../types';
 import { PageHead } from '../components/PageHead';
-import { EXAM_PRESETS, ExamCalculatorPreset, calculateWpmBenchmark } from '../utils/wpmCalculator';
+import { EXAM_PRESETS, ExamCalculatorPreset, CpctCalculatorLanguage, calculateWpmBenchmark } from '../utils/wpmCalculator';
 import {
   Calculator,
   CheckCircle2,
@@ -28,6 +28,9 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
   onStartTest
 }) => {
   const [selectedPreset, setSelectedPreset] = useState<ExamCalculatorPreset>('general');
+  // CPCT ke dono section ke cutoff alag hain (English 30 NWPM,
+  // Hindi 20 NWPM) — language saaf chunna zaroori hai, default English.
+  const [cpctLanguage, setCpctLanguage] = useState<CpctCalculatorLanguage>('english');
   const [durationMinutes, setDurationMinutes] = useState<number>(10);
   const [wordsTyped, setWordsTyped] = useState<number>(350);
   const [keyDepressions, setKeyDepressions] = useState<number>(1750);
@@ -45,7 +48,10 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
     const cfg = EXAM_PRESETS.find((p) => p.id === presetId);
     if (cfg) {
       setDurationMinutes(cfg.defaultDurationMin);
-      const estWords = Math.round(cfg.targetWpm * cfg.defaultDurationMin * 1.05);
+      const targetForEstimate = cfg.id === 'cpct'
+        ? (cpctLanguage === 'english' ? 30 : 20)
+        : cfg.targetWpm;
+      const estWords = Math.round(targetForEstimate * cfg.defaultDurationMin * 1.05);
       setWordsTyped(estWords);
       setKeyDepressions(estWords * 5);
       setFullMistakes(Math.max(1, Math.round(estWords * 0.03)));
@@ -73,17 +79,18 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
   const calculations = useMemo(
     () => calculateWpmBenchmark(presetConfig, {
       durationMinutes, wordsTyped, keyDepressions, fullMistakes, halfMistakes,
-    }),
-    [durationMinutes, wordsTyped, keyDepressions, fullMistakes, halfMistakes, presetConfig]
+    }, cpctLanguage),
+    [durationMinutes, wordsTyped, keyDepressions, fullMistakes, halfMistakes, presetConfig, cpctLanguage]
   );
 
   const handleLaunchExamSimulator = () => {
     if (presetConfig.examId) {
+      const launchLanguage = presetConfig.id === 'cpct' ? cpctLanguage : presetConfig.language;
       onStartTest(
         presetConfig.examId,
-        presetConfig.language,
+        launchLanguage,
         durationMinutes * 60,
-        presetConfig.language === 'hindi' ? 'remington_gail' : undefined
+        launchLanguage === 'hindi' ? 'remington_gail' : undefined
       );
     } else {
       onStartTest(undefined, 'english', durationMinutes * 60);
@@ -121,6 +128,34 @@ export const WpmCalculatorPage: React.FC<WpmCalculatorPageProps> = ({
             );
           })}
         </div>
+
+        {/* CPCT language selector: English/Hindi cutoff alag hai */}
+        {selectedPreset === 'cpct' && (
+          <div id="cpct-language-selector" className="pt-3 flex flex-wrap items-center gap-2" role="group" aria-label="CPCT typing language">
+            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              CPCT Language:
+            </span>
+            {([
+              { id: 'english', label: 'English — 30 NWPM cutoff' },
+              { id: 'hindi', label: 'Hindi — 20 NWPM cutoff' },
+            ] as const).map((opt) => (
+              <button
+                key={opt.id}
+                id={`cpct-language-${opt.id}`}
+                type="button"
+                aria-pressed={cpctLanguage === opt.id}
+                onClick={() => setCpctLanguage(opt.id)}
+                className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  cpctLanguage === opt.id
+                    ? 'bg-blue-600 text-white shadow-xs ring-2 ring-blue-400/40'
+                    : 'bg-[#f0f3fa] hover:bg-[#edf1ff] text-[#53637a] hover:text-[#14233b] dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Main Calculator Grid */}

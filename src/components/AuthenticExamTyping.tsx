@@ -2274,7 +2274,7 @@ export const AuthenticExamTyping: React.FC<AuthenticExamTypingProps> = ({
             <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between pb-1 border-b border-[#262830]">
               <span>Reference Passage</span>
               <span className="font-mono text-[11px] text-slate-400">
-                Word {Math.min(currentWordIndex + 1, targetWords.length)} of {targetWords.length}
+                {fullPassageOnly ? 'Phrase' : 'Word'} {Math.min(currentWordIndex + 1, targetWords.length)} of {targetWords.length}
               </span>
             </div>
 

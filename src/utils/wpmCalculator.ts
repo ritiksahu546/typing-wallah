@@ -1,5 +1,5 @@
 import { ExamId, Language } from '../types';
-import { getCpctScaledScorePercent } from '../engine/examScoring';
+import { CPCT_QUALIFYING_NWPM, getCpctScaledScorePercent } from '../engine/examScoring';
 
 /**
  * WPM calculator presets + benchmark evaluation.
@@ -126,7 +126,13 @@ export interface WpmCalculatorInputs {
   halfMistakes: number;
 }
 
-export function calculateWpmBenchmark(presetConfig: ExamRuleConfig, inputs: WpmCalculatorInputs) {
+export type CpctCalculatorLanguage = 'english' | 'hindi';
+
+export function calculateWpmBenchmark(
+  presetConfig: ExamRuleConfig,
+  inputs: WpmCalculatorInputs,
+  cpctLanguage: CpctCalculatorLanguage = presetConfig.language === 'english' ? 'english' : 'hindi'
+) {
   const mins = Math.max(0.1, inputs.durationMinutes);
   const totalWords = Math.max(0, inputs.wordsTyped);
   const totalChars = Math.max(0, inputs.keyDepressions);
@@ -143,8 +149,15 @@ export function calculateWpmBenchmark(presetConfig: ExamRuleConfig, inputs: WpmC
 
   // Single target metric: yahi label page par dikhta hai aur yahi
   // comparator ka target hai.
+  // CPCT cutoff language-specific hai (official: English 30 NWPM,
+  // Hindi 20 NWPM — CPCT_QUALIFYING_NWPM, examScoring). Pehle preset
+  // Hindi par fixed tha, isliye 25 NWPM English par bhi Benchmark Met
+  // dikhta tha. Ab chuni hui language ka cutoff hi label + comparator
+  // dono me jata hai (single source).
+  const cpctTargetWpm = CPCT_QUALIFYING_NWPM[cpctLanguage];
+  const effectiveTargetWpm = presetConfig.id === 'cpct' ? cpctTargetWpm : presetConfig.targetWpm;
   const benchmarkLabel = presetConfig.id === 'cpct'
-    ? `${presetConfig.targetWpm} NWPM`
+    ? `${cpctTargetWpm} NWPM (${cpctLanguage === 'english' ? 'English' : 'Hindi'})`
     : `${presetConfig.targetWpm} Net WPM`;
   const benchmarkConditions: string[] = [`${benchmarkLabel} or more`];
   if (presetConfig.id === 'ssc-cgl-dest') benchmarkConditions.push(`${presetConfig.targetKdph.toLocaleString()} KDPH or more`);
@@ -168,9 +181,9 @@ export function calculateWpmBenchmark(presetConfig: ExamRuleConfig, inputs: WpmC
   } else if (presetConfig.id === 'cpct') {
     const correctWords = Math.max(0, totalWords - equivalentMistakes);
     netWpm = Math.round((correctWords / mins) * 10) / 10;
-    if (netWpm < presetConfig.targetWpm) {
+    if (netWpm < effectiveTargetWpm) {
       qualifyingStatus = 'disqualified';
-      disqualificationReason = `Net WPM (${netWpm}) is below the CPCT benchmark of ${benchmarkLabel}.`;
+      disqualificationReason = `Net WPM (${netWpm}) is below the CPCT ${cpctLanguage === 'english' ? 'English' : 'Hindi'} benchmark of ${benchmarkLabel}.`;
     }
   } else {
     netWpm = Math.max(0, Math.round((grossWpm - equivalentMistakes / mins) * 10) / 10);
@@ -190,12 +203,14 @@ export function calculateWpmBenchmark(presetConfig: ExamRuleConfig, inputs: WpmC
   }
 
   const cpctScaledScore = presetConfig.id === 'cpct'
-    ? getCpctScaledScorePercent(netWpm, presetConfig.language)
+    ? getCpctScaledScorePercent(netWpm, cpctLanguage)
     : undefined;
 
   return {
     grossWpm, netWpm, kdph, errorPercent, accuracy, equivalentMistakes,
     qualifyingStatus, disqualificationReason, cpctScaledScore,
     benchmarkLabel, benchmarkConditions,
+    cpctLanguage: presetConfig.id === 'cpct' ? cpctLanguage : undefined,
+    effectiveTargetWpm,
   };
 }

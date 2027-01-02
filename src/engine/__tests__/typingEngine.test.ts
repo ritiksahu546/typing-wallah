@@ -6543,6 +6543,61 @@ function test137Week2CountryFaqNepal(): void {
   console.log('Test 140 passed: final-word progress 20/20, result AA contrast, provisional labels');
 }
 
+// Test 141: 2 Jan audit — CPCT calculator language cutoff, result header
+// light-theme contrast root cause, Japan phrase unit label.
+{
+  const cpct141 = EXAM_PRESETS.find((p) => p.id === 'cpct')!;
+  const calc141 = (nwpm: number, lang: 'english' | 'hindi') =>
+    calculateWpmBenchmark(cpct141, {
+      durationMinutes: 10, wordsTyped: nwpm * 10, keyDepressions: nwpm * 50,
+      fullMistakes: 0, halfMistakes: 0,
+    }, lang);
+  // Official cutoffs: English 30, Hindi 20 NWPM
+  assert.equal(calc141(29, 'english').qualifyingStatus, 'disqualified', 'CPCT English 29 not met');
+  assert.equal(calc141(30, 'english').qualifyingStatus, 'qualified', 'CPCT English 30 met');
+  assert.equal(calc141(19, 'hindi').qualifyingStatus, 'disqualified', 'CPCT Hindi 19 not met');
+  assert.equal(calc141(20, 'hindi').qualifyingStatus, 'qualified', 'CPCT Hindi 20 met');
+  // 25 NWPM: English not met, Hindi met; label = comparator (single source)
+  const e25 = calc141(25, 'english');
+  const h25 = calc141(25, 'hindi');
+  assert.equal(e25.qualifyingStatus, 'disqualified', '25 NWPM English not met');
+  assert.equal(h25.qualifyingStatus, 'qualified', '25 NWPM Hindi met');
+  assert.equal(e25.benchmarkLabel, '30 NWPM (English)', 'English benchmark label');
+  assert.equal(h25.benchmarkLabel, '20 NWPM (Hindi)', 'Hindi benchmark label');
+  assert.ok(e25.benchmarkConditions[0].includes(e25.benchmarkLabel), 'statement matches comparator English');
+  assert.ok(h25.benchmarkConditions[0].includes(h25.benchmarkLabel), 'statement matches comparator Hindi');
+  assert.equal(e25.cpctScaledScore, null, 'English 25 below scaled table');
+  assert.equal(h25.cpctScaledScore, 50, 'Hindi 25 = 50% scaled');
+  assert.equal(calc141(30, 'english').cpctScaledScore, 50, 'English 30 = 50% scaled');
+  // Exact audit case: 15 min, 385 words, 10 mistakes = 25 NWPM
+  const audit141 = (lang: 'english' | 'hindi') => calculateWpmBenchmark(cpct141, {
+    durationMinutes: 15, wordsTyped: 385, keyDepressions: 1925, fullMistakes: 10, halfMistakes: 0,
+  }, lang);
+  assert.equal(audit141('english').netWpm, 25, 'audit case 25 NWPM');
+  assert.equal(audit141('english').qualifyingStatus, 'disqualified', 'audit case English below benchmark');
+  assert.equal(audit141('hindi').qualifyingStatus, 'qualified', 'audit case Hindi benchmark met');
+  // Page selector wired, default English, launch uses chosen language
+  const calcPage141 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/WpmCalculatorPage.tsx'), 'utf-8');
+  assert.ok(calcPage141.includes('cpct-language-selector'), 'CPCT language selector present');
+  assert.ok(calcPage141.includes("useState<CpctCalculatorLanguage>('english')"), 'CPCT default English labelled');
+  assert.ok(calcPage141.includes('English — 30 NWPM cutoff') && calcPage141.includes('Hindi — 20 NWPM cutoff'), 'cutoffs labelled on selector');
+  assert.ok(calcPage141.includes('}, cpctLanguage)'), 'calculator receives chosen language');
+  // Result header contrast root cause: light-theme .text-white -> navy
+  // override must not win inside emerald/rose/navy headers
+  const css141 = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+  assert.ok(css141.includes('[class*="bg-emerald-"] .text-white'), 'emerald header white restoration');
+  assert.ok(css141.includes('[class*="bg-rose-"] .text-white'), 'rose header white restoration');
+  assert.ok(css141.includes('color:#fff !important'), 'restoration beats navy override specificity');
+  const result141 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ResultModal.tsx'), 'utf-8');
+  assert.ok(result141.includes("'bg-emerald-700'") && result141.includes("'bg-slate-900'"), 'qualified/not header backgrounds');
+  assert.ok(result141.includes('text-white underline decoration-amber-300'), 'white AA score kept');
+  // Japan/full-passage unit: header Phrase matches sidebar Phrase Count
+  const auth141 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AuthenticExamTyping.tsx'), 'utf-8');
+  assert.ok(auth141.includes("{fullPassageOnly ? 'Phrase' : 'Word'}"), 'reference header unit matches counted phrases');
+  assert.ok(auth141.includes("'Total Phrase Count'"), 'sidebar phrase count kept');
+  console.log('Test 141 passed: CPCT calculator language cutoffs, result contrast root fix, Japan phrase label');
+}
+
 }
 
 function escapeRegExpCheck(s: string): string {
