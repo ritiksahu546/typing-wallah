@@ -29,6 +29,11 @@ import { FREE_PLAN, UPCOMING_PAID_PLANS } from '../src/config/plans';
 import { BUILTIN_COURSE_LESSONS, COURSE_LEVELS } from '../src/data/touchTypingCourseCurriculum';
 import {
   BLOG_HUB_FAQS,
+  COUNTRIES_FAQS,
+  EXAMS_FAQS,
+  LEADERBOARD_FAQS,
+  LESSONS_FAQS,
+  PRICING_FAQS,
   ENGLISH_EXAM_BENCHMARKS,
   ENGLISH_TYPING_FAQS,
   EXAM_SPEED_BENCHMARKS,
@@ -301,14 +306,10 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     ).join('');
     const popularCountryLinks = [
       { href: '/countries', label: 'Typing tests by country' },
-      { href: '/country/india', label: 'India typing test' },
-      { href: '/country/nepal', label: 'Nepal typing test' },
-      { href: '/country/philippines', label: 'Philippines typing test' },
-      { href: '/country/bangladesh', label: 'Bangladesh typing test' },
-      { href: '/country/usa', label: 'USA typing test' },
-      { href: '/country/uk', label: 'UK typing test' },
-      { href: '/country/canada', label: 'Canada typing test' },
-      { href: '/country/australia', label: 'Australia typing test' }
+      ...ALL_COUNTRIES.map((country) => ({
+        href: countryPath(country),
+        label: `${country.name} typing test`
+      }))
     ]
       .map(
         (link) =>
@@ -321,7 +322,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <p>Build a typing habit with the free <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/daily-challenge'))}">daily typing challenge</a> — the same passage for everyone, a streak that grows every day you finish, and a <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/leaderboard'))}">server-verified leaderboard</a> where only signed-in, recomputed scores are ranked. Continue your <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/lessons'))}">touch typing lessons</a> where you left off, or check your personal best in the <a href="${escapeHtml(toCanonicalUrl(baseUrl, '/typing-speed-test'))}">typing speed test</a> and weak-key drill.</p>
       </section>
       <section>
-        <h2>Popular Countries</h2>
+        <h2>Typing Tests by Country (${ALL_COUNTRIES.length} Countries)</h2>
         <ul>${popularCountryLinks}</ul>
       </section>
       <section>
@@ -936,7 +937,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
           `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, examHref(ex.id)))}"><strong>${escapeHtml(ex.name)}</strong> (${escapeHtml(ex.fullName)})</a>: ${escapeHtml(ex.overview)}</li>`
       )
       .join('');
-    return `<section><h2>All ${examsList.length} Government Typing Exam Simulators</h2><ul>${examCards}</ul></section>`;
+    return `<section><h2>All ${examsList.length} Government Typing Exam Simulators</h2><ul>${examCards}</ul></section>${renderFaqSectionHtml('Typing Exams Frequently Asked Questions', EXAMS_FAQS)}`;
   }
 
   if (route.page === 'countries') {
@@ -944,7 +945,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       const exams = examsForCountryAll(country, examsList);
       return `<li><a href="${escapeHtml(toCanonicalUrl(baseUrl, countryPath(country)))}"><strong>${escapeHtml(country.flag)} ${escapeHtml(country.name)} Typing Tests</strong></a> — ${exams.length} government typing exam profile${exams.length === 1 ? '' : 's'}, free practice without login.</li>`;
     }).join('');
-    return `<section><h2>Typing Tests by Country (India + ${ALL_COUNTRIES.length - 1} Countries)</h2><ul>${countryCards}</ul></section>`;
+    return `<section><h2>Typing Tests by Country (India + ${ALL_COUNTRIES.length - 1} Countries)</h2><ul>${countryCards}</ul></section>${renderFaqSectionHtml('Typing Tests by Country Frequently Asked Questions', COUNTRIES_FAQS)}`;
   }
 
   if (route.page === 'country' && route.countrySlug) {
@@ -994,7 +995,8 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
       <section>
         <h2>Upcoming Premium Plans</h2>
         <ul>${upcoming}</ul>
-      </section>`;
+      </section>
+      ${renderFaqSectionHtml('Pricing Frequently Asked Questions', PRICING_FAQS)}`;
   }
 
   if (route.page === 'lessons') {
@@ -1031,7 +1033,8 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <p>Total Lessons: <strong>${totalLessons}</strong> | Levels: <strong>${COURSE_LEVELS.length}</strong> | All ${totalLessons} lessons are free right now while Pro plans are coming soon; lessons unlock one by one as you master each skill (Free Starter: <strong>${freeCount}</strong> | Advanced, free now: <strong>${proCount}</strong>).</p>
         <nav aria-label="Course Levels">${jumpNav}</nav>
       </section>
-      ${groupedSections}`;
+      ${groupedSections}
+      ${renderFaqSectionHtml('Typing Lessons Frequently Asked Questions', LESSONS_FAQS)}`;
   }
 
   if (route.page === 'cpct') {
@@ -1106,7 +1109,7 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <ul>${formulaItems}</ul>
         <p>${escapeHtml(LEADERBOARD_SCORING_GUIDE.policyParagraph)}</p>
       </section>
-      ${renderBenchmarkTableHtml('Official Government Exam Speed & Accuracy Cutoffs', EXAM_SPEED_BENCHMARKS.slice(0, 7), baseUrl, 'both')}`;
+      ${renderBenchmarkTableHtml('Official Government Exam Speed & Accuracy Cutoffs', EXAM_SPEED_BENCHMARKS.slice(0, 7), baseUrl, 'both')}${renderFaqSectionHtml('Leaderboard Frequently Asked Questions', LEADERBOARD_FAQS)}`;
   }
 
   if (route.page === 'about') {
@@ -1625,7 +1628,7 @@ function generateLlmsTxt(baseUrl: string): string {
   });
   const examLines = exams.map(
     (exam) =>
-      `- [${exam.name} typing test](${baseUrl}${examHref(exam.id)}): ${getExamBenchmarkLabel(exam)}, ${exam.durationMinutes} minutes, ${getExamNativeLabels(exam).primaryLanguage}. Official source: ${exam.officialSource} (last verified ${exam.lastVerified})`
+      `- [${exam.name} typing test](${baseUrl}${examHref(exam.id)}): ${getExamBenchmarkLabel(exam)}, ${exam.durationMinutes} minutes, ${getExamNativeLabels(exam).primaryLanguage}. Official source: ${exam.officialSource} (pattern last checked ${exam.lastVerified}; confirm the latest notice on the exam page)`
   );
   return [
     '# TypingWallah',
@@ -1641,6 +1644,12 @@ function generateLlmsTxt(baseUrl: string): string {
     `- [Hindi typing test](${baseUrl}/hindi-typing-test): Mangal Unicode practice`,
     `- [Daily typing challenge](${baseUrl}/daily-challenge): one shared passage every day`,
     `- [WPM calculator](${baseUrl}/wpm-calculator): speed, accuracy and KDPH calculator`,
+    `- [MP CPCT typing test](${baseUrl}/mp-cpct-typing-test): Hindi Mangal and English mock tests for the January 2027 CPCT`,
+    `- [Touch typing lessons](${baseUrl}/lessons): 92 guided lessons by level`,
+    `- [Free typing PDFs](${baseUrl}/free-typing-pdfs): CPCT Hindi and English practice passages`,
+    `- [Custom typing test](${baseUrl}/custom-typing-test): paste your own Hindi or English passage`,
+    `- [Hindi font converter](${baseUrl}/hindi-font-converter): Kruti Dev 010 to Mangal Unicode`,
+    `- [Leaderboard](${baseUrl}/leaderboard): server-verified typing scores only`,
     `- [Sitemap](${baseUrl}/sitemap.xml)`,
     '',
     '## Countries',
@@ -1650,6 +1659,14 @@ function generateLlmsTxt(baseUrl: string): string {
     '## Exams',
     '',
     ...examLines,
+    '',
+    '## Common Questions (seedha jawab)',
+    '',
+    '- **CPCT typing me kitni speed chahiye?** MP CPCT me Hindi aur English dono typing hoti hai; qualifying speed aur niyam official notice ke hisaab se page par diye hain: ' + baseUrl + '/mp-cpct-typing-test',
+    '- **Hindi typing test free me kahan dein?** TypingWallah par Mangal Unicode aur Remington (KrutiDev-style) dono layout me free Hindi typing test hai, bina login ke: ' + baseUrl + '/hindi-typing-test',
+    '- **WPM kaise check karein?** ' + baseUrl + '/typing-speed-test par 15, 30 ya 60 second ka test dekar WPM aur accuracy turant milti hai.',
+    '- **SSC CHSL typing me kitni speed chahiye?** Exam-wise speed, time aur scoring niyam har exam page par official source ke saath diye hain: ' + baseUrl + '/exams',
+    '- **Kya login zaroori hai?** Nahi, guest practice bina login ke hoti hai.',
     ''
   ].join('\n');
 }

@@ -9,6 +9,11 @@ import {
 } from '../config/siteConfig';
 import {
   BLOG_HUB_FAQS,
+  COUNTRIES_FAQS,
+  EXAMS_FAQS,
+  LEADERBOARD_FAQS,
+  LESSONS_FAQS,
+  PRICING_FAQS,
   ENGLISH_TYPING_FAQS,
   HINDI_TYPING_FAQS,
   HOME_FAQS,
@@ -148,6 +153,26 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
       },
       buildFaqSchema(HOME_FAQS)
     );
+  }
+
+  if (page === 'exams') {
+    graph.push(buildFaqSchema(EXAMS_FAQS));
+  }
+
+  if (page === 'countries') {
+    graph.push(buildFaqSchema(COUNTRIES_FAQS));
+  }
+
+  if (page === 'pricing') {
+    graph.push(buildFaqSchema(PRICING_FAQS));
+  }
+
+  if (page === 'lessons') {
+    graph.push(buildFaqSchema(LESSONS_FAQS));
+  }
+
+  if (page === 'leaderboard') {
+    graph.push(buildFaqSchema(LEADERBOARD_FAQS));
   }
 
   if (page === 'typing-test') {

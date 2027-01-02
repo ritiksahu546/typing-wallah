@@ -6319,12 +6319,13 @@ async function runTypingEngineTests() {
     assert.ok(pre136.includes("{ href: '/free-typing-pdfs', label: 'Free Typing Practice PDFs' }"), 'Footer tools me free PDFs link ho (orphan fix)');
     for (const slug136 of priorityCountries136) {
       assert.ok(
-        (pre136.match(new RegExp(`href: '/country/${slug136}'`, 'g')) || []).length >= 2,
-        `Priority country /country/${slug136} homepage block + footer dono me ho`
+        pre136.includes(`href: '/country/${slug136}'`),
+        `Priority country /country/${slug136} footer me ho`
       );
     }
-    // Homepage rich content: Popular Countries section
-    assert.ok(pre136.includes('<h2>Popular Countries</h2>'), 'Homepage prerender me Popular Countries section ho');
+    // Homepage rich content: saare desh ke link (2 Jan 2027 GEO fix)
+    assert.ok(pre136.includes('ALL_COUNTRIES.map((country) => ({'), 'Homepage prerender me saare country link hon');
+    assert.ok(pre136.includes('Typing Tests by Country (${ALL_COUNTRIES.length} Countries)'), 'Homepage prerender me country section heading ho');
     assert.ok(pre136.includes('const popularCountryLinks'), 'Homepage popular country links prerendered hon');
     // React footer: PDFs link ek baar, countries/speed pehle se ek-ek
     const footer136 = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.tsx'), 'utf-8');

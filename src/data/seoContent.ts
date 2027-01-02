@@ -330,3 +330,88 @@ export const TEN_FINGER_HOME_ROW_GUIDE: FingerHomeRowGuideItem[] = [
     role: 'Use your dominant thumb lightly to tap Spacebar immediately after each word.'
   }
 ];
+
+export const EXAMS_FAQS: SeoFaqItem[] = [
+  {
+    question: 'How do I find the typing test for my exam?',
+    answer:
+      'Search this directory by exam name or filter by country. Every exam page has its own timer, qualifying speed and scoring rule taken from the official notice or published advertisement where available, with a link to the official source.'
+  },
+  {
+    question: 'Are the typing rules the same for every exam?',
+    answer:
+      'No. Speed, duration, language, backspace and mistake rules differ by exam. Always confirm the exact rule in your official advertisement before the test.'
+  },
+  {
+    question: 'Is exam typing practice free without login?',
+    answer:
+      'Yes. Guest practice needs no account. Signing in only saves your progress and lets verified scores appear on the leaderboard.'
+  }
+];
+
+export const COUNTRIES_FAQS: SeoFaqItem[] = [
+  {
+    question: 'Which countries have typing exam practice on TypingWallah?',
+    answer:
+      'TypingWallah covers India and 41 other countries, including Nepal, Pakistan, Bangladesh, the Philippines, the USA, the UK and Canada. Open your country page to see its government typing exam profiles.'
+  },
+  {
+    question: 'Is Nepal typing practice in Nepali?',
+    answer:
+      'Yes. Nepal pages offer Nepali typing practice for Lok Sewa and related exams, along with the official source to verify the latest notice.'
+  },
+  {
+    question: 'Do foreign exam pages use the same rules as India?',
+    answer:
+      'No. Each country page follows that country\u2019s own exam pattern, language and keyboard. India-specific rules such as Hindi Mangal are not applied to other countries.'
+  }
+];
+
+export const PRICING_FAQS: SeoFaqItem[] = [
+  {
+    question: 'Is TypingWallah free to use?',
+    answer:
+      'Yes. Core typing practice, exam simulators and lessons are free right now, and guest practice needs no login or payment.'
+  },
+  {
+    question: 'Do I need to pay to practise for CPCT or SSC typing?',
+    answer:
+      'No. CPCT, SSC and other exam simulators are free to practise. Any future premium plan will be shown on this page before it is charged.'
+  }
+];
+
+export const LESSONS_FAQS: SeoFaqItem[] = [
+  {
+    question: 'Where should a beginner start learning typing?',
+    answer:
+      'Start with Lesson 1, the home row, and unlock lessons one by one. The course builds finger placement first, then speed, across 92 guided lessons.'
+  },
+  {
+    question: 'How do I learn touch typing without looking at the keyboard?',
+    answer:
+      'Keep your fingers on the home row, look at the screen, and practise short daily lessons. Accuracy first — speed follows once the finger positions become automatic.'
+  },
+  {
+    question: 'Are all typing lessons free?',
+    answer:
+      'Yes. All 92 lessons are free right now while premium plans are coming soon.'
+  }
+];
+
+export const LEADERBOARD_FAQS: SeoFaqItem[] = [
+  {
+    question: 'How does the TypingWallah leaderboard work?',
+    answer:
+      'Only signed-in scores that are recomputed and verified on our server against the official passage are ranked. Guest scores stay on your device and are never ranked.'
+  },
+  {
+    question: 'Are leaderboard entries real?',
+    answer:
+      'Yes. There are no fake or seeded entries. If no verified score exists yet, the board stays empty rather than showing invented names.'
+  },
+  {
+    question: 'What is the daily typing challenge?',
+    answer:
+      'Every day everyone types the same passage. Finish it signed in to publish a verified score, grow your streak and compare your rank.'
+  }
+];
