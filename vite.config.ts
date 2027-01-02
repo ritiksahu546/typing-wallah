@@ -72,6 +72,7 @@ export default defineConfig(() => {
             /^\/api(\/|$)/i,
             /^\/__\/auth\//i,
             /^\/sitemap\.xml$/i,
+            /^\/sitemap-images\.xml$/i,
             /^\/robots\.txt$/i,
             /^\/llms\.txt$/i
           ],

@@ -51,3 +51,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://www.typingwallah.co.in/sitemap.xml
+Sitemap: https://www.typingwallah.co.in/sitemap-images.xml

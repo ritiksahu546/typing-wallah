@@ -10,6 +10,10 @@ export const SITE_OG_IMAGE_WIDTH = 1200;
 export const SITE_OG_IMAGE_HEIGHT = 630;
 export const SITE_OG_IMAGE_ALT =
   'TypingWallah — Free Typing Test for Government Exams Worldwide';
+// Image SEO (2 Jan 2027 audit): large image preview + full snippet allowed
+// on every indexable page; private/noindex pages keep noindex, nofollow.
+export const INDEXABLE_ROBOTS_DIRECTIVE =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' as const;
 
 function normalizeBaseUrl(raw?: string): string {
   if (!raw || typeof raw !== 'string') return '';

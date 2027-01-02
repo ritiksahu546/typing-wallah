@@ -4,7 +4,10 @@ import { BLOG_POSTS } from '../data/blogs';
 import {
   SITE_DEFAULT_DESCRIPTION,
   SITE_NAME,
+  SITE_OG_IMAGE_ALT,
+  SITE_OG_IMAGE_HEIGHT,
   SITE_OG_IMAGE_PATH,
+  SITE_OG_IMAGE_WIDTH,
   SITE_TAGLINE
 } from '../config/siteConfig';
 import {
@@ -100,7 +103,31 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
     countryNameForExam(EXAMS_DATA[input.examId]) !== 'India';
   const omitInrOffer = isNonIndiaCountryPage || isNonIndiaExamPage;
 
+  const primaryImage = {
+    '@type': 'ImageObject',
+    url: `${origin}${SITE_OG_IMAGE_PATH}`,
+    width: SITE_OG_IMAGE_WIDTH,
+    height: SITE_OG_IMAGE_HEIGHT,
+    caption: SITE_OG_IMAGE_ALT
+  };
+
   const graph: Record<string, unknown>[] = [
+    // Image SEO: every indexable page declares its primary image.
+    // Exam-detail pages add their own WebPage node below (same @id),
+    // so the generic node is skipped there to avoid a duplicate @id.
+    ...(page === 'exam-detail'
+      ? []
+      : [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: breadcrumbs[breadcrumbs.length - 1]?.label || SITE_NAME,
+            description,
+            isPartOf: { '@id': `${origin}/#website` },
+            primaryImageOfPage: primaryImage
+          }
+        ]),
     {
       '@type': 'WebApplication',
       name: SITE_NAME,
@@ -522,6 +549,7 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
           name: `${exam.name} Typing Test`,
           description,
           dateModified: exam.lastVerified,
+          primaryImageOfPage: primaryImage,
           speakable: {
             '@type': 'SpeakableSpecification',
             cssSelector: ['#exam-quick-answers', '#exam-pattern-table']

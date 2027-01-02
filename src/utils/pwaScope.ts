@@ -22,6 +22,7 @@ export const PWA_NAVIGATE_FALLBACK_DENYLIST: RegExp[] = [
   /^\/api(\/|$)/i,
   /^\/__\/auth\//i,
   /^\/sitemap\.xml$/i,
+  /^\/sitemap-images\.xml$/i,
   /^\/robots\.txt$/i
 ];
 

@@ -3,6 +3,7 @@ import path from 'path';
 import { build as esbuild } from 'esbuild';
 import {
   getSiteBaseUrl,
+  INDEXABLE_ROBOTS_DIRECTIVE,
   SITE_NAME,
   SITE_OG_IMAGE_ALT,
   SITE_OG_IMAGE_HEIGHT,
@@ -1177,9 +1178,9 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
     </section>`;
 }
 
-function upsertSocialImageTags(html: string, baseUrl: string): string {
+function upsertSocialImageTags(html: string, baseUrl: string, altText: string = SITE_OG_IMAGE_ALT): string {
   const ogImageUrl = escapeHtml(`${baseUrl}${SITE_OG_IMAGE_PATH}`);
-  const ogImageAlt = escapeHtml(SITE_OG_IMAGE_ALT);
+  const ogImageAlt = escapeHtml(altText);
   let out = html;
   out = upsertHeadTag(
     out,
@@ -1237,7 +1238,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
   html = upsertHeadTag(
     html,
     /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="robots" content="index, follow" />`
+    `<meta name="robots" content="${INDEXABLE_ROBOTS_DIRECTIVE}" />`
   );
   html = upsertHeadTag(
     html,
@@ -1284,7 +1285,7 @@ function injectRouteIntoTemplate(templateHtml: string, route: PublicSeoRoute, ba
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:description" content="${escapedDesc}" />`
   );
-  html = upsertSocialImageTags(html, baseUrl);
+  html = upsertSocialImageTags(html, baseUrl, route.title);
   html = upsertHeadTag(
     html,
     /<script\s+id="typing-wallah-jsonld"[\s\S]*?<\/script>/i,
@@ -1581,6 +1582,32 @@ function generateSitemapXml(routes: PublicSeoRoute[], baseUrl: string): string {
 }
 
 /**
+ * Image sitemap (2 Jan 2027 image-SEO audit): the site has no in-page
+ * <img> photos, so each indexable page's primary/OG image is listed
+ * with the page title. Same route set as sitemap.xml.
+ */
+function generateImageSitemapXml(routes: PublicSeoRoute[], baseUrl: string): string {
+  const imageLoc = `${baseUrl}${SITE_OG_IMAGE_PATH}`;
+  const urls = routes
+    .filter((route) => !route.excludeFromSitemap)
+    .map((route) => {
+      const loc = `${baseUrl}${route.path === '/' ? '/' : route.path}`;
+      return [
+        '  <url>',
+        `    <loc>${escapeXml(loc)}</loc>`,
+        '    <image:image>',
+        `      <image:loc>${escapeXml(imageLoc)}</image:loc>`,
+        `      <image:title>${escapeXml(route.title)}</image:title>`,
+        '    </image:image>',
+        '  </url>'
+      ].join('\n');
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`;
+}
+
+/**
  * Generates robots.txt without blocking private pages (/admin, /dashboard, /referrals, /404)
  * so search engines can crawl them and honor their `noindex, nofollow` meta & X-Robots-Tag directives.
  * Only internal JSON API endpoints (/api/) are disallowed.
@@ -1616,6 +1643,7 @@ function generateRobotsTxt(baseUrl: string): string {
     '',
     ...aiBlocks,
     `Sitemap: ${baseUrl}/sitemap.xml`,
+    `Sitemap: ${baseUrl}/sitemap-images.xml`,
     ''
   ].join('\n');
 }
@@ -1712,6 +1740,9 @@ async function main() {
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf-8');
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
+  const imageSitemapXml = generateImageSitemapXml(routes, baseUrl);
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-images.xml'), imageSitemapXml, 'utf-8');
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap-images.xml'), imageSitemapXml, 'utf-8');
   const llmsTxt = generateLlmsTxt(baseUrl);
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf-8');
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf-8');

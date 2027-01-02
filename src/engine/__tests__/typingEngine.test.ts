@@ -1552,7 +1552,7 @@ async function runTypingEngineTests() {
       homeMeta.description,
       '/typing-test runtime description must not fall back to homepage description'
     );
-    assert.equal(typingTestMeta.robots, 'index, follow');
+    assert.equal(typingTestMeta.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     assert.equal(typingTestMeta.canonicalPath, '/typing-test');
     assert.equal(practiceMeta.robots, 'noindex, nofollow', '/practice must remain noindex, nofollow');
     assert.equal(mockTestsMeta.robots, 'noindex, nofollow', '/mock-tests must remain noindex, nofollow');
@@ -1658,7 +1658,7 @@ async function runTypingEngineTests() {
         assert.ok(!seenDescriptions.has(desc), `Duplicate description detected on ${route.path}: "${desc}"`);
         seenDescriptions.add(desc);
         assert.equal(canonicalMatch[1], expectedCanonical, `${route.path} must emit expected canonical URL`);
-        assert.equal(robotsMatch[1], 'index, follow', `${route.path} must be index, follow`);
+        assert.equal(robotsMatch[1], 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', `${route.path} must be index, follow`);
 
         // Validate JSON-LD parses cleanly and contains zero fabricated ratings/reviews
         const parsedLd = JSON.parse(ldMatch[1]) as { '@graph': Array<Record<string, unknown>> };
@@ -2527,10 +2527,10 @@ async function runTypingEngineTests() {
     const passagesMeta = getPageSeoMetadata('passages');
     assert.ok(dailyMeta.title.includes('Daily Typing Challenge'));
     assert.equal(dailyMeta.canonicalPath, '/daily-challenge');
-    assert.equal(dailyMeta.robots, 'index, follow');
+    assert.equal(dailyMeta.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     assert.ok(passagesMeta.title.includes('Passage Library'));
     assert.equal(passagesMeta.canonicalPath, '/passages');
-    assert.equal(passagesMeta.robots, 'index, follow');
+    assert.equal(passagesMeta.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
     const dailyJsonLd = buildSeoJsonLdPayload({
       page: 'daily-challenge',
@@ -3427,7 +3427,7 @@ async function runTypingEngineTests() {
 
     // /lessons hub checks
     const lessonsHtml = fs.readFileSync(path.join(distDir, 'lessons', 'index.html'), 'utf-8');
-    assert.ok(lessonsHtml.includes('<meta name="robots" content="index, follow" />'), '/lessons must be indexable');
+    assert.ok(lessonsHtml.includes('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />'), '/lessons must be indexable');
     const lessonLinkNums = Array.from(lessonsHtml.matchAll(/href="[^"]*\/learn-touch-typing\?lesson=(\d+)"/gi)).map((m) => Number(m[1]));
     const uniqueLessonNums = new Set(lessonLinkNums);
     assert.equal(lessonLinkNums.length, 92, '/lessons must link exactly 92 lessons with zero duplicates');
@@ -5332,7 +5332,7 @@ async function runTypingEngineTests() {
     const nepalMeta94 = getPageSeoMetadata('country', undefined, null, 'nepal');
     assert.ok(nepalMeta94.title.includes('Nepal'), 'Nepal page title sahi ho');
     assert.equal(nepalMeta94.canonicalPath, '/country/nepal');
-    assert.equal(nepalMeta94.robots, 'index, follow');
+    assert.equal(nepalMeta94.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     const crumbs94 = getBreadcrumbsForRoute('country', undefined, null, 'nepal');
     assert.equal(crumbs94[1].path, '/countries');
     assert.equal(crumbs94[2].path, '/country/nepal');
@@ -6597,6 +6597,33 @@ function test137Week2CountryFaqNepal(): void {
   assert.ok(auth141.includes("{fullPassageOnly ? 'Phrase' : 'Word'}"), 'reference header unit matches counted phrases');
   assert.ok(auth141.includes("'Total Phrase Count'"), 'sidebar phrase count kept');
   console.log('Test 141 passed: CPCT calculator language cutoffs, result contrast root fix, Japan phrase label');
+}
+
+{
+  // Test 142: Image SEO audit fix (2 Jan 2027) — max-image-preview robots,
+  // page-specific OG image alt, WebPage primaryImageOfPage, image sitemap.
+  const robots142 = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const home142 = fs.readFileSync(path.resolve(process.cwd(), 'dist/index.html'), 'utf-8');
+  assert.ok(home142.includes(`<meta name="robots" content="${robots142}" />`), 'home robots max-image-preview');
+  assert.ok(home142.includes('primaryImageOfPage'), 'home WebPage primaryImageOfPage');
+  const cpct142 = fs.readFileSync(path.resolve(process.cwd(), 'dist/mp-cpct-typing-test/index.html'), 'utf-8');
+  assert.ok(cpct142.includes(`<meta name="robots" content="${robots142}" />`), 'CPCT robots max-image-preview');
+  assert.ok(
+    cpct142.includes('property="og:image:alt" content="MP CPCT Typing Test Jan 2027'),
+    'CPCT og:image:alt page-specific hai, generic nahi'
+  );
+  assert.ok(cpct142.includes('primaryImageOfPage'), 'CPCT primaryImageOfPage');
+  const imgSitemap142 = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap-images.xml'), 'utf-8');
+  assert.ok(imgSitemap142.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), 'image sitemap namespace');
+  const imgLocs142 = imgSitemap142.match(/<image:loc>/g) || [];
+  const pageLocs142 = imgSitemap142.match(/<loc>/g) || [];
+  assert.equal(imgLocs142.length, pageLocs142.length, 'har sitemap page ke saath ek image entry');
+  assert.ok(imgLocs142.length >= 200, 'image sitemap me saare indexable page');
+  const robotsTxt142 = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf-8');
+  assert.ok(robotsTxt142.includes(`Sitemap: ${SITE_BASE_URL}/sitemap-images.xml`), 'robots me image sitemap line');
+  const ogSize142 = fs.statSync(path.resolve(process.cwd(), 'public/og-image.png')).size;
+  assert.ok(ogSize142 < 400 * 1024, `og-image compressed rehna chahiye, abhi ${ogSize142} bytes`);
+  console.log('Test 142 passed: image SEO — max-image-preview, page-specific OG alt, primaryImageOfPage, image sitemap');
 }
 
 }

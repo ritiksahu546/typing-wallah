@@ -5,8 +5,8 @@ import {
   getSiteBaseUrl,
   SITE_BASE_URL,
   SITE_DEFAULT_DESCRIPTION,
+  INDEXABLE_ROBOTS_DIRECTIVE,
   SITE_NAME,
-  SITE_OG_IMAGE_ALT,
   SITE_OG_IMAGE_HEIGHT,
   SITE_OG_IMAGE_PATH,
   SITE_OG_IMAGE_WIDTH
@@ -297,7 +297,7 @@ export function getBreadcrumbsForRoute(
 export interface PageSeoMetadata {
   title: string;
   description: string;
-  robots: 'index, follow' | 'noindex, nofollow';
+  robots: typeof INDEXABLE_ROBOTS_DIRECTIVE | 'noindex, nofollow';
   canonicalPath: string;
 }
 
@@ -501,7 +501,7 @@ export function getPageSeoMetadata(
   return {
     title,
     description,
-    robots: PRIVATE_NOINDEX_PAGES.has(page) ? 'noindex, nofollow' : 'index, follow',
+    robots: PRIVATE_NOINDEX_PAGES.has(page) ? 'noindex, nofollow' : INDEXABLE_ROBOTS_DIRECTIVE,
     canonicalPath
   };
 }
@@ -530,12 +530,12 @@ export function updatePageSeo(
   setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
   setMetaTag('meta[property="og:image:width"]', 'property', 'og:image:width', String(SITE_OG_IMAGE_WIDTH));
   setMetaTag('meta[property="og:image:height"]', 'property', 'og:image:height', String(SITE_OG_IMAGE_HEIGHT));
-  setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', SITE_OG_IMAGE_ALT);
+  setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', title);
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
   setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
-  setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', SITE_OG_IMAGE_ALT);
+  setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', title);
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
   let canonicalLink = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
