@@ -72,6 +72,32 @@ export const TYPING_TEST_FAQS: SeoFaqItem[] = [
   }
 ];
 
+export const SPEED_TEST_FAQS: SeoFaqItem[] = [
+  {
+    question: 'How can I test my typing speed for free?',
+    answer:
+      'Choose 15, 30 or 60 seconds on this page and start typing. Your WPM and accuracy appear instantly, free and without an account.'
+  },
+  {
+    question: 'What is a good typing speed for a government job?',
+    answer:
+      'Many government clerical typing tests ask for about 30 to 40 WPM, but the exact speed, duration and error rule differ by exam and post. TypingWallah has exam-pattern simulators for 142 exams across 42 countries — always confirm the current requirement in the official vacancy notice.'
+  },
+  {
+    question: 'Is a 15-second typing test accurate?',
+    answer:
+      'A 15-second test is a quick snapshot and usually reads higher than a 1-minute test. For a reliable score, use 60 seconds.'
+  },
+  {
+    question: 'How do I improve my typing accuracy?',
+    answer:
+      'Slow down until you can type with 95% or higher accuracy, then build speed. The weak-key drill on this page targets your most-missed keys.'
+  }
+];
+
+export const GROSS_NET_WPM_EXAMPLE =
+  'Worked example: in 60 seconds you type 300 characters and 270 of them are correct. Gross WPM counts everything typed: (300 \u00f7 5) \u00f7 1 minute = 60 WPM. Net WPM counts only correct characters: (270 \u00f7 5) \u00f7 1 minute = 54 WPM, at 90% accuracy. That 6 WPM gap is why accuracy matters as much as raw speed — this speed test reports the net figure, so errors lower your score directly.';
+
 export const HINDI_TYPING_FAQS: SeoFaqItem[] = [
   {
     question: 'What is the difference between Mangal Remington GAIL and Mangal InScript?',

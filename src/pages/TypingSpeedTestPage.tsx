@@ -4,6 +4,7 @@ import { SpeedLab } from '../components/SpeedLab';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHead } from '../components/PageHead';
 import { ActivePage } from '../types';
+import { GROSS_NET_WPM_EXAMPLE, SPEED_TEST_FAQS } from '../data/seoContent';
 
 interface Props { onNavigate: (page: ActivePage) => void; }
 
@@ -27,13 +28,14 @@ export const TypingSpeedTestPage: React.FC<Props> = ({ onNavigate }) => (
       ))}
     </section>
 
+    <section aria-label="Gross WPM vs Net WPM" className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-2">
+      <h2 className="text-2xl font-black text-slate-900 dark:text-white">Gross WPM vs Net WPM — Worked Example</h2>
+      <p className="text-sm text-slate-700 dark:text-slate-300">{GROSS_NET_WPM_EXAMPLE}</p>
+    </section>
+
     <section aria-label="Typing speed questions" className="space-y-4">
       <h2 className="text-2xl font-black text-slate-900 dark:text-white">Typing Speed Test — Quick Answers</h2>
-      {[
-        ['What is a good typing speed?', 'Around 40 WPM is a solid everyday speed. Most government clerical typing tests ask for 30–40 WPM, while court, transcription and data-entry roles often expect 50 WPM or more with high accuracy.'],
-        ['Is this typing speed test free?', 'Yes. The Speed Lab test and Weak-Key Drill are free for guests with no sign-up. Your best score and weak keys stay in your own browser.'],
-        ['How do I improve my typing speed?', 'Short daily rounds beat rare long sessions. Test once, drill your weak keys, then take an exam-pattern test so speed transfers to real passages under a timer.'],
-      ].map(([q, a]) => (
+      {SPEED_TEST_FAQS.map(({ question: q, answer: a }) => (
         <article key={q} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
           <h3 className="font-bold text-slate-900 dark:text-white">{q}</h3>
           <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{a}</p>

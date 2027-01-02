@@ -35,7 +35,9 @@ import {
   ExamSpeedBenchmarkRow,
   HINDI_EXAM_BENCHMARKS,
   HINDI_TYPING_FAQS,
+  GROSS_NET_WPM_EXAMPLE,
   HOME_FAQS,
+  SPEED_TEST_FAQS,
   SeoFaqItem,
   TEN_FINGER_HOME_ROW_GUIDE,
   TOUCH_TYPING_FAQS,
@@ -353,12 +355,11 @@ function buildRichRouteContent(route: PublicSeoRoute, baseUrl: string): string {
         <h2>How WPM and Accuracy Are Calculated</h2>
         <p>Gross WPM is (characters typed including spaces divided by 5) divided by minutes. Net WPM counts only correctly typed words, so accuracy matters as much as speed. The weak-key drill tracks the keys you miss most and builds practice words around them.</p>
       </section>
-      ${renderFaqSectionHtml('Typing Speed Test Frequently Asked Questions', [
-        { question: 'How can I test my typing speed for free?', answer: 'Choose 15, 30 or 60 seconds on this page and start typing. Your WPM and accuracy appear instantly, free and without an account.' },
-        { question: 'What is a good typing speed for a government job?', answer: 'Most government clerical typing tests require 30 to 40 WPM. TypingWallah has exam-specific simulators for 142 exams across 42 countries with their exact benchmarks.' },
-        { question: 'Is a 15-second typing test accurate?', answer: 'A 15-second test is a quick snapshot and usually reads higher than a 1-minute test. For a reliable score, use 60 seconds.' },
-        { question: 'How do I improve my typing accuracy?', answer: 'Slow down until you can type with 95% or higher accuracy, then build speed. The weak-key drill on this page targets your most-missed keys.' }
-      ])}`;
+      <section>
+        <h2>Gross WPM vs Net WPM — Worked Example</h2>
+        <p>${escapeHtml(GROSS_NET_WPM_EXAMPLE)}</p>
+      </section>
+      ${renderFaqSectionHtml('Typing Speed Test Frequently Asked Questions', SPEED_TEST_FAQS)}`;
   }
 
   if (route.page === 'typing-test') {

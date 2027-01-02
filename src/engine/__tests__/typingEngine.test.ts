@@ -5885,6 +5885,11 @@ async function runTypingEngineTests() {
     assert.ok(!verify119.includes('.run.app'), 'CORS run.app wildcard gaya');
     const pre119 = fs.readFileSync(path.resolve(process.cwd(), 'scripts/prerender.ts'), 'utf-8');
     assert.ok(pre119.includes("route.page === 'typing-speed-test'") && pre119.includes('What Is a Good Typing Speed?'), 'Speed test AEO rich content');
+    assert.ok(pre119.includes('SPEED_TEST_FAQS') && pre119.includes('GROSS_NET_WPM_EXAMPLE'), 'Speed test FAQ/example shared data se, prerender alag copy nahi');
+    const speedPage119 = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/TypingSpeedTestPage.tsx'), 'utf-8');
+    assert.ok(speedPage119.includes('SPEED_TEST_FAQS') && speedPage119.includes('GROSS_NET_WPM_EXAMPLE'), 'Speed test visible page wahi FAQ/example jo schema me hai');
+    const schema119 = fs.readFileSync(path.resolve(process.cwd(), 'src/utils/seoSchema.ts'), 'utf-8');
+    assert.ok(schema119.includes("page === 'typing-speed-test'") && schema119.includes('buildFaqSchema(SPEED_TEST_FAQS)'), 'Speed test FAQPage JSON-LD live');
     assert.ok(pre119.includes('examHref') && pre119.includes('countryNameForExam'), 'CPCT canonical link + related same country');
     assert.ok(pre119.includes('lastmodFor') && pre119.includes('Claude-User'), 'Sitemap real lastmod + Claude-User robots');
     const main119 = fs.readFileSync(path.resolve(process.cwd(), 'src/main.tsx'), 'utf-8');

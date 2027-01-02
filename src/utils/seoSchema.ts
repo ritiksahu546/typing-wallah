@@ -13,6 +13,7 @@ import {
   HINDI_TYPING_FAQS,
   HOME_FAQS,
   SeoFaqItem,
+  SPEED_TEST_FAQS,
   TOUCH_TYPING_FAQS,
   TYPING_TEST_FAQS
 } from '../data/seoContent';
@@ -151,6 +152,10 @@ export function buildSeoJsonLdPayload(input: StructuredDataInput): Record<string
 
   if (page === 'typing-test') {
     graph.push(buildFaqSchema(TYPING_TEST_FAQS));
+  }
+
+  if (page === 'typing-speed-test') {
+    graph.push(buildFaqSchema(SPEED_TEST_FAQS));
   }
 
   if (page === 'hindi-typing') {
